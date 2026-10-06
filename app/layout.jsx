@@ -1,13 +1,22 @@
+import { Inter } from "next/font/google";
 import "./globals.css";
 
+const inter = Inter({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
 export const metadata = {
-  title: "Makiling Botanic Garden — Interactive Map",
-  description: "Interactive 3D map of Makiling Botanic Garden.",
+  title: "Makiling Botanic Gardens — Interactive Map",
+  description:
+    "A multimedia journey through the Makiling Botanic Gardens — walk the paths, meet the plants, and explore the grounds in 3D.",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={inter.variable}>
       <body>{children}</body>
     </html>
   );

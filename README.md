@@ -24,5 +24,10 @@ npm run preview   # serves ./out locally
 
 - The Unity build lives at `public/build/index.html` (+ `Build/`), served from the
   same origin as the page.
+- `public/build/index.html` contains a `<base href="/build/">` tag (not emitted by
+  Unity). It keeps the build's relative asset paths working when a host rewrites
+  `/build/index.html` to `/build`. **Re-add it after regenerating the Unity build.**
+- The map iframe is attached lazily and asks the Unity page to fill the frame
+  (see `app/MapEmbed.jsx`).
 - There is no website↔Unity messaging yet. The admin dashboard (plant data) is a
   later milestone.

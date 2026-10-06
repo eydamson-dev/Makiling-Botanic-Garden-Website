@@ -3,6 +3,14 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <!--
+      Pins the build's relative asset paths (TemplateData/, Build/) to /build/ so
+      they resolve correctly regardless of how the host normalizes URLs. Some
+      static hosts (and `npm run preview`) redirect /build/index.html -> /build,
+      which would otherwise make every relative path resolve to the site root.
+      Re-add this tag after regenerating the Unity WebGL build.
+    -->
+    <base href="/build/">
     <title>Unity Web Player | Makiling Botanic Garden Map</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
