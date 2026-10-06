@@ -65,10 +65,20 @@ internals instead of working from this repo's copy.
 
 ## Deployment (Coolify)
 
-- `Dockerfile` is multi-stage (node build → `nginx:alpine`) and serves port **80**;
-  `nginx.conf` handles clean routes, `application/wasm`, `gzip_static`, and cache headers.
-- Coolify app settings: Build Pack **Dockerfile**, port **80**, Git LFS enabled on the app
-  with `git-lfs` installed on the host.
+Live at **https://botanical.vispo.me**. The container listens on port 80; Coolify publishes
+it on host port **3000**, and a Cloudflare Tunnel (the `cloudflared` container on the Proxmox
+host) routes the public hostname to that host port. The tunnel targets the host port
+directly, **not** Coolify's Traefik proxy, which forces HTTPS and would loop against the
+tunnel's HTTP origin.
+
+- `Dockerfile` is multi-stage (node build → `nginx:alpine`); `nginx.conf` handles clean
+  routes, `application/wasm`, `gzip_static`, and cache headers.
+- Coolify: project **Makiling Botanic Garden**, app **makiling-botanic-garden-website**
+  (`h8nc00illlc0twufjfgve7cn`), Build Pack **Dockerfile**, `ports_exposes 80`,
+  `ports_mappings 3000:80`, Git LFS enabled, repo access via an SSH deploy key.
+  Redeploy with `coolify deploy uuid h8nc00illlc0twufjfgve7cn`.
+- Keep Coolify's force-HTTPS **off** (app `is_force_https_enabled=false`, server proxy
+  `redirect_enabled=false`); re-enabling either breaks the tunnel with a redirect loop.
 - New routes need no config (the `.html` fallback covers them); changing URL shape means
   updating `try_files` in `nginx.conf`.
 - The Dockerfile fails fast with a clear message if the Unity binaries are LFS pointers.
