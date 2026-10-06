@@ -76,7 +76,8 @@ tunnel's HTTP origin.
 - Coolify: project **Makiling Botanic Garden**, app **makiling-botanic-garden-website**
   (`h8nc00illlc0twufjfgve7cn`), Build Pack **Dockerfile**, `ports_exposes 80`,
   `ports_mappings 3000:80`, Git LFS enabled, repo access via an SSH deploy key.
-  Redeploy with `coolify deploy uuid h8nc00illlc0twufjfgve7cn`.
+  Redeploy with `npm run deploy` (`scripts/deploy.mjs`): it triggers a Coolify build and
+  waits for the result, refuses to run with unpushed commits, and does not commit/push.
 - Keep Coolify's force-HTTPS **off** (app `is_force_https_enabled=false`, server proxy
   `redirect_enabled=false`); re-enabling either breaks the tunnel with a redirect loop.
 - New routes need no config (the `.html` fallback covers them); changing URL shape means

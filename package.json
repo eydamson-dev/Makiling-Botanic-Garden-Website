@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "preview": "npx serve out"
+    "preview": "npx serve out",
+    "deploy": "node scripts/deploy.mjs"
   },
   "dependencies": {
     "next": "^16.3.8",
