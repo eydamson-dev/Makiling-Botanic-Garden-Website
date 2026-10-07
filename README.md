@@ -22,7 +22,7 @@ npm run preview   # serves ./out locally
 
 ## Live site
 
-**https://botanical.vispo.me** — hosted on self-hosted Coolify as a Docker container
+**https://makilingbotanicgardens.com** — hosted on self-hosted Coolify as a Docker container
 (`Dockerfile` → `nginx:alpine`, published on host port `3000`) behind a Cloudflare
 Tunnel. Deployment details are in `AGENTS.md`.
 

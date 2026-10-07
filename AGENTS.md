@@ -65,7 +65,7 @@ internals instead of working from this repo's copy.
 
 ## Deployment (Coolify)
 
-Live at **https://botanical.vispo.me**. The container listens on port 80; Coolify publishes
+Live at **https://makilingbotanicgardens.com**. The container listens on port 80; Coolify publishes
 it on host port **3000**, and a Cloudflare Tunnel (the `cloudflared` container on the Proxmox
 host) routes the public hostname to that host port. The tunnel targets the host port
 directly, **not** Coolify's Traefik proxy, which forces HTTPS and would loop against the
