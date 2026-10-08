@@ -15,31 +15,37 @@ const QUICK_LINKS = [
     icon: "✎",
     title: "Book a Visit",
     description: "Reserve your day visit, guided tour, or group slot online.",
+    href: "/book",
   },
   {
     icon: "▣",
     title: "Rentals",
     description: "Cottages, function spaces, and gear you can rent for your stay.",
+    href: "/rentals",
   },
   {
     icon: "➜",
     title: "Getting Here",
     description: "Step-by-step routes by bus, jeepney, or car.",
+    href: "#",
   },
   {
     icon: "✓",
     title: "Do's & Don'ts",
     description: "Garden etiquette that keeps the plants — and you — safe.",
+    href: "/dos-and-donts",
   },
   {
     icon: "◎",
     title: "Nearby in UP",
     description: "More places to visit around UP Los Baños.",
+    href: "/nearby",
   },
   {
     icon: "?",
     title: "Inquiries",
     description: "Questions? Message the MBG team.",
+    href: "/inquiries",
   },
 ];
 
@@ -157,7 +163,7 @@ export default function Home() {
           </div>
           <div className="plan__grid">
             {QUICK_LINKS.map((item) => (
-              <a className="card" key={item.title} href="#">
+              <a className="card" key={item.title} href={item.href}>
                 <span className="card__icon" aria-hidden="true">
                   {item.icon}
                 </span>
