@@ -31,8 +31,8 @@
 - **Branch:** `feat/additional-pages`
 - **Current focus:** W3 implemented — the 7 additional HI-FRAME pages are built, `npm run build`
   passes, and browser tests pass. Open PR awaiting review + manual verification.
-- **PR:** see the open pull request for `feat/additional-pages` (test evidence in the description
-  and `docs/evidence/`).
+- **PR:** https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/1 (test evidence
+  in the description and `docs/evidence/`).
 - **Live:** <https://makilingbotanicgardens.com> (Coolify + Cloudflare Tunnel; see `AGENTS.md`).
 - **Figma source:** "INITIAL \"MBG\" WEBSITE" (`rMr6PAgg6ZPWsDdQwbPGgk`), canvas "HI-FRAME"
   (`85:2`).
