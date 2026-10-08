@@ -42,7 +42,7 @@ export default function NearbyPage() {
 
       <section className="section section--tint" aria-labelledby="dayplan-title">
         <div className="shell">
-          <div className="section-head">
+          <div className="section-head section-head--center">
             <p className="section-eyebrow">MAKE A DAY OF IT</p>
             <h2 className="section-head__title" id="dayplan-title">
               A sample day around UP Los Baños
@@ -60,9 +60,12 @@ export default function NearbyPage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="nearby-map-title">
+      <section
+        className="section section--tint"
+        aria-labelledby="nearby-map-title"
+      >
         <div className="shell">
-          <div className="section-head">
+          <div className="section-head section-head--center">
             <p className="section-eyebrow">SEE HOW THEY CONNECT</p>
             <h2 className="section-head__title" id="nearby-map-title">
               Places near MBG, on one map

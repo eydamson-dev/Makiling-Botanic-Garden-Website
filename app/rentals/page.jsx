@@ -67,17 +67,14 @@ export default function RentalsPage() {
 
       <section className="section section--tint" aria-labelledby="policies-title">
         <div className="shell policies">
-          <div>
-            <p className="section-eyebrow">GOOD TO KNOW</p>
-            <h2 className="section-head__title" id="policies-title">
-              Rental policies
-            </h2>
-            <ul className="policies__list">
-              {POLICIES.map((policy) => (
-                <li key={policy}>{policy}</li>
-              ))}
-            </ul>
-          </div>
+          <h2 className="policies__heading" id="policies-title">
+            Good to know
+          </h2>
+          <ul className="policies__list">
+            {POLICIES.map((policy) => (
+              <li key={policy}>•&nbsp;&nbsp;{policy}</li>
+            ))}
+          </ul>
           <div className="policies__actions">
             <a className="btn btn--primary" href="/book">
               Go to Bookings

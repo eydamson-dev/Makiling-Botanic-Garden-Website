@@ -27,7 +27,7 @@ const QUICK_LINKS = [
     icon: "➜",
     title: "Getting Here",
     description: "Step-by-step routes by bus, jeepney, or car.",
-    href: "#",
+    href: "/getting-here",
   },
   {
     icon: "✓",

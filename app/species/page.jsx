@@ -33,7 +33,7 @@ export default function SpeciesPage() {
               on your walk.
             </p>
           </div>
-          <a className="btn btn--primary" href="/inquiries">
+          <a className="btn btn--peach" href="/inquiries">
             Send an Inquiry
           </a>
         </div>

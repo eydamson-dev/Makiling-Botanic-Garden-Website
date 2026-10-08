@@ -11,8 +11,7 @@ const LINKS = [
   { label: "Explore Map", href: "/map" },
   { label: "Species & Plants", href: "/species" },
   { label: "Rentals", href: "/rentals" },
-  // Getting Here has no page yet — keep it inert until it is built.
-  { label: "Getting Here", href: "#" },
+  { label: "Getting Here", href: "/getting-here" },
   { label: "Do's & Don'ts", href: "/dos-and-donts" },
   { label: "Nearby", href: "/nearby" },
   { label: "Inquiries", href: "/inquiries" },

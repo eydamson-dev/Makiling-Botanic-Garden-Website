@@ -39,7 +39,7 @@ const RENTALS = [
   },
   {
     title: "Guided Tour Package",
-    tag: "TOUR",
+    tag: "SERVICE",
     category: "Tours & Services",
     description: "Trained guides walk you through trails and plants.",
     capacity: "Capacity: Up to [__] guests",
@@ -47,7 +47,7 @@ const RENTALS = [
   },
   {
     title: "Photo & Video Shoot Permit",
-    tag: "PERMIT",
+    tag: "SERVICE",
     category: "Tours & Services",
     description: "Permit for prenup, commercial, or film shoots.",
     capacity: "Capacity: Per shoot",
@@ -94,8 +94,8 @@ export default function RentalExplorer() {
               <p className="info-card__desc">{item.description}</p>
               <div className="info-card__meta">
                 <p>{item.capacity}</p>
-                <p>{item.rate}</p>
               </div>
+              <p className="info-card__rate">{item.rate}</p>
               <a className="btn btn--primary btn--small" href="/book">
                 Reserve
               </a>

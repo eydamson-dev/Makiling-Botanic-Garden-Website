@@ -48,7 +48,7 @@ export default function PlaceExplorer() {
   );
 
   return (
-    <section className="section" aria-label="Other places to visit in UP">
+    <section className="section section--white" aria-label="Other places to visit in UP">
       <div className="shell">
         <div
           className="chip-row nearby__filters"
@@ -75,10 +75,8 @@ export default function PlaceExplorer() {
               <span className="info-card__tag">{place.tag}</span>
               <h3 className="info-card__title">{place.title}</h3>
               <p className="info-card__desc">{place.description}</p>
-              <div className="info-card__meta">
-                <p>Distance: [__]</p>
-                <p>Open: [__]</p>
-              </div>
+              <p className="info-card__meta">Distance from MBG: [~ __ km]</p>
+              <span className="info-card__action">Learn more →</span>
             </li>
           ))}
 

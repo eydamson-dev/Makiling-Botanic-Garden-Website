@@ -18,11 +18,11 @@ export default function AcknowledgeBar() {
         </label>
 
         {acknowledged ? (
-          <a className="btn btn--primary" href="/book">
+          <a className="btn btn--peach" href="/book">
             Continue to Booking
           </a>
         ) : (
-          <button className="btn btn--primary" type="button" disabled>
+          <button className="btn btn--peach" type="button" disabled>
             Continue to Booking
           </button>
         )}

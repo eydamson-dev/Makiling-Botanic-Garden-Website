@@ -32,8 +32,8 @@ export default function InquiriesPage() {
         lede="Questions about visiting, rentals, or bookings? Send us a message and the MBG team will get back to you."
       />
 
-      <section className="section" aria-label="Contact the MBG team">
-        <div className="shell split">
+      <section className="section section--white" aria-label="Contact the MBG team">
+        <div className="shell split split--form">
           <div className="split__main">
             <InquiryForm />
           </div>
@@ -59,9 +59,9 @@ export default function InquiriesPage() {
         </div>
       </section>
 
-      <section className="section section--tint" aria-labelledby="faq-title">
+      <section className="section" aria-labelledby="faq-title">
         <div className="shell faq-section">
-          <div className="section-head">
+          <div className="section-head section-head--center">
             <p className="section-eyebrow">FREQUENTLY ASKED</p>
             <h2 className="section-head__title" id="faq-title">
               Quick answers before you ask

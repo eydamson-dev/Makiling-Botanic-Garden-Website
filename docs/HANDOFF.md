@@ -29,8 +29,9 @@
 
 - **Last updated:** 2026-10-08
 - **Branch:** `feat/additional-pages`
-- **Current focus:** W3 implemented — the 7 additional HI-FRAME pages are built, `npm run build`
-  passes, and browser tests pass. Open PR awaiting review + manual verification.
+- **Current focus:** W3–W5 implemented — 8 HI-FRAME pages built (incl. `/getting-here`), the
+  `figma-fidelity` auditor added, `npm run build` passes, browser tests pass. Running the
+  fidelity audit, then updating PR #1.
 - **PR:** https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/1 (test evidence
   in the description and `docs/evidence/`).
 - **Live:** <https://makilingbotanicgardens.com> (Coolify + Cloudflare Tunnel; see `AGENTS.md`).
@@ -47,8 +48,10 @@
 | W1 | HI-FRAME home redesign; interactive `/map` page | done |
 | W2 | Docs for the 7 additional HI-FRAME pages (`PAGES_SPEC.md` + this handoff) | **done (decisions resolved 2026-10-08)** |
 | W3 | Build 7 pages: `/about`, `/species`, `/rentals`, `/dos-and-donts`, `/nearby`, `/inquiries`, `/book` | **done (self-verified — PR open)** |
-| W4 | Optional: `07 — Getting Here` page | deferred |
-| W5 | Optional: `03 — Species Detail` + per-species Unity Web builds | deferred |
+| W4 | Build `07 — Getting to MBG` (`/getting-here`) | **done (self-verified — PR open)** |
+| W5 | Figma-fidelity auditor subagent (`.opencode/agents/figma-fidelity.md`) + required-check rule | **done** |
+| W6 | Figma-fidelity audit + fixes on all built pages | **done (no HIGH findings)** |
+| W7 | Optional: `03 — Species Detail` + per-species Unity Web builds | deferred |
 
 ## Completed milestones
 
@@ -76,6 +79,24 @@
 - `npm run build` passes (11 static routes); browser tests pass with no console errors.
   Evidence in `docs/evidence/`.
 
+### W4 — Getting to MBG page (2026-10-08)
+- Built `/getting-here` (`RouteTabs`, quick facts, "Before You Go" checklist); nav label
+  "Getting Here" now resolves. The three tabs without Figma route steps render placeholders.
+- Added to the same PR (`feat/additional-pages`).
+
+### W5 — Design-fidelity auditor (2026-10-08)
+- Added the read-only `figma-fidelity` subagent (`.opencode/agents/figma-fidelity.md`) that
+  audits implemented pages against the Figma frames (structure, copy, colors, fonts, spacing).
+- Added a required-check rule to `AGENTS.md`: run it after any page/component change.
+
+### W6 — Figma-fidelity audit + fixes (2026-10-09)
+- Ran the auditor over all 8 pages; the first pass found ~56 mismatches (no missing sections).
+- Applied a fidelity pass resolving ~50 (chips, page header, card surfaces/radii, type scale,
+  Do/Don't cards, Getting-Here route/map, Nearby cards, Inquiries surfaces, Booking
+  layout/summary, card actions, rental tags/policies).
+- Re-audit: **no HIGH-severity findings**; remaining items are MEDIUM/LOW polish and are
+  recorded as accepted deviations in `docs/PAGES_SPEC.md` → "Design fidelity (audit)".
+
 ## In progress
 
 - PR for `feat/additional-pages` open — awaiting review and the user's manual verification.
@@ -85,8 +106,9 @@
 Full detail in `docs/PAGES_SPEC.md` → "Decisions". Summary:
 
 1. **Docs first**, then implement (after review).
-2. **Expanded 9-link nav on every page**; `Getting Here` link stays inert `#` (no page yet).
-3. **`07 — Getting Here` deferred.**
+2. **Expanded 9-link nav on every page**; `Getting Here` now links to `/getting-here`.
+3. **`07 — Getting to MBG`** — nav label "Getting Here", route `/getting-here`; tabs without
+   Figma route steps render placeholders.
 4. Forms are **static UI for now**; a **backend server will be built later** and the forms
    wired to it then.
 5. **Bookings** = functional client-side stepper/calendar/summary/confirmation (no payments,
@@ -95,15 +117,16 @@ Full detail in `docs/PAGES_SPEC.md` → "Decisions". Summary:
 7. **Species cards non-navigating** until per-species **Unity Web** builds exist.
 8. Use the **proposed routes**.
 9. **Pixel-match Figma** using existing tokens/components.
+10. **Design fidelity is enforced**: the `figma-fidelity` subagent must audit any Figma-backed
+    page/component change before the work is reported done (see `AGENTS.md`).
 
 ## Next up
 
-- Implement the 7 pages in the order listed in `docs/PAGES_SPEC.md` ("Suggested build order");
-  start with the shared nav expansion + `PageHeader`/`Chip`/`Card`/`FormField` components.
+- Finish W4/W5 (Getting Here + auditor) on `feat/additional-pages`, run the fidelity audit over
+  all pages, then update PR #1.
 
 ## Deferred / future
 
-- `07 — Getting Here` page.
 - `03 — Species Detail` + per-species Unity Web builds.
 - Backend server (real form submission, availability, admin, and further functionality).
 

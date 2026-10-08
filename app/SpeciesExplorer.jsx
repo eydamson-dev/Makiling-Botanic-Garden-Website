@@ -118,6 +118,12 @@ export default function SpeciesExplorer() {
                 <h3 className="info-card__title">{plant.name}</h3>
                 <p className="info-card__scientific">{plant.scientific}</p>
                 <p className="info-card__desc">{plant.description}</p>
+                <span
+                  className="info-card__action info-card__action--muted"
+                  title="Available once plant 3D models are built"
+                >
+                  View 3D profile →
+                </span>
               </li>
             ))}
           </ul>

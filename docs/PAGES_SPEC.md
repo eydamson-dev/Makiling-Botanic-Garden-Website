@@ -12,21 +12,22 @@
 
 ## Scope
 
-Build these 7 pages (the `Getting Here` page exists in Figma but is **out of scope** — confirmed
-2026-10-08, see Decisions):
+Build these pages from the HI-FRAME designs; all are implemented (the `Species Detail` page
+remains out of scope):
 
-| # | Page (Figma)            | Figma node | Proposed route     |
+| # | Page (Figma)            | Figma node | Route              |
 |---|-------------------------|------------|--------------------|
 | 04 | All About MBG          | `100:1356` | `/about`           |
 | 05 | Species & Plants       | `103:1460` | `/species`         |
 | 06 | Rentals                | `104:1608` | `/rentals`         |
+| 07 | Getting to MBG         | `122:178`  | `/getting-here`    |
 | 08 | Do's & Don'ts          | `122:276`  | `/dos-and-donts`   |
 | 09 | Nearby in UP           | `122:379`  | `/nearby`          |
 | 10 | Inquiries              | `122:488`  | `/inquiries`       |
 | 11 | Bookings               | `122:589`  | `/book`            |
 
 Already built: `01 — Home` (`85:3`) and `02 — Interactive Map` (`95:1210`).
-Not requested: `03 — Species Detail` (`97:1267`) and `07 — Getting to MBG` (`122:178`).
+Not requested: `03 — Species Detail` (`97:1267`) — deferred until per-species Unity Web builds exist.
 
 ## Fixed constraints (from `AGENTS.md`)
 
@@ -145,8 +146,8 @@ Sections in order:
    - `VENUE` · Event Lawn · "Open grounds for weddings, prenups, and gatherings."
    - `EQUIPMENT` · Tables, Chairs & Picnic Sets · "Add-on equipment for your reserved space."
      · Capacity: Per set
-   - `TOUR` (tag) · Guided Tour Package · "Trained guides walk you through trails and plants."
-   - `PERMIT` (tag) · Photo & Video Shoot Permit · "Permit for prenup, commercial, or film
+   - `SERVICE` · Guided Tour Package · "Trained guides walk you through trails and plants."
+   - `SERVICE` · Photo & Video Shoot Permit · "Permit for prenup, commercial, or film
      shoots." · Capacity: Per shoot
    - Meta currently show `Capacity: Up to [__] guests` and `Rate: ₱ [rate]` (placeholders).
 5. **How Renting Works** (`104:1712`) — eyebrow `HOW IT WORKS`, title "Rent in four simple
@@ -155,6 +156,32 @@ Sections in order:
 6. **Rental Policies** (`104:1737`) — "Good to know" + bullets: availability/advance booking;
    damages chargeable; follow the Do's & Don'ts. CTA row: **Go to Bookings** (→ `/book`),
    **Ask about a rental** (→ `/inquiries`).
+7. **Footer** — shared.
+
+## 07 — Getting to MBG → `/getting-here`
+
+1. **Nav Bar** (`122:179`) — expanded 9-link nav; the nav label "Getting Here" points here.
+2. **Page Header** — italic "follow the path to the gardens", H1 "How to Get to MBG", lede
+   "Directions from Metro Manila, nearby towns, and within UP Los Baños."
+3. **Route Tabs** (`122:197`) — chips: From Metro Manila, From Calamba / Santa Rosa,
+   Within UPLB, By car.
+4. **Route + Map** (`122:206`) — route steps (left) + map preview (right) + buttons.
+   Only **"From Metro Manila"** is filled in Figma (heading "Commute from Metro Manila"):
+   1 Ride a bus bound for Los Baños ("Take a Los Baños–bound bus from Buendia, Cubao, or PITX.
+   Travel time is about 2–3 hours depending on traffic."); 2 Get off near the UPLB gate
+   ("Tell the conductor you are heading to UP Los Baños and alight near the main gate.");
+   3 Take a jeepney or tricycle to MBG ("Ride toward the Makiling Botanic Garden entrance.
+   Ask the driver for \"Botanic Garden.\""); 4 Register at the entrance ("Sign in, pay
+   entrance fees, and pick up your trail map before walking in."). The other three tabs have
+   no route content in Figma (decision 2026-10-08: render placeholders). Map buttons:
+   **Open in Google Maps** (external link) and **Download printable trail map** (no asset yet —
+   disabled placeholder). Map preview is a placeholder.
+5. **Quick Facts** (`122:241`) — 3 cards: TRAVEL TIME ("About 2–3 hrs from Metro Manila by
+   bus"), OPENING HOURS ("Tue – Sun, 8:00 AM – 5:00 PM · Closed Mondays"), PARKING ("Available
+   near the entrance · [confirm capacity & fee]").
+6. **Before You Go** (`122:252`) — eyebrow `BEFORE YOU GO`, title "Pack and plan", checklist:
+   bring drinking water and sunscreen; wear closed, comfortable shoes; check the weather;
+   carry a valid ID and your booking confirmation.
 7. **Footer** — shared.
 
 ## 08 — Do's & Don'ts → `/dos-and-donts`
@@ -279,7 +306,9 @@ Resolved with the user:
 1. **Deliverable timing** — docs first; implementation starts after review.
 2. **Navigation / IA** — the **expanded 9-link nav ships on every page**, including Home.
    `Getting Here` is in the nav but has no page yet, so its link stays an inert `#`.
-3. **`07 — Getting Here`** — out of scope for this milestone (deferred).
+3. **`07 — Getting to MBG`** — nav label **"Getting Here"**, route **`/getting-here`**; the
+   three tabs without Figma route steps render **placeholders**. (Was deferred, then built
+   2026-10-08.)
 4. **Forms** — ship as **static UI for now**. A **backend server will be built later** (with
    additional functionality); forms will be wired to it then. Until then they validate and
    show a success/local state only, with no real submission.
@@ -296,10 +325,34 @@ Resolved with the user:
 
 ### Deferred / future milestones
 
-- `07 — Getting Here` page.
 - `03 — Species Detail` + per-species Unity Web builds.
 - Backend server: real inquiry/booking submission, availability, admin, and whatever other
   functionality is scoped later.
+
+## Design fidelity (audit)
+
+A read-only Figma-fidelity audit (see `AGENTS.md` and `.opencode/agents/figma-fidelity.md`) was
+run over the 8 built pages; the first pass found ~56 mismatches, a fidelity pass resolved ~50
+of them, and a re-audit found **no HIGH-severity findings** (remaining items are MEDIUM/LOW
+polish). Fixes applied: page-header styling, filter chips, card surfaces/radii/media, type
+scale, Do/Don't cards, Getting-Here route steps + map, Nearby cards/meta, Inquiries surfaces,
+Booking visit-type row/calendar/stepper/summary, card actions, and rental tags/rate/policies.
+
+### Accepted deviations (intentional, not failures)
+
+- **Uniform section padding** (72px) instead of the Figma per-section values (100/80/64/56) —
+  keeps a consistent vertical rhythm.
+- **Nav sizing** (wordmark 20, links 13, gap 14; wordmark hidden ≤1320px) to fit the expanded
+  9-link nav — see decision 2.
+- **Species card "View 3D profile →"** rendered as a muted, non-navigating label — see
+  decision 7 (no plant 3D models yet).
+- **Booking "STEP 4 · CONFIRMATION / What visitors see after booking"** is a Figma
+  design-annotation section, not shipped as live-page content.
+- **Booking confirmation note** keeps the honest "(This demo does not send real email.)" line —
+  forms are UI-only for now (decision 4).
+- **Placeholders** — card images, `[rate]`/`[amount]`/`[__]`/`[contact number]`/FAQ answers,
+  disabled "Load more species" and "Download printable trail map".
+- **Species card body gap 10px** (Figma 8px) — shared `.info-card` block with rentals/nearby.
 
 ## Suggested build order
 

@@ -65,7 +65,9 @@ export default function DosAndDontsPage() {
             <ul className="rules__list">
               {DOS.map((rule) => (
                 <li className="rules__item" key={rule}>
-                  <span className="rules__dot" aria-hidden="true" />
+                  <span className="rules__dot" aria-hidden="true">
+                    ✓
+                  </span>
                   {rule}
                 </li>
               ))}
@@ -82,7 +84,9 @@ export default function DosAndDontsPage() {
             <ul className="rules__list">
               {DONTS.map((rule) => (
                 <li className="rules__item" key={rule}>
-                  <span className="rules__dot rules__dot--no" aria-hidden="true" />
+                  <span className="rules__dot rules__dot--no" aria-hidden="true">
+                    ✕
+                  </span>
                   {rule}
                 </li>
               ))}
@@ -93,7 +97,7 @@ export default function DosAndDontsPage() {
 
       <section className="section" aria-labelledby="safety-title">
         <div className="shell">
-          <div className="section-head">
+          <div className="section-head section-head--center">
             <p className="section-eyebrow">STAY SAFE</p>
             <h2 className="section-head__title" id="safety-title">
               Good to know before you walk
