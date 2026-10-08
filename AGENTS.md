@@ -84,6 +84,27 @@ tunnel's HTTP origin.
   updating `try_files` in `nginx.conf`.
 - The Dockerfile fails fast with a clear message if the Unity binaries are LFS pointers.
 
+## Design fidelity (required)
+
+The HI-FRAME Figma file is the design source of truth. `docs/PAGES_SPEC.md` maps each page to
+its Figma node and records the accepted decisions/deviations.
+
+**After implementing or changing any page or shared component that has a Figma design, run the
+`figma-fidelity` subagent before reporting the work done.** It is a read-only auditor
+(`.opencode/agents/figma-fidelity.md`) that compares the implemented page against the Figma
+frame — structure, copy, colors, font sizes/weights, spacing, states — and reports mismatches
+with file:line references.
+
+- Resolve every `MISMATCH` / `PARTIAL` finding, or record it as an accepted deviation in
+  `docs/PAGES_SPEC.md` → Decisions with a reason.
+- Do not treat documented decisions (visible placeholders, non-navigating species cards,
+  deferred pages, forms UI-only) as failures.
+- Include the audit outcome in `docs/HANDOFF.md` and, when a PR is open, in the PR description.
+
+If the named subagent is not yet registered in the current session (new agents are picked up
+in a new session), run the equivalent audit via the `general` subagent with the same
+instructions from `.opencode/agents/figma-fidelity.md`.
+
 ## Conventions
 
 - Nav links to unbuilt pages (About MBG, Species & Plants, Rentals, Inquiries) and "Book a

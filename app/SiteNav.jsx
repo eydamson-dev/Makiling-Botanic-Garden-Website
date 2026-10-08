@@ -7,12 +7,17 @@ import { usePathname } from "next/navigation";
 
 const LINKS = [
   { label: "Home", href: "/" },
-  { label: "About MBG", href: "#" },
+  { label: "About MBG", href: "/about" },
   { label: "Explore Map", href: "/map" },
-  { label: "Species & Plants", href: "#" },
-  { label: "Rentals", href: "#" },
-  { label: "Inquiries", href: "#" },
+  { label: "Species & Plants", href: "/species" },
+  { label: "Rentals", href: "/rentals" },
+  { label: "Getting Here", href: "/getting-here" },
+  { label: "Do's & Don'ts", href: "/dos-and-donts" },
+  { label: "Nearby", href: "/nearby" },
+  { label: "Inquiries", href: "/inquiries" },
 ];
+
+const BOOK_HREF = "/book";
 
 export default function SiteNav({ active }) {
   const [open, setOpen] = useState(false);
@@ -51,9 +56,9 @@ export default function SiteNav({ active }) {
         </Link>
 
         <div className="nav__actions">
-          <a className="nav__cta" href="#" onClick={close}>
+          <Link className="nav__cta" href={BOOK_HREF} onClick={close}>
             Book a Visit
-          </a>
+          </Link>
 
           <button
             type="button"
