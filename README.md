@@ -1,43 +1,61 @@
 # Makiling Botanic Garden — Website
 
-Static Next.js site that embeds the Unity WebGL build of the garden map.
+Server-rendered Next.js 16 (App Router) site that embeds the Unity WebGL build of the garden
+map and includes a Postgres-backed admin for inquiries.
 
 ## Run locally
 
+Needs a local **Postgres** and a `DATABASE_URL`.
+
 ```bash
 npm install
-npm run dev
-# open http://localhost:3000
+cp .env.example .env.local      # set DATABASE_URL (+ ADMIN_EMAIL/ADMIN_PASSWORD)
+npm run db:migrate              # create tables
+npm run db:seed                 # default FAQ/settings + first admin account
+npm run dev                     # http://localhost:3000
 ```
 
-The embedded app is served from `public/build/` (produced by the Unity project and
-copied here). Without it, the iframe will be blank.
+The embedded map is served from `public/build/` (produced by the Unity project and copied
+here). Without it, the iframe will be blank.
 
-## Build (static export)
+## Build / run
 
 ```bash
-npm run build     # outputs ./out
-npm run preview   # serves ./out locally
+npm run build     # production build (output: "standalone")
+npm start         # runs the Node server (needs DATABASE_URL)
 ```
 
-## Live site
+## Admin
 
-**https://makilingbotanicgardens.com** — hosted on self-hosted Coolify as a Docker container
-(`Dockerfile` → `nginx:alpine`, published on host port `3000`) behind a Cloudflare
-Tunnel. Deployment details are in `AGENTS.md`.
+- `/admin/login` — sign in with the account seeded from `ADMIN_EMAIL`/`ADMIN_PASSWORD`.
+- `/admin` — dashboard (inquiry counts).
+- `/admin/inquiries` — inbox: filter by status/topic, search, paginate.
+- `/admin/inquiries/[id]` — view a message, set status (`new → read → replied → closed`),
+  add an internal note, reply by email.
 
-Redeploy with `npm run deploy` — it triggers a Coolify build and waits for the result.
-It deploys whatever is pushed to `origin/main`, so commit and push first (the script
-refuses to run with unpushed commits).
+The public `/inquiries` page reads its FAQ and contact details from the database, so admin
+edits appear without a redeploy.
+
+## Deploy
+
+Live at **https://makilingbotanicgardens.com** — self-hosted Coolify container
+(`Dockerfile` → Node + nginx) published on host port `3000`, behind a Cloudflare Tunnel.
+A Postgres service provides the database; set `DATABASE_URL` in the app's environment.
+Migrations and seeding run automatically when the container starts. Full deployment details
+are in `AGENTS.md`.
+
+Redeploy with `npm run deploy` — it triggers a Coolify build and waits for the result. It
+deploys whatever is pushed to `origin/main`, so commit and push first (the script refuses to
+run with unpushed commits).
 
 ## Notes
 
-- The Unity build lives at `public/build/index.html` (+ `Build/`), served from the
-  same origin as the page.
-- `public/build/index.html` contains a `<base href="/build/">` tag (not emitted by
-  Unity). It keeps the build's relative asset paths working when a host rewrites
-  `/build/index.html` to `/build`. **Re-add it after regenerating the Unity build.**
+- The Unity build lives at `public/build/index.html` (+ `Build/`), served from the same
+  origin as the page. nginx serves `/build/` and `/_next/static/` straight from disk.
+- `public/build/index.html` contains a `<base href="/build/">` tag (not emitted by Unity).
+  It keeps the build's relative asset paths working. **Re-add it after regenerating the
+  Unity build.**
 - The map iframe is attached lazily and asks the Unity page to fill the frame
   (see `app/MapEmbed.jsx`).
-- There is no website↔Unity messaging yet. The admin dashboard (plant data) is a
-  later milestone.
+- The plan for the rest of the admin (species, rentals, nearby, bookings) is in
+  `docs/ADMIN_PLAN.md`; live progress is in `docs/HANDOFF.md`.

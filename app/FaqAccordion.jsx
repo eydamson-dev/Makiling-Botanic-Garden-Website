@@ -2,35 +2,20 @@
 
 import { useState } from "react";
 
-const FAQS = [
-  {
-    q: "How much is the entrance fee?",
-    a: "[Entrance fee details — to be provided by MBG]",
-  },
-  {
-    q: "Do I need to book in advance?",
-    a: "[Answer to be provided by MBG]",
-  },
-  {
-    q: "Can I bring my own food and drinks?",
-    a: "[Answer to be provided by MBG]",
-  },
-  { q: "Are guided tours available?", a: "[Answer to be provided by MBG]" },
-  {
-    q: "Is the garden suitable for kids and seniors?",
-    a: "[Answer to be provided by MBG]",
-  },
+const FALLBACK = [
+  { q: "How much is the entrance fee?", a: "[Entrance fee details — to be provided by MBG]" },
 ];
 
-export default function FaqAccordion() {
+export default function FaqAccordion({ items }) {
   const [open, setOpen] = useState(0);
+  const faqs = items && items.length > 0 ? items : FALLBACK;
 
   return (
     <ul className="faq">
-      {FAQS.map((item, index) => {
+      {faqs.map((item, index) => {
         const isOpen = open === index;
         return (
-          <li className="faq__item" key={item.q}>
+          <li className="faq__item" key={`${item.q}-${index}`}>
             <button
               type="button"
               className="faq__question"

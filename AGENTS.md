@@ -10,41 +10,65 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # Makiling Botanic Garden — Website
 
-Static Next.js 16 (App Router) site that embeds a Unity WebGL garden map. `README.md`
-has the embed/build notes.
+Server-rendered Next.js 16 (App Router) site with a **Postgres-backed admin** (inquiries),
+plus the embedded Unity WebGL garden map. `README.md` has run/build notes;
+`docs/HANDOFF.md` tracks live progress; `docs/ADMIN_PLAN.md` is the admin/back-end plan;
+`docs/PAGES_SPEC.md` maps pages to their Figma designs.
 
 ## Commands
 
-- `npm run dev` — dev server on :3000.
-- `npm run build` — static export to `out/`. This is the only verification step: there
-  is **no lint, test, or typecheck script**.
-- `npm run preview` — `npx serve out`.
+- `npm run dev` — dev server on :3000. Needs `DATABASE_URL` (see below).
+- `npm run build` — production build (`output: "standalone"`); `npm start` runs it.
+  This is the verification step: there is **no lint, test, or typecheck script**.
+- `npm run db:migrate` — apply pending migrations (`db/migrations.mjs`).
+- `npm run db:seed` — seed default FAQ/site settings and, if `ADMIN_EMAIL`/`ADMIN_PASSWORD`
+  are set, the first admin account. Idempotent; runs on every container start.
+- `npm run deploy` — triggers a Coolify deploy (see Deployment).
 
 `next build` fetches Inter via `next/font/google`, so builds need outbound network.
 
-## Static export — hard constraints
+## Server, database, admin (replaces the old static export)
 
-`next.config.mjs` sets `output: "export"` and `images.unoptimized`; there is no server
-runtime.
+`next.config.mjs` sets `output: "standalone"`; the app runs as a Node server behind nginx.
+Route handlers, Server Actions, `proxy.js`, and request-time rendering are all available.
 
-- Do **not** add route handlers, server actions, middleware, `getServerSideProps`, or
-  anything needing `next/image` optimization — it breaks the export.
-- Routes export as flat files: `/` → `out/index.html`, `/map` → `out/map.html`. Any host
-  serving `out/` must fall back to `$uri.html` for clean URLs.
-- `jsconfig.json` defines the `@/*` alias, but existing code uses relative imports.
+- **Database:** Postgres, reached via `DATABASE_URL`. Migrations are in `db/migrations.mjs`
+  (plain SQL, run in transactions and tracked in `_migrations`); `lib/db.js` holds the
+  `postgres` client. Defaults for admin-owned content live in `db/content-defaults.mjs` and
+  are used as a fallback if the database is unreachable.
+- **Auth:** cookie sessions stored in `sessions`, verified against `users` (`lib/auth.js`).
+  `/admin` is gated optimistically by `proxy.js` (Next 16 replaced `middleware` with `proxy`)
+  and securely by `requireUser()` next to each page's data.
+- **Admin UI:** `/admin` (dashboard), `/admin/inquiries` (inbox with filter/search/paging),
+  `/admin/inquiries/[id]` (detail, status `new→read→replied→closed`, internal note, reply).
+- **Public API:** `POST /api/inquiries`; server-side validation in `lib/validation.js`. The
+  public `/inquiries` page is dynamic and reads FAQ + contact details from the database.
+- **Env vars** (`.env.example`): `DATABASE_URL`; for first-run seeding `ADMIN_EMAIL`,
+  `ADMIN_PASSWORD`, `ADMIN_NAME`. Never commit `.env*`.
+- Migrations and seeding run on container start via `scripts/start.sh`.
+
+## Routing
+
+Routes are served by Next; there is no static `.html` fallback any more. Local dev uses
+`next dev`; the container runs nginx in front of the Next server (see Deployment).
+
+- `jsconfig.json` defines the `@/*` alias, but existing code uses **relative imports** — keep
+  matching the surrounding style.
 
 ## Unity map (Git LFS)
 
 The Unity build is produced in a **separate repo** and copied into `public/build/`; it is
 not built here.
 
-- `public/build/Build/WebGL.wasm` (~36 MB) and `WebGL.data` (~16 MB) are Git LFS objects
+- `public/build/Build/WebGL.wasm` (~36 MB uncompressed) and `WebGL.data` are Git LFS objects
   (`.gitattributes`). A clone/builder without LFS ships ~130-byte pointer files and a
   blank map.
 - `public/build/index.html` is generated output with a **hand-added `<base href="/build/">`**.
   It pins the build's relative asset paths. **Re-add it after regenerating the Unity build.**
 - `app/MapEmbed.jsx` lazily attaches `/build/index.html` in a same-origin iframe and injects
   CSS so the Unity canvas fills the frame with no chrome.
+- nginx serves `/build/` (and `/_next/static/`) from disk with `gzip_static`; keep those
+  `location` blocks in `nginx.conf` in sync if the build layout changes.
 
 ## Related Unity project
 
@@ -58,21 +82,29 @@ internals instead of working from this repo's copy.
 - A map update is built to the Unity repo's `Builds/WebGL/`, then copied into this repo's
   `public/build/` and the `<base href="/build/">` is re-added (see above). There is no
   automated copy step.
-- Plant data is local `PlantDefinition` ScriptableObjects; there is no API or admin
-  backend yet.
+- Plant data is local `PlantDefinition` ScriptableObjects in the map repo; it is **not**
+  managed by this site's admin yet (deferred — see `docs/ADMIN_PLAN.md`).
 - URP post-processing is **disabled** on the map camera: it breaks WebGL rendering
   (shader stripping). Don't re-enable it without re-testing in a browser.
 
 ## Deployment (Coolify)
 
-Live at **https://makilingbotanicgardens.com**. The container listens on port 80; Coolify publishes
-it on host port **3000**, and a Cloudflare Tunnel (the `cloudflared` container on the Proxmox
-host) routes the public hostname to that host port. The tunnel targets the host port
-directly, **not** Coolify's Traefik proxy, which forces HTTPS and would loop against the
-tunnel's HTTP origin.
+Live at **https://makilingbotanicgardens.com**. The container listens on port 80 (nginx),
+which reverse-proxies to the Next server on `:3000` and serves `/build/` and `/_next/static/`
+from disk. Coolify publishes host port **3000**, and a Cloudflare Tunnel (the `cloudflared`
+container on the Proxmox host) routes the public hostname to that host port. The tunnel
+targets the host port directly, **not** Coolify's Traefik proxy, which forces HTTPS and would
+loop against the tunnel's HTTP origin.
 
-- `Dockerfile` is multi-stage (node build → `nginx:alpine`); `nginx.conf` handles clean
-  routes, `application/wasm`, `gzip_static`, and cache headers.
+- `Dockerfile` is multi-stage (node build → `node:24-slim` + nginx). The runner copies the
+  standalone server, static assets, `public/`, `db/`, `scripts/`, and the `postgres`/`bcryptjs`
+  packages the migrate/seed scripts import directly.
+- **Postgres:** create a Coolify Postgres service and set `DATABASE_URL` in the app's env
+  (plus `ADMIN_EMAIL`/`ADMIN_PASSWORD` for the first deploy). `scripts/start.sh` waits for
+  the database, migrates, seeds, then starts Next + nginx.
+- **nginx must forward the client's `Host` including port** (`proxy_set_header Host $http_host`)
+  and set `X-Forwarded-Host`. Next 16 validates Server Action requests by comparing `Host`
+  with `Origin`; a stripped port breaks admin login with "Invalid Server Actions request".
 - Coolify: project **Makiling Botanic Garden**, app **makiling-botanic-garden-website**
   (`h8nc00illlc0twufjfgve7cn`), Build Pack **Dockerfile**, `ports_exposes 80`,
   `ports_mappings 3000:80`, Git LFS enabled, repo access via an SSH deploy key.
@@ -80,8 +112,6 @@ tunnel's HTTP origin.
   waits for the result, refuses to run with unpushed commits, and does not commit/push.
 - Keep Coolify's force-HTTPS **off** (app `is_force_https_enabled=false`, server proxy
   `redirect_enabled=false`); re-enabling either breaks the tunnel with a redirect loop.
-- New routes need no config (the `.html` fallback covers them); changing URL shape means
-  updating `try_files` in `nginx.conf`.
 - The Dockerfile fails fast with a clear message if the Unity binaries are LFS pointers.
 
 ## Design fidelity (required)
@@ -98,16 +128,25 @@ with file:line references.
 - Resolve every `MISMATCH` / `PARTIAL` finding, or record it as an accepted deviation in
   `docs/PAGES_SPEC.md` → Decisions with a reason.
 - Do not treat documented decisions (visible placeholders, non-navigating species cards,
-  deferred pages, forms UI-only) as failures.
-- Include the audit outcome in `docs/HANDOFF.md` and, when a PR is open, in the PR description.
-
-If the named subagent is not yet registered in the current session (new agents are picked up
-in a new session), run the equivalent audit via the `general` subagent with the same
-instructions from `.opencode/agents/figma-fidelity.md`.
+  deferred pages, bookings UI-only) as failures.
+- The admin pages (`/admin/*`) have no Figma design and are **out of scope** for this audit.
 
 ## Conventions
 
-- Nav links to unbuilt pages (About MBG, Species & Plants, Rentals, Inquiries) and "Book a
-  Visit" are intentionally inert `#` until those designs exist — don't wire them up unprompted.
-- Do not auto-commit or auto-push. Finish and self-verify a milestone, then wait for the
-  user's manual verification before committing.
+- The nav links all resolve now; do not add inert links or new pages unprompted.
+- **Inquiries** submit to the backend. **Bookings** and other forms stay client-side UI-only
+  (no persistence) until their own milestone — see `docs/ADMIN_PLAN.md`.
+
+## Git workflow (required)
+
+- **One branch per feature** — create `feat/<name>` when starting a feature.
+- When the feature is implemented, tested and self-verified, **commit to the feature branch,
+  push it, and open a PR** that contains:
+  - a short description of what changed and why,
+  - **test steps** the user can follow to verify manually,
+  - **test evidence** (automated checks run + screenshots/notes; put images in `docs/evidence/`).
+- **Do not merge.** The PR is the hand-off for the user's manual verification.
+- After the user verifies, they will tell you to **merge and commit** to `main`, and
+  **optionally push to production**. Only then merge/commit/deploy.
+- Never force-push or rewrite history. Never commit secrets (`git` ignores `.env*`; ship
+  `.env.example` instead).

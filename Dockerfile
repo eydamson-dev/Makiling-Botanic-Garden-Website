@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-# ---- Build the static Next.js export (output: "export" -> ./out) ----
+# ---- Build the Next.js app (output: "standalone") ----
 FROM node:24-slim AS builder
 
 ENV NEXT_TELEMETRY_DISABLED=1
@@ -27,21 +27,45 @@ RUN set -eux; \
 
 RUN npm run build
 
-# Pre-compress assets so Nginx serves them from disk via gzip_static instead
-# of recompressing the ~52 MB Unity payload on every request.
-RUN find out -type f \
+# Pre-compress static assets so nginx serves them from disk via gzip_static
+# instead of recompressing the ~52 MB Unity payload on every request.
+RUN find .next/static public/build -type f \
       \( -name '*.html' -o -name '*.css' -o -name '*.js' -o -name '*.json' \
       -o -name '*.svg' -o -name '*.txt' -o -name '*.wasm' -o -name '*.data' \) \
       -size +1024c \
       -exec gzip -9 -k {} +
 
-# ---- Serve the static export with Nginx ----
-FROM nginx:alpine AS runner
+# ---- Run the Node server behind nginx ----
+FROM node:24-slim AS runner
+
+ENV NODE_ENV=production \
+    NEXT_TELEMETRY_DISABLED=1 \
+    PORT=3000 \
+    HOSTNAME=0.0.0.0
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends nginx \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Next.js standalone server + its traced node_modules.
+COPY --from=builder /app/.next/standalone ./
+COPY --from=builder /app/.next/static ./.next/static
+COPY --from=builder /app/public ./public
+
+# The standalone bundle inlines postgres/bcryptjs into the server chunks, but
+# the migrate/seed scripts import them directly, so include the packages.
+COPY --from=builder /app/node_modules/postgres ./node_modules/postgres
+COPY --from=builder /app/node_modules/bcryptjs ./node_modules/bcryptjs
+
+# Migration/seed scripts + the shared SQL/defaults they import.
+COPY --from=builder /app/db ./db
+COPY --from=builder /app/scripts ./scripts
 
 COPY nginx.conf /etc/nginx/nginx.conf
-COPY --from=builder /app/out /usr/share/nginx/html
 
 # Coolify routes traffic to this container port.
 EXPOSE 80
 
-CMD ["nginx", "-g", "daemon off;"]
+CMD ["sh", "scripts/start.sh"]

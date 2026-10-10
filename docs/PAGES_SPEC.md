@@ -311,7 +311,9 @@ Resolved with the user:
    2026-10-08.)
 4. **Forms** — ship as **static UI for now**. A **backend server will be built later** (with
    additional functionality); forms will be wired to it then. Until then they validate and
-   show a success/local state only, with no real submission.
+   show a success/local state only, with no real submission. *(Superseded 2026-10-10 for
+   **inquiries**, which now submit to a Postgres-backed API and are handled in `/admin`; the
+   other forms remain UI-only — see `docs/ADMIN_PLAN.md`.)*
 5. **Booking depth** — **functional client-side flow**: working stepper, calendar (past dates
    and Mondays disabled), live summary, and a confirmation state with a client-generated
    reference. No payments and no persistence.
@@ -327,7 +329,8 @@ Resolved with the user:
 
 - `03 — Species Detail` + per-species Unity Web builds.
 - Backend server: real inquiry/booking submission, availability, admin, and whatever other
-  functionality is scoped later.
+  functionality is scoped later. **See `docs/ADMIN_PLAN.md`** for the agreed plan (2026-10-10):
+  custom admin + API + Postgres, dynamic delivery, inquiries first.
 
 ## Design fidelity (audit)
 
@@ -337,6 +340,13 @@ of them, and a re-audit found **no HIGH-severity findings** (remaining items are
 polish). Fixes applied: page-header styling, filter chips, card surfaces/radii/media, type
 scale, Do/Don't cards, Getting-Here route steps + map, Nearby cards/meta, Inquiries surfaces,
 Booking visit-type row/calendar/stepper/summary, card actions, and rental tags/rate/policies.
+
+**2026-10-10 (inquiries → backend):** `/inquiries` was re-audited after it became DB-backed.
+No HIGH-severity findings and **no new mismatches**; the only functional change is that the
+form now really submits ("Thank you!" + reference), which has no Figma frame. The remaining
+MEDIUM/LOW items (page-header tint, FAQ answer color/glyph, consent checkbox rendering,
+contact-column gaps, native `<select>`, textarea height) are pre-existing shared-style polish
+from the W6 audit and stay accepted.
 
 ### Accepted deviations (intentional, not failures)
 

@@ -3,6 +3,9 @@ import InquiryForm from "../InquiryForm";
 import PageHeader from "../PageHeader";
 import SiteFooter from "../SiteFooter";
 import SiteNav from "../SiteNav";
+import { getFaqs, getSiteSettings } from "../../lib/content";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Inquiries — Makiling Botanic Gardens",
@@ -10,18 +13,17 @@ export const metadata = {
     "Questions about visiting, rentals, or bookings at the Makiling Botanic Garden? Send the MBG team a message.",
 };
 
-const CONTACT = [
-  { label: "FACEBOOK MESSENGER", value: "[Official MBG page]" },
-  { label: "EMAIL", value: "[official email address]" },
-  { label: "PHONE", value: "[contact number]" },
-  {
-    label: "OFFICE HOURS",
-    value: "Tue – Sun, 8:00 AM – 5:00 PM · Closed Mondays",
-  },
-  { label: "LOCATION", value: "Makiling Botanic Garden, UPLB, Los Baños, Laguna" },
-];
+export default async function InquiriesPage() {
+  const [faqs, settings] = await Promise.all([getFaqs(), getSiteSettings()]);
 
-export default function InquiriesPage() {
+  const contact = [
+    { label: "FACEBOOK MESSENGER", value: settings.contact_facebook },
+    { label: "EMAIL", value: settings.contact_email },
+    { label: "PHONE", value: settings.contact_phone },
+    { label: "OFFICE HOURS", value: settings.office_hours },
+    { label: "LOCATION", value: settings.location },
+  ];
+
   return (
     <div className="page">
       <SiteNav active="/inquiries" />
@@ -41,7 +43,7 @@ export default function InquiriesPage() {
             <div className="contact-card">
               <h2 className="contact-card__title">Contact MBG</h2>
               <dl className="contact-card__list">
-                {CONTACT.map((row) => (
+                {contact.map((row) => (
                   <div className="contact-card__row" key={row.label}>
                     <dt>{row.label}</dt>
                     <dd>{row.value}</dd>
@@ -52,7 +54,7 @@ export default function InquiriesPage() {
             <div className="contact-card contact-card--note">
               <h3 className="contact-card__title">Response time</h3>
               <p className="contact-card__body">
-                We usually reply within [__] business days.
+                We usually reply within {settings.response_time}.
               </p>
             </div>
           </aside>
@@ -67,7 +69,7 @@ export default function InquiriesPage() {
               Quick answers before you ask
             </h2>
           </div>
-          <FaqAccordion />
+          <FaqAccordion items={faqs} />
         </div>
       </section>
 

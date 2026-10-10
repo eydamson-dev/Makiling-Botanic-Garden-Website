@@ -6,6 +6,8 @@ out
 .gitattributes
 *.log
 .DS_Store
+.env
+.env.*
 README.md
 CLAUDE.md
 AGENTS.md

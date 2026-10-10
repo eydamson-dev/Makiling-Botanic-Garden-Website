@@ -1,0 +1,62 @@
+// Ordered, idempotent migrations. Each migration runs inside a transaction and
+// is recorded in the _migrations table, so re-running is safe.
+//
+// Kept as an `.mjs` module (not `.sql`) so both the Next.js app and the
+// standalone scripts can import the same definitions without file IO.
+
+export const migrations = [
+  {
+    id: "0001_init",
+    statements: [
+      `create table if not exists users (
+        id serial primary key,
+        email text not null,
+        name text,
+        password_hash text not null,
+        created_at timestamptz not null default now()
+      )`,
+      `create unique index if not exists users_email_lower_idx on users (lower(email))`,
+
+      `create table if not exists sessions (
+        token_hash text primary key,
+        user_id integer not null references users(id) on delete cascade,
+        expires_at timestamptz not null,
+        created_at timestamptz not null default now()
+      )`,
+      `create index if not exists sessions_user_idx on sessions (user_id)`,
+
+      `create table if not exists inquiries (
+        id serial primary key,
+        name text not null,
+        email text not null,
+        phone text,
+        topic text,
+        message text not null,
+        consent boolean not null default false,
+        status text not null default 'new',
+        note text,
+        ip text,
+        user_agent text,
+        created_at timestamptz not null default now(),
+        updated_at timestamptz not null default now()
+      )`,
+      `create index if not exists inquiries_status_idx on inquiries (status)`,
+      `create index if not exists inquiries_created_idx on inquiries (created_at desc)`,
+
+      `create table if not exists faqs (
+        id serial primary key,
+        question text not null,
+        answer text not null,
+        position integer not null default 0,
+        created_at timestamptz not null default now(),
+        updated_at timestamptz not null default now()
+      )`,
+
+      `create table if not exists site_settings (
+        key text primary key,
+        value text not null default '',
+        updated_at timestamptz not null default now()
+      )`,
+    ],
+  },
+];

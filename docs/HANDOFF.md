@@ -17,21 +17,25 @@
 
 ## Git workflow (required)
 
-- **Never commit or push automatically.**
-- A milestone is complete only when it is implemented, self-tested, self-verified (via
-  `npm run build`), and the user has manually verified it.
-- When a milestone is complete, report it as finished and verified, ask the user to verify it
-  manually, and wait.
-- Only after the user confirms verification, ask for explicit permission before committing and
-  pushing.
+- **One branch per feature** — create `feat/<name>` when starting a feature.
+- When the feature is implemented, tested and self-verified, **commit to the feature branch,
+  push it, and open a PR** with a short description, **test steps** for manual verification, and
+  **test evidence** (automated checks + screenshots under `docs/evidence/`).
+- **Do not merge** — the PR is the hand-off for the user's manual verification.
+- Once the user verifies, they tell you to **merge and commit** to `main` and **optionally push
+  to production**. Only then merge/commit/deploy.
+- Never force-push or rewrite history; never commit secrets.
 
 ## Snapshot
 
-- **Last updated:** 2026-10-08
-- **Branch:** `feat/additional-pages`
-- **Current focus:** W3–W5 implemented — 8 HI-FRAME pages built (incl. `/getting-here`), the
-  `figma-fidelity` auditor added, `npm run build` passes, browser tests pass. Running the
-  fidelity audit, then updating PR #1.
+- **Last updated:** 2026-10-10
+- **Branch:** `feat/admin-inquiries`
+- **Admin/backend:** **F0 (platform) + F1 (inquiries) implemented** 2026-10-10 — see
+  `docs/ADMIN_PLAN.md`.
+- **Current focus:** F1 inquiries on `feat/admin-inquiries`: SSR + Postgres + cookie auth +
+  admin inbox, live inquiry submission, and DB-backed FAQ/contact. `npm run build`, browser
+  tests, and a container build + production login all pass. Awaiting the user's manual
+  verification.
 - **PR:** https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/1 (test evidence
   in the description and `docs/evidence/`).
 - **Live:** <https://makilingbotanicgardens.com> (Coolify + Cloudflare Tunnel; see `AGENTS.md`).
@@ -52,6 +56,9 @@
 | W5 | Figma-fidelity auditor subagent (`.opencode/agents/figma-fidelity.md`) + required-check rule | **done** |
 | W6 | Figma-fidelity audit + fixes on all built pages | **done (no HIGH findings)** |
 | W7 | Optional: `03 — Species Detail` + per-species Unity Web builds | deferred |
+| W8 | Admin/backend plan + architecture decisions (`docs/ADMIN_PLAN.md`) | **done (docs only, 2026-10-10)** |
+| F0 | Platform: SSR (`output: "standalone"`) + Postgres + auth + admin shell | **done (2026-10-10)** |
+| F1 | Inquiries: live submission + admin inbox + DB-backed FAQ/contact | **done (2026-10-10)** |
 
 ## Completed milestones
 
@@ -97,9 +104,34 @@
 - Re-audit: **no HIGH-severity findings**; remaining items are MEDIUM/LOW polish and are
   recorded as accepted deviations in `docs/PAGES_SPEC.md` → "Design fidelity (audit)".
 
+### W8 — Admin/backend plan (2026-10-10)
+- Agreed a **custom** admin + API + DB (Postgres) with **dynamic** content delivery (edits
+  appear with no redeploy).
+- The site will move off static export (`output: "standalone"`, SSR) with nginx kept as a
+  reverse proxy; in-app `/admin`, route handlers as the API, cookie-session auth.
+- Feature order: **inquiries first**, then species, rentals, nearby, bookings; Unity map plant
+  data deferred. Full plan in `docs/ADMIN_PLAN.md`. **Nothing implemented yet.**
+
+### F0 + F1 — Admin platform + inquiries (2026-10-10)
+- Moved the site off static export to **SSR** (`output: "standalone"`); nginx now reverse-proxies
+  to the Next server on `:3000` and keeps serving `/build/` and `/_next/static/` from disk.
+- Added **Postgres** (Coolify) with plain-SQL migrations (`db/migrations.mjs`, auto-run on
+  container start), cookie-session **auth** (`lib/auth.js`), and `proxy.js` gating `/admin`.
+- Built the **admin**: `/admin` dashboard, `/admin/inquiries` inbox (filter/search/paging),
+  `/admin/inquiries/[id]` detail (status + note + reply).
+- The public `/inquiries` form now **really submits** (`POST /api/inquiries`); FAQ + contact
+  details are read from the database, so admin/DB edits appear with **no redeploy**.
+- Verified: `npm run build` (standalone) passes; browser test of login → inbox → status update;
+  public form submission; a container build migrated a fresh DB, ran login, and served the
+  Unity `.wasm` with correct MIME/gzip/cache. Fixed a real bug found only in the container:
+  nginx must forward `Host` with its port (`$http_host`) or Next rejects Server Actions.
+- Figma-fidelity audit on `/inquiries`: **no HIGH findings, no new mismatches**.
+- Evidence in `docs/evidence/admin-*.png`.
+
 ## In progress
 
-- PR for `feat/additional-pages` open — awaiting review and the user's manual verification.
+- F0 + F1 on `feat/admin-inquiries` — implemented and self-verified; awaiting the user's
+  manual verification before commit/push.
 
 ## Decisions (resolved 2026-10-08)
 
@@ -120,23 +152,41 @@ Full detail in `docs/PAGES_SPEC.md` → "Decisions". Summary:
 10. **Design fidelity is enforced**: the `figma-fidelity` subagent must audit any Figma-backed
     page/component change before the work is reported done (see `AGENTS.md`).
 
+### Decisions (2026-10-10) — admin/backend
+
+Detail in `docs/ADMIN_PLAN.md`:
+
+11. **Custom** admin + API + DB (deliberately not an off-the-shelf CMS).
+12. **Postgres** on Coolify.
+13. **Dynamic delivery** — content edits appear with **no redeploy**; the site moved off static
+    export to SSR (`output: "standalone"`).
+14. **Inquiries first**, then species, rentals, nearby, bookings.
+15. **No email notifications** for inquiries (inbox only); **spam protection deferred**.
+16. **Unity map plant data** stays local in the map repo (deferred).
+17. **Process:** plan each feature, get agreement, then implement.
+
 ## Next up
 
-- Finish W4/W5 (Getting Here + auditor) on `feat/additional-pages`, run the fidelity audit over
-  all pages, then update PR #1.
+- **F2 — Species & Plants** admin (CRUD + media), then F3 rentals, F4 nearby, F5 bookings.
+  Plan each feature and get agreement before implementing (see `docs/ADMIN_PLAN.md`).
+- Decide media storage (Cloudflare R2 vs Coolify volume) before F2.
 
 ## Deferred / future
 
 - `03 — Species Detail` + per-species Unity Web builds.
-- Backend server (real form submission, availability, admin, and further functionality).
+- Backend server — now planned in detail: `docs/ADMIN_PLAN.md` (F0 platform, F1 inquiries, then
+  species/rentals/nearby/bookings).
+- Deferred admin extras: inquiry spam protection (Turnstile), inquiry email notifications, media
+  storage choice, roles/audit, announcement banner, Unity map plant data.
 
 ## Known issues
 
 - **No plant 3D assets yet.** The Species cards and site copy reference rotating 3D models,
   but the map repo is sprite-based and per-species Unity Web builds don't exist yet — so
   species cards are intentionally non-navigating.
-- **No backend yet.** Static export means the inquiry/booking forms can't submit; they are
-  UI-only until the planned server exists.
+- **Inquiries are live; other forms are not.** Inquiries now submit to Postgres and are handled
+  in `/admin`; the booking and other forms remain client-side UI-only until their milestones.
+- **No spam protection or email notifications** on inquiries yet (deferred by decision).
 - **Placeholder content** throughout the Figma design (rates, policies, FAQ answers, contact
   details, most card images).
 - Build requires outbound network (`next/font/google`).
