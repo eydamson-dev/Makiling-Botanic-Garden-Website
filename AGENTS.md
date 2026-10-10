@@ -105,6 +105,11 @@ loop against the tunnel's HTTP origin.
 - **nginx must forward the client's `Host` including port** (`proxy_set_header Host $http_host`)
   and set `X-Forwarded-Host`. Next 16 validates Server Action requests by comparing `Host`
   with `Origin`; a stripped port breaks admin login with "Invalid Server Actions request".
+- **The container must bind Next to `0.0.0.0`.** Coolify/Docker inject `HOSTNAME`, and Next's
+  standalone `server.js` binds to `process.env.HOSTNAME || "0.0.0.0"`; a runtime `HOSTNAME`
+  makes it listen on an unreachable interface, so every proxied page returns **502** while
+  static assets still serve. `scripts/start.sh` forces `HOSTNAME=0.0.0.0 PORT=3000` and waits
+  for the app to answer before starting nginx.
 - Coolify: project **Makiling Botanic Garden**, app **makiling-botanic-garden-website**
   (`h8nc00illlc0twufjfgve7cn`), Build Pack **Dockerfile**, `ports_exposes 80`,
   `ports_mappings 3000:80`, Git LFS enabled, repo access via an SSH deploy key.

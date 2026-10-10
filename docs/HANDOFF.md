@@ -30,13 +30,15 @@
 
 - **Last updated:** 2026-10-10
 - **Branch:** `main`
-- **Admin/backend:** F0 (platform) + F1 (inquiries) **merged** to `main` 2026-10-10 (PR #2) —
-  see `docs/ADMIN_PLAN.md`.
-- **Current focus:** F1 shipped. Next: **F2 — Species & Plants** admin (plan first, then build).
-- **PR:** [#2](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/2) merged
-  (`c33be64`); screenshots embedded via the `pr-2-evidence` release.
-- **Live:** <https://makilingbotanicgardens.com> (Coolify + Cloudflare Tunnel; see `AGENTS.md`).
-  **Production deploy of F0+F1 not yet run.**
+- **Admin/backend:** F0 (platform) + F1 (inquiries) **merged and deployed to production**
+  2026-10-10 (PRs #2, #3) — see `docs/ADMIN_PLAN.md`.
+- **Current focus:** F1 live in production. Next: **F2 — Species & Plants** admin (plan first,
+  then build).
+- **PRs:** [#2](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/2) (F0+F1)
+  merged `c33be64`; [#3](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/3)
+  (deploy hotfix) merged `d74f531`.
+- **Live:** <https://makilingbotanicgardens.com> — **F0+F1 deployed** (deployment `d74f531`).
+  Coolify + Cloudflare Tunnel; Postgres provisioned in Coolify. See `AGENTS.md`.
 - **Figma source:** "INITIAL \"MBG\" WEBSITE" (`rMr6PAgg6ZPWsDdQwbPGgk`), canvas "HI-FRAME"
   (`85:2`).
 - **Stack:** Next.js 16 App Router, SSR (`output: "standalone"`) + Postgres, React 19.
@@ -55,8 +57,8 @@
 | W6 | Figma-fidelity audit + fixes on all built pages | **done (no HIGH findings)** |
 | W7 | Optional: `03 — Species Detail` + per-species Unity Web builds | deferred |
 | W8 | Admin/backend plan + architecture decisions (`docs/ADMIN_PLAN.md`) | **done (docs only, 2026-10-10)** |
-| F0 | Platform: SSR (`output: "standalone"`) + Postgres + auth + admin shell | **done — merged (PR #2)** |
-| F1 | Inquiries: live submission + admin inbox + DB-backed FAQ/contact | **done — merged (PR #2)** |
+| F0 | Platform: SSR (`output: "standalone"`) + Postgres + auth + admin shell | **done — deployed** |
+| F1 | Inquiries: live submission + admin inbox + DB-backed FAQ/contact | **done — deployed** |
 
 ## Completed milestones
 
@@ -125,12 +127,23 @@
   nginx must forward `Host` with its port (`$http_host`) or Next rejects Server Actions.
 - Figma-fidelity audit on `/inquiries`: **no HIGH findings, no new mismatches**.
 - Evidence in `docs/evidence/admin-*.png` (embedded in PR #2 via the `pr-2-evidence` release).
-- **Merged** to `main` via PR #2 (merge commit `c33be64`); feature branch deleted. Production
-  deploy **not yet run**.
+- **Merged** to `main` via PR #2 (merge commit `c33be64`) and **deployed to production**
+  2026-10-10 (deployment `d74f531`).
+
+### F1 hotfix — production 502 (2026-10-10)
+- First production deploy returned **502 on every page** (static `/build/` still served).
+- Cause: Coolify/Docker inject **`HOSTNAME`**, and Next's standalone `server.js` binds to
+  `process.env.HOSTNAME || "0.0.0.0"`, so the app bound to an interface nginx could not reach.
+- Fix (`scripts/start.sh`): force `HOSTNAME=0.0.0.0 PORT=3000` for the Next process and wait for
+  readiness before starting nginx. PR #3 (merge `d74f531`), redeployed; all routes verified 200.
+- Postgres provisioned in Coolify (project *Makiling Botanic Garden*); app env has
+  `DATABASE_URL`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME`.
+- A production admin account is seeded (`admin@makilingbotanicgardens.com`); the password lives
+  in the Coolify app env only. A test inquiry (`INQ-0001`, "Deploy Check") remains in the inbox.
 
 ## In progress
 
-- Nothing in progress. Awaiting a decision on the **production deploy** of F0+F1.
+- Nothing in progress. F0+F1 are live in production; next up is **F2 — Species & Plants**.
 
 ## Decisions (resolved 2026-10-08)
 
