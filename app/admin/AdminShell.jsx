@@ -1,0 +1,55 @@
+import Link from "next/link";
+import { logoutAction } from "./actions";
+
+// Chrome for the signed-in admin area. Rendered by each protected page (not a
+// shared layout), so the auth check lives next to the data it protects.
+export default function AdminShell({ user, active, children }) {
+  return (
+    <div className="admin">
+      <header className="admin-topbar">
+        <div className="admin-topbar__inner">
+          <Link className="admin-brand" href="/admin">
+            MBG Admin
+          </Link>
+
+          <nav className="admin-nav" aria-label="Admin">
+            <Link
+              className={
+                active === "dashboard"
+                  ? "admin-nav__link admin-nav__link--active"
+                  : "admin-nav__link"
+              }
+              href="/admin"
+            >
+              Dashboard
+            </Link>
+            <Link
+              className={
+                active === "inquiries"
+                  ? "admin-nav__link admin-nav__link--active"
+                  : "admin-nav__link"
+              }
+              href="/admin/inquiries"
+            >
+              Inquiries
+            </Link>
+            <a className="admin-nav__link" href="/" target="_blank" rel="noreferrer">
+              View site ↗
+            </a>
+          </nav>
+
+          <div className="admin-user">
+            <span className="admin-user__name">{user.name || user.email}</span>
+            <form action={logoutAction}>
+              <button className="admin-btn admin-btn--ghost" type="submit">
+                Sign out
+              </button>
+            </form>
+          </div>
+        </div>
+      </header>
+
+      <main className="admin-main">{children}</main>
+    </div>
+  );
+}

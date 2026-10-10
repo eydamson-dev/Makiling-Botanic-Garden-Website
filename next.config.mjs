@@ -1,8 +1,32 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Static site: export to ./out
-  output: "export",
+  // Self-hosted Node server (SSR). Nginx sits in front as a reverse proxy.
+  output: "standalone",
   images: { unoptimized: true },
+
+  // Cache headers for the Unity WebGL payload and media. In production nginx
+  // serves /build/ straight from disk with the same rules (see nginx.conf);
+  // these apply to `next dev` and to any asset Next serves itself.
+  async headers() {
+    return [
+      {
+        source: "/build/Build/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=86400" },
+        ],
+      },
+      {
+        source: "/build/:path*",
+        headers: [{ key: "Cache-Control", value: "no-cache" }],
+      },
+      {
+        source: "/images/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=604800" },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;
