@@ -29,15 +29,15 @@
 ## Snapshot
 
 - **Last updated:** 2026-10-10
-- **Branch:** `feat/admin-species` (F2 PR open)
-- **Admin/backend:** F0 + F1 (inquiries) + **F1b (FAQ & contact editor)** merged and deployed
-  2026-10-10 (PRs #2–#4); **F2 (species & plants)** implemented on `feat/admin-species` —
-  PR open, awaiting manual verification.
-- **Current focus:** After F2 lands: **F3 — Rentals** admin (plan first, then build).
+- **Branch:** `main`
+- **Admin/backend:** F0 + F1 (inquiries) + **F1b (FAQ & contact editor)** + **F2 (species &
+  plants)** merged and deployed 2026-10-10 (PRs #2–#5).
+- **Current focus:** Next: **F3 — Rentals** admin (plan first, then build).
 - **PRs:** [#2](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/2) (F0+F1)
   merged `c33be64`; [#3](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/3)
   (deploy hotfix) merged `d74f531`; [#4](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/4)
-  (FAQ & contact editor) merged `260ff95`.
+  (FAQ & contact editor) merged `260ff95`; [#5](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/5)
+  (species & plants) merged `0348fc6`.
 - **Live:** <https://makilingbotanicgardens.com> — Coolify + Cloudflare Tunnel; Postgres
   provisioned in Coolify. See `AGENTS.md`.
 - **Figma source:** "INITIAL \"MBG\" WEBSITE" (`rMr6PAgg6ZPWsDdQwbPGgk`), canvas "HI-FRAME"
@@ -61,7 +61,7 @@
 | F0 | Platform: SSR (`output: "standalone"`) + Postgres + auth + admin shell | **done — deployed** |
 | F1 | Inquiries: live submission + admin inbox + DB-backed FAQ/contact | **done — deployed** |
 | F1b | FAQ & contact editor: admin Settings + FAQ CRUD, inline confirmations | **done — deployed** |
-| F2 | Species & Plants: DB-backed `/species` + admin CRUD, photos on a volume | **done (self-verified — PR open)** |
+| F2 | Species & Plants: DB-backed `/species` + admin CRUD, photos on a volume | **done — deployed** |
 
 ## Completed milestones
 
@@ -155,7 +155,7 @@
   `idsduv23yzqn7ox01qumczjv`). Evidence in `docs/evidence/admin-05..08-*.png`; Figma-fidelity
   audit on `/inquiries`: no new findings.
 
-### F2 — Species & Plants (2026-10-10, PR open)
+### F2 — Species & Plants (2026-10-10)
 - Made `/species` dynamic: `species` table (migration `0002_species`), `lib/species.js`, and a
   `DEFAULT_SPECIES` fallback; the six design plants are seeded on first run.
 - Admin `/admin/species` (+ `/new`, `/[id]`): add/edit, reorder, publish/hide, delete with an
@@ -167,16 +167,14 @@
 - Verified end-to-end against the local dev DB (create → upload → edit → replace photo →
   reorder → publish/hide → delete; empty-name validation; 401 without a session; bad file type
   rejected). `npm run build` passes; `/species` stays visually identical. Evidence in
-  `docs/evidence/species-*.png`; Figma-fidelity audit on `/species`: see PR.
+  `docs/evidence/species-*.png`; Figma-fidelity audit on `/species`: no new mismatch, and it
+  caught the missing `NATIVE` tags on Kabatete/Narra/Philippine Ground Orchid (fixed).
+- **Merged** via PR #5 (merge commit `0348fc6`) and **deployed** 2026-10-10 (deployment
+  `eccjvwz8qdp0tzzspizpg5bo`); `/species` serves the seeded plants in production.
 
 ## In progress
 
-- **F2 — Species & Plants**: implemented on `feat/admin-species`, `npm run build` passes, and
-  the admin flow was exercised end-to-end (create → photo upload → edit → replace photo →
-  reorder → publish/hide → delete, plus validation and unauthorized-upload rejection). PR #5
-  open, **awaiting the user's manual verification**. Figma-fidelity audit on `/species` adds
-  **no new mismatch**; it caught missing `NATIVE` tags on three cards, now fixed (pre-existing
-  layout polish is recorded as accepted deviations in `docs/PAGES_SPEC.md`).
+- Nothing in progress. Next: **F3 — Rentals** (plan first, then build).
 
 ## Decisions (resolved 2026-10-08)
 
