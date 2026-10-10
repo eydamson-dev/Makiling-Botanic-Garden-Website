@@ -2004,3 +2004,73 @@
     flex-basis: 100%;
   }
 }
+
+/* Admin — settings + FAQ editor */
+
+.admin-nav {
+  flex-wrap: wrap;
+}
+
+.admin-alert--ok {
+  background: #e5f0e5;
+  border: 1px solid #bcd7bc;
+  color: #2c5a36;
+}
+
+.admin-faqs {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.admin-faq {
+  background: #fff;
+  border: 1px solid #e2e6df;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.admin-faq__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.admin-faq__index {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #5b5b52;
+}
+
+.admin-faq__actions,
+.admin-faq__actions form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-faq__form {
+  margin: 0;
+}
+
+.admin-btn--icon {
+  background: #f4f6f2;
+  border-color: #cfd6cb;
+  color: #2c5a36;
+  padding: 6px 12px;
+}
+
+.admin-btn--danger {
+  background: transparent;
+  border-color: #f2c2c2;
+  color: #8a2020;
+}
+
+.admin-btn--danger:hover {
+  background: #fdecec;
+}
