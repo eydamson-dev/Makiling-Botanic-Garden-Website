@@ -173,9 +173,10 @@
 
 - **F2 — Species & Plants**: implemented on `feat/admin-species`, `npm run build` passes, and
   the admin flow was exercised end-to-end (create → photo upload → edit → replace photo →
-  reorder → publish/hide → delete, plus validation and unauthorized-upload rejection). PR open,
-  **awaiting the user's manual verification**. Figma-fidelity audit on `/species`: run before
-  hand-off.
+  reorder → publish/hide → delete, plus validation and unauthorized-upload rejection). PR #5
+  open, **awaiting the user's manual verification**. Figma-fidelity audit on `/species` adds
+  **no new mismatch**; it caught missing `NATIVE` tags on three cards, now fixed (pre-existing
+  layout polish is recorded as accepted deviations in `docs/PAGES_SPEC.md`).
 
 ## Decisions (resolved 2026-10-08)
 
