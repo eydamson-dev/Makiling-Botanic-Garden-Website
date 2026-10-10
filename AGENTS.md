@@ -138,6 +138,9 @@ with file:line references.
 
 ## Conventions
 
+- **Use the standard local ports** in commands, docs, and instructions: the app on **`:3000`**
+  (`npm run dev` / `npm start`) and Postgres on **`:5432`**. Don't silently invent ports; if a
+  port is genuinely occupied, say so explicitly and use a documented offset.
 - The nav links all resolve now; do not add inert links or new pages unprompted.
 - **Inquiries** submit to the backend. **Bookings** and other forms stay client-side UI-only
   (no persistence) until their own milestone — see `docs/ADMIN_PLAN.md`.
