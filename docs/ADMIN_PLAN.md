@@ -1,7 +1,7 @@
 # MBG Website — Admin & Backend Plan
 
-- **Status:** F0 (platform) + F1 (inquiries) **implemented** (2026-10-10) on branch
-  `feat/admin-inquiries`. F2–F5 are planned, not built.
+- **Status:** F0 (platform) + F1 (inquiries) + F1b (FAQ/contact editor) + **F2 (species &
+  plants)** **implemented** (2026-10-10). F3–F5 are planned, not built.
 - **Companion documents:** `HANDOFF.md` (live progress), `PAGES_SPEC.md` (page designs),
   `README.md` / `AGENTS.md` (build + deployment).
 - **Agreed:** 2026-10-10, with the user.
@@ -69,7 +69,7 @@ Whole scope: `users`, `site_settings` (contact/hours/response time), `faqs`, `sp
 |---|-----------|----------|--------|
 | F0 | Platform | SSR migration, Postgres, auth, admin shell, docs update | **done** |
 | F1 | **Inquiries** ← first | live form submission + admin inbox + editable contact/FAQ | **done** (contact/FAQ editor shipped as **F1b**) |
-| F2 | Species & Plants | CRUD, status tags, categories, photos (+ media library) | planned — media on a **Coolify volume**; **fixed** filter categories |
+| F2 | Species & Plants | CRUD, status tags, categories, photos (+ media library) | **done** — photos are **upload-in-form only** (no shared media library yet); categories are **fixed**; media on a **Coolify volume** (`/app/public/uploads`) |
 | F3 | Rentals | CRUD, rates, capacities | planned |
 | F4 | Nearby | CRUD places | planned |
 | F5 | Bookings | visit-type/slot/closure config + request management | planned |
@@ -121,6 +121,9 @@ Whole scope: `users`, `site_settings` (contact/hours/response time), `faqs`, `sp
   (user said "not now, but note it").
 - **Inquiry email notifications** — decided **no for now**; inbox only.
 - **Media storage** — **decided (2026-10-10): a Coolify volume**, served by the app (not R2).
+  **F2 detail:** an app-scoped **5 GB** Coolify volume mounted at `/app/public/uploads`;
+  nginx serves `/uploads/` from disk. F2 ships **upload-in-form only** — a shared, reusable
+  media library is deferred.
 - **Admin roles / audit trail** — single-admin to start.
 - **Announcement banner** (e.g. weather closures).
 - **Unity map plant data** — later; separate repo, requires a WebGL rebuild per edit.

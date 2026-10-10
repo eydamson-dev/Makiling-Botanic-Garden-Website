@@ -25,6 +25,14 @@ const nextConfig = {
           { key: "Cache-Control", value: "public, max-age=604800" },
         ],
       },
+      {
+        // Admin-uploaded media (served by nginx in production; this covers
+        // `next dev`). Filenames are random, so cache hard.
+        source: "/uploads/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
     ];
   },
 };

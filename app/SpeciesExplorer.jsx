@@ -2,71 +2,15 @@
 
 import { useMemo, useState } from "react";
 
-const FILTERS = [
-  "All",
-  "Native",
-  "Endemic",
-  "Orchids",
-  "Vines",
-  "Medicinal",
-  "Endangered",
-];
-
-const SPECIES = [
-  {
-    name: "Jade Vine",
-    scientific: "Strongylodon macrobotrys",
-    tag: "VULNERABLE",
-    description:
-      "Turquoise flower clusters that hang like lanterns from a woody vine.",
-    categories: ["Native", "Vines"],
-  },
-  {
-    name: "Rafflesia manillana",
-    scientific: "Rafflesia manillana",
-    tag: "RARE · PARASITIC",
-    description:
-      "A rare parasitic flower with no leaves, stems, or roots of its own.",
-    categories: ["Native", "Endemic", "Endangered"],
-  },
-  {
-    name: "Kabatete",
-    scientific: "Woody vine",
-    tag: "",
-    description: "A robust woody vine of ecological and cultural importance.",
-    categories: ["Native", "Vines"],
-  },
-  {
-    name: "Waling-Waling Orchid",
-    scientific: "Vanda sanderiana",
-    tag: "ENDANGERED",
-    description: 'The "queen of Philippine orchids," endemic to Mindanao.',
-    categories: ["Endemic", "Orchids", "Endangered"],
-  },
-  {
-    name: "Narra",
-    scientific: "Pterocarpus indicus",
-    tag: "",
-    description:
-      "The national tree — saplings grow along the Native Species Trail.",
-    categories: ["Native"],
-  },
-  {
-    name: "Philippine Ground Orchid",
-    scientific: "Native lowland orchid",
-    tag: "",
-    description: "A hardy orchid found along the shaded lowland trails.",
-    categories: ["Native", "Orchids"],
-  },
-];
-
-export default function SpeciesExplorer() {
+export default function SpeciesExplorer({ species = [], categories = [] }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("All");
 
+  const filters = ["All", ...categories];
+
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return SPECIES.filter((plant) => {
+    return species.filter((plant) => {
       const matchesFilter =
         filter === "All" || plant.categories.includes(filter);
       const matchesQuery =
@@ -75,7 +19,7 @@ export default function SpeciesExplorer() {
         plant.scientific.toLowerCase().includes(q);
       return matchesFilter && matchesQuery;
     });
-  }, [query, filter]);
+  }, [species, filter, query]);
 
   return (
     <section className="section" aria-label="Species and plants">
@@ -93,7 +37,7 @@ export default function SpeciesExplorer() {
           </label>
 
           <div className="chip-row" role="group" aria-label="Filter species">
-            {FILTERS.map((item) => (
+            {filters.map((item) => (
               <button
                 key={item}
                 type="button"
@@ -110,8 +54,19 @@ export default function SpeciesExplorer() {
         {visible.length > 0 ? (
           <ul className="grid grid--3 species__grid">
             {visible.map((plant) => (
-              <li className="info-card" key={plant.name}>
-                <div className="info-card__media media-ph" aria-hidden="true" />
+              <li className="info-card" key={plant.id}>
+                {plant.photo ? (
+                  // Uploaded media is served by nginx / Next; Next image
+                  // optimization is disabled (next.config.mjs).
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    className="info-card__media info-card__media--photo"
+                    src={plant.photo}
+                    alt={plant.photoAlt || plant.name}
+                  />
+                ) : (
+                  <div className="info-card__media media-ph" aria-hidden="true" />
+                )}
                 {plant.tag ? (
                   <span className="info-card__tag">{plant.tag}</span>
                 ) : null}

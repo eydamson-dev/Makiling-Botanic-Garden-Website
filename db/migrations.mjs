@@ -59,4 +59,24 @@ export const migrations = [
       )`,
     ],
   },
+  {
+    id: "0002_species",
+    statements: [
+      `create table if not exists species (
+        id serial primary key,
+        common_name text not null,
+        scientific_name text,
+        status_tag text,
+        description text,
+        categories text[] not null default '{}',
+        photo_path text,
+        photo_alt text,
+        position integer not null default 0,
+        published boolean not null default true,
+        created_at timestamptz not null default now(),
+        updated_at timestamptz not null default now()
+      )`,
+      `create index if not exists species_position_idx on species (position, id)`,
+    ],
+  },
 ];

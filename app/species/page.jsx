@@ -2,6 +2,9 @@ import PageHeader from "../PageHeader";
 import SiteFooter from "../SiteFooter";
 import SiteNav from "../SiteNav";
 import SpeciesExplorer from "../SpeciesExplorer";
+import { getPublicSpecies, SPECIES_CATEGORIES } from "../../lib/species";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Species & Plants — Makiling Botanic Gardens",
@@ -9,7 +12,9 @@ export const metadata = {
     "Browse the flora of Makiling Botanic Garden — native, endemic, and endangered plants of the Philippine lowland forest.",
 };
 
-export default function SpeciesPage() {
+export default async function SpeciesPage() {
+  const species = await getPublicSpecies();
+
   return (
     <div className="page">
       <SiteNav active="/species" />
@@ -20,7 +25,7 @@ export default function SpeciesPage() {
         lede="Browse the flora of Makiling Botanic Garden. Tap any card to rotate the 3D model and read the plant's profile."
       />
 
-      <SpeciesExplorer />
+      <SpeciesExplorer species={species} categories={SPECIES_CATEGORIES} />
 
       <section className="section section--tint" aria-labelledby="help-title">
         <div className="shell help-strip">
