@@ -29,21 +29,18 @@
 ## Snapshot
 
 - **Last updated:** 2026-10-10
-- **Branch:** `feat/admin-inquiries`
-- **Admin/backend:** **F0 (platform) + F1 (inquiries) implemented** 2026-10-10 — see
-  `docs/ADMIN_PLAN.md`.
-- **Current focus:** F1 inquiries on `feat/admin-inquiries`: SSR + Postgres + cookie auth +
-  admin inbox, live inquiry submission, and DB-backed FAQ/contact. `npm run build`, browser
-  tests, and a container build + production login all pass. Awaiting the user's manual
-  verification.
-- **PR:** https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/2 — `feat/admin-inquiries`
-  (F0+F1; test steps + evidence in the description and `docs/evidence/`). Awaiting manual
-  verification.
+- **Branch:** `main`
+- **Admin/backend:** F0 (platform) + F1 (inquiries) **merged** to `main` 2026-10-10 (PR #2) —
+  see `docs/ADMIN_PLAN.md`.
+- **Current focus:** F1 shipped. Next: **F2 — Species & Plants** admin (plan first, then build).
+- **PR:** [#2](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/2) merged
+  (`c33be64`); screenshots embedded via the `pr-2-evidence` release.
 - **Live:** <https://makilingbotanicgardens.com> (Coolify + Cloudflare Tunnel; see `AGENTS.md`).
+  **Production deploy of F0+F1 not yet run.**
 - **Figma source:** "INITIAL \"MBG\" WEBSITE" (`rMr6PAgg6ZPWsDdQwbPGgk`), canvas "HI-FRAME"
   (`85:2`).
-- **Stack:** Next.js 16 App Router, static export (`output: "export"`), React 19.
-- **Verification:** `npm run build` (static export to `out/`) — no lint/test/typecheck script.
+- **Stack:** Next.js 16 App Router, SSR (`output: "standalone"`) + Postgres, React 19.
+- **Verification:** `npm run build` (standalone) — no lint/test/typecheck script.
 
 ## Milestones
 
@@ -58,8 +55,8 @@
 | W6 | Figma-fidelity audit + fixes on all built pages | **done (no HIGH findings)** |
 | W7 | Optional: `03 — Species Detail` + per-species Unity Web builds | deferred |
 | W8 | Admin/backend plan + architecture decisions (`docs/ADMIN_PLAN.md`) | **done (docs only, 2026-10-10)** |
-| F0 | Platform: SSR (`output: "standalone"`) + Postgres + auth + admin shell | **done (2026-10-10)** |
-| F1 | Inquiries: live submission + admin inbox + DB-backed FAQ/contact | **done (2026-10-10)** |
+| F0 | Platform: SSR (`output: "standalone"`) + Postgres + auth + admin shell | **done — merged (PR #2)** |
+| F1 | Inquiries: live submission + admin inbox + DB-backed FAQ/contact | **done — merged (PR #2)** |
 
 ## Completed milestones
 
@@ -127,12 +124,13 @@
   Unity `.wasm` with correct MIME/gzip/cache. Fixed a real bug found only in the container:
   nginx must forward `Host` with its port (`$http_host`) or Next rejects Server Actions.
 - Figma-fidelity audit on `/inquiries`: **no HIGH findings, no new mismatches**.
-- Evidence in `docs/evidence/admin-*.png`.
+- Evidence in `docs/evidence/admin-*.png` (embedded in PR #2 via the `pr-2-evidence` release).
+- **Merged** to `main` via PR #2 (merge commit `c33be64`); feature branch deleted. Production
+  deploy **not yet run**.
 
 ## In progress
 
-- **PR #2** (`feat/admin-inquiries`) — F0 + F1 implemented and self-verified; open for the
-  user's manual verification (do not merge until they confirm).
+- Nothing in progress. Awaiting a decision on the **production deploy** of F0+F1.
 
 ## Decisions (resolved 2026-10-08)
 
