@@ -36,7 +36,8 @@
   then build).
 - **PRs:** [#2](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/2) (F0+F1)
   merged `c33be64`; [#3](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/3)
-  (deploy hotfix) merged `d74f531`.
+  (deploy hotfix) merged `d74f531`; [#4](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/4)
+  (FAQ & contact editor) open.
 - **Live:** <https://makilingbotanicgardens.com> — **F0+F1 deployed** (deployment `d74f531`).
   Coolify + Cloudflare Tunnel; Postgres provisioned in Coolify. See `AGENTS.md`.
 - **Figma source:** "INITIAL \"MBG\" WEBSITE" (`rMr6PAgg6ZPWsDdQwbPGgk`), canvas "HI-FRAME"
@@ -143,7 +144,8 @@
 
 ## In progress
 
-- Nothing in progress. F0+F1 are live in production; next up is **F2 — Species & Plants**.
+- **PR #4** (`feat/admin-faq-contact`) — FAQ & contact editor implemented and self-verified;
+  open for the user's manual verification.
 
 ## Decisions (resolved 2026-10-08)
 
