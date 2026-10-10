@@ -36,8 +36,9 @@
   admin inbox, live inquiry submission, and DB-backed FAQ/contact. `npm run build`, browser
   tests, and a container build + production login all pass. Awaiting the user's manual
   verification.
-- **PR:** https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/1 (test evidence
-  in the description and `docs/evidence/`).
+- **PR:** https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/2 — `feat/admin-inquiries`
+  (F0+F1; test steps + evidence in the description and `docs/evidence/`). Awaiting manual
+  verification.
 - **Live:** <https://makilingbotanicgardens.com> (Coolify + Cloudflare Tunnel; see `AGENTS.md`).
 - **Figma source:** "INITIAL \"MBG\" WEBSITE" (`rMr6PAgg6ZPWsDdQwbPGgk`), canvas "HI-FRAME"
   (`85:2`).
@@ -130,8 +131,8 @@
 
 ## In progress
 
-- F0 + F1 on `feat/admin-inquiries` — implemented and self-verified; awaiting the user's
-  manual verification before commit/push.
+- **PR #2** (`feat/admin-inquiries`) — F0 + F1 implemented and self-verified; open for the
+  user's manual verification (do not merge until they confirm).
 
 ## Decisions (resolved 2026-10-08)
 
