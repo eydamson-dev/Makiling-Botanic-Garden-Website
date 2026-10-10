@@ -2,7 +2,7 @@
 // Safe to run on every container start.
 import postgres from "postgres";
 import bcrypt from "bcryptjs";
-import { DEFAULT_FAQS, DEFAULT_SETTINGS } from "../db/content-defaults.mjs";
+import { DEFAULT_FAQS, DEFAULT_SETTINGS, DEFAULT_SPECIES } from "../db/content-defaults.mjs";
 
 const url = process.env.DATABASE_URL;
 if (!url) {
@@ -31,6 +31,24 @@ async function main() {
               on conflict (key) do nothing`;
   }
   console.log("site settings ensured");
+
+  const [{ count: speciesCount }] = await sql`select count(*)::int as count from species`;
+  if (speciesCount === 0) {
+    let position = 0;
+    for (const plant of DEFAULT_SPECIES) {
+      await sql`insert into species (
+                  common_name, scientific_name, status_tag, description,
+                  categories, position
+                ) values (
+                  ${plant.common_name}, ${plant.scientific_name},
+                  ${plant.status_tag}, ${plant.description},
+                  ${sql.array(plant.categories)}, ${position++}
+                )`;
+    }
+    console.log(`seeded ${DEFAULT_SPECIES.length} species`);
+  } else {
+    console.log(`species already has ${speciesCount} row(s)`);
+  }
 
   const email = process.env.ADMIN_EMAIL;
   const password = process.env.ADMIN_PASSWORD;

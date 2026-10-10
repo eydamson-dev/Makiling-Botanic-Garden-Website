@@ -17,6 +17,15 @@ import {
   deleteFaq,
   moveFaq,
 } from "../../lib/content";
+import {
+  normalizeCategories,
+  getSpecies,
+  createSpecies,
+  updateSpecies,
+  deleteSpecies,
+  moveSpecies,
+} from "../../lib/species";
+import { deleteUpload } from "../../lib/media";
 
 export async function loginAction(prevState, formData) {
   const email = String(formData.get("email") || "").trim();
@@ -136,4 +145,138 @@ export async function moveFaqAction(formData) {
   await moveFaq(id, direction);
   revalidatePath("/admin/faqs");
   revalidatePath("/inquiries");
+}
+
+// -- Species --------------------------------------------------------------
+
+const MAX_SPECIES_NAME = 200;
+const MAX_SPECIES_TAG = 60;
+const MAX_SPECIES_DESC = 600;
+const MAX_SPECIES_ALT = 200;
+
+// Shared parsing/validation for the species create + update forms.
+function parseSpeciesForm(formData) {
+  const commonName = String(formData.get("common_name") ?? "").trim();
+  const scientificName = String(formData.get("scientific_name") ?? "").trim();
+  const statusTag = String(formData.get("status_tag") ?? "").trim();
+  const description = String(formData.get("description") ?? "").trim();
+  const photoAlt = String(formData.get("photo_alt") ?? "").trim();
+  const categories = normalizeCategories(formData.getAll("categories"));
+  const published = formData.get("published") === "on";
+  const removePhoto = formData.get("remove_photo") === "1";
+
+  const rawPhoto = String(formData.get("photo_path") ?? "").trim();
+  const photoPath = rawPhoto.startsWith("/uploads/") ? rawPhoto : null;
+
+  const errors = {};
+  if (!commonName) errors.common_name = "A common name is required.";
+  else if (commonName.length > MAX_SPECIES_NAME)
+    errors.common_name = "That name is too long.";
+  if (scientificName.length > MAX_SPECIES_NAME)
+    errors.scientific_name = "That name is too long.";
+  if (statusTag.length > MAX_SPECIES_TAG)
+    errors.status_tag = "That status is too long.";
+  if (description.length > MAX_SPECIES_DESC)
+    errors.description = "That description is too long.";
+  if (photoAlt.length > MAX_SPECIES_ALT)
+    errors.photo_alt = "That alt text is too long.";
+
+  if (Object.keys(errors).length > 0) return { errors };
+
+  return {
+    data: {
+      common_name: commonName,
+      scientific_name: scientificName || null,
+      status_tag: statusTag || null,
+      description: description || null,
+      categories,
+      photo_path: photoPath,
+      photo_alt: photoAlt || null,
+      published,
+      removePhoto,
+    },
+  };
+}
+
+export async function createSpeciesAction(prevState, formData) {
+  await requireUser();
+
+  const parsed = parseSpeciesForm(formData);
+  if (parsed.errors) {
+    return {
+      ok: false,
+      errors: parsed.errors,
+      message: "Please fix the highlighted fields.",
+    };
+  }
+
+  const id = await createSpecies(parsed.data);
+  revalidatePath("/species");
+  revalidatePath("/admin/species");
+  redirect(`/admin/species/${id}`);
+}
+
+export async function updateSpeciesAction(prevState, formData) {
+  await requireUser();
+
+  const id = Number(formData.get("id"));
+  if (!Number.isInteger(id) || id <= 0) {
+    return { ok: false, message: "Unknown species." };
+  }
+
+  const parsed = parseSpeciesForm(formData);
+  if (parsed.errors) {
+    return {
+      ok: false,
+      errors: parsed.errors,
+      message: "Please fix the highlighted fields.",
+    };
+  }
+
+  const current = await getSpecies(id);
+  if (!current) return { ok: false, message: "That species no longer exists." };
+
+  // Work out the photo to keep, removing any file we replace or clear.
+  let photoPath = parsed.data.photo_path;
+  if (parsed.data.removePhoto) {
+    if (current.photo_path) await deleteUpload(current.photo_path);
+    photoPath = null;
+  } else if (photoPath && photoPath !== current.photo_path) {
+    if (current.photo_path) await deleteUpload(current.photo_path);
+  } else {
+    photoPath = current.photo_path;
+  }
+
+  await updateSpecies(id, { ...parsed.data, photo_path: photoPath });
+  revalidatePath("/species");
+  revalidatePath("/admin/species");
+  revalidatePath(`/admin/species/${id}`);
+  return { ok: true, message: "Saved." };
+}
+
+export async function deleteSpeciesAction(formData) {
+  await requireUser();
+
+  const id = Number(formData.get("id"));
+  if (!Number.isInteger(id) || id <= 0) return;
+
+  const photoPath = await deleteSpecies(id);
+  if (photoPath) await deleteUpload(photoPath);
+
+  revalidatePath("/species");
+  revalidatePath("/admin/species");
+  redirect("/admin/species");
+}
+
+export async function moveSpeciesAction(formData) {
+  await requireUser();
+
+  const id = Number(formData.get("id"));
+  const direction = String(formData.get("direction") ?? "");
+  if (!Number.isInteger(id) || id <= 0) return;
+  if (direction !== "up" && direction !== "down") return;
+
+  await moveSpecies(id, direction);
+  revalidatePath("/species");
+  revalidatePath("/admin/species");
 }

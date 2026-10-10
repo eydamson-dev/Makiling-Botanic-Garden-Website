@@ -1,7 +1,8 @@
 # Makiling Botanic Garden — Website
 
 Server-rendered Next.js 16 (App Router) site that embeds the Unity WebGL build of the garden
-map and includes a Postgres-backed admin for inquiries.
+map and includes a Postgres-backed admin for inquiries, species &amp; plants, and site
+content (FAQs, contact details).
 
 ## Run locally
 
@@ -28,13 +29,20 @@ npm start         # runs the Node server (needs DATABASE_URL)
 ## Admin
 
 - `/admin/login` — sign in with the account seeded from `ADMIN_EMAIL`/`ADMIN_PASSWORD`.
-- `/admin` — dashboard (inquiry counts).
+- `/admin` — dashboard (inquiry and species counts).
 - `/admin/inquiries` — inbox: filter by status/topic, search, paginate.
 - `/admin/inquiries/[id]` — view a message, set status (`new → read → replied → closed`),
   add an internal note, reply by email.
+- `/admin/species` — add, edit, reorder, publish/hide, and delete plants; upload one photo
+  each (stored under `public/uploads/`, on a volume in production).
+- `/admin/settings` + `/admin/faqs` — contact/hours and FAQ content.
 
-The public `/inquiries` page reads its FAQ and contact details from the database, so admin
+The public `/inquiries` and `/species` pages read their content from the database, so admin
 edits appear without a redeploy.
+
+Photos are uploaded through `POST /api/media` (admin-only) and saved to
+`public/uploads/species/`. In production that directory is a Coolify volume, so uploads
+survive redeploys — see `AGENTS.md`.
 
 ## Deploy
 

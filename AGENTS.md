@@ -40,9 +40,15 @@ Route handlers, Server Actions, `proxy.js`, and request-time rendering are all a
   `/admin` is gated optimistically by `proxy.js` (Next 16 replaced `middleware` with `proxy`)
   and securely by `requireUser()` next to each page's data.
 - **Admin UI:** `/admin` (dashboard), `/admin/inquiries` (inbox with filter/search/paging),
-  `/admin/inquiries/[id]` (detail, status `new→read→replied→closed`, internal note, reply).
+  `/admin/inquiries/[id]` (detail, status `new→read→replied→closed`, internal note, reply),
+  `/admin/species` (+ `/new`, `/[id]`) for plant CRUD, and `/admin/settings` + `/admin/faqs`.
 - **Public API:** `POST /api/inquiries`; server-side validation in `lib/validation.js`. The
   public `/inquiries` page is dynamic and reads FAQ + contact details from the database.
+- **Uploads:** admin-only `POST /api/media` (`lib/media.js`) saves species photos under
+  `public/uploads/species/` with random names; the public `/species` page reads species from
+  `lib/species.js` (`getPublicSpecies`, published only) with a shipped fallback. In production
+  `public/uploads/` is a **Coolify volume** (5 GB) so files survive redeploys; nginx serves
+  `/uploads/` from disk (`location ^~ /uploads/`). Keep that block in sync if the path changes.
 - **Env vars** (`.env.example`): `DATABASE_URL`; for first-run seeding `ADMIN_EMAIL`,
   `ADMIN_PASSWORD`, `ADMIN_NAME`. Never commit `.env*`.
 - Migrations and seeding run on container start via `scripts/start.sh`.
@@ -102,6 +108,10 @@ loop against the tunnel's HTTP origin.
 - **Postgres:** create a Coolify Postgres service and set `DATABASE_URL` in the app's env
   (plus `ADMIN_EMAIL`/`ADMIN_PASSWORD` for the first deploy). `scripts/start.sh` waits for
   the database, migrates, seeds, then starts Next + nginx.
+- **Media volume:** add a **Coolify volume (5 GB) mounted at `/app/public/uploads`** so
+  species photos survive redeploys. It is app-scoped (a Docker named volume), not shared
+  between Coolify projects. Without it, uploads are written to the container and lost on the
+  next deploy. `public/uploads/` is git-ignored and created automatically on first upload.
 - **nginx must forward the client's `Host` including port** (`proxy_set_header Host $http_host`)
   and set `X-Forwarded-Host`. Next 16 validates Server Action requests by comparing `Host`
   with `Origin`; a stripped port breaks admin login with "Invalid Server Actions request".

@@ -54,6 +54,10 @@ COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
 COPY --from=builder /app/public ./public
 
+# Media upload directory. In production this path is backed by a Coolify volume
+# so uploaded photos survive redeploys (see AGENTS.md).
+RUN mkdir -p /app/public/uploads
+
 # The standalone bundle inlines postgres/bcryptjs into the server chunks, but
 # the migrate/seed scripts import them directly, so include the packages.
 COPY --from=builder /app/node_modules/postgres ./node_modules/postgres

@@ -116,17 +116,22 @@ Sections in order:
      hang like lanterns from a woody vine."
    - `RARE · PARASITIC` · Rafflesia manillana · *Rafflesia manillana* · "A rare parasitic
      flower with no leaves, stems, or roots of its own."
-   - (no tag) · Kabatete · "Woody vine" · "A robust woody vine of ecological and cultural
+   - `NATIVE` · Kabatete · "Woody vine" · "A robust woody vine of ecological and cultural
      importance."
    - `ENDANGERED` · Waling-Waling Orchid · *Vanda sanderiana* · "The \"queen of Philippine
      orchids,\" endemic to Mindanao."
-   - (no tag) · Narra · *Pterocarpus indicus* · "The national tree — saplings grow along the
+   - `NATIVE` · Narra · *Pterocarpus indicus* · "The national tree — saplings grow along the
      Native Species Trail."
-   - (no tag) · Philippine Ground Orchid · "Native lowland orchid" · "A hardy orchid found
+   - `NATIVE` · Philippine Ground Orchid · "Native lowland orchid" · "A hardy orchid found
      along the shaded lowland trails."
    - Cards are **non-navigating for now** (decision 2026-10-08). A Unity Web build for the
      individual species (rotate the 3D model) is planned for a later milestone; the Species
      Detail page (`03`) will be built once those assets exist.
+   - **Content is now database-backed** (2026-10-10, F2): the cards read from the `species`
+     table (`lib/species.js`) and are edited in `/admin/species`. A card shows the species'
+     **uploaded photo** when one exists, otherwise the same grey placeholder. The filter chips
+     stay the fixed set (`Native, Endemic, Orchids, Vines, Medicinal, Endangered`); search and
+     the disabled "Load more species" button are unchanged.
 5. **Help Strip** (`103:1558`) — "Can't find a plant?" + "Ask the MBG team about any species,
    label, or 3D model you spotted on your walk." + **Send an Inquiry** button (→ `/inquiries`).
 6. **Footer** — shared.
@@ -297,7 +302,8 @@ Sections in order:
 | Nearby card meta lines | blank |
 
 Card images in Figma are reused placeholders (e.g. `[img] Jade Vine photo`) — real photography
-is not attached to most cards yet.
+is not attached to most cards yet. As of F2 (2026-10-10) MBG can upload real photos per species
+in `/admin/species`; cards without one keep the placeholder.
 
 ## Decisions (2026-10-08)
 
@@ -348,6 +354,14 @@ MEDIUM/LOW items (page-header tint, FAQ answer color/glyph, consent checkbox ren
 contact-column gaps, native `<select>`, textarea height) are pre-existing shared-style polish
 from the W6 audit and stay accepted.
 
+**2026-10-10 (species → backend, F2):** `/species` was re-audited after it became DB-backed
+(content now read from the `species` table). The photo refactor adds **no new mismatch** — an
+uploaded photo reuses the exact `.info-card__media` box (height 220, radius 12) as the
+placeholder. One fix applied: the three cards the Figma frame tags `NATIVE` (Kabatete, Narra,
+Philippine Ground Orchid) were rendering no tag — corrected in the seed data and the
+transcription above (the earlier "(no tag)" note was wrong). The remaining findings are
+**pre-existing** layout polish on this page and stay accepted for now (below).
+
 ### Accepted deviations (intentional, not failures)
 
 - **Uniform section padding** (72px) instead of the Figma per-section values (100/80/64/56) —
@@ -363,6 +377,14 @@ from the W6 audit and stay accepted.
 - **Placeholders** — card images, `[rate]`/`[amount]`/`[__]`/`[contact number]`/FAQ answers,
   disabled "Load more species" and "Download printable trail map".
 - **Species card body gap 10px** (Figma 8px) — shared `.info-card` block with rentals/nearby.
+- **Species page layout polish** (pre-existing, W6-era, not fixed in F2): the search field is
+  capped at `max-width:560px` vs Figma's full content width; the filter chips are left-aligned
+  vs Figma's centred row; the species grid lacks Figma's `rgba(255,255,255,.41)` tint band; and
+  the shared `.info-card` media is **inset** by the card padding with a 12px radius instead of
+  Figma's full-bleed media clipped to a 20px top radius. The media inset is shared with the
+  rentals/nearby cards; revisit these together as a dedicated fidelity pass.
+- **Search placeholder colour** and **help-strip body width** (Figma shows a single full-width
+  line; ours wraps at `max-width:560px`) — LOW polish, same pass as above.
 
 ## Suggested build order
 
