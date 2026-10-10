@@ -30,16 +30,15 @@
 
 - **Last updated:** 2026-10-10
 - **Branch:** `main`
-- **Admin/backend:** F0 (platform) + F1 (inquiries) **merged and deployed to production**
-  2026-10-10 (PRs #2, #3) — see `docs/ADMIN_PLAN.md`.
-- **Current focus:** F1 live in production. Next: **F2 — Species & Plants** admin (plan first,
-  then build).
+- **Admin/backend:** F0 + F1 (inquiries) + **F1b (FAQ & contact editor)** merged and deployed
+  2026-10-10 (PRs #2–#4) — see `docs/ADMIN_PLAN.md`.
+- **Current focus:** Next: **F2 — Species & Plants** admin (plan first, then build).
 - **PRs:** [#2](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/2) (F0+F1)
   merged `c33be64`; [#3](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/3)
   (deploy hotfix) merged `d74f531`; [#4](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/4)
-  (FAQ & contact editor) open.
-- **Live:** <https://makilingbotanicgardens.com> — **F0+F1 deployed** (deployment `d74f531`).
-  Coolify + Cloudflare Tunnel; Postgres provisioned in Coolify. See `AGENTS.md`.
+  (FAQ & contact editor) merged `260ff95`.
+- **Live:** <https://makilingbotanicgardens.com> — Coolify + Cloudflare Tunnel; Postgres
+  provisioned in Coolify. See `AGENTS.md`.
 - **Figma source:** "INITIAL \"MBG\" WEBSITE" (`rMr6PAgg6ZPWsDdQwbPGgk`), canvas "HI-FRAME"
   (`85:2`).
 - **Stack:** Next.js 16 App Router, SSR (`output: "standalone"`) + Postgres, React 19.
@@ -60,6 +59,7 @@
 | W8 | Admin/backend plan + architecture decisions (`docs/ADMIN_PLAN.md`) | **done (docs only, 2026-10-10)** |
 | F0 | Platform: SSR (`output: "standalone"`) + Postgres + auth + admin shell | **done — deployed** |
 | F1 | Inquiries: live submission + admin inbox + DB-backed FAQ/contact | **done — deployed** |
+| F1b | FAQ & contact editor: admin Settings + FAQ CRUD, inline confirmations | **done — deployed** |
 
 ## Completed milestones
 
@@ -142,10 +142,19 @@
 - A production admin account is seeded (`admin@makilingbotanicgardens.com`); the password lives
   in the Coolify app env only. A test inquiry (`INQ-0001`, "Deploy Check") remains in the inbox.
 
+### F1b — FAQ & contact editor (2026-10-10)
+- Added admin **Contact & hours** (`/admin/settings`) and **FAQs** (`/admin/faqs`: inline edit,
+  add, delete, reorder), so MBG can edit the Inquiries page content without SQL. No new
+  migration (uses `site_settings` / `faqs`).
+- Save shows an inline **"Saved."**, add shows **"Added."** and clears the fields; server
+  actions are auth-checked and revalidate `/inquiries`.
+- Fixed a CSS specificity bug that made the admin **Sign out** button text invisible.
+- Merged via PR #4 (merge commit `260ff95`). Evidence in `docs/evidence/admin-05..08-*.png`;
+  Figma-fidelity audit on `/inquiries`: no new findings.
+
 ## In progress
 
-- **PR #4** (`feat/admin-faq-contact`) — FAQ & contact editor implemented and self-verified;
-  open for the user's manual verification.
+- Nothing in progress. Next: **F2 — Species & Plants** (plan first, then build).
 
 ## Decisions (resolved 2026-10-08)
 
