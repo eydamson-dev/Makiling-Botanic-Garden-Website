@@ -1,6 +1,13 @@
 import Link from "next/link";
 import { logoutAction } from "./actions";
 
+const NAV = [
+  { key: "dashboard", label: "Dashboard", href: "/admin" },
+  { key: "inquiries", label: "Inquiries", href: "/admin/inquiries" },
+  { key: "settings", label: "Contact & hours", href: "/admin/settings" },
+  { key: "faqs", label: "FAQs", href: "/admin/faqs" },
+];
+
 // Chrome for the signed-in admin area. Rendered by each protected page (not a
 // shared layout), so the auth check lives next to the data it protects.
 export default function AdminShell({ user, active, children }) {
@@ -13,26 +20,19 @@ export default function AdminShell({ user, active, children }) {
           </Link>
 
           <nav className="admin-nav" aria-label="Admin">
-            <Link
-              className={
-                active === "dashboard"
-                  ? "admin-nav__link admin-nav__link--active"
-                  : "admin-nav__link"
-              }
-              href="/admin"
-            >
-              Dashboard
-            </Link>
-            <Link
-              className={
-                active === "inquiries"
-                  ? "admin-nav__link admin-nav__link--active"
-                  : "admin-nav__link"
-              }
-              href="/admin/inquiries"
-            >
-              Inquiries
-            </Link>
+            {NAV.map((item) => (
+              <Link
+                key={item.key}
+                className={
+                  active === item.key
+                    ? "admin-nav__link admin-nav__link--active"
+                    : "admin-nav__link"
+                }
+                href={item.href}
+              >
+                {item.label}
+              </Link>
+            ))}
             <a className="admin-nav__link" href="/" target="_blank" rel="noreferrer">
               View site ↗
             </a>
