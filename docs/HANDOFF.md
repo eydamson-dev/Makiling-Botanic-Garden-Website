@@ -2,8 +2,8 @@
 
 - **Purpose:** the single live tracker of what is done, in progress, blocked, and next.
 - **Update this after every milestone** (see "How to update" below).
-- **Companion documents:** `docs/PAGES_SPEC.md` (design/spec for the additional pages);
-  `README.md` and `AGENTS.md` (build, static-export constraints, deployment).
+- **Companion documents:** `docs/PAGES_SPEC.md` (page designs/spec) and `docs/ADMIN_PLAN.md`
+  (admin/back-end plan); `README.md` and `AGENTS.md` (build, database, and deployment).
 
 ## How to update
 
@@ -149,8 +149,9 @@
 - Save shows an inline **"Saved."**, add shows **"Added."** and clears the fields; server
   actions are auth-checked and revalidate `/inquiries`.
 - Fixed a CSS specificity bug that made the admin **Sign out** button text invisible.
-- Merged via PR #4 (merge commit `260ff95`). Evidence in `docs/evidence/admin-05..08-*.png`;
-  Figma-fidelity audit on `/inquiries`: no new findings.
+- Merged via PR #4 (merge commit `260ff95`) and **deployed** (commit `194eabf`, deployment
+  `idsduv23yzqn7ox01qumczjv`). Evidence in `docs/evidence/admin-05..08-*.png`; Figma-fidelity
+  audit on `/inquiries`: no new findings.
 
 ## In progress
 
@@ -165,7 +166,8 @@ Full detail in `docs/PAGES_SPEC.md` → "Decisions". Summary:
 3. **`07 — Getting to MBG`** — nav label "Getting Here", route `/getting-here`; tabs without
    Figma route steps render placeholders.
 4. Forms are **static UI for now**; a **backend server will be built later** and the forms
-   wired to it then.
+   wired to it then. *(Superseded 2026-10-10: inquiries now submit to Postgres and are handled
+   in `/admin`; the other forms remain UI-only — see decisions 11–17 and `docs/ADMIN_PLAN.md`.)*
 5. **Bookings** = functional client-side stepper/calendar/summary/confirmation (no payments,
    no persistence).
 6. **Keep visible placeholders** for all TBD content.
@@ -192,15 +194,14 @@ Detail in `docs/ADMIN_PLAN.md`:
 
 - **F2 — Species & Plants** admin (CRUD + media), then F3 rentals, F4 nearby, F5 bookings.
   Plan each feature and get agreement before implementing (see `docs/ADMIN_PLAN.md`).
-- Decide media storage (Cloudflare R2 vs Coolify volume) before F2.
 
 ## Deferred / future
 
 - `03 — Species Detail` + per-species Unity Web builds.
 - Backend server — now planned in detail: `docs/ADMIN_PLAN.md` (F0 platform, F1 inquiries, then
   species/rentals/nearby/bookings).
-- Deferred admin extras: inquiry spam protection (Turnstile), inquiry email notifications, media
-  storage choice, roles/audit, announcement banner, Unity map plant data.
+- Deferred admin extras: inquiry spam protection (Turnstile), inquiry email notifications,
+  inquiry delete/archive, roles/audit, announcement banner, Unity map plant data.
 
 ## Known issues
 

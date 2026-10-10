@@ -68,8 +68,8 @@ Whole scope: `users`, `site_settings` (contact/hours/response time), `faqs`, `sp
 | # | Milestone | Contents | Status |
 |---|-----------|----------|--------|
 | F0 | Platform | SSR migration, Postgres, auth, admin shell, docs update | **done** |
-| F1 | **Inquiries** ← first | live form submission + admin inbox + editable contact/FAQ | **done** |
-| F2 | Species & Plants | CRUD, status tags, categories, photos (+ media library) | planned |
+| F1 | **Inquiries** ← first | live form submission + admin inbox + editable contact/FAQ | **done** (contact/FAQ editor shipped as **F1b**) |
+| F2 | Species & Plants | CRUD, status tags, categories, photos (+ media library) | planned — media on a **Coolify volume**; **fixed** filter categories |
 | F3 | Rentals | CRUD, rates, capacities | planned |
 | F4 | Nearby | CRUD places | planned |
 | F5 | Bookings | visit-type/slot/closure config + request management | planned |
@@ -120,7 +120,7 @@ Whole scope: `users`, `site_settings` (contact/hours/response time), `faqs`, `sp
 - **Inquiry spam protection** — honeypot + per-IP rate limit + Cloudflare Turnstile
   (user said "not now, but note it").
 - **Inquiry email notifications** — decided **no for now**; inbox only.
-- **Media storage** — Cloudflare R2 vs Coolify volume; decide before F2.
+- **Media storage** — **decided (2026-10-10): a Coolify volume**, served by the app (not R2).
 - **Admin roles / audit trail** — single-admin to start.
 - **Announcement banner** (e.g. weather closures).
 - **Unity map plant data** — later; separate repo, requires a WebGL rebuild per edit.
