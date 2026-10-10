@@ -144,7 +144,12 @@ with file:line references.
   push it, and open a PR** that contains:
   - a short description of what changed and why,
   - **test steps** the user can follow to verify manually,
-  - **test evidence** (automated checks run + screenshots/notes; put images in `docs/evidence/`).
+  - **test evidence** — automated checks run plus screenshots/notes. Embed the screenshots
+    **inline in the PR body** (not just linked). Put the source files in `docs/evidence/`; the
+    repo is **private**, so GitHub does **not** render committed/raw image URLs in a PR. Publish
+    them as release assets and embed those URLs, e.g.
+    `gh release create pr-<n>-evidence docs/evidence/*.png --prerelease --target <branch>`, then
+    reference the `releases/download/...` URLs in the PR body.
 - **Do not merge.** The PR is the hand-off for the user's manual verification.
 - After the user verifies, they will tell you to **merge and commit** to `main`, and
   **optionally push to production**. Only then merge/commit/deploy.
