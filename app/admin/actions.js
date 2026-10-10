@@ -89,15 +89,19 @@ export async function saveSettingsAction(prevState, formData) {
   return { ok: true, message: "Saved. The Inquiries page is updated." };
 }
 
-export async function saveFaqAction(formData) {
+export async function saveFaqAction(prevState, formData) {
   await requireUser();
 
   const id = formData.get("id");
   const question = String(formData.get("question") ?? "").trim();
   const answer = String(formData.get("answer") ?? "").trim();
 
-  if (!question || !answer) return;
-  if (question.length > MAX_FAQ_QUESTION || answer.length > MAX_FAQ_ANSWER) return;
+  if (!question || !answer) {
+    return { ok: false, message: "Question and answer are both required." };
+  }
+  if (question.length > MAX_FAQ_QUESTION || answer.length > MAX_FAQ_ANSWER) {
+    return { ok: false, message: "That value is too long." };
+  }
 
   if (id) {
     await updateFaq(Number(id), { question, answer });
@@ -107,6 +111,7 @@ export async function saveFaqAction(formData) {
 
   revalidatePath("/admin/faqs");
   revalidatePath("/inquiries");
+  return { ok: true, message: id ? "Saved." : "Added." };
 }
 
 export async function deleteFaqAction(formData) {

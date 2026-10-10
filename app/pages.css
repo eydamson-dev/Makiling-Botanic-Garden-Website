@@ -2058,6 +2058,18 @@
   margin: 0;
 }
 
+.admin-faq__save {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-saved {
+  color: #2c5a36;
+  font-weight: 600;
+  font-size: 13px;
+}
+
 .admin-btn--icon {
   background: #f4f6f2;
   border-color: #cfd6cb;
