@@ -29,16 +29,16 @@
 ## Snapshot
 
 - **Last updated:** 2026-10-13
-- **Branch:** `feat/admin-rentals` (open PR; not merged yet)
+- **Branch:** `main`
 - **Admin/backend:** F0 + F1 (inquiries) + **F1b (FAQ & contact editor)** + **F2 (species &
-  plants)** merged and deployed 2026-10-10 (PRs #2–#5); **F3 (rentals)** implemented and
-  self-verified (PR open, awaiting manual verification).
-- **Current focus:** **F3 — Rentals** self-verified; next after merge: **F4 — Nearby** admin.
+  plants)** + **F3 (rentals)** merged and deployed 2026-10-13 (PRs #2–#6).
+- **Current focus:** Next: **F4 — Nearby** admin (plan first, then build).
 - **PRs:** [#2](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/2) (F0+F1)
   merged `c33be64`; [#3](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/3)
   (deploy hotfix) merged `d74f531`; [#4](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/4)
   (FAQ & contact editor) merged `260ff95`; [#5](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/5)
-  (species & plants) merged `0348fc6`; rentals PR (F3) open.
+  (species & plants) merged `0348fc6`; [#6](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/6)
+  (rentals) merged `d7f2c48`.
 - **Live:** <https://makilingbotanicgardens.com> — Coolify + Cloudflare Tunnel; Postgres
   provisioned in Coolify. See `AGENTS.md`.
 - **Figma source:** "INITIAL \"MBG\" WEBSITE" (`rMr6PAgg6ZPWsDdQwbPGgk`), canvas "HI-FRAME"
@@ -63,7 +63,7 @@
 | F1 | Inquiries: live submission + admin inbox + DB-backed FAQ/contact | **done — deployed** |
 | F1b | FAQ & contact editor: admin Settings + FAQ CRUD, inline confirmations | **done — deployed** |
 | F2 | Species & Plants: DB-backed `/species` + admin CRUD, photos on a volume | **done — deployed** |
-| F3 | Rentals: DB-backed `/rentals` + admin CRUD, rates/capacities, photo gallery + carousel | **done (self-verified — PR open)** |
+| F3 | Rentals: DB-backed `/rentals` + admin CRUD, rates/capacities, photo gallery + carousel | **done — deployed** |
 
 ## Completed milestones
 
@@ -197,12 +197,15 @@
   state); fixed the page-level spacing items and recorded the carousel as an accepted
   deviation (see `PAGES_SPEC.md`). Evidence in `docs/evidence/admin-rentals-*.png` and
   `docs/evidence/rentals-admin-*.png`.
-- **Not merged yet** — PR open for manual verification.
+- **Merged** via PR #6 (merge commit `d7f2c48`) and **deployed** 2026-10-13 (deployment
+  `2eevj9fupa77logauw6zhty7`); the container applied migration `0003_rentals` and seeded the six
+  rentals on start. Verified live: all pages 200, `/rentals` serves the six cards with derived
+  tags, `/admin/rentals` returns 307 → `/admin/login`.
 
 ## In progress
 
-- Nothing in progress. **F3 — Rentals** is self-verified with a PR open (awaiting manual
-  verification); next up is **F4 — Nearby** (plan first, then build).
+- Nothing in progress. **F3 — Rentals** merged and deployed 2026-10-13; next up is
+  **F4 — Nearby** (plan first, then build).
 
 ## Decisions (resolved 2026-10-08)
 
