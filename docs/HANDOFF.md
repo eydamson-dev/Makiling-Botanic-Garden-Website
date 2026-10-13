@@ -29,11 +29,11 @@
 ## Snapshot
 
 - **Last updated:** 2026-10-13
-- **Branch:** `feat/bookings` (open PR; not merged yet)
+- **Branch:** `main`
 - **Admin/backend:** F0 + F1 (inquiries) + **F1b (FAQ & contact editor)** + **F2 (species &
-  plants)** + **F3 (rentals)** + **F4 (nearby)** merged and deployed 2026-10-13 (PRs #2–#7);
-  **F5 (bookings)** implemented and self-verified (PR open, awaiting manual verification).
-- **Current focus:** **F5 — Bookings** self-verified; next: **booking email notifications**.
+  plants)** + **F3 (rentals)** + **F4 (nearby)** + **F5 (bookings)** merged and deployed
+  2026-10-13 (PRs #2–#8). All planned features are done.
+- **Current focus:** Next: **booking email notifications** (the agreed follow-up).
 - **PRs:** [#2](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/2) (F0+F1)
   merged `c33be64`; [#3](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/3)
   (deploy hotfix) merged `d74f531`; [#4](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/4)
@@ -41,7 +41,7 @@
   (species & plants) merged `0348fc6`; [#6](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/6)
   (rentals) merged `d7f2c48`; [#7](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/7)
   (nearby + local dev tooling) merged `f46563f`; [#8](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/8)
-  (bookings) open.
+  (bookings) merged `ad049be`.
 - **Live:** <https://makilingbotanicgardens.com> — Coolify + Cloudflare Tunnel; Postgres
   provisioned in Coolify. See `AGENTS.md`.
 - **Figma source:** "INITIAL \"MBG\" WEBSITE" (`rMr6PAgg6ZPWsDdQwbPGgk`), canvas "HI-FRAME"
@@ -68,7 +68,7 @@
 | F2 | Species & Plants: DB-backed `/species` + admin CRUD, photos on a volume | **done — deployed** |
 | F3 | Rentals: DB-backed `/rentals` + admin CRUD, rates/capacities, photo gallery + carousel | **done — deployed** |
 | F4 | Nearby: DB-backed `/nearby` + admin CRUD, freeform tags, photo gallery + carousel | **done — deployed** |
-| F5 | Bookings: DB-backed `/book` + admin requests inbox + bookable config (types/slots/closures) | **done (self-verified — PR open)** |
+| F5 | Bookings: DB-backed `/book` + admin requests inbox + bookable config (types/slots/closures) | **done — deployed** |
 
 ## Completed milestones
 
@@ -262,14 +262,16 @@
   plus a booking-style fidelity pass; remaining items recorded as accepted deviations (see
   `PAGES_SPEC.md`). Evidence in `docs/evidence/book-admin-*.png` and
   `docs/evidence/admin-bookings-*.png`.
-- **Not merged yet** — PR
-  [#8](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/8) open for manual
-  verification.
+- **Merged** via PR #8 (merge commit `ad049be`) and **deployed** 2026-10-13 (deployment
+  `vnyye1hwcislbwlln14qyebt`); the container applied migration `0005_bookings` and seeded the four
+  visit types + five time slots on start. Verified live: `/book` 200 and serving the DB types,
+  slots and closed-weekday note; `/admin/bookings` 307 → `/admin/login`; `POST /api/bookings`
+  returns a 422 with a clear message for out-of-range guests.
 
 ## In progress
 
-- Nothing in progress. **F5 — Bookings** is self-verified with a PR open (awaiting manual
-  verification); next up is **booking email notifications** (plan the transport first).
+- Nothing in progress. **F5 — Bookings** merged and deployed 2026-10-13 — all planned features
+  are complete; next up is **booking email notifications** (plan the transport first).
 
 ## Decisions (resolved 2026-10-08)
 
