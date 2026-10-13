@@ -42,17 +42,18 @@ Route handlers, Server Actions, `proxy.js`, and request-time rendering are all a
 - **Admin UI:** `/admin` (dashboard), `/admin/inquiries` (inbox with filter/search/paging),
   `/admin/inquiries/[id]` (detail, status `new→read→replied→closed`, internal note, reply),
   `/admin/species` (+ `/new`, `/[id]`) for plant CRUD, `/admin/rentals` (+ `/new`, `/[id]`) for
-  rental CRUD with a photo gallery, and `/admin/settings` + `/admin/faqs`.
+  rental CRUD with a photo gallery, `/admin/nearby` (+ `/new`, `/[id]`) for nearby-place CRUD with
+  a photo gallery, and `/admin/settings` + `/admin/faqs`.
 - **Public API:** `POST /api/inquiries`; server-side validation in `lib/validation.js`. The
   public `/inquiries` page is dynamic and reads FAQ + contact details from the database.
 - **Uploads:** admin-only `POST /api/media` (`lib/media.js`, `savePhoto(file, folder)`) saves
-  images under `public/uploads/<folder>/` with random names — `species/` (one photo per plant)
-  and `rentals/` (an ordered gallery per rental; the card shows the first and a lightbox
-  carousel, `app/PhotoCarousel.jsx`, shows the rest). The public `/species` and `/rentals`
-  pages read from `lib/species.js` / `lib/rentals.js` (published only, display order) with
-  shipped fallbacks. In production `public/uploads/` is a **Coolify volume** (5 GB) so files
-  survive redeploys; nginx serves `/uploads/` from disk (`location ^~ /uploads/`). Keep that
-  block in sync if the path changes.
+  images under `public/uploads/<folder>/` with random names — `species/` (one photo per plant),
+  `rentals/` and `nearby/` (an ordered gallery per item; the card shows the first and a lightbox
+  carousel, `app/PhotoCarousel.jsx`, shows the rest). The public `/species`, `/rentals` and
+  `/nearby` pages read from `lib/species.js` / `lib/rentals.js` / `lib/nearby.js` (published only,
+  display order) with shipped fallbacks. In production `public/uploads/` is a **Coolify volume**
+  (5 GB) so files survive redeploys; nginx serves `/uploads/` from disk
+  (`location ^~ /uploads/`). Keep that block in sync if the path changes.
 - **Env vars** (`.env.example`): `DATABASE_URL`; for first-run seeding `ADMIN_EMAIL`,
   `ADMIN_PASSWORD`, `ADMIN_NAME`. Never commit `.env*`.
 - Migrations and seeding run on container start via `scripts/start.sh`.

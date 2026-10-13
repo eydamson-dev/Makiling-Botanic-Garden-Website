@@ -29,16 +29,17 @@
 ## Snapshot
 
 - **Last updated:** 2026-10-13
-- **Branch:** `main`
+- **Branch:** `feat/admin-nearby` (open PR; not merged yet)
 - **Admin/backend:** F0 + F1 (inquiries) + **F1b (FAQ & contact editor)** + **F2 (species &
-  plants)** + **F3 (rentals)** merged and deployed 2026-10-13 (PRs #2–#6).
-- **Current focus:** Next: **F4 — Nearby** admin (plan first, then build).
+  plants)** + **F3 (rentals)** merged and deployed 2026-10-13 (PRs #2–#6); **F4 (nearby)**
+  implemented and self-verified (PR open, awaiting manual verification).
+- **Current focus:** **F4 — Nearby** self-verified; next after merge: **F5 — Bookings**.
 - **PRs:** [#2](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/2) (F0+F1)
   merged `c33be64`; [#3](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/3)
   (deploy hotfix) merged `d74f531`; [#4](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/4)
   (FAQ & contact editor) merged `260ff95`; [#5](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/5)
   (species & plants) merged `0348fc6`; [#6](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/6)
-  (rentals) merged `d7f2c48`.
+  (rentals) merged `d7f2c48`; nearby PR (F4) open.
 - **Live:** <https://makilingbotanicgardens.com> — Coolify + Cloudflare Tunnel; Postgres
   provisioned in Coolify. See `AGENTS.md`.
 - **Figma source:** "INITIAL \"MBG\" WEBSITE" (`rMr6PAgg6ZPWsDdQwbPGgk`), canvas "HI-FRAME"
@@ -64,6 +65,7 @@
 | F1b | FAQ & contact editor: admin Settings + FAQ CRUD, inline confirmations | **done — deployed** |
 | F2 | Species & Plants: DB-backed `/species` + admin CRUD, photos on a volume | **done — deployed** |
 | F3 | Rentals: DB-backed `/rentals` + admin CRUD, rates/capacities, photo gallery + carousel | **done — deployed** |
+| F4 | Nearby: DB-backed `/nearby` + admin CRUD, freeform tags, photo gallery + carousel | **done (self-verified — PR open)** |
 
 ## Completed milestones
 
@@ -202,10 +204,33 @@
   rentals on start. Verified live: all pages 200, `/rentals` serves the six cards with derived
   tags, `/admin/rentals` returns 307 → `/admin/login`.
 
+### F4 — Nearby (2026-10-13)
+- Made `/nearby` dynamic: `nearby_places` + `place_photos` tables (migration `0004_nearby`),
+  `lib/nearby.js`, and a `DEFAULT_PLACES` fallback; the five design places are seeded on first
+  run. The card **tag** is **freeform** (Nearby's tags don't map 1:1 to categories) while the
+  **category** is a fixed set (`Museums`/`Tours & Walks`/`Parks & Nature`); the two card meta
+  lines (distance, travel time) are freeform text.
+- Admin `/admin/nearby` (+ `/new`, `/[id]`): add/edit, reorder, publish/hide, delete with an
+  inline confirm, and a **photo gallery** per place (multi-upload, alt text, remove; max 10).
+  Removed/replaced photos delete their files; deleting a place removes its photos and files.
+- Public: the card shows the first photo and **clicking it opens the shared `PhotoCarousel`**
+  lightbox (reused from F3); places with no photos keep the placeholder box. Two meta lines;
+  "Learn more →" stays a non-navigating label. The day plan, map placeholder and "More places
+  coming soon" card stay hardcoded design copy.
+- Media: added `nearby` to the `savePhoto` whitelist; uploads → `/uploads/nearby/`.
+- Verified end-to-end against a throwaway Postgres (migration + seed; create with photos →
+  edit → add/remove photos → reorder → publish/hide → delete cascade + file cleanup → live
+  `/nearby` + carousel; empty-title validation; 401 on `POST /api/media` without a session).
+  `npm run build` passes. Figma-fidelity audit on `/nearby`: **no HIGH findings**; fixed the
+  page-level spacing items and recorded the gallery/two-meta-lines as accepted deviations (see
+  `PAGES_SPEC.md`). Evidence in `docs/evidence/admin-nearby-*.png` and
+  `docs/evidence/nearby-admin-*.png`.
+- **Not merged yet** — PR open for manual verification.
+
 ## In progress
 
-- Nothing in progress. **F3 — Rentals** merged and deployed 2026-10-13; next up is
-  **F4 — Nearby** (plan first, then build).
+- Nothing in progress. **F4 — Nearby** is self-verified with a PR open (awaiting manual
+  verification); next up is **F5 — Bookings** (plan first, then build).
 
 ## Decisions (resolved 2026-10-08)
 
@@ -242,9 +267,9 @@ Detail in `docs/ADMIN_PLAN.md`:
 
 ## Next up
 
-- **F4 — Nearby** (CRUD places), then F5 bookings. Plan each feature and get agreement before
-  implementing (see `docs/ADMIN_PLAN.md`). Rentals now carry a photo-gallery + carousel
-  pattern (F3) that Nearby can reuse.
+- **F5 — Bookings** (visit-type/slot/closure config + request management). Plan it and get
+  agreement before implementing (see `docs/ADMIN_PLAN.md`). The F3/F4 photo-gallery + carousel
+  pattern is available if bookings need imagery.
 
 ## Deferred / future
 

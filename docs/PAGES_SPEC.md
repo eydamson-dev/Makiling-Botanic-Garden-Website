@@ -299,11 +299,12 @@ Sections in order:
 | Response time | `[__] business days` |
 | Inquiry "Topic" options | not enumerated |
 | FAQ answers (4 of 5) | blank |
-| Nearby card meta lines | blank |
+| Nearby card meta lines | shown as two freeform lines (distance + travel time) since F4, 2026-10-13 |
 
 Card images in Figma are reused placeholders (e.g. `[img] Jade Vine photo`) — real photography
 is not attached to most cards yet. As of F2 (2026-10-10) MBG can upload real photos per species
-in `/admin/species`; cards without one keep the placeholder.
+in `/admin/species`; cards without one keep the placeholder. Rentals (F3) and nearby places (F4)
+additionally support multi-photo galleries.
 
 ## Decisions (2026-10-08)
 
@@ -380,6 +381,24 @@ and **clicking it opens a lightbox carousel** of that rental's photos (←/→ +
 close). This interaction has **no Figma frame** and is an intentional addition requested by
 the user; with no photos the card renders the same placeholder box as before. Recorded here as
 an accepted deviation.
+
+**2026-10-13 (nearby → backend, F4):** `/nearby` was re-audited after it became DB-backed
+(content now read from the `nearby_places` table, cards prop-driven). Audit: **no HIGH
+findings**; alignment is high (all copy, tags, categories, day plan, map placeholder and the
+ghost card match). Fixes applied for this page: chips→grid gap 40, day-plan row gap 24 and
+heading→row gap 40, map heading→map gap 40, map→CTA gap 40. Remaining items are
+**shared/pre-existing** layout polish (`.info-card` media inset + height 220, `.info-card__meta`
+bottom-pinning, the white filter/grid band, `.map-placeholder` text styling, ghost-card
+border/padding, footer copy) and stay accepted with the same shared fidelity pass noted for
+species/rentals.
+
+### Nearby photo gallery + two meta lines (new, 2026-10-13)
+
+Each place supports a **photo gallery** (DB: `place_photos`) reusing the F3 pattern: the card
+shows the first photo and clicking it opens the same `PhotoCarousel` lightbox; places with no
+photos keep the placeholder box. The card also renders **two freeform meta lines** — Figma
+shows one ("Distance from MBG: [~ __ km]"), so **Travel time** is an intentional addition.
+"Learn more →" stays a non-navigating label. All recorded as accepted deviations.
 
 ### Accepted deviations (intentional, not failures)
 
