@@ -1,50 +1,19 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import PhotoCarousel from "./PhotoCarousel";
 
-const FILTERS = ["All places", "Museums", "Tours & Walks", "Parks & Nature"];
-
-const PLACES = [
-  {
-    title: "UPLB Museum of Natural History",
-    tag: "MUSEUM",
-    category: "Museums",
-    description:
-      "Natural history exhibits and a virtual museum of Philippine biodiversity.",
-  },
-  {
-    title: "PASEO UPLB Campus Heritage Walk",
-    tag: "WALKING TOUR",
-    category: "Tours & Walks",
-    description: "A guided walk through the historic landmarks of the UPLB campus.",
-  },
-  {
-    title: "Tipaklong EduTour",
-    tag: "EDU-TOUR",
-    category: "Tours & Walks",
-    description: "An educational tour built around biodiversity and conservation.",
-  },
-  {
-    title: "Carabao Park",
-    tag: "PARK",
-    category: "Parks & Nature",
-    description: "A well-known green space on campus, good for a rest between stops.",
-  },
-  {
-    title: "Mt. Makiling Forest Reserve",
-    tag: "NATURE",
-    category: "Parks & Nature",
-    description: "The forest that surrounds MBG, with trails and viewpoints.",
-  },
-];
-
-export default function PlaceExplorer() {
+export default function PlaceExplorer({ places = [], categories = [] }) {
   const [filter, setFilter] = useState("All places");
+
+  const filters = useMemo(() => ["All places", ...categories], [categories]);
 
   const visible = useMemo(
     () =>
-      PLACES.filter((place) => filter === "All places" || place.category === filter),
-    [filter],
+      places.filter(
+        (place) => filter === "All places" || place.category === filter,
+      ),
+    [places, filter],
   );
 
   return (
@@ -55,7 +24,7 @@ export default function PlaceExplorer() {
           role="group"
           aria-label="Filter places"
         >
-          {FILTERS.map((item) => (
+          {filters.map((item) => (
             <button
               key={item}
               type="button"
@@ -68,14 +37,27 @@ export default function PlaceExplorer() {
           ))}
         </div>
 
+        {visible.length === 0 ? (
+          <p className="empty-state">
+            No places match this filter. Try another category.
+          </p>
+        ) : null}
+
         <ul className="grid grid--3 nearby__grid">
           {visible.map((place) => (
-            <li className="info-card" key={place.title}>
-              <div className="info-card__media media-ph" aria-hidden="true" />
-              <span className="info-card__tag">{place.tag}</span>
+            <li className="info-card" key={place.id}>
+              <PhotoCarousel photos={place.photos} title={place.title} />
+              {place.tag ? (
+                <span className="info-card__tag">{place.tag}</span>
+              ) : null}
               <h3 className="info-card__title">{place.title}</h3>
               <p className="info-card__desc">{place.description}</p>
-              <p className="info-card__meta">Distance from MBG: [~ __ km]</p>
+              {place.distance || place.travelTime ? (
+                <div className="info-card__meta">
+                  {place.distance ? <p>{place.distance}</p> : null}
+                  {place.travelTime ? <p>{place.travelTime}</p> : null}
+                </div>
+              ) : null}
               <span className="info-card__action">Learn more →</span>
             </li>
           ))}

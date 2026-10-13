@@ -33,6 +33,14 @@ import {
   deleteRental,
   moveRental,
 } from "../../lib/rentals";
+import {
+  isPlaceCategory,
+  getPlace,
+  createPlace,
+  updatePlace,
+  deletePlace,
+  movePlace,
+} from "../../lib/nearby";
 import { deleteUpload } from "../../lib/media";
 
 export async function loginAction(prevState, formData) {
@@ -294,12 +302,18 @@ export async function moveSpeciesAction(formData) {
 const MAX_RENTAL_TITLE = 200;
 const MAX_RENTAL_DESC = 600;
 const MAX_RENTAL_META = 120;
-const MAX_RENTAL_ALT = 200;
-const MAX_RENTAL_PHOTOS = 10;
+const MAX_PLACE_TITLE = 200;
+const MAX_PLACE_TAG = 60;
+const MAX_PLACE_DESC = 600;
+const MAX_PLACE_META = 120;
 
-// The gallery is submitted as a JSON array of { path, alt } from the form. Only
-// paths already under /uploads/rentals/ are accepted, and the list is capped.
-function parseRentalPhotos(raw) {
+const MAX_GALLERY_PHOTOS = 10;
+const MAX_GALLERY_ALT = 200;
+
+// A gallery is submitted as a JSON array of { path, alt } from the form. Only
+// paths already under /uploads/<folder>/ are accepted, and the list is capped.
+// Shared by the rentals and nearby galleries.
+function parsePhotos(raw, folder) {
   let list = [];
   if (raw) {
     try {
@@ -310,17 +324,22 @@ function parseRentalPhotos(raw) {
     }
   }
 
+  const prefix = `/uploads/${folder}/`;
   const photos = [];
   for (const item of list) {
     const path = String(item?.path ?? "").trim();
-    if (!path.startsWith("/uploads/rentals/")) continue;
+    if (!path.startsWith(prefix)) continue;
     photos.push({
       path,
-      alt: String(item?.alt ?? "").trim().slice(0, MAX_RENTAL_ALT),
+      alt: String(item?.alt ?? "").trim().slice(0, MAX_GALLERY_ALT),
     });
-    if (photos.length >= MAX_RENTAL_PHOTOS) break;
+    if (photos.length >= MAX_GALLERY_PHOTOS) break;
   }
   return photos;
+}
+
+function parseRentalPhotos(raw) {
+  return parsePhotos(raw, "rentals");
 }
 
 // Shared parsing/validation for the rental create + update forms.
@@ -434,4 +453,123 @@ export async function moveRentalAction(formData) {
   await moveRental(id, direction);
   revalidatePath("/rentals");
   revalidatePath("/admin/rentals");
+}
+
+// -- Nearby places --------------------------------------------------------
+
+// Shared parsing/validation for the place create + update forms.
+function parsePlaceForm(formData) {
+  const title = String(formData.get("title") ?? "").trim();
+  const tag = String(formData.get("tag") ?? "").trim();
+  const category = String(formData.get("category") ?? "").trim();
+  const description = String(formData.get("description") ?? "").trim();
+  const distance = String(formData.get("distance") ?? "").trim();
+  const travelTime = String(formData.get("travel_time") ?? "").trim();
+  const published = formData.get("published") === "on";
+  const photos = parsePhotos(formData.get("photos"), "nearby");
+
+  const errors = {};
+  if (!title) errors.title = "A title is required.";
+  else if (title.length > MAX_PLACE_TITLE) errors.title = "That title is too long.";
+  if (tag.length > MAX_PLACE_TAG) errors.tag = "That tag is too long.";
+  if (!isPlaceCategory(category)) errors.category = "Choose a category.";
+  if (description.length > MAX_PLACE_DESC)
+    errors.description = "That description is too long.";
+  if (distance.length > MAX_PLACE_META)
+    errors.distance = "That distance text is too long.";
+  if (travelTime.length > MAX_PLACE_META)
+    errors.travel_time = "That travel-time text is too long.";
+
+  if (Object.keys(errors).length > 0) return { errors };
+
+  return {
+    data: {
+      title,
+      tag: tag || null,
+      category,
+      description: description || null,
+      distance: distance || null,
+      travel_time: travelTime || null,
+      published,
+      photos,
+    },
+  };
+}
+
+export async function createPlaceAction(prevState, formData) {
+  await requireUser();
+
+  const parsed = parsePlaceForm(formData);
+  if (parsed.errors) {
+    return {
+      ok: false,
+      errors: parsed.errors,
+      message: "Please fix the highlighted fields.",
+    };
+  }
+
+  const id = await createPlace(parsed.data);
+  revalidatePath("/nearby");
+  revalidatePath("/admin/nearby");
+  redirect(`/admin/nearby/${id}`);
+}
+
+export async function updatePlaceAction(prevState, formData) {
+  await requireUser();
+
+  const id = Number(formData.get("id"));
+  if (!Number.isInteger(id) || id <= 0) {
+    return { ok: false, message: "Unknown place." };
+  }
+
+  const parsed = parsePlaceForm(formData);
+  if (parsed.errors) {
+    return {
+      ok: false,
+      errors: parsed.errors,
+      message: "Please fix the highlighted fields.",
+    };
+  }
+
+  const current = await getPlace(id);
+  if (!current) return { ok: false, message: "That place no longer exists." };
+
+  // Remove files for any photos dropped from the gallery.
+  const kept = new Set(parsed.data.photos.map((photo) => photo.path));
+  for (const photo of current.photos) {
+    if (!kept.has(photo.path)) await deleteUpload(photo.path);
+  }
+
+  await updatePlace(id, parsed.data);
+  revalidatePath("/nearby");
+  revalidatePath("/admin/nearby");
+  revalidatePath(`/admin/nearby/${id}`);
+  return { ok: true, message: "Saved." };
+}
+
+export async function deletePlaceAction(formData) {
+  await requireUser();
+
+  const id = Number(formData.get("id"));
+  if (!Number.isInteger(id) || id <= 0) return;
+
+  const paths = await deletePlace(id);
+  for (const path of paths) await deleteUpload(path);
+
+  revalidatePath("/nearby");
+  revalidatePath("/admin/nearby");
+  redirect("/admin/nearby");
+}
+
+export async function movePlaceAction(formData) {
+  await requireUser();
+
+  const id = Number(formData.get("id"));
+  const direction = String(formData.get("direction") ?? "");
+  if (!Number.isInteger(id) || id <= 0) return;
+  if (direction !== "up" && direction !== "down") return;
+
+  await movePlace(id, direction);
+  revalidatePath("/nearby");
+  revalidatePath("/admin/nearby");
 }

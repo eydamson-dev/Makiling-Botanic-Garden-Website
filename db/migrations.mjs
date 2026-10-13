@@ -107,4 +107,33 @@ export const migrations = [
       `create index if not exists rental_photos_rental_idx on rental_photos (rental_id, position, id)`,
     ],
   },
+  {
+    id: "0004_nearby",
+    statements: [
+      `create table if not exists nearby_places (
+        id serial primary key,
+        title text not null,
+        tag text,
+        category text not null,
+        description text,
+        distance text,
+        travel_time text,
+        position integer not null default 0,
+        published boolean not null default true,
+        created_at timestamptz not null default now(),
+        updated_at timestamptz not null default now()
+      )`,
+      `create index if not exists nearby_places_position_idx on nearby_places (position, id)`,
+
+      `create table if not exists place_photos (
+        id serial primary key,
+        place_id integer not null references nearby_places(id) on delete cascade,
+        path text not null,
+        alt text,
+        position integer not null default 0,
+        created_at timestamptz not null default now()
+      )`,
+      `create index if not exists place_photos_place_idx on place_photos (place_id, position, id)`,
+    ],
+  },
 ];
