@@ -40,7 +40,8 @@
   (FAQ & contact editor) merged `260ff95`; [#5](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/5)
   (species & plants) merged `0348fc6`; [#6](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/6)
   (rentals) merged `d7f2c48`; [#7](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/7)
-  (nearby + local dev tooling) merged `f46563f`; bookings PR (F5) open.
+  (nearby + local dev tooling) merged `f46563f`; [#8](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/8)
+  (bookings) open.
 - **Live:** <https://makilingbotanicgardens.com> — Coolify + Cloudflare Tunnel; Postgres
   provisioned in Coolify. See `AGENTS.md`.
 - **Figma source:** "INITIAL \"MBG\" WEBSITE" (`rMr6PAgg6ZPWsDdQwbPGgk`), canvas "HI-FRAME"
@@ -261,7 +262,9 @@
   plus a booking-style fidelity pass; remaining items recorded as accepted deviations (see
   `PAGES_SPEC.md`). Evidence in `docs/evidence/book-admin-*.png` and
   `docs/evidence/admin-bookings-*.png`.
-- **Not merged yet** — PR open for manual verification.
+- **Not merged yet** — PR
+  [#8](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/8) open for manual
+  verification.
 
 ## In progress
 
