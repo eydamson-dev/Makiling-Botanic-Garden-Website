@@ -49,6 +49,22 @@
 - **Stack:** Next.js 16 App Router, SSR (`output: "standalone"`) + Postgres, React 19.
 - **Verification:** `npm run build` (standalone) — no lint/test/typecheck script.
 
+## Picking up in a new session
+
+- **State:** everything in `docs/ADMIN_PLAN.md` (F0–F5) is implemented, merged and deployed;
+  `main` is the source of truth and **nothing is in progress**. The only open item is the
+  email follow-up below.
+- **Next task:** **booking email notifications** (see **Next up**).
+- **Run it locally:** a Docker Postgres container named `mbg-pg` (user/db `mbg`, host port
+  **55432**) plus `.env.local`. `README.md` → *Run locally* has the steps; `compose.yaml` runs
+  the whole stack (`docker compose up --build`, app on `:8080`). The `db:*` scripts do **not**
+  read `.env.local` — source it first: `set -a; . ./.env.local; set +a`.
+- **Database:** migrations in `db/migrations.mjs`, currently through **`0005_bookings`**;
+  `db/content-defaults.mjs` holds the seed/fallback content. Both run on container start.
+- **Deploy:** `npm run deploy` (Coolify) — ships whatever is pushed to `origin/main`.
+- **Required check:** run the `figma-fidelity` subagent after any Figma-backed page/component
+  change, before reporting done (see `AGENTS.md`).
+
 ## Milestones
 
 | # | Milestone | Status |
@@ -56,8 +72,8 @@
 | W0 | Initial static site embedding the Unity WebGL map | done |
 | W1 | HI-FRAME home redesign; interactive `/map` page | done |
 | W2 | Docs for the 7 additional HI-FRAME pages (`PAGES_SPEC.md` + this handoff) | **done (decisions resolved 2026-10-08)** |
-| W3 | Build 7 pages: `/about`, `/species`, `/rentals`, `/dos-and-donts`, `/nearby`, `/inquiries`, `/book` | **done (self-verified — PR open)** |
-| W4 | Build `07 — Getting to MBG` (`/getting-here`) | **done (self-verified — PR open)** |
+| W3 | Build 7 pages: `/about`, `/species`, `/rentals`, `/dos-and-donts`, `/nearby`, `/inquiries`, `/book` | **done — deployed** |
+| W4 | Build `07 — Getting to MBG` (`/getting-here`) | **done — deployed** |
 | W5 | Figma-fidelity auditor subagent (`.opencode/agents/figma-fidelity.md`) + required-check rule | **done** |
 | W6 | Figma-fidelity audit + fixes on all built pages | **done (no HIGH findings)** |
 | W7 | Optional: `03 — Species Detail` + per-species Unity Web builds | deferred |
@@ -313,13 +329,14 @@ Detail in `docs/ADMIN_PLAN.md`:
   already exposes the `notifyBooking()` seam; the open question is the transport (SMTP via env
   vs a transactional provider). Plan it, then wire the seam.
 - Then the remaining deferred extras (see below).
+
 ## Deferred / future
 
+- **Booking email notifications** — the immediate next task (see **Next up**).
 - `03 — Species Detail` + per-species Unity Web builds.
-- Backend server — now planned in detail: `docs/ADMIN_PLAN.md` (F0 platform, F1 inquiries, then
-  species/rentals/nearby/bookings).
 - Deferred admin extras: inquiry spam protection (Turnstile), inquiry email notifications,
-  inquiry delete/archive, roles/audit, announcement banner, Unity map plant data.
+  inquiry delete/archive, roles/audit, announcement banner, Unity map plant data (the map repo's
+  `PlantDefinition` ScriptableObjects stay local — decision 16).
 
 ## Known issues
 
