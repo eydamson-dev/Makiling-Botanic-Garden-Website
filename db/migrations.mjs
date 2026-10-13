@@ -136,4 +136,61 @@ export const migrations = [
       `create index if not exists place_photos_place_idx on place_photos (place_id, position, id)`,
     ],
   },
+  {
+    id: "0005_bookings",
+    statements: [
+      `create table if not exists booking_types (
+        id serial primary key,
+        name text not null,
+        description text,
+        min_guests integer not null default 1,
+        max_guests integer not null default 50,
+        position integer not null default 0,
+        active boolean not null default true,
+        created_at timestamptz not null default now(),
+        updated_at timestamptz not null default now()
+      )`,
+      `create index if not exists booking_types_position_idx on booking_types (position, id)`,
+
+      `create table if not exists time_slots (
+        id serial primary key,
+        label text not null,
+        position integer not null default 0,
+        active boolean not null default true,
+        created_at timestamptz not null default now(),
+        updated_at timestamptz not null default now()
+      )`,
+      `create index if not exists time_slots_position_idx on time_slots (position, id)`,
+
+      `create table if not exists blocked_dates (
+        id serial primary key,
+        date date not null,
+        note text,
+        created_at timestamptz not null default now()
+      )`,
+      `create unique index if not exists blocked_dates_date_idx on blocked_dates (date)`,
+
+      `create table if not exists bookings (
+        id serial primary key,
+        visit_type_id integer references booking_types(id) on delete set null,
+        visit_type text not null,
+        date date not null,
+        time text not null,
+        guests integer not null,
+        name text not null,
+        email text not null,
+        mobile text,
+        requests text,
+        status text not null default 'new',
+        note text,
+        ip text,
+        user_agent text,
+        created_at timestamptz not null default now(),
+        updated_at timestamptz not null default now()
+      )`,
+      `create index if not exists bookings_status_idx on bookings (status)`,
+      `create index if not exists bookings_created_idx on bookings (created_at desc)`,
+      `create index if not exists bookings_date_idx on bookings (date)`,
+    ],
+  },
 ];

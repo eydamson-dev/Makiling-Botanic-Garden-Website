@@ -400,6 +400,29 @@ photos keep the placeholder box. The card also renders **two freeform meta lines
 shows one ("Distance from MBG: [~ __ km]"), so **Travel time** is an intentional addition.
 "Learn more →" stays a non-navigating label. All recorded as accepted deviations.
 
+**2026-10-13 (bookings → backend, F5):** `/book` was audited after it became DB-backed and
+began really submitting. One **HIGH** was a regression introduced by F5 — the closed-day note
+had been reworded to "Closed on Mondays."; it now renders Figma's "Mondays are closed for
+maintenance." built from the configured closed weekdays. A fidelity pass over the page-local
+booking styles resolved the MEDIUM/LOW items: stepper band padding + **left-packed** 48px
+connector lines, inactive stepper colour `#D9DDD3`, 15px stepper labels, `.booking-group` gap
+16, opaque type cards, plain green month arrows, **no-fill** disabled day cells with `#B8B8B0`
+text, 15px day cells, month-row gap 10, time-column gap 18, time-chip gap 10, green 22/600
+guest glyphs with a 44px value cell, 14px hint, 16px summary-row gap, confirmation card radius
+24 / 28px icon / 15px note / 12px CTA gap, and the form+summary white band. Remaining accepted:
+shared `.field__input` text/placeholder colour and height; the `[select …]` empty summary with
+only step 1 active (Figma depicts a mid-flow state); the `₱ [amount]` placeholder; the
+"(This demo does not send real email.)" line; and the shared page-header tint / nav sizing /
+footer.
+
+### Bookings persistence (new, 2026-10-13)
+
+`/book` now really submits: visit types, time slots, closed weekdays and blocked dates come from
+the database; the form POSTs to `/api/bookings`; the confirmation shows a **server-generated
+reference** (`MBG-0001`) instead of a random client value. Staff manage requests and the
+bookable configuration in the admin. **Email notifications are a follow-up** (deferred — see
+`docs/ADMIN_PLAN.md`).
+
 ### Accepted deviations (intentional, not failures)
 
 - **Uniform section padding** (72px) instead of the Figma per-section values (100/80/64/56) —
