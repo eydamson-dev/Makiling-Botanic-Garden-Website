@@ -41,6 +41,21 @@ import {
   deletePlace,
   movePlace,
 } from "../../lib/nearby";
+import {
+  BOOKING_STATUSES,
+  updateBooking,
+  createBookingType,
+  updateBookingType,
+  deleteBookingType,
+  moveBookingType,
+  createTimeSlot,
+  updateTimeSlot,
+  deleteTimeSlot,
+  moveTimeSlot,
+  createBlockedDate,
+  deleteBlockedDate,
+  setClosedWeekdays,
+} from "../../lib/bookings";
 import { deleteUpload } from "../../lib/media";
 
 export async function loginAction(prevState, formData) {
@@ -572,4 +587,203 @@ export async function movePlaceAction(formData) {
   await movePlace(id, direction);
   revalidatePath("/nearby");
   revalidatePath("/admin/nearby");
+}
+
+// -- Bookings -------------------------------------------------------------
+
+const MAX_TYPE_NAME = 80;
+const MAX_TYPE_DESC = 200;
+const MAX_SLOT_LABEL = 40;
+const MAX_BLOCK_NOTE = 200;
+const MAX_GUESTS_LIMIT = 500;
+
+export async function updateBookingAction(formData) {
+  await requireUser();
+
+  const id = Number(formData.get("id"));
+  const status = String(formData.get("status") ?? "");
+  const note = String(formData.get("note") ?? "").trim();
+
+  if (!Number.isInteger(id) || id <= 0) return;
+  if (!BOOKING_STATUSES.includes(status)) return;
+
+  await updateBooking(id, { status, note: note || null });
+
+  revalidatePath(`/admin/bookings/${id}`);
+  revalidatePath("/admin/bookings");
+  revalidatePath("/admin");
+}
+
+// Shared parsing for the visit-type create + update form.
+function parseBookingType(formData) {
+  const name = String(formData.get("name") ?? "").trim();
+  const description = String(formData.get("description") ?? "").trim();
+  const minGuests = Number(formData.get("min_guests"));
+  const maxGuests = Number(formData.get("max_guests"));
+  const active = formData.get("active") === "on";
+
+  const errors = {};
+  if (!name) errors.name = "A name is required.";
+  else if (name.length > MAX_TYPE_NAME) errors.name = "That name is too long.";
+  if (description.length > MAX_TYPE_DESC)
+    errors.description = "That description is too long.";
+  if (!Number.isInteger(minGuests) || minGuests < 1 || minGuests > MAX_GUESTS_LIMIT)
+    errors.min_guests = "Minimum guests must be 1–500.";
+  if (!Number.isInteger(maxGuests) || maxGuests < 1 || maxGuests > MAX_GUESTS_LIMIT)
+    errors.max_guests = "Maximum guests must be 1–500.";
+  if (!errors.min_guests && !errors.max_guests && minGuests > maxGuests)
+    errors.max_guests = "Maximum must be at least the minimum.";
+
+  if (Object.keys(errors).length > 0) return { errors };
+
+  return {
+    data: {
+      name,
+      description: description || null,
+      minGuests,
+      maxGuests,
+      active,
+    },
+  };
+}
+
+export async function saveBookingTypeAction(prevState, formData) {
+  await requireUser();
+
+  const id = formData.get("id");
+  const parsed = parseBookingType(formData);
+  if (parsed.errors) {
+    return {
+      ok: false,
+      errors: parsed.errors,
+      message: "Please fix the highlighted fields.",
+    };
+  }
+
+  if (id) {
+    await updateBookingType(Number(id), parsed.data);
+  } else {
+    await createBookingType(parsed.data);
+  }
+
+  revalidatePath("/book");
+  revalidatePath("/admin/bookings/settings");
+  return { ok: true, message: id ? "Saved." : "Added." };
+}
+
+export async function deleteBookingTypeAction(formData) {
+  await requireUser();
+
+  const id = Number(formData.get("id"));
+  if (!Number.isInteger(id) || id <= 0) return;
+
+  await deleteBookingType(id);
+  revalidatePath("/book");
+  revalidatePath("/admin/bookings/settings");
+}
+
+export async function moveBookingTypeAction(formData) {
+  await requireUser();
+
+  const id = Number(formData.get("id"));
+  const direction = String(formData.get("direction") ?? "");
+  if (!Number.isInteger(id) || id <= 0) return;
+  if (direction !== "up" && direction !== "down") return;
+
+  await moveBookingType(id, direction);
+  revalidatePath("/book");
+  revalidatePath("/admin/bookings/settings");
+}
+
+export async function saveTimeSlotAction(prevState, formData) {
+  await requireUser();
+
+  const id = formData.get("id");
+  const label = String(formData.get("label") ?? "").trim();
+  const active = formData.get("active") === "on";
+
+  if (!label) {
+    return { ok: false, message: "A label is required." };
+  }
+  if (label.length > MAX_SLOT_LABEL) {
+    return { ok: false, message: "That label is too long." };
+  }
+
+  if (id) {
+    await updateTimeSlot(Number(id), { label, active });
+  } else {
+    await createTimeSlot({ label });
+  }
+
+  revalidatePath("/book");
+  revalidatePath("/admin/bookings/settings");
+  return { ok: true, message: id ? "Saved." : "Added." };
+}
+
+export async function deleteTimeSlotAction(formData) {
+  await requireUser();
+
+  const id = Number(formData.get("id"));
+  if (!Number.isInteger(id) || id <= 0) return;
+
+  await deleteTimeSlot(id);
+  revalidatePath("/book");
+  revalidatePath("/admin/bookings/settings");
+}
+
+export async function moveTimeSlotAction(formData) {
+  await requireUser();
+
+  const id = Number(formData.get("id"));
+  const direction = String(formData.get("direction") ?? "");
+  if (!Number.isInteger(id) || id <= 0) return;
+  if (direction !== "up" && direction !== "down") return;
+
+  await moveTimeSlot(id, direction);
+  revalidatePath("/book");
+  revalidatePath("/admin/bookings/settings");
+}
+
+export async function addBlockedDateAction(prevState, formData) {
+  await requireUser();
+
+  const date = String(formData.get("date") ?? "").trim();
+  const note = String(formData.get("note") ?? "").trim();
+
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    return { ok: false, message: "Choose a valid date." };
+  }
+  if (note.length > MAX_BLOCK_NOTE) {
+    return { ok: false, message: "That note is too long." };
+  }
+
+  await createBlockedDate({ date, note: note || null });
+  revalidatePath("/book");
+  revalidatePath("/admin/bookings/settings");
+  return { ok: true, message: "Added." };
+}
+
+export async function deleteBlockedDateAction(formData) {
+  await requireUser();
+
+  const id = Number(formData.get("id"));
+  if (!Number.isInteger(id) || id <= 0) return;
+
+  await deleteBlockedDate(id);
+  revalidatePath("/book");
+  revalidatePath("/admin/bookings/settings");
+}
+
+export async function saveClosedWeekdaysAction(prevState, formData) {
+  await requireUser();
+
+  const days = formData
+    .getAll("weekdays")
+    .map((value) => Number(value))
+    .filter((day) => Number.isInteger(day) && day >= 0 && day <= 6);
+
+  await setClosedWeekdays(days);
+  revalidatePath("/book");
+  revalidatePath("/admin/bookings/settings");
+  return { ok: true, message: "Saved." };
 }

@@ -2,15 +2,16 @@
 
 import { useMemo, useState } from "react";
 
-const VISIT_TYPES = [
-  { name: "Day Visit", description: "Walk the trails at your own pace." },
-  { name: "Guided Tour", description: "Learn with a trained garden guide." },
-  { name: "Group Visit", description: "For groups of 10 or more." },
-  { name: "Rental", description: "Reserve a venue or equipment." },
-];
-
-const TIMES = ["8:00 AM", "9:00 AM", "10:00 AM", "1:00 PM", "2:00 PM"];
 const WEEKDAYS = ["S", "M", "T", "W", "T", "F", "S"];
+const WEEKDAY_NAMES = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+];
 const MONTHS = [
   "January",
   "February",
@@ -31,7 +32,11 @@ const startOfToday = () => {
   return new Date(now.getFullYear(), now.getMonth(), now.getDate());
 };
 
-const isMonday = (date) => date.getDay() === 1;
+// Local YYYY-MM-DD (matches the `date` column the API expects).
+const toISODate = (date) =>
+  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(
+    date.getDate(),
+  ).padStart(2, "0")}`;
 
 const formatLong = (date) =>
   date.toLocaleDateString("en-US", {
@@ -41,12 +46,20 @@ const formatLong = (date) =>
     year: "numeric",
   });
 
-export default function BookingForm() {
+export default function BookingForm({
+  types = [],
+  slots = [],
+  blockedDates = [],
+  closedWeekdays = [],
+}) {
   const today = useMemo(startOfToday, []);
+  const blockedSet = useMemo(() => new Set(blockedDates), [blockedDates]);
+  const closedSet = useMemo(() => new Set(closedWeekdays), [closedWeekdays]);
+
   const [monthCursor, setMonthCursor] = useState(
     () => new Date(today.getFullYear(), today.getMonth(), 1),
   );
-  const [visitType, setVisitType] = useState("");
+  const [typeId, setTypeId] = useState(null);
   const [date, setDate] = useState(null);
   const [time, setTime] = useState("");
   const [guests, setGuests] = useState(2);
@@ -57,25 +70,35 @@ export default function BookingForm() {
     requests: "",
   });
   const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState("idle"); // idle | sending
   const [confirmed, setConfirmed] = useState(null);
 
-  const minGuests = visitType === "Group Visit" ? 10 : 1;
-  const maxGuests = 50;
-
-  const detailsValid =
-    details.name.trim() !== "" &&
-    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(details.email) &&
-    details.mobile.trim() !== "";
+  const selectedType = types.find((type) => type.id === typeId) || null;
+  const minGuests = selectedType?.minGuests ?? 1;
+  const maxGuests = selectedType?.maxGuests ?? 50;
 
   const progress = confirmed
     ? 4
-    : visitType
+    : selectedType
       ? date && time
-        ? detailsValid
+        ? detailsValid()
           ? 4
           : 3
         : 2
       : 1;
+
+  function detailsValid() {
+    return (
+      details.name.trim() !== "" &&
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(details.email) &&
+      details.mobile.trim() !== ""
+    );
+  }
+
+  const isClosedDate = (value) =>
+    value < today ||
+    closedSet.has(value.getDay()) ||
+    blockedSet.has(toISODate(value));
 
   const cells = useMemo(() => {
     const year = monthCursor.getFullYear();
@@ -96,9 +119,16 @@ export default function BookingForm() {
     );
   };
 
+  const selectType = (type) => {
+    setTypeId(type.id);
+    setGuests((prev) => Math.min(Math.max(prev, type.minGuests), type.maxGuests));
+    setErrors((prev) => ({ ...prev, visit_type: undefined, guests: undefined }));
+  };
+
   const selectDate = (value) => {
-    if (value < today || isMonday(value)) return;
+    if (isClosedDate(value)) return;
     setDate(value);
+    setErrors((prev) => ({ ...prev, date: undefined }));
   };
 
   const changeGuests = (delta) => {
@@ -109,24 +139,65 @@ export default function BookingForm() {
     });
   };
 
-  const confirm = () => {
+  const update = (key, value) => {
+    setDetails((prev) => ({ ...prev, [key]: value }));
+    setErrors((prev) => ({ ...prev, [key]: undefined }));
+  };
+
+  async function confirm() {
     const next = {};
+    if (!selectedType) next.visit_type = "Please choose a visit type.";
+    if (!date) next.date = "Please select a date.";
+    if (!time) next.time = "Please select a time.";
     if (!details.name.trim()) next.name = "Please enter your full name.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(details.email))
       next.email = "Please enter a valid email address.";
     if (!details.mobile.trim()) next.mobile = "Please enter your mobile number.";
     setErrors(next);
     if (Object.keys(next).length > 0) return;
-    if (!visitType || !date || !time) return;
 
-    setConfirmed({
-      reference: `MBG-${Math.floor(1000 + Math.random() * 9000)}`,
-      visitType,
-      date,
-      time,
-      guests,
-    });
-  };
+    setStatus("sending");
+    try {
+      const response = await fetch("/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          visit_type_id: selectedType.id,
+          visit_type: selectedType.name,
+          date: toISODate(date),
+          time,
+          guests,
+          ...details,
+        }),
+      });
+      const data = await response.json().catch(() => ({}));
+
+      if (response.status === 201) {
+        setConfirmed({
+          reference: data.reference || "",
+          visitType: selectedType.name,
+          date,
+          time,
+          guests,
+        });
+        setStatus("idle");
+        return;
+      }
+      if (response.status === 422 && data.errors) {
+        setErrors(data.errors);
+      } else {
+        setErrors({
+          form: data.error || "Could not send your booking. Please try again.",
+        });
+      }
+      setStatus("idle");
+    } catch {
+      setErrors({
+        form: "Could not send your booking. Please check your connection and try again.",
+      });
+      setStatus("idle");
+    }
+  }
 
   const addToCalendar = () => {
     if (!confirmed) return;
@@ -199,6 +270,17 @@ export default function BookingForm() {
     );
   }
 
+  const closedNames = closedWeekdays
+    .slice()
+    .sort((a, b) => a - b)
+    .map((day) => `${WEEKDAY_NAMES[day]}s`);
+  const closedLabel =
+    closedNames.length <= 1
+      ? closedNames.join("")
+      : closedNames.length === 2
+        ? `${closedNames[0]} and ${closedNames[1]}`
+        : `${closedNames.slice(0, -1).join(", ")} and ${closedNames[closedNames.length - 1]}`;
+
   return (
     <>
       <section className="booking-stepper" aria-label="Booking progress">
@@ -230,7 +312,7 @@ export default function BookingForm() {
         </div>
       </section>
 
-      <section className="section" aria-label="Booking form">
+      <section className="section section--tint" aria-label="Booking form">
         <div className="shell booking-layout">
           <div className="booking-form">
             <fieldset className="booking-group">
@@ -238,24 +320,22 @@ export default function BookingForm() {
                 1&nbsp;&nbsp;&nbsp;Choose your visit type
               </legend>
               <div className="type-options">
-                {VISIT_TYPES.map((type) => (
+                {types.map((type) => (
                   <button
-                    key={type.name}
+                    key={type.id}
                     type="button"
                     className="type-option"
-                    aria-pressed={visitType === type.name}
-                    onClick={() => {
-                      setVisitType(type.name);
-                      if (type.name === "Group Visit") {
-                        setGuests((prev) => Math.max(prev, 10));
-                      }
-                    }}
+                    aria-pressed={typeId === type.id}
+                    onClick={() => selectType(type)}
                   >
                     <span className="type-option__name">{type.name}</span>
                     <span className="type-option__desc">{type.description}</span>
                   </button>
                 ))}
               </div>
+              {errors.visit_type ? (
+                <span className="field__error">{errors.visit_type}</span>
+              ) : null}
             </fieldset>
 
             <fieldset className="booking-group">
@@ -305,7 +385,7 @@ export default function BookingForm() {
                             aria-hidden="true"
                           />
                         );
-                      const disabled = cell < today || isMonday(cell);
+                      const disabled = isClosedDate(cell);
                       const selected =
                         date && cell.getTime() === date.getTime();
                       return (
@@ -331,18 +411,24 @@ export default function BookingForm() {
                 <div className="time-guests">
                   <p className="booking-subhead">AVAILABLE TIMES</p>
                   <div className="chip-row">
-                    {TIMES.map((slot) => (
+                    {slots.map((slot) => (
                       <button
                         key={slot}
                         type="button"
                         className="chip"
                         aria-pressed={time === slot}
-                        onClick={() => setTime(slot)}
+                        onClick={() => {
+                          setTime(slot);
+                          setErrors((prev) => ({ ...prev, time: undefined }));
+                        }}
                       >
                         {slot}
                       </button>
                     ))}
                   </div>
+                  {errors.time ? (
+                    <span className="field__error">{errors.time}</span>
+                  ) : null}
 
                   <p className="booking-subhead">GUESTS</p>
                   <div className="guest-stepper">
@@ -362,11 +448,19 @@ export default function BookingForm() {
                       +
                     </button>
                   </div>
-                  <p className="booking-hint">
-                    Mondays are closed for maintenance.
-                  </p>
+                  {errors.guests ? (
+                    <span className="field__error">{errors.guests}</span>
+                  ) : null}
+                  {closedLabel ? (
+                    <p className="booking-hint">
+                      {closedLabel} are closed for maintenance.
+                    </p>
+                  ) : null}
                 </div>
               </div>
+              {errors.date ? (
+                <span className="field__error">{errors.date}</span>
+              ) : null}
             </fieldset>
 
             <fieldset className="booking-group">
@@ -380,10 +474,9 @@ export default function BookingForm() {
                     className="field__input"
                     type="text"
                     value={details.name}
-                    onChange={(event) =>
-                      setDetails((prev) => ({ ...prev, name: event.target.value }))
-                    }
+                    onChange={(event) => update("name", event.target.value)}
                     placeholder="Juan Dela Cruz"
+                    aria-invalid={Boolean(errors.name)}
                   />
                   {errors.name ? (
                     <span className="field__error">{errors.name}</span>
@@ -395,13 +488,9 @@ export default function BookingForm() {
                     className="field__input"
                     type="email"
                     value={details.email}
-                    onChange={(event) =>
-                      setDetails((prev) => ({
-                        ...prev,
-                        email: event.target.value,
-                      }))
-                    }
+                    onChange={(event) => update("email", event.target.value)}
                     placeholder="you@example.com"
+                    aria-invalid={Boolean(errors.email)}
                   />
                   {errors.email ? (
                     <span className="field__error">{errors.email}</span>
@@ -415,13 +504,9 @@ export default function BookingForm() {
                     className="field__input"
                     type="tel"
                     value={details.mobile}
-                    onChange={(event) =>
-                      setDetails((prev) => ({
-                        ...prev,
-                        mobile: event.target.value,
-                      }))
-                    }
+                    onChange={(event) => update("mobile", event.target.value)}
                     placeholder="09XX XXX XXXX"
+                    aria-invalid={Boolean(errors.mobile)}
                   />
                   {errors.mobile ? (
                     <span className="field__error">{errors.mobile}</span>
@@ -435,12 +520,7 @@ export default function BookingForm() {
                     className="field__input"
                     type="text"
                     value={details.requests}
-                    onChange={(event) =>
-                      setDetails((prev) => ({
-                        ...prev,
-                        requests: event.target.value,
-                      }))
-                    }
+                    onChange={(event) => update("requests", event.target.value)}
                     placeholder="e.g. wheelchair access"
                   />
                 </label>
@@ -453,7 +533,7 @@ export default function BookingForm() {
             <dl className="booking-summary__list">
               <div className="booking-summary__row">
                 <dt>Visit type</dt>
-                <dd>{visitType || "[select a visit type]"}</dd>
+                <dd>{selectedType?.name || "[select a visit type]"}</dd>
               </div>
               <div className="booking-summary__row">
                 <dt>Date</dt>
@@ -473,13 +553,20 @@ export default function BookingForm() {
               <span>Estimated total</span>
               <span>₱ [amount]</span>
             </div>
+
+            {errors.form ? (
+              <p className="field__error" role="alert">
+                {errors.form}
+              </p>
+            ) : null}
+
             <button
               type="button"
               className="btn btn--primary"
               onClick={confirm}
-              disabled={!visitType || !date || !time}
+              disabled={status === "sending"}
             >
-              Confirm Booking
+              {status === "sending" ? "Sending…" : "Confirm Booking"}
             </button>
             <p className="booking-summary__note">
               You will receive a confirmation by email. Cancellation policy: [to

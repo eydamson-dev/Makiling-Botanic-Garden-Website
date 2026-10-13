@@ -4,6 +4,7 @@ import { logoutAction } from "./actions";
 const NAV = [
   { key: "dashboard", label: "Dashboard", href: "/admin" },
   { key: "inquiries", label: "Inquiries", href: "/admin/inquiries" },
+  { key: "bookings", label: "Bookings", href: "/admin/bookings" },
   { key: "species", label: "Species", href: "/admin/species" },
   { key: "rentals", label: "Rentals", href: "/admin/rentals" },
   { key: "nearby", label: "Nearby", href: "/admin/nearby" },

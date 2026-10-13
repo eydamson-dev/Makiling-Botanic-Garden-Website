@@ -1081,12 +1081,12 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  padding-block: 8px;
+  padding-block: 36px 0;
 }
 
 .booking-stepper__group {
   display: flex;
-  flex: 1 1 auto;
+  flex: 0 0 auto;
   align-items: center;
   gap: 16px;
   min-width: 0;
@@ -1097,6 +1097,7 @@
   align-items: center;
   gap: 10px;
   color: #5b5b52;
+  font-size: 15px;
   white-space: nowrap;
 }
 
@@ -1106,7 +1107,7 @@
   justify-content: center;
   width: 40px;
   height: 40px;
-  border: 1.5px solid var(--stone);
+  border: 1.5px solid #d9ddd3;
   border-radius: 50%;
   background: var(--white);
   font-size: 16px;
@@ -1125,9 +1126,10 @@
 }
 
 .stepper__line {
-  flex: 1 1 auto;
+  flex: 0 0 48px;
+  width: 48px;
   height: 2px;
-  background: var(--stone);
+  background: #d9ddd3;
 }
 
 .booking-layout {
@@ -1150,7 +1152,7 @@
   border: 0;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
 }
 
 .booking-group__legend {
@@ -1172,7 +1174,7 @@
   padding: 20px;
   border: 1.5px solid #d9ddd3;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--white);
   color: var(--ink);
   font: inherit;
   text-align: left;
@@ -1214,7 +1216,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 16px;
+  margin-bottom: 10px;
 }
 
 .cal__month {
@@ -1223,13 +1225,14 @@
 }
 
 .cal__nav {
-  width: 32px;
-  height: 32px;
-  border: 1.5px solid #d9ddd3;
-  border-radius: 50%;
-  background: var(--white);
+  padding: 0 4px;
+  border: none;
+  background: transparent;
+  color: var(--green);
   font: inherit;
-  font-size: 16px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
   cursor: pointer;
 }
 
@@ -1245,7 +1248,7 @@
 }
 
 .cal__dow {
-  padding-block: 6px;
+  padding-block: 4px;
   text-align: center;
   color: #5b5b52;
   font-size: 12px;
@@ -1259,12 +1262,13 @@
   background: var(--mist);
   color: var(--ink);
   font: inherit;
-  font-size: 14px;
+  font-size: 15px;
   cursor: pointer;
 }
 
 .cal__day:disabled {
-  opacity: 0.35;
+  background: transparent;
+  color: #b8b8b0;
   cursor: not-allowed;
 }
 
@@ -1282,11 +1286,11 @@
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 18px;
 }
 
 .booking-subhead {
-  margin: 8px 0 0;
+  margin: 0;
   color: var(--green);
   font-size: 12px;
   font-weight: 600;
@@ -1294,9 +1298,9 @@
 }
 
 .time-guests .chip-row {
-  display: grid;
-  grid-template-columns: repeat(3, max-content);
-  gap: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .guest-stepper {
@@ -1315,21 +1319,23 @@
   border: 1.5px solid var(--green);
   border-radius: 50%;
   background: var(--white);
+  color: var(--green);
   font: inherit;
-  font-size: 18px;
+  font-size: 22px;
+  font-weight: 600;
   cursor: pointer;
 }
 
 .guest-stepper span {
-  min-width: 32px;
+  min-width: 44px;
   text-align: center;
-  font-size: 16px;
+  font-size: 20px;
   font-weight: 600;
 }
 
 .booking-hint {
   margin: 0;
-  font-size: 13px;
+  font-size: 14px;
   font-style: italic;
   color: #5b5b52;
 }
@@ -1354,7 +1360,7 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
 }
 
 .booking-summary__row {
@@ -1423,7 +1429,7 @@
   margin-inline: auto;
   padding: 40px;
   background: var(--white);
-  border-radius: 20px;
+  border-radius: 24px;
   text-align: center;
 }
 
@@ -1436,7 +1442,7 @@
   border-radius: 50%;
   background: var(--green);
   color: var(--white);
-  font-size: 30px;
+  font-size: 28px;
 }
 
 .confirm__title {
@@ -1454,7 +1460,7 @@
 .confirm__note {
   margin: 0;
   max-width: 520px;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.5;
   color: #5b5b52;
 }
@@ -1463,8 +1469,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 16px;
-  margin-top: 8px;
+  gap: 12px;
 }
 
 /* --- Responsive --- */
@@ -1889,6 +1894,21 @@
 .admin-badge--closed {
   background: #ececea;
   color: #5b5b52;
+}
+
+.admin-badge--confirmed {
+  background: #e5f0e5;
+  color: #2c5a36;
+}
+
+.admin-badge--completed {
+  background: #e6eef6;
+  color: #2a4d6e;
+}
+
+.admin-badge--cancelled {
+  background: #fdecec;
+  color: #8a2020;
 }
 
 .admin-pager {

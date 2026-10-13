@@ -2,7 +2,16 @@
 // Safe to run on every container start.
 import postgres from "postgres";
 import bcrypt from "bcryptjs";
-import { DEFAULT_FAQS, DEFAULT_SETTINGS, DEFAULT_SPECIES, DEFAULT_RENTALS, DEFAULT_PLACES } from "../db/content-defaults.mjs";
+import {
+  DEFAULT_FAQS,
+  DEFAULT_SETTINGS,
+  DEFAULT_SPECIES,
+  DEFAULT_RENTALS,
+  DEFAULT_PLACES,
+  DEFAULT_BOOKING_TYPES,
+  DEFAULT_TIME_SLOTS,
+  DEFAULT_CLOSED_WEEKDAYS,
+} from "../db/content-defaults.mjs";
 
 const url = process.env.DATABASE_URL;
 if (!url) {
@@ -81,6 +90,41 @@ async function main() {
   } else {
     console.log(`nearby_places already has ${placeCount} row(s)`);
   }
+
+  const [{ count: bookingTypeCount }] = await sql`select count(*)::int as count from booking_types`;
+  if (bookingTypeCount === 0) {
+    let position = 0;
+    for (const type of DEFAULT_BOOKING_TYPES) {
+      await sql`insert into booking_types (
+                  name, description, min_guests, max_guests, position
+                ) values (
+                  ${type.name}, ${type.description}, ${type.min_guests},
+                  ${type.max_guests}, ${position++}
+                )`;
+    }
+    console.log(`seeded ${DEFAULT_BOOKING_TYPES.length} booking types`);
+  } else {
+    console.log(`booking_types already has ${bookingTypeCount} row(s)`);
+  }
+
+  const [{ count: slotCount }] = await sql`select count(*)::int as count from time_slots`;
+  if (slotCount === 0) {
+    let position = 0;
+    for (const label of DEFAULT_TIME_SLOTS) {
+      await sql`insert into time_slots (label, position)
+                values (${label}, ${position++})`;
+    }
+    console.log(`seeded ${DEFAULT_TIME_SLOTS.length} time slots`);
+  } else {
+    console.log(`time_slots already has ${slotCount} row(s)`);
+  }
+
+  // Closed weekdays live in site_settings but are managed from booking settings,
+  // so they are not part of DEFAULT_SETTINGS (the contact form).
+  await sql`insert into site_settings (key, value)
+            values ('closed_weekdays', ${DEFAULT_CLOSED_WEEKDAYS.join(",")})
+            on conflict (key) do nothing`;
+  console.log("closed_weekdays ensured");
 
   const email = process.env.ADMIN_EMAIL;
   const password = process.env.ADMIN_PASSWORD;
