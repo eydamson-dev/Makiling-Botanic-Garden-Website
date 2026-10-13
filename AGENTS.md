@@ -46,9 +46,15 @@ Route handlers, Server Actions, `proxy.js`, and request-time rendering are all a
   `/admin/inquiries/[id]` (detail, status `new→read→replied→closed`, internal note, reply),
   `/admin/species` (+ `/new`, `/[id]`) for plant CRUD, `/admin/rentals` (+ `/new`, `/[id]`) for
   rental CRUD with a photo gallery, `/admin/nearby` (+ `/new`, `/[id]`) for nearby-place CRUD with
-  a photo gallery, and `/admin/settings` + `/admin/faqs`.
-- **Public API:** `POST /api/inquiries`; server-side validation in `lib/validation.js`. The
-  public `/inquiries` page is dynamic and reads FAQ + contact details from the database.
+  a photo gallery, `/admin/bookings` (+ `/[id]`, `/settings`) for booking requests and the
+  bookable config (visit types, time slots, blocked dates, closed weekdays), and
+  `/admin/settings` + `/admin/faqs`.
+- **Public API:** `POST /api/inquiries`; `POST /api/bookings` (server-validated, re-checking the
+  schedule rules and generating a `MBG-xxxx` reference). Server-side validation lives in
+  `lib/validation.js`; `lib/bookings.js` owns the schedule/config and a `notifyBooking()` seam
+  **reserved for email notifications (a follow-up — not implemented yet)**. The public
+  `/inquiries`, `/species`, `/rentals`, `/nearby` and `/book` pages are dynamic and read from the
+  database.
 - **Uploads:** admin-only `POST /api/media` (`lib/media.js`, `savePhoto(file, folder)`) saves
   images under `public/uploads/<folder>/` with random names — `species/` (one photo per plant),
   `rentals/` and `nearby/` (an ordered gallery per item; the card shows the first and a lightbox

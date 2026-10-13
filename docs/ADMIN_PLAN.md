@@ -1,8 +1,8 @@
 # MBG Website — Admin & Backend Plan
 
 - **Status:** F0 (platform) + F1 (inquiries) + F1b (FAQ/contact editor) + **F2 (species &
-  plants)** + **F3 (rentals)** + **F4 (nearby)** **implemented** (2026-10-13). F5 is planned,
-  not built.
+  plants)** + **F3 (rentals)** + **F4 (nearby)** + **F5 (bookings)** **implemented**
+  (2026-10-13). Remaining work is the deferred extras below (email notifications first).
 - **Companion documents:** `HANDOFF.md` (live progress), `PAGES_SPEC.md` (page designs),
   `README.md` / `AGENTS.md` (build + deployment).
 - **Agreed:** 2026-10-10, with the user.
@@ -73,7 +73,7 @@ Whole scope: `users`, `site_settings` (contact/hours/response time), `faqs`, `sp
 | F2 | Species & Plants | CRUD, status tags, categories, photos (+ media library) | **done** — photos are **upload-in-form only** (no shared media library yet); categories are **fixed**; media on a **Coolify volume** (`/app/public/uploads`) |
 | F3 | Rentals | CRUD, rates, capacities, per-rental photo gallery | **done** (2026-10-13) — rates/capacities are freeform text; card tag derived from the fixed category; photos are an ordered gallery opened in a lightbox carousel; media on the same **Coolify volume** (`/app/public/uploads/rentals`) |
 | F4 | Nearby | CRUD places | **done** (2026-10-13) — freeform tag + fixed category; two freeform meta lines; per-place **photo gallery** reusing the F3 carousel; media on `/app/public/uploads/nearby` |
-| F5 | Bookings | visit-type/slot/closure config + request management | planned |
+| F5 | Bookings | visit-type/slot/closure config + request management | **done** (2026-10-13) — `booking_types` / `time_slots` / `blocked_dates` + a `bookings` inbox; real submission with a server reference; admin status flow `new → confirmed → completed / cancelled`. **Email notifications are the next follow-up.** |
 | — | later | announcement banner, roles/audit, map plant data | deferred |
 
 ## F1 — Inquiries (detailed)
@@ -121,6 +121,9 @@ Whole scope: `users`, `site_settings` (contact/hours/response time), `faqs`, `sp
 - **Inquiry spam protection** — honeypot + per-IP rate limit + Cloudflare Turnstile
   (user said "not now, but note it").
 - **Inquiry email notifications** — decided **no for now**; inbox only.
+- **Booking email notifications** — **the next follow-up** (requested 2026-10-13). F5 already
+  exposes the single `notifyBooking()` seam in `lib/bookings.js`; the transport (SMTP via env,
+  or a provider API) is still to be decided.
 - **Media storage** — **decided (2026-10-10): a Coolify volume**, served by the app (not R2).
   **F2 detail:** an app-scoped **5 GB** Coolify volume mounted at `/app/public/uploads`;
   nginx serves `/uploads/` from disk. F2 ships **upload-in-form only** — a shared, reusable

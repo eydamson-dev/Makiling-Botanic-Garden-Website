@@ -79,10 +79,14 @@ docker compose down            # stop (add -v to also drop the DB + uploads volu
   each (stored under `public/uploads/`, on a volume in production).
 - `/admin/rentals` — CRUD for rentals (venue/equipment/service) with a photo gallery.
 - `/admin/nearby` — CRUD for nearby places with a photo gallery.
+- `/admin/bookings` — booking requests (list, detail, status `new → confirmed → completed /
+  cancelled`, internal note, reply).
+- `/admin/bookings/settings` — what visitors can choose: visit types (name, description,
+  min/max guests), time slots, closed weekdays, and blocked dates.
 - `/admin/settings` + `/admin/faqs` — contact/hours and FAQ content.
 
-The public `/inquiries`, `/species`, `/rentals` and `/nearby` pages read their content from the
-database, so admin edits appear without a redeploy.
+The public `/inquiries`, `/species`, `/rentals`, `/nearby` and `/book` pages read their content
+from the database, so admin edits appear without a redeploy.
 
 Photos are uploaded through `POST /api/media` (admin-only) and saved under
 `public/uploads/<folder>/` (`species` for plants, `rentals` and `nearby` for galleries;

@@ -29,17 +29,18 @@
 ## Snapshot
 
 - **Last updated:** 2026-10-13
-- **Branch:** `main`
+- **Branch:** `feat/bookings` (open PR; not merged yet)
 - **Admin/backend:** F0 + F1 (inquiries) + **F1b (FAQ & contact editor)** + **F2 (species &
-  plants)** + **F3 (rentals)** + **F4 (nearby)** merged and deployed 2026-10-13 (PRs #2–#7).
-- **Current focus:** Next: **F5 — Bookings** (plan first, then build).
+  plants)** + **F3 (rentals)** + **F4 (nearby)** merged and deployed 2026-10-13 (PRs #2–#7);
+  **F5 (bookings)** implemented and self-verified (PR open, awaiting manual verification).
+- **Current focus:** **F5 — Bookings** self-verified; next: **booking email notifications**.
 - **PRs:** [#2](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/2) (F0+F1)
   merged `c33be64`; [#3](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/3)
   (deploy hotfix) merged `d74f531`; [#4](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/4)
   (FAQ & contact editor) merged `260ff95`; [#5](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/5)
   (species & plants) merged `0348fc6`; [#6](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/6)
   (rentals) merged `d7f2c48`; [#7](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/7)
-  (nearby + local dev tooling) merged `f46563f`.
+  (nearby + local dev tooling) merged `f46563f`; bookings PR (F5) open.
 - **Live:** <https://makilingbotanicgardens.com> — Coolify + Cloudflare Tunnel; Postgres
   provisioned in Coolify. See `AGENTS.md`.
 - **Figma source:** "INITIAL \"MBG\" WEBSITE" (`rMr6PAgg6ZPWsDdQwbPGgk`), canvas "HI-FRAME"
@@ -66,6 +67,7 @@
 | F2 | Species & Plants: DB-backed `/species` + admin CRUD, photos on a volume | **done — deployed** |
 | F3 | Rentals: DB-backed `/rentals` + admin CRUD, rates/capacities, photo gallery + carousel | **done — deployed** |
 | F4 | Nearby: DB-backed `/nearby` + admin CRUD, freeform tags, photo gallery + carousel | **done — deployed** |
+| F5 | Bookings: DB-backed `/book` + admin requests inbox + bookable config (types/slots/closures) | **done (self-verified — PR open)** |
 
 ## Completed milestones
 
@@ -234,10 +236,37 @@
   places on start. Verified live: all pages 200, `/nearby` serves the five cards with their
   tags and the ghost card, `/admin/nearby` returns 307 → `/admin/login`.
 
+### F5 — Bookings (2026-10-13)
+- Made `/book` real: `booking_types` / `time_slots` / `blocked_dates` / `bookings` tables
+  (migration `0005_bookings`), `lib/bookings.js`, and `DEFAULT_BOOKING_TYPES` /
+  `DEFAULT_TIME_SLOTS` fallbacks; the four visit types and five time slots are seeded, and
+  **closed weekdays** live in `site_settings` (`closed_weekdays`, Monday by default).
+- Public `/book` is dynamic: the visit types, times, closed weekdays and blocked dates come from
+  the database; the calendar disables past dates, closed weekdays and blocked dates; guest
+  min/max come from the selected type. Submitting POSTs to `POST /api/bookings`, which
+  **re-checks the schedule rules** and stores a request with a **server-generated reference**
+  (`MBG-0001`). The `.ics` "Add to calendar" stays client-side; the `₱ [amount]` total stays a
+  placeholder.
+- Admin `/admin/bookings` (list with status/type filters, search, pagination),
+  `/admin/bookings/[id]` (detail, status `new → confirmed → completed` + `cancelled`, internal
+  note, reply) and `/admin/bookings/settings` (visit types with min/max guests, time slots,
+  closed weekdays, blocked dates). Nav entry + dashboard counts.
+- **Email notifications are the next follow-up** — `lib/bookings.js` already exposes a single
+  `notifyBooking()` seam; the transport is still to be chosen. No email is sent today.
+- Verified end-to-end against the local dev DB: migrate + seed; submit through the form →
+  confirmation with `MBG-000x`; admin list/detail/status; settings changes (deactivate a type,
+  add a slot, add a blocked date, add a closed weekday) reflected on the public page; and the
+  server rejecting a blocked date, a closed weekday and out-of-range guests (422). `npm run
+  build` passes. Figma-fidelity audit on `/book`: one HIGH (a copy regression from F5) fixed
+  plus a booking-style fidelity pass; remaining items recorded as accepted deviations (see
+  `PAGES_SPEC.md`). Evidence in `docs/evidence/book-admin-*.png` and
+  `docs/evidence/admin-bookings-*.png`.
+- **Not merged yet** — PR open for manual verification.
+
 ## In progress
 
-- Nothing in progress. **F4 — Nearby** merged and deployed 2026-10-13; next up is
-  **F5 — Bookings** (plan first, then build).
+- Nothing in progress. **F5 — Bookings** is self-verified with a PR open (awaiting manual
+  verification); next up is **booking email notifications** (plan the transport first).
 
 ## Decisions (resolved 2026-10-08)
 
@@ -248,10 +277,11 @@ Full detail in `docs/PAGES_SPEC.md` → "Decisions". Summary:
 3. **`07 — Getting to MBG`** — nav label "Getting Here", route `/getting-here`; tabs without
    Figma route steps render placeholders.
 4. Forms are **static UI for now**; a **backend server will be built later** and the forms
-   wired to it then. *(Superseded 2026-10-10: inquiries now submit to Postgres and are handled
-   in `/admin`; the other forms remain UI-only — see decisions 11–17 and `docs/ADMIN_PLAN.md`.)*
+   wired to it then. *(Superseded 2026-10-10 for inquiries, 2026-10-13 for bookings: both now
+   submit to Postgres and are handled in `/admin` — see decisions 11–17 and `docs/ADMIN_PLAN.md`.)*
 5. **Bookings** = functional client-side stepper/calendar/summary/confirmation (no payments,
-   no persistence).
+   no persistence). *(Superseded 2026-10-13 by F5: bookings persist to Postgres with an admin
+   inbox and configurable schedule; still no payments.)*
 6. **Keep visible placeholders** for all TBD content.
 7. **Species cards non-navigating** until per-species **Unity Web** builds exist.
 8. Use the **proposed routes**.
@@ -274,9 +304,10 @@ Detail in `docs/ADMIN_PLAN.md`:
 
 ## Next up
 
-- **F5 — Bookings** (visit-type/slot/closure config + request management). Plan it and get
-  agreement before implementing (see `docs/ADMIN_PLAN.md`). The F3/F4 photo-gallery + carousel
-  pattern is available if bookings need imagery.
+- **Booking email notifications** — the follow-up agreed with the user. `lib/bookings.js`
+  already exposes the `notifyBooking()` seam; the open question is the transport (SMTP via env
+  vs a transactional provider). Plan it, then wire the seam.
+- Then the remaining deferred extras (see below).
 ## Deferred / future
 
 - `03 — Species Detail` + per-species Unity Web builds.
@@ -290,9 +321,10 @@ Detail in `docs/ADMIN_PLAN.md`:
 - **No plant 3D assets yet.** The Species cards and site copy reference rotating 3D models,
   but the map repo is sprite-based and per-species Unity Web builds don't exist yet — so
   species cards are intentionally non-navigating.
-- **Inquiries are live; other forms are not.** Inquiries now submit to Postgres and are handled
-  in `/admin`; the booking and other forms remain client-side UI-only until their milestones.
-- **No spam protection or email notifications** on inquiries yet (deferred by decision).
+- **All content forms are live.** Inquiries and bookings both submit to Postgres and are
+  handled in `/admin` (`/inquiries`, `/book`).
+- **No email notifications yet** (inquiries decided "no"; **bookings are the next follow-up**
+  via the `notifyBooking()` seam). No spam protection on inquiries yet (deferred by decision).
 - **Placeholder content** throughout the Figma design (rates, policies, FAQ answers, contact
   details, most card images).
 - **Species photos need the production volume.** Uploads write to `public/uploads/`; without
