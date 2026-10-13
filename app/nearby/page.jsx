@@ -2,6 +2,9 @@ import PageHeader from "../PageHeader";
 import PlaceExplorer from "../PlaceExplorer";
 import SiteFooter from "../SiteFooter";
 import SiteNav from "../SiteNav";
+import { getPublicPlaces, PLACE_CATEGORIES } from "../../lib/nearby";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Nearby in UP — Makiling Botanic Gardens",
@@ -27,7 +30,9 @@ const DAY_PLAN = [
   },
 ];
 
-export default function NearbyPage() {
+export default async function NearbyPage() {
+  const places = await getPublicPlaces();
+
   return (
     <div className="page">
       <SiteNav active="/nearby" />
@@ -38,7 +43,7 @@ export default function NearbyPage() {
         lede="Make a day of it — explore museums, heritage walks, and green spaces around UP Los Baños."
       />
 
-      <PlaceExplorer />
+      <PlaceExplorer places={places} categories={PLACE_CATEGORIES} />
 
       <section className="section section--tint" aria-labelledby="dayplan-title">
         <div className="shell">

@@ -126,6 +126,58 @@ export const DEFAULT_RENTALS = [
   },
 ];
 
+// Fixed filter categories shown as chips on /nearby. A place belongs to exactly
+// one. Unlike rentals, the card tag is NOT derived from the category (e.g.
+// "Tours & Walks" holds both WALKING TOUR and EDU-TOUR), so it is stored freeform.
+export const PLACE_CATEGORIES = ["Museums", "Tours & Walks", "Parks & Nature"];
+
+// The five places from the HI-FRAME design. Seeded into the database so the
+// admin can edit them, and used as a fallback if the database is unreachable.
+// `distance` and `travel_time` are free text rendered as-is (placeholders for now).
+export const DEFAULT_PLACES = [
+  {
+    title: "UPLB Museum of Natural History",
+    tag: "MUSEUM",
+    category: "Museums",
+    description:
+      "Natural history exhibits and a virtual museum of Philippine biodiversity.",
+    distance: "Distance from MBG: [~ __ km]",
+    travel_time: "Travel time: [~ __ min]",
+  },
+  {
+    title: "PASEO UPLB Campus Heritage Walk",
+    tag: "WALKING TOUR",
+    category: "Tours & Walks",
+    description: "A guided walk through the historic landmarks of the UPLB campus.",
+    distance: "Distance from MBG: [~ __ km]",
+    travel_time: "Travel time: [~ __ min]",
+  },
+  {
+    title: "Tipaklong EduTour",
+    tag: "EDU-TOUR",
+    category: "Tours & Walks",
+    description: "An educational tour built around biodiversity and conservation.",
+    distance: "Distance from MBG: [~ __ km]",
+    travel_time: "Travel time: [~ __ min]",
+  },
+  {
+    title: "Carabao Park",
+    tag: "PARK",
+    category: "Parks & Nature",
+    description: "A well-known green space on campus, good for a rest between stops.",
+    distance: "Distance from MBG: [~ __ km]",
+    travel_time: "Travel time: [~ __ min]",
+  },
+  {
+    title: "Mt. Makiling Forest Reserve",
+    tag: "NATURE",
+    category: "Parks & Nature",
+    description: "The forest that surrounds MBG, with trails and viewpoints.",
+    distance: "Distance from MBG: [~ __ km]",
+    travel_time: "Travel time: [~ __ min]",
+  },
+];
+
 export const DEFAULT_SETTINGS = {
   contact_facebook: "[Official MBG page]",
   contact_email: "[official email address]",

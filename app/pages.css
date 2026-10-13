@@ -702,20 +702,21 @@
 
 /* --- Nearby --- */
 .nearby__filters {
-  margin-bottom: 32px;
+  margin-bottom: 40px;
 }
 
 .nearby__map {
-  margin-top: 32px;
+  margin-top: 40px;
   min-height: 420px;
 }
 
 .nearby__cta {
-  margin-top: 24px;
+  margin-top: 40px;
 }
 
 .day-plan {
-  margin-top: 32px;
+  margin-top: 40px;
+  gap: 24px;
 }
 
 .day-plan__card {

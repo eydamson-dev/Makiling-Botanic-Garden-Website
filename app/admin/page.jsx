@@ -3,6 +3,7 @@ import { requireUser } from "../../lib/auth";
 import { getInquiryCounts } from "../../lib/inquiries";
 import { getSpeciesCounts } from "../../lib/species";
 import { getRentalsCounts } from "../../lib/rentals";
+import { getPlacesCounts } from "../../lib/nearby";
 import AdminShell from "./AdminShell";
 
 export const dynamic = "force-dynamic";
@@ -13,12 +14,14 @@ export default async function AdminHome() {
   let counts = { total: 0, new: 0, read: 0, replied: 0, closed: 0 };
   let species = { total: 0, published: 0, hidden: 0 };
   let rentals = { total: 0, published: 0, hidden: 0 };
+  let places = { total: 0, published: 0, hidden: 0 };
   let dbError = false;
   try {
-    [counts, species, rentals] = await Promise.all([
+    [counts, species, rentals, places] = await Promise.all([
       getInquiryCounts(),
       getSpeciesCounts(),
       getRentalsCounts(),
+      getPlacesCounts(),
     ]);
   } catch (error) {
     console.error("dashboard counts failed:", error.message);
@@ -106,6 +109,28 @@ export default async function AdminHome() {
       <p className="admin-lead">
         <Link className="admin-btn admin-btn--secondary" href="/admin/rentals">
           Manage rentals
+        </Link>
+      </p>
+
+      <h2 className="admin-subtitle">Nearby places</h2>
+      <section className="admin-cards" aria-label="Nearby place counts">
+        <Link className="admin-stat admin-stat--link" href="/admin/nearby">
+          <span className="admin-stat__value">{places.total}</span>
+          <span className="admin-stat__label">Total places</span>
+        </Link>
+        <div className="admin-stat">
+          <span className="admin-stat__value">{places.published}</span>
+          <span className="admin-stat__label">Published</span>
+        </div>
+        <div className="admin-stat">
+          <span className="admin-stat__value">{places.hidden}</span>
+          <span className="admin-stat__label">Hidden</span>
+        </div>
+      </section>
+
+      <p className="admin-lead">
+        <Link className="admin-btn admin-btn--secondary" href="/admin/nearby">
+          Manage nearby places
         </Link>
       </p>
     </AdminShell>
