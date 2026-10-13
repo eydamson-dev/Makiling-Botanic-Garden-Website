@@ -29,11 +29,12 @@
 ## Snapshot
 
 - **Last updated:** 2026-10-13
-- **Branch:** `main`
+- **Branch:** `feat/booking-emails` (F6, in review)
 - **Admin/backend:** F0 + F1 (inquiries) + **F1b (FAQ & contact editor)** + **F2 (species &
   plants)** + **F3 (rentals)** + **F4 (nearby)** + **F5 (bookings)** merged and deployed
-  2026-10-13 (PRs #2–#8). All planned features are done.
-- **Current focus:** Next: **booking email notifications** (the agreed follow-up).
+  2026-10-13 (PRs #2–#8). **+ F6 (booking email notifications)** implemented and awaiting review.
+- **Current focus:** F6 — booking email notifications (SMTP settings page + staff/visitor
+  emails). See **In progress**.
 - **PRs:** [#2](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/2) (F0+F1)
   merged `c33be64`; [#3](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/3)
   (deploy hotfix) merged `d74f531`; [#4](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/4)
@@ -52,9 +53,10 @@
 ## Picking up in a new session
 
 - **State:** everything in `docs/ADMIN_PLAN.md` (F0–F5) is implemented, merged and deployed;
-  `main` is the source of truth and **nothing is in progress**. The only open item is the
-  email follow-up below.
-- **Next task:** **booking email notifications** (see **Next up**).
+  **F6 (booking email notifications) is implemented on `feat/booking-emails` and awaiting
+  review** — see **In progress**. `main` has no unreleased work; `main` is the source of truth
+  for what is live.
+- **Next task:** after F6 is merged, the remaining deferred extras (see **Deferred / future**).
 - **Run it locally:** a Docker Postgres container named `mbg-pg` (user/db `mbg`, host port
   **55432**) plus `.env.local`. `README.md` → *Run locally* has the steps; `compose.yaml` runs
   the whole stack (`docker compose up --build`, app on `:8080`). The `db:*` scripts do **not**
@@ -85,6 +87,7 @@
 | F3 | Rentals: DB-backed `/rentals` + admin CRUD, rates/capacities, photo gallery + carousel | **done — deployed** |
 | F4 | Nearby: DB-backed `/nearby` + admin CRUD, freeform tags, photo gallery + carousel | **done — deployed** |
 | F5 | Bookings: DB-backed `/book` + admin requests inbox + bookable config (types/slots/closures) | **done — deployed** |
+| F6 | Booking email notifications: SMTP settings in the admin + staff/visitor emails | **implemented — awaiting review** |
 
 ## Completed milestones
 
@@ -286,8 +289,26 @@
 
 ## In progress
 
-- Nothing in progress. **F5 — Bookings** merged and deployed 2026-10-13 — all planned features
-  are complete; next up is **booking email notifications** (plan the transport first).
+- **F6 — Booking email notifications** (branch `feat/booking-emails`, asked for 2026-10-13).
+  Implemented and self-verified; **awaiting the user's review** in the PR. Nothing else is open.
+
+  What it does: the office and/or the visitor are emailed when a booking request is submitted,
+  and the visitor is emailed when staff set a booking to **Confirmed** or **Cancelled**. The
+  transport is configured in a new admin page (**`/admin/settings/email`**) — Gmail + app
+  password are the target values — and the mail path is designed so a booking request is
+  **never** lost to a mail failure.
+
+  Before going live the user must: enable 2FA on the Gmail account, create an **App password**,
+  set **`SETTINGS_SECRET`** in the Coolify app env, then fill in the Email settings page and use
+  **Send test email** (see README/AGENTS).
+
+  Verified: two booking flows through the real production standalone server with a local SMTP
+  capture (Mailpit) — staff alert + visitor acknowledgement on submit, "confirmed" then
+  "cancelled" emails on status change (and **no** duplicate when the status is unchanged);
+  email-off and unreachable-SMTP cases still return **201** and log; the encrypted app password
+  never appears in the admin page's HTML/flight data; `/inquiries` carries no mail settings.
+  Evidence in `docs/evidence/admin-email-settings.png`, `booking-email-confirmation.png`,
+  `booking-email-off-confirmation.png`, `booking-emails-mailpit.png`.
 
 ## Decisions (resolved 2026-10-08)
 
@@ -323,20 +344,44 @@ Detail in `docs/ADMIN_PLAN.md`:
 16. **Unity map plant data** stays local in the map repo (deferred).
 17. **Process:** plan each feature, get agreement, then implement.
 
+### Decisions (2026-10-13) — booking email notifications (F6)
+
+18. **Transport: SMTP from the garden's own mailbox**, not a provider API or a local mail
+    server. Target values are Gmail (`smtp.gmail.com`, port 465, secure) with a Google **App
+    password** (an app password, not the account password; requires 2FA). `nodemailer` is the
+    only new dependency, and it is declared in `next.config.mjs` → `serverExternalPackages`.
+19. **Configured in the admin, not in env vars.** `/admin/settings/email` edits the SMTP
+    settings (stored in `site_settings`) so credentials change without a redeploy, per the
+    project's dynamic-delivery rule. `SMTP_*` env vars remain a **fallback** for local
+    development; resolution is **database (when enabled and complete) → env → log only**.
+20. **The app password is encrypted at rest** (AES-256-GCM, key derived from `SETTINGS_SECRET`)
+    because the credential also grants mailbox access. The decrypted value never leaves the
+    server: the admin form receives only `hasPassword`, and mail settings are kept **out of
+    `DEFAULT_SETTINGS`/`SETTING_KEYS`** so the public `getSiteSettings()` path can never carry
+    them.
+21. **Email never blocks a booking.** Sends are bounded (4s connect/greeting, 8s socket, ~6s
+    caller budget), failures are logged with the `MBG-xxxx` reference, and the submission still
+    returns 201. The confirmation screen's wording adapts to whether the visitor email actually
+    went out (this removed the old "(This demo does not send real email.)" line).
+22. **Scope:** staff alert on a new request, visitor acknowledgement on submit, and a visitor
+    email on `confirmed`/`cancelled` only (never on an unchanged status). The admin's
+    `mailto:` reply link stays. Each of the three can be toggled on the settings page.
+23. **Inquiry emails stay out of scope** (decision 15); this milestone covers bookings only.
+
 ## Next up
 
-- **Booking email notifications** — the follow-up agreed with the user. `lib/bookings.js`
-  already exposes the `notifyBooking()` seam; the open question is the transport (SMTP via env
-  vs a transactional provider). Plan it, then wire the seam.
+- **Review F6** (PR on `feat/booking-emails`), then the user's Gmail steps: 2FA → App password,
+  `SETTINGS_SECRET` in Coolify, values + **Send test email** on `/admin/settings/email`.
 - Then the remaining deferred extras (see below).
 
 ## Deferred / future
 
-- **Booking email notifications** — the immediate next task (see **Next up**).
 - `03 — Species Detail` + per-species Unity Web builds.
 - Deferred admin extras: inquiry spam protection (Turnstile), inquiry email notifications,
   inquiry delete/archive, roles/audit, announcement banner, Unity map plant data (the map repo's
   `PlantDefinition` ScriptableObjects stay local — decision 16).
+- Booking emails could later move to a transactional provider if Gmail's deliverability or its
+  ~500-recipients/day limit becomes a problem — only the settings values change.
 
 ## Known issues
 
@@ -345,8 +390,13 @@ Detail in `docs/ADMIN_PLAN.md`:
   species cards are intentionally non-navigating.
 - **All content forms are live.** Inquiries and bookings both submit to Postgres and are
   handled in `/admin` (`/inquiries`, `/book`).
-- **No email notifications yet** (inquiries decided "no"; **bookings are the next follow-up**
-  via the `notifyBooking()` seam). No spam protection on inquiries yet (deferred by decision).
+- **Booking emails are live once configured** (F6). Until MBG sets an app password + recipient
+  on `/admin/settings/email`, sends are **logged and skipped** — the booking is still stored and
+  the confirmation screen says the office will confirm. Inquiry emails remain intentionally off
+  (decision 15), and there is still no spam protection on inquiries (deferred by decision).
+- **Gmail is the target sender**, so notification mail comes from the mailbox address (display
+  name "Makiling Botanic Garden") unless a domain alias is verified in Gmail; Gmail's free daily
+  sending limit (~500 recipients) applies. A provider API is the later fix if that bites.
 - **Placeholder content** throughout the Figma design (rates, policies, FAQ answers, contact
   details, most card images).
 - **Species photos need the production volume.** Uploads write to `public/uploads/`; without

@@ -2445,3 +2445,43 @@
   width: 100%;
 }
 
+
+/* Admin — email (SMTP) settings */
+
+.admin-subtitle--spaced {
+  margin-top: 28px;
+}
+
+.admin-panel .admin-fieldset {
+  margin-top: 16px;
+}
+
+.admin-alert--info {
+  background: #f2f3f0;
+  border: 1px solid #e2e6df;
+  color: #5b5b52;
+}
+
+.admin-field__hint,
+.admin-check__hint {
+  font-size: 12px;
+  color: #8a8a80;
+}
+
+.admin-check__hint {
+  display: block;
+  margin-top: 2px;
+}
+
+.admin-checks--stacked {
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.admin-panel code {
+  background: #f2f3f0;
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-size: 12px;
+}

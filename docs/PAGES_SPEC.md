@@ -411,17 +411,30 @@ text, 15px day cells, month-row gap 10, time-column gap 18, time-chip gap 10, gr
 guest glyphs with a 44px value cell, 14px hint, 16px summary-row gap, confirmation card radius
 24 / 28px icon / 15px note / 12px CTA gap, and the form+summary white band. Remaining accepted:
 shared `.field__input` text/placeholder colour and height; the `[select …]` empty summary with
-only step 1 active (Figma depicts a mid-flow state); the `₱ [amount]` placeholder; the
-"(This demo does not send real email.)" line; and the shared page-header tint / nav sizing /
-footer.
+only step 1 active (Figma depicts a mid-flow state); the `₱ [amount]` placeholder; and the
+shared page-header tint / nav sizing / footer.
 
 ### Bookings persistence (new, 2026-10-13)
 
 `/book` now really submits: visit types, time slots, closed weekdays and blocked dates come from
 the database; the form POSTs to `/api/bookings`; the confirmation shows a **server-generated
 reference** (`MBG-0001`) instead of a random client value. Staff manage requests and the
-bookable configuration in the admin. **Email notifications are a follow-up** (deferred — see
-`docs/ADMIN_PLAN.md`).
+bookable configuration in the admin.
+
+### Booking emails (new, 2026-10-13, F6)
+
+Notifications are real: a new request emails the office and/or acknowledges the visitor, and a
+`confirmed`/`cancelled` status emails the visitor. The transport is configured at
+`/admin/settings/email` (Gmail + app password by default). The confirmation screen's note has
+**two states** driven by whether the acknowledgement was actually sent:
+
+- sent → `A confirmation has been sent to your email. Please bring a valid ID and your reference
+  number.` (Figma's wording)
+- email switched off / unavailable → `Please bring a valid ID and your reference number. The MBG
+  office will confirm your booking.`
+
+Both are correct states, not design deviations. Mail settings, the encryption of the app
+password and the precedence rules are recorded in `docs/HANDOFF.md` (decisions 18–23).
 
 ### Accepted deviations (intentional, not failures)
 
@@ -433,8 +446,10 @@ bookable configuration in the admin. **Email notifications are a follow-up** (de
   decision 7 (no plant 3D models yet).
 - **Booking "STEP 4 · CONFIRMATION / What visitors see after booking"** is a Figma
   design-annotation section, not shipped as live-page content.
-- **Booking confirmation note** keeps the honest "(This demo does not send real email.)" line —
-  forms are UI-only for now (decision 4).
+- **Calendar row rhythm** (found during the F6 re-audit, 2026-10-13): the day grid uses a 6px
+  vertical gap where Figma's calendar frame (`122:649`) uses 10px (the month row is already
+  10px). Pre-existing F5-era LOW cosmetic item — left unchanged here so an unrelated layout
+  change does not ride along with the F6 email work; it changes only ~20px of calendar height.
 - **Placeholders** — card images, `[rate]`/`[amount]`/`[__]`/`[contact number]`/FAQ answers,
   disabled "Load more species" and "Download printable trail map".
 - **Species card body gap 10px** (Figma 8px) — shared `.info-card` block with rentals/nearby.

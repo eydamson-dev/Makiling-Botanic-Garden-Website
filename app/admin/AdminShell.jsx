@@ -9,6 +9,7 @@ const NAV = [
   { key: "rentals", label: "Rentals", href: "/admin/rentals" },
   { key: "nearby", label: "Nearby", href: "/admin/nearby" },
   { key: "settings", label: "Contact & hours", href: "/admin/settings" },
+  { key: "email", label: "Email", href: "/admin/settings/email" },
   { key: "faqs", label: "FAQs", href: "/admin/faqs" },
 ];
 
