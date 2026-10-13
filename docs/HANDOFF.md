@@ -39,7 +39,8 @@
   (deploy hotfix) merged `d74f531`; [#4](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/4)
   (FAQ & contact editor) merged `260ff95`; [#5](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/5)
   (species & plants) merged `0348fc6`; [#6](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/6)
-  (rentals) merged `d7f2c48`; nearby PR (F4) open.
+  (rentals) merged `d7f2c48`; [#7](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/7)
+  (nearby) open.
 - **Live:** <https://makilingbotanicgardens.com> — Coolify + Cloudflare Tunnel; Postgres
   provisioned in Coolify. See `AGENTS.md`.
 - **Figma source:** "INITIAL \"MBG\" WEBSITE" (`rMr6PAgg6ZPWsDdQwbPGgk`), canvas "HI-FRAME"
@@ -225,7 +226,9 @@
   page-level spacing items and recorded the gallery/two-meta-lines as accepted deviations (see
   `PAGES_SPEC.md`). Evidence in `docs/evidence/admin-nearby-*.png` and
   `docs/evidence/nearby-admin-*.png`.
-- **Not merged yet** — PR open for manual verification.
+- **Not merged yet** — PR
+  [#7](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/7) open for manual
+  verification.
 
 ## In progress
 
