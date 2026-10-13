@@ -52,6 +52,22 @@ npm run build     # production build (output: "standalone")
 npm start         # runs the Node server (needs DATABASE_URL)
 ```
 
+## Run with Docker Compose
+
+`compose.yaml` runs the whole stack the way production does — Postgres plus the app image
+(Next.js standalone behind nginx) — with migrations and seeding on container start.
+
+```bash
+docker compose up --build      # build + start, then open http://localhost:8080
+docker compose down            # stop (add -v to also drop the DB + uploads volumes)
+```
+
+- The app is published on host **8080** so it does not collide with `npm run dev` on `3000`.
+- It brings its **own** Postgres and volumes (`db-data`, `uploads`); it does **not** use your
+  `.env.local` or the `mbg-pg` container.
+- Override the DB/admin defaults with a `.env` file next to `compose.yaml` — compose reads
+  `.env`, **not** `.env.local` (e.g. `ADMIN_PASSWORD=...`).
+
 ## Admin
 
 - `/admin/login` — sign in with the account seeded from `ADMIN_EMAIL`/`ADMIN_PASSWORD`.

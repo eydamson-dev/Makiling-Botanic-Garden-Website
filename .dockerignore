@@ -12,5 +12,6 @@ README.md
 CLAUDE.md
 AGENTS.md
 docker-compose*.yml
+compose.yaml
 Dockerfile
 .dockerignore

@@ -1,0 +1,55 @@
+# Local full-stack run: Postgres + the app (the production image — Next.js
+# standalone behind nginx, exactly what Coolify runs).
+#
+#   docker compose up --build      # build + start, then open http://localhost:8080
+#   docker compose logs -f app     # follow the app (migrations/seed run on start)
+#   docker compose down            # stop (add -v to also drop the volumes)
+#
+# This is for running the real container locally. For day-to-day coding use
+# `npm run dev` (see README) — it uses your own Postgres and hot-reloads.
+#
+# Note: `docker compose` reads a file named `.env` (not `.env.local`) for the
+# overrides below, and provides its OWN database — it does not touch the
+# `mbg-pg` container or the `DATABASE_URL` in your `.env.local`.
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-mbg}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mbgpass}
+      POSTGRES_DB: ${POSTGRES_DB:-mbg}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-mbg} -d ${POSTGRES_DB:-mbg}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    # Not published on the host; the app reaches it over the compose network.
+    # Uncomment to inspect it with psql from the host.
+    # ports:
+    #   - "5432:5432"
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # Service name `db` resolves on the compose network.
+      DATABASE_URL: postgres://${POSTGRES_USER:-mbg}:${POSTGRES_PASSWORD:-mbgpass}@db:5432/${POSTGRES_DB:-mbg}
+      # Seeds the first admin account on the first start only.
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@makilingbotanicgardens.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-11111111}
+      ADMIN_NAME: ${ADMIN_NAME:-MBG Admin}
+    volumes:
+      # Uploaded photos survive `docker compose down` (drop with `down -v`).
+      - uploads:/app/public/uploads
+    ports:
+      # Host 8080 so it does not collide with `npm run dev` on 3000.
+      - "8080:80"
+
+volumes:
+  db-data:
+  uploads:
