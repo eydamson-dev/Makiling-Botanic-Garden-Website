@@ -226,6 +226,10 @@
   page-level spacing items and recorded the gallery/two-meta-lines as accepted deviations (see
   `PAGES_SPEC.md`). Evidence in `docs/evidence/admin-nearby-*.png` and
   `docs/evidence/nearby-admin-*.png`.
+- Also in the same PR (local dev tooling): `README.md` now documents the local setup
+  (Postgres via Docker, the `.env.local` loading caveat for `db:migrate`/`db:seed`, port
+  offsets), and `compose.yaml` runs the full stack (Postgres + the production image on `:8080`)
+  with migrations/seed on start. `AGENTS.md` notes the compose command.
 - **Not merged yet** — PR
   [#7](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/7) open for manual
   verification.

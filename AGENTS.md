@@ -24,6 +24,9 @@ plus the embedded Unity WebGL garden map. `README.md` has run/build notes;
 - `npm run db:seed` — seed default FAQ/site settings and, if `ADMIN_EMAIL`/`ADMIN_PASSWORD`
   are set, the first admin account. Idempotent; runs on every container start.
 - `npm run deploy` — triggers a Coolify deploy (see Deployment).
+- `docker compose up --build` — optional local **full stack** (Postgres + the production app
+  image behind nginx, migrations/seed on start) on **:8080**; see `compose.yaml` / README. Uses
+  its own DB and volumes, not `.env.local`.
 
 `next build` fetches Inter via `next/font/google`, so builds need outbound network.
 
