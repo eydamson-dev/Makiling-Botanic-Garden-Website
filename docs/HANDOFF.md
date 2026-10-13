@@ -28,16 +28,17 @@
 
 ## Snapshot
 
-- **Last updated:** 2026-10-10
-- **Branch:** `main`
+- **Last updated:** 2026-10-13
+- **Branch:** `feat/admin-rentals` (open PR; not merged yet)
 - **Admin/backend:** F0 + F1 (inquiries) + **F1b (FAQ & contact editor)** + **F2 (species &
-  plants)** merged and deployed 2026-10-10 (PRs #2–#5).
-- **Current focus:** Next: **F3 — Rentals** admin (plan first, then build).
+  plants)** merged and deployed 2026-10-10 (PRs #2–#5); **F3 (rentals)** implemented and
+  self-verified (PR open, awaiting manual verification).
+- **Current focus:** **F3 — Rentals** self-verified; next after merge: **F4 — Nearby** admin.
 - **PRs:** [#2](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/2) (F0+F1)
   merged `c33be64`; [#3](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/3)
   (deploy hotfix) merged `d74f531`; [#4](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/4)
   (FAQ & contact editor) merged `260ff95`; [#5](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/5)
-  (species & plants) merged `0348fc6`.
+  (species & plants) merged `0348fc6`; rentals PR (F3) open.
 - **Live:** <https://makilingbotanicgardens.com> — Coolify + Cloudflare Tunnel; Postgres
   provisioned in Coolify. See `AGENTS.md`.
 - **Figma source:** "INITIAL \"MBG\" WEBSITE" (`rMr6PAgg6ZPWsDdQwbPGgk`), canvas "HI-FRAME"
@@ -62,6 +63,7 @@
 | F1 | Inquiries: live submission + admin inbox + DB-backed FAQ/contact | **done — deployed** |
 | F1b | FAQ & contact editor: admin Settings + FAQ CRUD, inline confirmations | **done — deployed** |
 | F2 | Species & Plants: DB-backed `/species` + admin CRUD, photos on a volume | **done — deployed** |
+| F3 | Rentals: DB-backed `/rentals` + admin CRUD, rates/capacities, photo gallery + carousel | **done (self-verified — PR open)** |
 
 ## Completed milestones
 
@@ -172,9 +174,35 @@
 - **Merged** via PR #5 (merge commit `0348fc6`) and **deployed** 2026-10-10 (deployment
   `eccjvwz8qdp0tzzspizpg5bo`); `/species` serves the seeded plants in production.
 
+### F3 — Rentals (2026-10-13)
+- Made `/rentals` dynamic: `rentals` + `rental_photos` tables (migration `0003_rentals`),
+  `lib/rentals.js`, and a `DEFAULT_RENTALS` fallback; the six design rentals are seeded on
+  first run. The card **tag** (VENUE/EQUIPMENT/SERVICE) is derived from the fixed **category**
+  (`Venues`/`Equipment`/`Tours & Services`), so the two can never drift; capacity and rate are
+  freeform text rendered verbatim.
+- Admin `/admin/rentals` (+ `/new`, `/[id]`): add/edit, reorder, publish/hide, delete with an
+  inline confirm, and a **photo gallery** per rental (multi-upload, per-photo alt text, remove;
+  max 10, upload order preserved). Replaced/removed photos delete their files; deleting a
+  rental removes all of its photos and files.
+- Public: the card shows the first photo and **clicking it opens a lightbox carousel**
+  (`app/PhotoCarousel.jsx`) of that rental's photos (←/→ + Esc, backdrop close). Rentals with
+  no photos keep the placeholder box. `tag`/`category`/`photos` are prop-driven.
+- Generalized media: `savePhoto(file, folder)` (whitelist `species`/`rentals`); `POST
+  /api/media` takes an optional `folder` (default `species`, so F2 is untouched); rental
+  images land in `/uploads/rentals/`.
+- Verified end-to-end against a throwaway Postgres (migration + seed; create with photo →
+  edit → add/remove photos → reorder → publish/hide → delete cascade + file cleanup → live
+  `/rentals`; empty-title validation; 401 on `POST /api/media` without a session). `npm run
+  build` passes. Figma-fidelity audit on `/rentals`: no new HIGH findings (one transient test
+  state); fixed the page-level spacing items and recorded the carousel as an accepted
+  deviation (see `PAGES_SPEC.md`). Evidence in `docs/evidence/admin-rentals-*.png` and
+  `docs/evidence/rentals-admin-*.png`.
+- **Not merged yet** — PR open for manual verification.
+
 ## In progress
 
-- Nothing in progress. Next: **F3 — Rentals** (plan first, then build).
+- Nothing in progress. **F3 — Rentals** is self-verified with a PR open (awaiting manual
+  verification); next up is **F4 — Nearby** (plan first, then build).
 
 ## Decisions (resolved 2026-10-08)
 
@@ -211,8 +239,9 @@ Detail in `docs/ADMIN_PLAN.md`:
 
 ## Next up
 
-- **F3 — Rentals** admin (CRUD, rates, capacities), then F4 nearby, F5 bookings.
-  Plan each feature and get agreement before implementing (see `docs/ADMIN_PLAN.md`).
+- **F4 — Nearby** (CRUD places), then F5 bookings. Plan each feature and get agreement before
+  implementing (see `docs/ADMIN_PLAN.md`). Rentals now carry a photo-gallery + carousel
+  pattern (F3) that Nearby can reuse.
 
 ## Deferred / future
 
