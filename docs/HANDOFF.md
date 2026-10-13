@@ -29,18 +29,17 @@
 ## Snapshot
 
 - **Last updated:** 2026-10-13
-- **Branch:** `feat/admin-nearby` (open PR; not merged yet)
+- **Branch:** `main`
 - **Admin/backend:** F0 + F1 (inquiries) + **F1b (FAQ & contact editor)** + **F2 (species &
-  plants)** + **F3 (rentals)** merged and deployed 2026-10-13 (PRs #2–#6); **F4 (nearby)**
-  implemented and self-verified (PR open, awaiting manual verification).
-- **Current focus:** **F4 — Nearby** self-verified; next after merge: **F5 — Bookings**.
+  plants)** + **F3 (rentals)** + **F4 (nearby)** merged and deployed 2026-10-13 (PRs #2–#7).
+- **Current focus:** Next: **F5 — Bookings** (plan first, then build).
 - **PRs:** [#2](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/2) (F0+F1)
   merged `c33be64`; [#3](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/3)
   (deploy hotfix) merged `d74f531`; [#4](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/4)
   (FAQ & contact editor) merged `260ff95`; [#5](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/5)
   (species & plants) merged `0348fc6`; [#6](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/6)
   (rentals) merged `d7f2c48`; [#7](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/7)
-  (nearby) open.
+  (nearby + local dev tooling) merged `f46563f`.
 - **Live:** <https://makilingbotanicgardens.com> — Coolify + Cloudflare Tunnel; Postgres
   provisioned in Coolify. See `AGENTS.md`.
 - **Figma source:** "INITIAL \"MBG\" WEBSITE" (`rMr6PAgg6ZPWsDdQwbPGgk`), canvas "HI-FRAME"
@@ -66,7 +65,7 @@
 | F1b | FAQ & contact editor: admin Settings + FAQ CRUD, inline confirmations | **done — deployed** |
 | F2 | Species & Plants: DB-backed `/species` + admin CRUD, photos on a volume | **done — deployed** |
 | F3 | Rentals: DB-backed `/rentals` + admin CRUD, rates/capacities, photo gallery + carousel | **done — deployed** |
-| F4 | Nearby: DB-backed `/nearby` + admin CRUD, freeform tags, photo gallery + carousel | **done (self-verified — PR open)** |
+| F4 | Nearby: DB-backed `/nearby` + admin CRUD, freeform tags, photo gallery + carousel | **done — deployed** |
 
 ## Completed milestones
 
@@ -230,14 +229,15 @@
   (Postgres via Docker, the `.env.local` loading caveat for `db:migrate`/`db:seed`, port
   offsets), and `compose.yaml` runs the full stack (Postgres + the production image on `:8080`)
   with migrations/seed on start. `AGENTS.md` notes the compose command.
-- **Not merged yet** — PR
-  [#7](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/7) open for manual
-  verification.
+- **Merged** via PR #7 (merge commit `f46563f`) and **deployed** 2026-10-13 (deployment
+  `zbsitkbgipbyx3c2jhjf1vl1`); the container applied migration `0004_nearby` and seeded the five
+  places on start. Verified live: all pages 200, `/nearby` serves the five cards with their
+  tags and the ghost card, `/admin/nearby` returns 307 → `/admin/login`.
 
 ## In progress
 
-- Nothing in progress. **F4 — Nearby** is self-verified with a PR open (awaiting manual
-  verification); next up is **F5 — Bookings** (plan first, then build).
+- Nothing in progress. **F4 — Nearby** merged and deployed 2026-10-13; next up is
+  **F5 — Bookings** (plan first, then build).
 
 ## Decisions (resolved 2026-10-08)
 
@@ -277,7 +277,6 @@ Detail in `docs/ADMIN_PLAN.md`:
 - **F5 — Bookings** (visit-type/slot/closure config + request management). Plan it and get
   agreement before implementing (see `docs/ADMIN_PLAN.md`). The F3/F4 photo-gallery + carousel
   pattern is available if bookings need imagery.
-
 ## Deferred / future
 
 - `03 — Species Detail` + per-species Unity Web builds.
