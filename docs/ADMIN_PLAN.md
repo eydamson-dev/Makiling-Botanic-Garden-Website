@@ -1,7 +1,7 @@
 # MBG Website — Admin & Backend Plan
 
 - **Status:** F0 (platform) + F1 (inquiries) + F1b (FAQ/contact editor) + **F2 (species &
-  plants)** **implemented** (2026-10-10). F3–F5 are planned, not built.
+  plants)** + **F3 (rentals)** **implemented** (2026-10-13). F4–F5 are planned, not built.
 - **Companion documents:** `HANDOFF.md` (live progress), `PAGES_SPEC.md` (page designs),
   `README.md` / `AGENTS.md` (build + deployment).
 - **Agreed:** 2026-10-10, with the user.
@@ -70,7 +70,7 @@ Whole scope: `users`, `site_settings` (contact/hours/response time), `faqs`, `sp
 | F0 | Platform | SSR migration, Postgres, auth, admin shell, docs update | **done** |
 | F1 | **Inquiries** ← first | live form submission + admin inbox + editable contact/FAQ | **done** (contact/FAQ editor shipped as **F1b**) |
 | F2 | Species & Plants | CRUD, status tags, categories, photos (+ media library) | **done** — photos are **upload-in-form only** (no shared media library yet); categories are **fixed**; media on a **Coolify volume** (`/app/public/uploads`) |
-| F3 | Rentals | CRUD, rates, capacities | planned |
+| F3 | Rentals | CRUD, rates, capacities, per-rental photo gallery | **done** (2026-10-13) — rates/capacities are freeform text; card tag derived from the fixed category; photos are an ordered gallery opened in a lightbox carousel; media on the same **Coolify volume** (`/app/public/uploads/rentals`) |
 | F4 | Nearby | CRUD places | planned |
 | F5 | Bookings | visit-type/slot/closure config + request management | planned |
 | — | later | announcement banner, roles/audit, map plant data | deferred |

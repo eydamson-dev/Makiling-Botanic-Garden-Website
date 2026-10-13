@@ -79,4 +79,32 @@ export const migrations = [
       `create index if not exists species_position_idx on species (position, id)`,
     ],
   },
+  {
+    id: "0003_rentals",
+    statements: [
+      `create table if not exists rentals (
+        id serial primary key,
+        title text not null,
+        category text not null,
+        description text,
+        capacity text,
+        rate text,
+        position integer not null default 0,
+        published boolean not null default true,
+        created_at timestamptz not null default now(),
+        updated_at timestamptz not null default now()
+      )`,
+      `create index if not exists rentals_position_idx on rentals (position, id)`,
+
+      `create table if not exists rental_photos (
+        id serial primary key,
+        rental_id integer not null references rentals(id) on delete cascade,
+        path text not null,
+        alt text,
+        position integer not null default 0,
+        created_at timestamptz not null default now()
+      )`,
+      `create index if not exists rental_photos_rental_idx on rental_photos (rental_id, position, id)`,
+    ],
+  },
 ];

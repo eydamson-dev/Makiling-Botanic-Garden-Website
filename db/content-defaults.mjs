@@ -73,6 +73,59 @@ export const DEFAULT_SPECIES = [
   },
 ];
 
+// Fixed filter categories shown as chips on /rentals. A rental belongs to
+// exactly one; the uppercase card tag (VENUE/EQUIPMENT/SERVICE) is derived from
+// it, so the two can never drift apart.
+export const RENTAL_CATEGORIES = ["Venues", "Equipment", "Tours & Services"];
+
+// The six rentals from the HI-FRAME design. Seeded into the database so the
+// admin can edit them, and used as a fallback if the database is unreachable.
+// `capacity` and `rate` are free text rendered as-is (placeholders for now).
+export const DEFAULT_RENTALS = [
+  {
+    title: "Picnic Grounds & Cottages",
+    category: "Venues",
+    description: "Shaded spots for family and group picnics.",
+    capacity: "Capacity: Up to [__] guests",
+    rate: "Rate: ₱ [rate]",
+  },
+  {
+    title: "Function Hall / Pavilion",
+    category: "Venues",
+    description: "Covered space for seminars, reunions, and small events.",
+    capacity: "Capacity: Up to [__] guests",
+    rate: "Rate: ₱ [rate]",
+  },
+  {
+    title: "Event Lawn",
+    category: "Venues",
+    description: "Open grounds for weddings, prenups, and gatherings.",
+    capacity: "Capacity: Up to [__] guests",
+    rate: "Rate: ₱ [rate]",
+  },
+  {
+    title: "Tables, Chairs & Picnic Sets",
+    category: "Equipment",
+    description: "Add-on equipment for your reserved space.",
+    capacity: "Capacity: Per set",
+    rate: "Rate: ₱ [rate]",
+  },
+  {
+    title: "Guided Tour Package",
+    category: "Tours & Services",
+    description: "Trained guides walk you through trails and plants.",
+    capacity: "Capacity: Up to [__] guests",
+    rate: "Rate: ₱ [rate]",
+  },
+  {
+    title: "Photo & Video Shoot Permit",
+    category: "Tours & Services",
+    description: "Permit for prenup, commercial, or film shoots.",
+    capacity: "Capacity: Per shoot",
+    rate: "Rate: ₱ [rate]",
+  },
+];
+
 export const DEFAULT_SETTINGS = {
   contact_facebook: "[Official MBG page]",
   contact_email: "[official email address]",

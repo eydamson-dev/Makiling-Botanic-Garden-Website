@@ -2,7 +2,7 @@
 // Safe to run on every container start.
 import postgres from "postgres";
 import bcrypt from "bcryptjs";
-import { DEFAULT_FAQS, DEFAULT_SETTINGS, DEFAULT_SPECIES } from "../db/content-defaults.mjs";
+import { DEFAULT_FAQS, DEFAULT_SETTINGS, DEFAULT_SPECIES, DEFAULT_RENTALS } from "../db/content-defaults.mjs";
 
 const url = process.env.DATABASE_URL;
 if (!url) {
@@ -48,6 +48,22 @@ async function main() {
     console.log(`seeded ${DEFAULT_SPECIES.length} species`);
   } else {
     console.log(`species already has ${speciesCount} row(s)`);
+  }
+
+  const [{ count: rentalCount }] = await sql`select count(*)::int as count from rentals`;
+  if (rentalCount === 0) {
+    let position = 0;
+    for (const rental of DEFAULT_RENTALS) {
+      await sql`insert into rentals (
+                  title, category, description, capacity, rate, position
+                ) values (
+                  ${rental.title}, ${rental.category}, ${rental.description},
+                  ${rental.capacity}, ${rental.rate}, ${position++}
+                )`;
+    }
+    console.log(`seeded ${DEFAULT_RENTALS.length} rentals`);
+  } else {
+    console.log(`rentals already has ${rentalCount} row(s)`);
   }
 
   const email = process.env.ADMIN_EMAIL;

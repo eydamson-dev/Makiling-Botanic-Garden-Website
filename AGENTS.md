@@ -41,14 +41,18 @@ Route handlers, Server Actions, `proxy.js`, and request-time rendering are all a
   and securely by `requireUser()` next to each page's data.
 - **Admin UI:** `/admin` (dashboard), `/admin/inquiries` (inbox with filter/search/paging),
   `/admin/inquiries/[id]` (detail, status `new→read→replied→closed`, internal note, reply),
-  `/admin/species` (+ `/new`, `/[id]`) for plant CRUD, and `/admin/settings` + `/admin/faqs`.
+  `/admin/species` (+ `/new`, `/[id]`) for plant CRUD, `/admin/rentals` (+ `/new`, `/[id]`) for
+  rental CRUD with a photo gallery, and `/admin/settings` + `/admin/faqs`.
 - **Public API:** `POST /api/inquiries`; server-side validation in `lib/validation.js`. The
   public `/inquiries` page is dynamic and reads FAQ + contact details from the database.
-- **Uploads:** admin-only `POST /api/media` (`lib/media.js`) saves species photos under
-  `public/uploads/species/` with random names; the public `/species` page reads species from
-  `lib/species.js` (`getPublicSpecies`, published only) with a shipped fallback. In production
-  `public/uploads/` is a **Coolify volume** (5 GB) so files survive redeploys; nginx serves
-  `/uploads/` from disk (`location ^~ /uploads/`). Keep that block in sync if the path changes.
+- **Uploads:** admin-only `POST /api/media` (`lib/media.js`, `savePhoto(file, folder)`) saves
+  images under `public/uploads/<folder>/` with random names — `species/` (one photo per plant)
+  and `rentals/` (an ordered gallery per rental; the card shows the first and a lightbox
+  carousel, `app/PhotoCarousel.jsx`, shows the rest). The public `/species` and `/rentals`
+  pages read from `lib/species.js` / `lib/rentals.js` (published only, display order) with
+  shipped fallbacks. In production `public/uploads/` is a **Coolify volume** (5 GB) so files
+  survive redeploys; nginx serves `/uploads/` from disk (`location ^~ /uploads/`). Keep that
+  block in sync if the path changes.
 - **Env vars** (`.env.example`): `DATABASE_URL`; for first-run seeding `ADMIN_EMAIL`,
   `ADMIN_PASSWORD`, `ADMIN_NAME`. Never commit `.env*`.
 - Migrations and seeding run on container start via `scripts/start.sh`.

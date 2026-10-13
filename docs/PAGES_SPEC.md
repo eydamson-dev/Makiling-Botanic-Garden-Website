@@ -362,6 +362,25 @@ Philippine Ground Orchid) were rendering no tag — corrected in the seed data a
 transcription above (the earlier "(no tag)" note was wrong). The remaining findings are
 **pre-existing** layout polish on this page and stay accepted for now (below).
 
+**2026-10-13 (rentals → backend, F3):** `/rentals` was re-audited after it became DB-backed
+(content now read from the `rentals` table, cards prop-driven). Audit: **no new HIGH
+findings** beyond a transient test-data state (a rental hidden during manual testing, then
+republished — all six Figma cards render). Fixes applied for this page: card meta now groups
+capacity + rate in one `.info-card__meta` block (Figma Meta gap 4), the "How it works" step
+row gap is 24 (Figma), the chips→grid gap is 40, and the policy-bullet gap is 16. The
+remaining items are the **shared** `.info-card`/grid deviations already accepted for species
+(media inset + height 220 vs 200, missing `rgba(255,255,255,.41)` grid tint band) and the
+shared footer copy/spacing — all stay accepted, to be revisited in one shared fidelity pass.
+
+### Rentals photo gallery (new interaction, 2026-10-13)
+
+Each rental now supports a **photo gallery** (DB: `rental_photos`), replacing nothing: the
+card still shows a single media box. When a rental has photos, the first is shown on the card
+and **clicking it opens a lightbox carousel** of that rental's photos (←/→ + Esc, backdrop
+close). This interaction has **no Figma frame** and is an intentional addition requested by
+the user; with no photos the card renders the same placeholder box as before. Recorded here as
+an accepted deviation.
+
 ### Accepted deviations (intentional, not failures)
 
 - **Uniform section padding** (72px) instead of the Figma per-section values (100/80/64/56) —

@@ -2,6 +2,9 @@ import PageHeader from "../PageHeader";
 import RentalExplorer from "../RentalExplorer";
 import SiteFooter from "../SiteFooter";
 import SiteNav from "../SiteNav";
+import { getPublicRentals, RENTAL_CATEGORIES } from "../../lib/rentals";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Rentals — Makiling Botanic Gardens",
@@ -30,7 +33,9 @@ const POLICIES = [
   "Follow the Do's & Don'ts during your stay.",
 ];
 
-export default function RentalsPage() {
+export default async function RentalsPage() {
+  const rentals = await getPublicRentals();
+
   return (
     <div className="page">
       <SiteNav active="/rentals" />
@@ -41,7 +46,7 @@ export default function RentalsPage() {
         lede="Reserve spaces, equipment, and services for your visit — from picnic spots to function halls."
       />
 
-      <RentalExplorer />
+      <RentalExplorer rentals={rentals} categories={RENTAL_CATEGORIES} />
 
       <section className="section section--mist" aria-labelledby="how-title">
         <div className="shell">

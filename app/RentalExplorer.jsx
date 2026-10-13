@@ -1,67 +1,22 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import PhotoCarousel from "./PhotoCarousel";
 
-const FILTERS = ["All rentals", "Venues", "Equipment", "Tours & Services"];
-
-const RENTALS = [
-  {
-    title: "Picnic Grounds & Cottages",
-    tag: "VENUE",
-    category: "Venues",
-    description: "Shaded spots for family and group picnics.",
-    capacity: "Capacity: Up to [__] guests",
-    rate: "Rate: ₱ [rate]",
-  },
-  {
-    title: "Function Hall / Pavilion",
-    tag: "VENUE",
-    category: "Venues",
-    description: "Covered space for seminars, reunions, and small events.",
-    capacity: "Capacity: Up to [__] guests",
-    rate: "Rate: ₱ [rate]",
-  },
-  {
-    title: "Event Lawn",
-    tag: "VENUE",
-    category: "Venues",
-    description: "Open grounds for weddings, prenups, and gatherings.",
-    capacity: "Capacity: Up to [__] guests",
-    rate: "Rate: ₱ [rate]",
-  },
-  {
-    title: "Tables, Chairs & Picnic Sets",
-    tag: "EQUIPMENT",
-    category: "Equipment",
-    description: "Add-on equipment for your reserved space.",
-    capacity: "Capacity: Per set",
-    rate: "Rate: ₱ [rate]",
-  },
-  {
-    title: "Guided Tour Package",
-    tag: "SERVICE",
-    category: "Tours & Services",
-    description: "Trained guides walk you through trails and plants.",
-    capacity: "Capacity: Up to [__] guests",
-    rate: "Rate: ₱ [rate]",
-  },
-  {
-    title: "Photo & Video Shoot Permit",
-    tag: "SERVICE",
-    category: "Tours & Services",
-    description: "Permit for prenup, commercial, or film shoots.",
-    capacity: "Capacity: Per shoot",
-    rate: "Rate: ₱ [rate]",
-  },
-];
-
-export default function RentalExplorer() {
+export default function RentalExplorer({ rentals = [], categories = [] }) {
   const [filter, setFilter] = useState("All rentals");
+
+  const filters = useMemo(
+    () => ["All rentals", ...categories],
+    [categories],
+  );
 
   const visible = useMemo(
     () =>
-      RENTALS.filter((item) => filter === "All rentals" || item.category === filter),
-    [filter],
+      rentals.filter(
+        (item) => filter === "All rentals" || item.category === filter,
+      ),
+    [rentals, filter],
   );
 
   return (
@@ -72,7 +27,7 @@ export default function RentalExplorer() {
           role="group"
           aria-label="Filter rentals"
         >
-          {FILTERS.map((item) => (
+          {filters.map((item) => (
             <button
               key={item}
               type="button"
@@ -85,23 +40,35 @@ export default function RentalExplorer() {
           ))}
         </div>
 
-        <ul className="grid grid--3 rentals__grid">
-          {visible.map((item) => (
-            <li className="info-card" key={item.title}>
-              <div className="info-card__media media-ph" aria-hidden="true" />
-              <span className="info-card__tag">{item.tag}</span>
-              <h3 className="info-card__title">{item.title}</h3>
-              <p className="info-card__desc">{item.description}</p>
-              <div className="info-card__meta">
-                <p>{item.capacity}</p>
-              </div>
-              <p className="info-card__rate">{item.rate}</p>
-              <a className="btn btn--primary btn--small" href="/book">
-                Reserve
-              </a>
-            </li>
-          ))}
-        </ul>
+        {visible.length === 0 ? (
+          <p className="empty-state">
+            No rentals match this filter. Try another category.
+          </p>
+        ) : (
+          <ul className="grid grid--3 rentals__grid">
+            {visible.map((item) => (
+              <li className="info-card" key={item.id}>
+                <PhotoCarousel photos={item.photos} title={item.title} />
+                {item.tag ? (
+                  <span className="info-card__tag">{item.tag}</span>
+                ) : null}
+                <h3 className="info-card__title">{item.title}</h3>
+                <p className="info-card__desc">{item.description}</p>
+                {item.capacity || item.rate ? (
+                  <div className="info-card__meta">
+                    {item.capacity ? <p>{item.capacity}</p> : null}
+                    {item.rate ? (
+                      <p className="info-card__rate">{item.rate}</p>
+                    ) : null}
+                  </div>
+                ) : null}
+                <a className="btn btn--primary btn--small" href="/book">
+                  Reserve
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   );
