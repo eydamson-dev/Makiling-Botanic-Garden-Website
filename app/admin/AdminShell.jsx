@@ -5,6 +5,7 @@ const NAV = [
   { key: "dashboard", label: "Dashboard", href: "/admin" },
   { key: "inquiries", label: "Inquiries", href: "/admin/inquiries" },
   { key: "species", label: "Species", href: "/admin/species" },
+  { key: "rentals", label: "Rentals", href: "/admin/rentals" },
   { key: "settings", label: "Contact & hours", href: "/admin/settings" },
   { key: "faqs", label: "FAQs", href: "/admin/faqs" },
 ];

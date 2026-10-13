@@ -25,6 +25,14 @@ import {
   deleteSpecies,
   moveSpecies,
 } from "../../lib/species";
+import {
+  isRentalCategory,
+  getRental,
+  createRental,
+  updateRental,
+  deleteRental,
+  moveRental,
+} from "../../lib/rentals";
 import { deleteUpload } from "../../lib/media";
 
 export async function loginAction(prevState, formData) {
@@ -279,4 +287,151 @@ export async function moveSpeciesAction(formData) {
   await moveSpecies(id, direction);
   revalidatePath("/species");
   revalidatePath("/admin/species");
+}
+
+// -- Rentals --------------------------------------------------------------
+
+const MAX_RENTAL_TITLE = 200;
+const MAX_RENTAL_DESC = 600;
+const MAX_RENTAL_META = 120;
+const MAX_RENTAL_ALT = 200;
+const MAX_RENTAL_PHOTOS = 10;
+
+// The gallery is submitted as a JSON array of { path, alt } from the form. Only
+// paths already under /uploads/rentals/ are accepted, and the list is capped.
+function parseRentalPhotos(raw) {
+  let list = [];
+  if (raw) {
+    try {
+      const parsed = JSON.parse(String(raw));
+      if (Array.isArray(parsed)) list = parsed;
+    } catch {
+      list = [];
+    }
+  }
+
+  const photos = [];
+  for (const item of list) {
+    const path = String(item?.path ?? "").trim();
+    if (!path.startsWith("/uploads/rentals/")) continue;
+    photos.push({
+      path,
+      alt: String(item?.alt ?? "").trim().slice(0, MAX_RENTAL_ALT),
+    });
+    if (photos.length >= MAX_RENTAL_PHOTOS) break;
+  }
+  return photos;
+}
+
+// Shared parsing/validation for the rental create + update forms.
+function parseRentalForm(formData) {
+  const title = String(formData.get("title") ?? "").trim();
+  const category = String(formData.get("category") ?? "").trim();
+  const description = String(formData.get("description") ?? "").trim();
+  const capacity = String(formData.get("capacity") ?? "").trim();
+  const rate = String(formData.get("rate") ?? "").trim();
+  const published = formData.get("published") === "on";
+  const photos = parseRentalPhotos(formData.get("photos"));
+
+  const errors = {};
+  if (!title) errors.title = "A title is required.";
+  else if (title.length > MAX_RENTAL_TITLE) errors.title = "That title is too long.";
+  if (!isRentalCategory(category)) errors.category = "Choose a category.";
+  if (description.length > MAX_RENTAL_DESC)
+    errors.description = "That description is too long.";
+  if (capacity.length > MAX_RENTAL_META)
+    errors.capacity = "That capacity text is too long.";
+  if (rate.length > MAX_RENTAL_META) errors.rate = "That rate text is too long.";
+
+  if (Object.keys(errors).length > 0) return { errors };
+
+  return {
+    data: {
+      title,
+      category,
+      description: description || null,
+      capacity: capacity || null,
+      rate: rate || null,
+      published,
+      photos,
+    },
+  };
+}
+
+export async function createRentalAction(prevState, formData) {
+  await requireUser();
+
+  const parsed = parseRentalForm(formData);
+  if (parsed.errors) {
+    return {
+      ok: false,
+      errors: parsed.errors,
+      message: "Please fix the highlighted fields.",
+    };
+  }
+
+  const id = await createRental(parsed.data);
+  revalidatePath("/rentals");
+  revalidatePath("/admin/rentals");
+  redirect(`/admin/rentals/${id}`);
+}
+
+export async function updateRentalAction(prevState, formData) {
+  await requireUser();
+
+  const id = Number(formData.get("id"));
+  if (!Number.isInteger(id) || id <= 0) {
+    return { ok: false, message: "Unknown rental." };
+  }
+
+  const parsed = parseRentalForm(formData);
+  if (parsed.errors) {
+    return {
+      ok: false,
+      errors: parsed.errors,
+      message: "Please fix the highlighted fields.",
+    };
+  }
+
+  const current = await getRental(id);
+  if (!current) return { ok: false, message: "That rental no longer exists." };
+
+  // Remove files for any photos dropped from the gallery.
+  const kept = new Set(parsed.data.photos.map((photo) => photo.path));
+  for (const photo of current.photos) {
+    if (!kept.has(photo.path)) await deleteUpload(photo.path);
+  }
+
+  await updateRental(id, parsed.data);
+  revalidatePath("/rentals");
+  revalidatePath("/admin/rentals");
+  revalidatePath(`/admin/rentals/${id}`);
+  return { ok: true, message: "Saved." };
+}
+
+export async function deleteRentalAction(formData) {
+  await requireUser();
+
+  const id = Number(formData.get("id"));
+  if (!Number.isInteger(id) || id <= 0) return;
+
+  const paths = await deleteRental(id);
+  for (const path of paths) await deleteUpload(path);
+
+  revalidatePath("/rentals");
+  revalidatePath("/admin/rentals");
+  redirect("/admin/rentals");
+}
+
+export async function moveRentalAction(formData) {
+  await requireUser();
+
+  const id = Number(formData.get("id"));
+  const direction = String(formData.get("direction") ?? "");
+  if (!Number.isInteger(id) || id <= 0) return;
+  if (direction !== "up" && direction !== "down") return;
+
+  await moveRental(id, direction);
+  revalidatePath("/rentals");
+  revalidatePath("/admin/rentals");
 }

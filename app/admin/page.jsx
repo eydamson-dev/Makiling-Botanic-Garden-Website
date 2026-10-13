@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireUser } from "../../lib/auth";
 import { getInquiryCounts } from "../../lib/inquiries";
 import { getSpeciesCounts } from "../../lib/species";
+import { getRentalsCounts } from "../../lib/rentals";
 import AdminShell from "./AdminShell";
 
 export const dynamic = "force-dynamic";
@@ -11,11 +12,13 @@ export default async function AdminHome() {
 
   let counts = { total: 0, new: 0, read: 0, replied: 0, closed: 0 };
   let species = { total: 0, published: 0, hidden: 0 };
+  let rentals = { total: 0, published: 0, hidden: 0 };
   let dbError = false;
   try {
-    [counts, species] = await Promise.all([
+    [counts, species, rentals] = await Promise.all([
       getInquiryCounts(),
       getSpeciesCounts(),
+      getRentalsCounts(),
     ]);
   } catch (error) {
     console.error("dashboard counts failed:", error.message);
@@ -81,6 +84,28 @@ export default async function AdminHome() {
       <p className="admin-lead">
         <Link className="admin-btn admin-btn--secondary" href="/admin/species">
           Manage species &amp; plants
+        </Link>
+      </p>
+
+      <h2 className="admin-subtitle">Rentals</h2>
+      <section className="admin-cards" aria-label="Rental counts">
+        <Link className="admin-stat admin-stat--link" href="/admin/rentals">
+          <span className="admin-stat__value">{rentals.total}</span>
+          <span className="admin-stat__label">Total rentals</span>
+        </Link>
+        <div className="admin-stat">
+          <span className="admin-stat__value">{rentals.published}</span>
+          <span className="admin-stat__label">Published</span>
+        </div>
+        <div className="admin-stat">
+          <span className="admin-stat__value">{rentals.hidden}</span>
+          <span className="admin-stat__label">Hidden</span>
+        </div>
+      </section>
+
+      <p className="admin-lead">
+        <Link className="admin-btn admin-btn--secondary" href="/admin/rentals">
+          Manage rentals
         </Link>
       </p>
     </AdminShell>

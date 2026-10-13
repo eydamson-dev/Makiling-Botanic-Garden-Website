@@ -1,9 +1,11 @@
 import { getCurrentUser } from "../../../lib/auth";
-import { saveSpeciesPhoto, ACCEPTED_TYPES } from "../../../lib/media";
+import { savePhoto, ACCEPTED_TYPES } from "../../../lib/media";
 
 export const dynamic = "force-dynamic";
 
-// Admin-only image upload. Returns { path } for the species form to store.
+// Admin-only image upload. Returns { path } for a form to store. The optional
+// `folder` field selects the destination (species | rentals); it defaults to
+// `species` so existing callers are unaffected.
 export async function POST(request) {
   const user = await getCurrentUser();
   if (!user) {
@@ -22,8 +24,10 @@ export async function POST(request) {
     return Response.json({ error: "No image was provided." }, { status: 400 });
   }
 
+  const folder = String(form.get("folder") || "species");
+
   try {
-    const path = await saveSpeciesPhoto(file);
+    const path = await savePhoto(file, folder);
     return Response.json({ ok: true, path }, { status: 201 });
   } catch (error) {
     return Response.json(
