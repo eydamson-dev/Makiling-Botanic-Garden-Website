@@ -28,13 +28,14 @@
 
 ## Snapshot
 
-- **Last updated:** 2026-10-13
-- **Branch:** `feat/booking-emails` (F6, in review)
+- **Last updated:** 2026-10-14
+- **Branch:** `main`
 - **Admin/backend:** F0 + F1 (inquiries) + **F1b (FAQ & contact editor)** + **F2 (species &
   plants)** + **F3 (rentals)** + **F4 (nearby)** + **F5 (bookings)** merged and deployed
-  2026-10-13 (PRs #2–#8). **+ F6 (booking email notifications)** implemented and awaiting review.
-- **Current focus:** F6 — booking email notifications (SMTP settings page + staff/visitor
-  emails). See **In progress**.
+  2026-10-13 (PRs #2–#8), plus **F6 (booking email notifications)** merged and deployed
+  2026-10-14 (PR #9). All planned features are done.
+- **Current focus:** nothing in progress. Booking email must still be **configured** by MBG
+  (Google App password + `SETTINGS_SECRET`) before it actually sends — see **Next up**.
 - **PRs:** [#2](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/2) (F0+F1)
   merged `c33be64`; [#3](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/3)
   (deploy hotfix) merged `d74f531`; [#4](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/4)
@@ -42,7 +43,8 @@
   (species & plants) merged `0348fc6`; [#6](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/6)
   (rentals) merged `d7f2c48`; [#7](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/7)
   (nearby + local dev tooling) merged `f46563f`; [#8](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/8)
-  (bookings) merged `ad049be`.
+  (bookings) merged `ad049be`; [#9](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/9)
+  (booking email notifications) merged `ec57b02`.
 - **Live:** <https://makilingbotanicgardens.com> — Coolify + Cloudflare Tunnel; Postgres
   provisioned in Coolify. See `AGENTS.md`.
 - **Figma source:** "INITIAL \"MBG\" WEBSITE" (`rMr6PAgg6ZPWsDdQwbPGgk`), canvas "HI-FRAME"
@@ -52,11 +54,11 @@
 
 ## Picking up in a new session
 
-- **State:** everything in `docs/ADMIN_PLAN.md` (F0–F5) is implemented, merged and deployed;
-  **F6 (booking email notifications) is implemented on `feat/booking-emails` and awaiting
-  review** — see **In progress**. `main` has no unreleased work; `main` is the source of truth
-  for what is live.
-- **Next task:** after F6 is merged, the remaining deferred extras (see **Deferred / future**).
+- **State:** everything in `docs/ADMIN_PLAN.md` (F0–F6) is implemented, merged and deployed;
+  `main` is the source of truth and **nothing is in progress**. The one open item is the
+  **MBG-side email configuration** (Google App password + `SETTINGS_SECRET`) — the code is live
+  but logs-only until that is done.
+- **Next task:** the remaining deferred extras (see **Deferred / future**).
 - **Run it locally:** a Docker Postgres container named `mbg-pg` (user/db `mbg`, host port
   **55432**) plus `.env.local`. `README.md` → *Run locally* has the steps; `compose.yaml` runs
   the whole stack (`docker compose up --build`, app on `:8080`). The `db:*` scripts do **not**
@@ -87,7 +89,7 @@
 | F3 | Rentals: DB-backed `/rentals` + admin CRUD, rates/capacities, photo gallery + carousel | **done — deployed** |
 | F4 | Nearby: DB-backed `/nearby` + admin CRUD, freeform tags, photo gallery + carousel | **done — deployed** |
 | F5 | Bookings: DB-backed `/book` + admin requests inbox + bookable config (types/slots/closures) | **done — deployed** |
-| F6 | Booking email notifications: SMTP settings in the admin + staff/visitor emails | **implemented — awaiting review** |
+| F6 | Booking email notifications: SMTP settings in the admin + staff/visitor emails | **done — deployed** |
 
 ## Completed milestones
 
@@ -287,28 +289,60 @@
   slots and closed-weekday note; `/admin/bookings` 307 → `/admin/login`; `POST /api/bookings`
   returns a 422 with a clear message for out-of-range guests.
 
+### F6 — Booking email notifications (2026-10-14)
+- Booking notifications are real email: the office is alerted to a new request (reply-to = the
+  visitor, so Replying answers the guest), the visitor is acknowledged, and a **Confirmed** /
+  **Cancelled** status change emails the visitor — only when the status actually changes. Each of
+  the three is independently toggleable.
+- Configured in a new admin page **`/admin/settings/email`**: SMTP host/port/secure/user, the
+  **app password** (write-only), From name/address, reply-to, notification recipient, the three
+  toggles, and **Send test email** which signs in first so a wrong credential shows the
+  provider's own error. Target values are Gmail (`smtp.gmail.com`, 465, secure + an **App
+  password**).
+- Settings live in `site_settings` under `mail_*` keys (`lib/mail-settings.js`) — **no migration**,
+  editable with no redeploy. Resolution order is **database (enabled + complete) → `SMTP_*` env →
+  log-only** (`SMTP_*` is a development fallback; Mailpit is wired into `compose.yaml`).
+- The app password is **encrypted at rest** (AES-256-GCM, key derived from `SETTINGS_SECRET`,
+  `lib/mail-secrets.js`). The decrypted value never leaves the server: the admin form receives only
+  `hasPassword`, and the `mail_*` keys are deliberately **outside `DEFAULT_SETTINGS`** so the
+  public `getSiteSettings()` path can never carry them.
+- **A booking is never lost to a mail failure** (`lib/mailer.js`): 4s connect/greeting, 8s socket,
+  ~6s caller budget, failures logged with the `MBG-xxxx` reference; the submission still returns
+  201. `/api/bookings` now also returns `emailed`, so the confirmation note states what actually
+  happened — this finally removed the honest-but-stale "(This demo does not send real email.)" line
+  (the email-off copy is recorded as a second state in `PAGES_SPEC.md`).
+- `nodemailer@10.1.0` is the only new dependency; it is declared in `next.config.mjs` →
+  `serverExternalPackages` (not in Next's default list) and is traced into
+  `.next/standalone/node_modules`.
+- Verified against the **real production standalone artifact** with a local **Mailpit** capture:
+  two mails per submit with correct per-audience reply-to, HTML-escaped visitor input, no duplicate
+  on an unchanged status, `201` + `emailed:false` when email is off or SMTP is unreachable (47 ms,
+  no stall), **database-over-env precedence proven**, and the encrypted password verified absent
+  from the page HTML/flight data. `npm run build` passes. Evidence in
+  `docs/evidence/admin-email-settings.png`, `booking-email-confirmation.png`,
+  `booking-email-off-confirmation.png`, `booking-emails-mailpit.png`.
+- **A real leak was found and fixed during verification** (recorded in the engineering vault as
+  *RSC Boundary Secret Leakage*): the admin-form accessor spread the decrypted password into the
+  client component's props, so the plaintext was serialized into the page — masking the input hid
+  nothing. Only an explicit assertion on the rendered HTML caught it.
+- Figma-fidelity audit on `/book`: **no HIGH/MEDIUM findings**; the changed confirmation note is
+  byte-identical to the Figma string in its sent state. One pre-existing LOW (calendar row gap 6px
+  vs Figma 10px, F5-era) is recorded as an accepted deviation rather than fixed inside a mail PR.
+- **Merged** via PR #9 (merge commit `ec57b02`) and **deployed** 2026-10-14 (deployment
+  `ife5zjojhcp0zjst8dm9r23u`). No migration to apply. Verified live: all public pages 200,
+  `/admin/settings/email` and the other admin routes gated (307 → login), and `POST /api/bookings`
+  returns 201 with `emailed:false` (email not configured yet) plus a clear 422 for out-of-range
+  guests — which proves the whole route module graph (nodemailer included) loads in the container.
+- **Remaining (MBG side):** set **`SETTINGS_SECRET`** in the Coolify app env, create a Google **App
+  password** (2FA required), fill in `/admin/settings/email` and use **Send test email**. Until
+  then notifications are logged and skipped; bookings are unaffected.
+
 ## In progress
 
-- **F6 — Booking email notifications** (branch `feat/booking-emails`, asked for 2026-10-13).
-  Implemented and self-verified; **awaiting the user's review** in the PR. Nothing else is open.
-
-  What it does: the office and/or the visitor are emailed when a booking request is submitted,
-  and the visitor is emailed when staff set a booking to **Confirmed** or **Cancelled**. The
-  transport is configured in a new admin page (**`/admin/settings/email`**) — Gmail + app
-  password are the target values — and the mail path is designed so a booking request is
-  **never** lost to a mail failure.
-
-  Before going live the user must: enable 2FA on the Gmail account, create an **App password**,
-  set **`SETTINGS_SECRET`** in the Coolify app env, then fill in the Email settings page and use
-  **Send test email** (see README/AGENTS).
-
-  Verified: two booking flows through the real production standalone server with a local SMTP
-  capture (Mailpit) — staff alert + visitor acknowledgement on submit, "confirmed" then
-  "cancelled" emails on status change (and **no** duplicate when the status is unchanged);
-  email-off and unreachable-SMTP cases still return **201** and log; the encrypted app password
-  never appears in the admin page's HTML/flight data; `/inquiries` carries no mail settings.
-  Evidence in `docs/evidence/admin-email-settings.png`, `booking-email-confirmation.png`,
-  `booking-email-off-confirmation.png`, `booking-emails-mailpit.png`.
+- Nothing in progress. **F6 — Booking email notifications** merged and deployed 2026-10-14
+  (PR #9) — all planned features are complete. The only open item is the MBG-side email
+  configuration (Google App password + `SETTINGS_SECRET`), which the code does not need to be
+  live for: until it is set, notifications are logged and skipped.
 
 ## Decisions (resolved 2026-10-08)
 
@@ -370,8 +404,9 @@ Detail in `docs/ADMIN_PLAN.md`:
 
 ## Next up
 
-- **Review F6** (PR on `feat/booking-emails`), then the user's Gmail steps: 2FA → App password,
-  `SETTINGS_SECRET` in Coolify, values + **Send test email** on `/admin/settings/email`.
+- **Configure booking email** (MBG side, no code): create a Google **App password** (2FA required),
+  set **`SETTINGS_SECRET`** in the Coolify app env, then fill `/admin/settings/email` and use
+  **Send test email**.
 - Then the remaining deferred extras (see below).
 
 ## Deferred / future
