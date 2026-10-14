@@ -150,8 +150,9 @@ export default async function AdminBookingDetailPage({ params }) {
           <div className="admin-panel">
             <h2 className="admin-subtitle">Reply</h2>
             <p className="admin-hint">
-              Replying opens your email client. Set the status to “Confirmed”
-              after sending.
+              Replying opens your email client. Setting the status to “Confirmed”
+              or “Cancelled” also emails the visitor automatically (see Email
+              settings).
             </p>
             <a
               className="admin-btn admin-btn--secondary"

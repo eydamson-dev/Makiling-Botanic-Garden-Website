@@ -43,7 +43,9 @@ import {
 } from "../../lib/nearby";
 import {
   BOOKING_STATUSES,
+  getBooking,
   updateBooking,
+  notifyBookingStatus,
   createBookingType,
   updateBookingType,
   deleteBookingType,
@@ -57,6 +59,9 @@ import {
   setClosedWeekdays,
 } from "../../lib/bookings";
 import { deleteUpload } from "../../lib/media";
+import { MAIL_MAX, getMailSettings, getMailSettingsForm, mailConfigFrom, updateMailSettings } from "../../lib/mail-settings";
+import { sendTestEmail } from "../../lib/email";
+import { isEmail } from "../../lib/validation";
 
 export async function loginAction(prevState, formData) {
   const email = String(formData.get("email") || "").trim();
@@ -607,7 +612,16 @@ export async function updateBookingAction(formData) {
   if (!Number.isInteger(id) || id <= 0) return;
   if (!BOOKING_STATUSES.includes(status)) return;
 
+  const current = await getBooking(id);
+  if (!current) return;
+
   await updateBooking(id, { status, note: note || null });
+
+  // Email the visitor only when the status really changed (and only for
+  // confirmed/cancelled — see lib/email.js). Bounded and never fatal.
+  if (current.status !== status) {
+    await notifyBookingStatus({ ...current, status }, current.status);
+  }
 
   revalidatePath(`/admin/bookings/${id}`);
   revalidatePath("/admin/bookings");
@@ -786,4 +800,138 @@ export async function saveClosedWeekdaysAction(prevState, formData) {
   revalidatePath("/book");
   revalidatePath("/admin/bookings/settings");
   return { ok: true, message: "Saved." };
+}
+
+// -- Email (SMTP) settings -------------------------------------------------
+
+const MAIL_PORT_MIN = 1;
+const MAIL_PORT_MAX = 65535;
+
+const mailText = (value) => String(value ?? "").trim();
+const mailFlag = (value) => value === "on" || value === "1" || value === "true";
+
+// Reads the email form from a FormData (Save) or from the plain object the
+// client sends when it invokes the test action directly.
+function readMailForm(get) {
+  return {
+    enabled: mailFlag(get("mail_enabled")),
+    host: mailText(get("mail_host")),
+    port: mailText(get("mail_port")),
+    secure: mailFlag(get("mail_secure")),
+    user: mailText(get("mail_user")),
+    password: String(get("mail_pass") ?? ""),
+    clearPassword: mailFlag(get("mail_clear_pass")),
+    fromName: mailText(get("mail_from_name")),
+    fromEmail: mailText(get("mail_from_email")),
+    replyTo: mailText(get("mail_reply_to")),
+    notifyEmail: mailText(get("mail_notify_email")),
+    notifyStaff: mailFlag(get("mail_notify_staff")),
+    notifyVisitor: mailFlag(get("mail_notify_visitor")),
+    notifyStatus: mailFlag(get("mail_notify_status")),
+    testTo: mailText(get("mail_test_to")),
+  };
+}
+
+const fromFormData = (formData) => (key) => formData.get(key);
+const fromObject = (values) => (key) =>
+  values?.[key] == null ? null : String(values[key]);
+
+// Shared validation for Save and Send test email. `hasPassword` covers the
+// stored app password, which the form never renders back.
+function validateMailForm(input, { hasPassword, needsCredentials }) {
+  const errors = {};
+
+  if (input.host.length > MAIL_MAX.host) errors.mail_host = "That host is too long.";
+  else if (needsCredentials && !input.host)
+    errors.mail_host = "An SMTP host is required (smtp.gmail.com for Gmail).";
+  else if (/\s/.test(input.host)) errors.mail_host = "A host name cannot contain spaces.";
+
+  const port = Number(input.port);
+  const portOk = Number.isInteger(port) && port >= MAIL_PORT_MIN && port <= MAIL_PORT_MAX;
+  if (input.port) {
+    if (!portOk) errors.mail_port = "Port must be a number between 1 and 65535.";
+  } else if (needsCredentials) {
+    errors.mail_port = "A port is required (465 for Gmail).";
+  }
+
+  if (input.user.length > MAIL_MAX.user) errors.mail_user = "That address is too long.";
+  else if (needsCredentials && !input.user)
+    errors.mail_user = "The mailbox address is required.";
+
+  if (input.fromName.length > MAIL_MAX.fromName)
+    errors.mail_from_name = "That name is too long.";
+  if (input.fromEmail.length > MAIL_MAX.fromEmail)
+    errors.mail_from_email = "That address is too long.";
+  else if (input.fromEmail && !isEmail(input.fromEmail))
+    errors.mail_from_email = "Please enter a valid email address.";
+
+  if (input.replyTo.length > MAIL_MAX.replyTo)
+    errors.mail_reply_to = "That address is too long.";
+  else if (input.replyTo && !isEmail(input.replyTo))
+    errors.mail_reply_to = "Please enter a valid email address.";
+
+  if (input.notifyEmail.length > MAIL_MAX.notifyEmail)
+    errors.mail_notify_email = "That address is too long.";
+  else if (input.notifyEmail && !isEmail(input.notifyEmail))
+    errors.mail_notify_email = "Please enter a valid email address.";
+
+  if (input.testTo && !isEmail(input.testTo))
+    errors.mail_test_to = "Please enter a valid email address.";
+
+  if (input.password.length > MAIL_MAX.password)
+    errors.mail_pass = "That password is too long.";
+  else if (needsCredentials && !input.password && !hasPassword)
+    errors.mail_pass = "Enter the app password for that mailbox.";
+
+  return errors;
+}
+
+export async function saveMailSettingsAction(prevState, formData) {
+  await requireUser();
+
+  const input = readMailForm(fromFormData(formData));
+  const stored = await getMailSettingsForm();
+  const errors = validateMailForm(input, {
+    hasPassword: stored.hasPassword,
+    needsCredentials: input.enabled,
+  });
+
+  if (Object.keys(errors).length > 0) {
+    return { ok: false, errors, message: "Please fix the highlighted fields." };
+  }
+
+  try {
+    await updateMailSettings(input);
+  } catch (error) {
+    return { ok: false, errors: {}, message: error.message };
+  }
+
+  revalidatePath("/admin/settings/email");
+  return {
+    ok: true,
+    message: input.enabled
+      ? "Saved. Booking notifications are on."
+      : "Saved. Email is off — bookings are only logged.",
+  };
+}
+
+export async function sendTestEmailAction(values) {
+  await requireUser();
+
+  const input = readMailForm(fromObject(values));
+  const stored = await getMailSettingsForm();
+  const errors = validateMailForm(input, {
+    hasPassword: stored.hasPassword,
+    needsCredentials: true,
+  });
+
+  const firstError = Object.values(errors)[0];
+  if (firstError) return { ok: false, message: firstError };
+
+  // Test the values as typed, falling back to what is stored / in the
+  // environment for any blank field (including the app password).
+  const base = await getMailSettings();
+  const config = mailConfigFrom(input, base);
+
+  return sendTestEmail({ settings: config, to: input.testTo || undefined });
 }

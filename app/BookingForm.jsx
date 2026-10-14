@@ -179,6 +179,7 @@ export default function BookingForm({
           date,
           time,
           guests,
+          emailed: Boolean(data.emailed),
         });
         setStatus("idle");
         return;
@@ -249,8 +250,9 @@ export default function BookingForm({
               Reference no. {confirmed.reference}
             </p>
             <p className="confirm__note">
-              A confirmation has been sent to your email. Please bring a valid ID
-              and your reference number. (This demo does not send real email.)
+              {confirmed.emailed
+                ? "A confirmation has been sent to your email. Please bring a valid ID and your reference number."
+                : "Please bring a valid ID and your reference number. The MBG office will confirm your booking."}
             </p>
             <div className="confirm__actions">
               <button

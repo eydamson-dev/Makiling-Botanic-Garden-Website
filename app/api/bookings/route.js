@@ -32,7 +32,7 @@ export async function POST(request) {
       );
     }
     return Response.json(
-      { ok: true, reference: created.reference },
+      { ok: true, reference: created.reference, emailed: created.emailed },
       { status: 201 },
     );
   } catch (error) {

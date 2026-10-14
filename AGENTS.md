@@ -26,7 +26,8 @@ plus the embedded Unity WebGL garden map. `README.md` has run/build notes;
 - `npm run deploy` — triggers a Coolify deploy (see Deployment).
 - `docker compose up --build` — optional local **full stack** (Postgres + the production app
   image behind nginx, migrations/seed on start) on **:8080**; see `compose.yaml` / README. Uses
-  its own DB and volumes, not `.env.local`.
+  its own DB and volumes, not `.env.local`. It also runs **Mailpit** for booking-email capture
+  (SMTP `1025`, UI **http://localhost:8025**).
 
 `next build` fetches Inter via `next/font/google`, so builds need outbound network.
 
@@ -48,13 +49,23 @@ Route handlers, Server Actions, `proxy.js`, and request-time rendering are all a
   rental CRUD with a photo gallery, `/admin/nearby` (+ `/new`, `/[id]`) for nearby-place CRUD with
   a photo gallery, `/admin/bookings` (+ `/[id]`, `/settings`) for booking requests and the
   bookable config (visit types, time slots, blocked dates, closed weekdays), and
-  `/admin/settings` + `/admin/faqs`.
+  `/admin/settings` + `/admin/faqs` + `/admin/settings/email` (SMTP transport + which booking
+  emails go out, with Send test email).
 - **Public API:** `POST /api/inquiries`; `POST /api/bookings` (server-validated, re-checking the
   schedule rules and generating a `MBG-xxxx` reference). Server-side validation lives in
-  `lib/validation.js`; `lib/bookings.js` owns the schedule/config and a `notifyBooking()` seam
-  **reserved for email notifications (a follow-up — not implemented yet)**. The public
+  `lib/validation.js`; `lib/bookings.js` owns the schedule/config and calls the mail hooks in
+  `lib/email.js` (`notifyBooking()`, `notifyBookingStatus()`). The public
   `/inquiries`, `/species`, `/rentals`, `/nearby` and `/book` pages are dynamic and read from the
   database.
+- **Booking email (F6):** SMTP settings live in `site_settings` under `mail_*` keys
+  (`lib/mail-settings.js`), edited at `/admin/settings/email`; the app password is
+  AES-256-GCM-encrypted (`lib/mail-secrets.js`) with a key derived from **`SETTINGS_SECRET`**.
+  Sending goes through `lib/mailer.js` (nodemailer; declared in `next.config.mjs` →
+  `serverExternalPackages`, and traced into `.next/standalone/node_modules`). Resolution order:
+  **database (enabled + complete) → `SMTP_*` env → log-only**. `mail_*` keys are deliberately
+  **not** in `DEFAULT_SETTINGS`, so the public `getSiteSettings()` path can never carry them.
+  Every send is bounded and never fails a booking; local testing uses Mailpit (see README and
+  `compose.yaml`).
 - **Uploads:** admin-only `POST /api/media` (`lib/media.js`, `savePhoto(file, folder)`) saves
   images under `public/uploads/<folder>/` with random names — `species/` (one photo per plant),
   `rentals/` and `nearby/` (an ordered gallery per item; the card shows the first and a lightbox
@@ -64,8 +75,13 @@ Route handlers, Server Actions, `proxy.js`, and request-time rendering are all a
   (5 GB) so files survive redeploys; nginx serves `/uploads/` from disk
   (`location ^~ /uploads/`). Keep that block in sync if the path changes.
 - **Env vars** (`.env.example`): `DATABASE_URL`; for first-run seeding `ADMIN_EMAIL`,
-  `ADMIN_PASSWORD`, `ADMIN_NAME`. Never commit `.env*`.
-- Migrations and seeding run on container start via `scripts/start.sh`.
+  `ADMIN_PASSWORD`, `ADMIN_NAME`. Booking email (optional): `SETTINGS_SECRET` (**required** to
+  store an app password — encrypts it at rest), `SMTP_HOST`/`SMTP_PORT`/`SMTP_SECURE`/
+  `SMTP_USER`/`SMTP_PASSWORD`/`MAIL_FROM`/`MAIL_NOTIFY_EMAIL` (development fallback only — the
+  admin page is the source of truth), `SMTP_ALLOW_INSECURE` (local capture tools), `SITE_URL`
+  (absolute URL used in emails). Never commit `.env*`.
+- Migrations and seeding run on container start via `scripts/start.sh`. F6 added **no**
+  migration — mail settings reuse `site_settings` (`key`/`value`).
 
 ## Routing
 
@@ -166,8 +182,9 @@ with file:line references.
   (`npm run dev` / `npm start`) and Postgres on **`:5432`**. Don't silently invent ports; if a
   port is genuinely occupied, say so explicitly and use a documented offset.
 - The nav links all resolve now; do not add inert links or new pages unprompted.
-- **Inquiries** submit to the backend. **Bookings** and other forms stay client-side UI-only
-  (no persistence) until their own milestone — see `docs/ADMIN_PLAN.md`.
+- **Inquiries and bookings** both submit to the backend and are handled in `/admin`; booking
+  notifications go out by email once configured (see *Booking email (F6)* above). Other forms
+  (if added) stay client-side UI-only until their own milestone — see `docs/ADMIN_PLAN.md`.
 
 ## Git workflow (required)
 
