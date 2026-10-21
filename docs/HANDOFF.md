@@ -28,7 +28,7 @@
 
 ## Snapshot
 
-- **Last updated:** 2026-10-14
+- **Last updated:** 2026-10-21
 - **Branch:** `main`
 - **Admin/backend:** F0 + F1 (inquiries) + **F1b (FAQ & contact editor)** + **F2 (species &
   plants)** + **F3 (rentals)** + **F4 (nearby)** + **F5 (bookings)** merged and deployed
@@ -336,6 +336,23 @@
 - **Remaining (MBG side):** set **`SETTINGS_SECRET`** in the Coolify app env, create a Google **App
   password** (2FA required), fill in `/admin/settings/email` and use **Send test email**. Until
   then notifications are logged and skipped; bookings are unaffected.
+
+### Station map build refresh (2026-10-21)
+- Replaced `public/build/` with the Unity repo's new **2D station map** WebGL build (M6): the old
+  isometric/plant map is gone; the embed now shows `map.png` with five clickable `STATION 1–5`
+  pins that open a station popup (placeholder text).
+- Build: 50.7 MB total (`WebGL.wasm` 26.0 MB, `WebGL.data` 22.1 MB — up from ~15 MB because the
+  map is a single 2497x2719 texture). The hand-added **`<base href="/build/">`** was re-added
+  after copying the build, as required.
+- Fixed a white rim around the map: the source `map.png` carried a transparent gap between the
+  island and its baked drop shadow. The artwork was cleaned and the shadow rebuilt tight to the
+  silhouette in the Unity repo, then the build was regenerated.
+- Verified locally with `npm run build` and `npm start`: `/map` returns 200, the iframe loads
+  `/build/index.html`, and the station map renders with working pins/popups. Committed to the
+  website repo; **not deployed** — `/build/` still serves the previous build until a deploy.
+- Note for the next deploy: nginx caches `/build/Build/` for a day and Unity filenames are not
+  hashed, so returning visitors can keep the old `.wasm`/`.data` until that cache expires (the
+  HTML is `no-cache`).
 
 ## In progress
 
