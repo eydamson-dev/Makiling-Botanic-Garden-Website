@@ -1,5 +1,8 @@
 import SiteFooter from "../SiteFooter";
 import SiteNav from "../SiteNav";
+import { getSiteSettings } from "../../lib/content";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "All About MBG — Makiling Botanic Gardens",
@@ -38,10 +41,14 @@ const PILLARS = [
   },
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const settings = await getSiteSettings();
+  const bookingHref = settings.booking_url || "/inquiries";
+  const bookingExternal = Boolean(settings.booking_url);
+
   return (
     <div className="page">
-      <SiteNav active="/about" />
+      <SiteNav active="/about" bookingUrl={settings.booking_url} />
 
       <section className="section" aria-labelledby="story-title">
         <div className="shell split split--centered">
@@ -106,7 +113,13 @@ export default function AboutPage() {
             <a className="btn btn--primary" href="/species">
               Explore the Species
             </a>
-            <a className="btn btn--secondary" href="/book">
+            <a
+              className="btn btn--secondary"
+              href={bookingHref}
+              {...(bookingExternal
+                ? { target: "_blank", rel: "noopener noreferrer" }
+                : {})}
+            >
               Plan Your Visit
             </a>
           </div>
@@ -131,7 +144,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <SiteFooter />
+      <SiteFooter bookingUrl={settings.booking_url} />
     </div>
   );
 }

@@ -2,8 +2,11 @@
 
 import { useState } from "react";
 
-export default function AcknowledgeBar() {
+export default function AcknowledgeBar({ bookingUrl }) {
   const [acknowledged, setAcknowledged] = useState(false);
+
+  const href = bookingUrl || "/inquiries";
+  const external = Boolean(bookingUrl);
 
   return (
     <section className="section section--tint" aria-label="Acknowledge guidelines">
@@ -18,7 +21,13 @@ export default function AcknowledgeBar() {
         </label>
 
         {acknowledged ? (
-          <a className="btn btn--peach" href="/book">
+          <a
+            className="btn btn--peach"
+            href={href}
+            {...(external
+              ? { target: "_blank", rel: "noopener noreferrer" }
+              : {})}
+          >
             Continue to Booking
           </a>
         ) : (

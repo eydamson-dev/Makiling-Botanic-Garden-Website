@@ -1,6 +1,6 @@
 # UPDATED HI-FRAME — Rebrand & Restructure Plan
 
-- **Status:** implementing — **M0 done** on `feat/rebrand` (2026-10-24); M1–M5 pending.
+- **Status:** implementing — **M0–M2 done** on `feat/rebrand` (2026-10-24); M3–M5 pending.
 - **Companion documents:** `HANDOFF.md` (live tracker), `PAGES_SPEC.md` (legacy design
   reference), `ADMIN_PLAN.md` (admin/backend).
 
@@ -89,7 +89,7 @@ pass.
 | # | Milestone | Status | Scope ||---|-----------|--------|-------|
 | **M0** | Rebrand tokens + shell | **done (2026-10-24)** | Rewrite `app/globals.css` tokens (palette + display font); `SiteNav` → 5 links + "Book Now"; new multi-column `SiteFooter`; restyle shared buttons/chips/cards/page-header |
 | **M1** | Cut pages | **done (2026-10-24)** | Removed `/rentals`, `/getting-here`, `/nearby`; `/admin/rentals`, `/admin/nearby`; `lib/rentals.js`, `lib/nearby.js`, `PhotoCarousel`, `RouteTabs`, the rental/place explorers + forms; their seeds, dashboard/nav entries, inquiry topic and `savePhoto` folders. DB tables left dormant |
-| **M2** | Booking → dynamic link | planned | Add a generic **form-URL setting** (e.g. `booking_url`) editable in admin; make every "Book Now" CTA open it (new tab, fallback when unset); remove the `/book` stepper page, `/admin/bookings`, and `lib/email.js` booking notifications (F5/F6) |
+| **M2** | Booking → dynamic link | **done (2026-10-24)** | Add a generic **form-URL setting** (e.g. `booking_url`) editable in admin; make every "Book Now" CTA open it (new tab, fallback when unset); remove the `/book` stepper page, `/admin/bookings`, and `lib/email.js` booking notifications (F5/F6) |
 | **M3** | Page rebuilds | planned | **Home** (hero, Plan-Your-Visit steps, Featured Species, map preview), **About** (Hero/Intro/Mission/Partners/Team), **Species** (restyle, same content), **Inquiries** (merged do/don't + FAQ + form + contact). `figma-fidelity` audit each page |
 | **M4** | Map embed | planned | Keep embedding the current 2D station map build; the **3D viewer + hotspots** is tracked in the Unity repo (fixtures → interaction scripts → WebGL build → copy into `public/build/`, re-add `<base href="/build/">`) |
 | **M5** | Admin + deploy | planned | Booking-link setting UI, prune admin nav, `npm run build`, PR, deploy |
@@ -185,6 +185,54 @@ Accepted deviations / follow-ups:
   `/inquiries` copy/topics verified clean (the Figma lede still says "rentals"; the repo drops
   it under decision 2).
 
+### M2 — implemented (2026-10-24, branch `feat/rebrand-m2`)
+
+What shipped:
+
+- **`booking_url` setting** — a new generic form URL in `DEFAULT_SETTINGS`
+  (`db/content-defaults.mjs`), seeded as `""` and editable in the admin at
+  **`/admin/settings`** (the "Booking form URL" field). `saveSettingsAction` validates it as an
+  `http(s)://` URL when non-empty.
+- **Every booking CTA opens it** — the nav "Book Now", the footer "Bookings" link, the Home
+  "Book a Visit" card, the About "Plan Your Visit" button, and the Do's & Don'ts "Continue to
+  Booking" button. External links open in a **new tab** (`target="_blank"` +
+  `rel="noopener noreferrer"`); when `booking_url` is unset they fall back to **`/inquiries`**
+  so no CTA is ever inert.
+- **Pages that render the nav/footer now read the setting** — `/`, `/about`, `/map` and
+  `/dos-and-donts` are `force-dynamic` (like `/species` and `/inquiries`), so an admin edit
+  appears with no redeploy.
+
+What was removed (F5/F6):
+
+- `/book` (`app/book/`), `app/BookingForm.jsx`, `app/api/bookings/route.js`, `lib/bookings.js`,
+  `lib/email.js`, `lib/mailer.js`, `lib/mail-settings.js`, `lib/mail-secrets.js`.
+- `/admin/bookings` (+ `/[id]`, `/settings`) and `/admin/settings/email`, plus the booking/email
+  admin form components (`EmailSettingsForm`, `ClosedWeekdaysForm`, `BookingTypeAddForm`,
+  `BookingTypeRow`, `BlockedDateManager`, `TimeSlotRow`, `TimeSlotAddForm`), their server
+  actions, dashboard cards and nav entries.
+- The booking seeds (`DEFAULT_BOOKING_TYPES` / `DEFAULT_TIME_SLOTS` / `DEFAULT_CLOSED_WEEKDAYS`)
+  and their `scripts/seed.mjs` block; the `Bookings` inquiry topic (client + server); the dead
+  `booking-*` / `confirm` / `stepper` CSS in `app/pages.css`.
+- The booking-email infrastructure: `nodemailer` (package.json + lock), the
+  `serverExternalPackages` entry in `next.config.mjs`, and the Mailpit service + `SMTP_*` /
+  `MAIL_*` / `SETTINGS_SECRET` / `SITE_URL` env in `compose.yaml` / `.env.example`.
+
+What was deliberately kept:
+
+- The `booking_types`, `time_slots`, `blocked_dates`, `bookings` tables and migration
+  `0005_bookings` (dormant — no drop migration, no data loss, same as M1's `0003`/`0004`).
+- Orphaned `mail_*` / `closed_weekdays` rows in an existing `site_settings` table (harmless; the
+  public `getSiteSettings()` never reads them — they are not in `DEFAULT_SETTINGS`).
+
+Verification: `npm run build` is green and the route table no longer lists `/book`,
+`/api/bookings`, `/admin/bookings` or `/admin/settings/email`.
+
+Accepted deviations / follow-ups:
+
+- `booking_url` is folded into the "Contact & hours" admin panel for now; M5 can promote it to
+  its own labeled section.
+- The legacy Home body still renders the three quick-link cards; M3 rebuilds it.
+
 ### Verification / workflow
 
 - `npm run build` after each milestone (no lint/test/typecheck script exists).
@@ -226,11 +274,10 @@ build lands, then swap it in (M4).
   `HANDOFF.md`); the 3D work above is uncommitted.
 - The Species page says "Tap any card to rotate the 3D model" — reconcile the copy with the
   actual 3D viewer rollout (the per-species viewer is `OrchidView` in progress).
-- `booking_url` needs a sensible default and a clear admin label so staff know it accepts any
-  form URL.
-- **M1 is complete** — no dangling rental/nearby imports remain and `npm run build` is green.
-  **M2 still has to remove F5/F6** (`/book`, `/admin/bookings`, `lib/email.js` booking hooks,
-  `lib/bookings.js`, `lib/mail-*`); re-run the build and the route check after that cut too.
+- `booking_url` is implemented (M2): empty default, a "Booking form URL" admin label that
+  accepts any form URL, and an `/inquiries` fallback when unset.
+- **M1 and M2 are complete** — no dangling rental/nearby **or** booking/mail imports remain and
+  `npm run build` is green. The route table no longer lists the removed routes.
 
 ## Suggested build order
 

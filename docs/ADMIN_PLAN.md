@@ -3,7 +3,8 @@
 - **Status:** F0 (platform) + F1 (inquiries) + F1b (FAQ/contact editor) + **F2 (species &
   plants)** + **F3 (rentals)** + **F4 (nearby)** + **F5 (bookings)** **implemented**
   (2026-10-13), plus **F6 (booking email notifications)** merged and deployed 2026-10-14.
-  Remaining work is the deferred extras below.
+  Remaining work is the deferred extras below. **(F3–F6 have since been removed by the
+  rebrand — see the banners below.)**
 - **Companion documents:** `HANDOFF.md` (live progress), `PAGES_SPEC.md` (page designs),
   `README.md` / `AGENTS.md` (build + deployment).
 - **Agreed:** 2026-10-10, with the user.
@@ -14,6 +15,14 @@
 > `rentals` / `nearby_places` tables (and their photo tables) are left **dormant** in the
 > database — no drop migration. The F3/F4 sections below stay as the historical record. See
 > `docs/REBRAND_PLAN.md`.
+
+> **Update 2026-10-24 (rebrand M2).** **F5 (bookings)** and **F6 (booking email)** were removed
+> from the site: the UPDATED HI-FRAME canvas routes "Book Now" to an **external form link**, so
+> the in-app booking form (`/book`, `BookingForm`), the admin inbox/config (`/admin/bookings*`),
+> and the SMTP email flow (`/admin/settings/email`, `lib/mail-*`, `nodemailer`) are gone. The
+> booking tables (`booking_types`, `time_slots`, `blocked_dates`, `bookings`, migration
+> `0005_bookings`) are left **dormant** — no drop migration. The F5/F6 sections and the F6
+> roadmap/decision entries below stay as the historical record. See `docs/REBRAND_PLAN.md`.
 
 ## Why
 

@@ -2,6 +2,9 @@ import AcknowledgeBar from "../AcknowledgeBar";
 import PageHeader from "../PageHeader";
 import SiteFooter from "../SiteFooter";
 import SiteNav from "../SiteNav";
+import { getSiteSettings } from "../../lib/content";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Do's & Don'ts — Makiling Botanic Gardens",
@@ -42,10 +45,12 @@ const SAFETY = [
   },
 ];
 
-export default function DosAndDontsPage() {
+export default async function DosAndDontsPage() {
+  const settings = await getSiteSettings();
+
   return (
     <div className="page">
-      <SiteNav active="/dos-and-donts" />
+      <SiteNav active="/dos-and-donts" bookingUrl={settings.booking_url} />
 
       <PageHeader
         eyebrow="protecting the garden starts with us"
@@ -114,9 +119,9 @@ export default function DosAndDontsPage() {
         </div>
       </section>
 
-      <AcknowledgeBar />
+      <AcknowledgeBar bookingUrl={settings.booking_url} />
 
-      <SiteFooter />
+      <SiteFooter bookingUrl={settings.booking_url} />
     </div>
   );
 }

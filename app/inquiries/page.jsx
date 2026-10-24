@@ -26,7 +26,7 @@ export default async function InquiriesPage() {
 
   return (
     <div className="page">
-      <SiteNav active="/inquiries" />
+      <SiteNav active="/inquiries" bookingUrl={settings.booking_url} />
 
       <PageHeader
         eyebrow="we would love to hear from you"
@@ -73,7 +73,7 @@ export default async function InquiriesPage() {
         </div>
       </section>
 
-      <SiteFooter />
+      <SiteFooter bookingUrl={settings.booking_url} />
     </div>
   );
 }

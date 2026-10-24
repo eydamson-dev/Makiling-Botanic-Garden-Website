@@ -29,20 +29,20 @@
 ## Snapshot
 
 - **Last updated:** 2026-10-24
-- **Branch:** `feat/rebrand` (M0 + M1; not merged — PR #10)
+- **Branch:** `feat/rebrand` (M0 + M1 + M2; not merged — PR #10). M2 was built on
+  `feat/rebrand-m2` (based on the M1 tip) and pushed to `feat/rebrand`.
 - **Admin/backend:** F0 + F1 (inquiries) + **F1b (FAQ & contact editor)** + **F2 (species &
   plants)** + **F3 (rentals)** + **F4 (nearby)** + **F5 (bookings)** merged and deployed
   2026-10-13 (PRs #2–#8), plus **F6 (booking email notifications)** merged and deployed
-  2026-10-14 (PR #9). **F3/F4 were removed from the app by rebrand M1** (tables left dormant);
-  **F5/F6 are removed by M2**. The live site still runs all of them until the rebrand ships.
+  2026-10-14 (PR #9). **F3/F4 were removed from the app by rebrand M1** and **F5/F6 by M2**
+  (tables left dormant); the live site still runs all of them until the rebrand ships.
 - **Current focus:** **UPDATED HI-FRAME rebrand** — a new Figma canvas (`267:179`) reskins the
   site and restructures the IA (cut Rentals/Getting Here/Nearby, booking becomes an external
   form link, Do's & Don'ts merges into Inquiries). Plan + decisions live in
-  **`docs/REBRAND_PLAN.md`**. **M0 (rebrand tokens + nav/footer shell)** and **M1 (cut
-  Rentals/Getting Here/Nearby + their admin/seed code)** are implemented on `feat/rebrand`;
-  **M2 (booking → dynamic external link, remove the F5/F6 backend)** is next. Booking email must
-  still be **configured** by MBG (Google App password + `SETTINGS_SECRET`) for the current live
-  build — see **Next up**.
+  **`docs/REBRAND_PLAN.md`**. **M0 (rebrand tokens + nav/footer shell)**, **M1 (cut
+  Rentals/Getting Here/Nearby + their admin/seed code)** and **M2 (booking → dynamic external
+  link; remove the F5/F6 backend)** are implemented on `feat/rebrand`; **M3 (page rebuilds:
+  Home → About → Species → Inquiries)** is next.
 - **PRs:** [#2](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/2) (F0+F1)
   merged `c33be64`; [#3](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/3)
   (deploy hotfix) merged `d74f531`; [#4](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/4)
@@ -67,9 +67,10 @@
   item on it is the **MBG-side email configuration** (Google App password +
   `SETTINGS_SECRET`) — the code is live but logs-only until that is done.
 - **Next task:** the **UPDATED HI-FRAME rebrand**, planned in **`docs/REBRAND_PLAN.md`**
-  (M0–M5). **M0 (tokens + nav/footer shell) and M1 (cut Rentals/Getting Here/Nearby) are done**
-  on `feat/rebrand`; **M2 (booking → dynamic external link, remove the F5/F6 backend)** is next,
-  then M3 (page rebuilds). After that, the remaining deferred extras (see **Deferred / future**).
+  (M0–M5). **M0 (tokens + nav/footer shell), M1 (cut Rentals/Getting Here/Nearby) and M2
+  (booking → dynamic external link; F5/F6 backend removed) are done** on `feat/rebrand`;
+  **M3 (page rebuilds)** is next. After that, the remaining deferred extras
+  (see **Deferred / future**).
 - **Run it locally:** a Docker Postgres container named `mbg-pg` (user/db `mbg`, host port
   **55432**) plus `.env.local`. `README.md` → *Run locally* has the steps; `compose.yaml` runs
   the whole stack (`docker compose up --build`, app on `:8080`). The `db:*` scripts do **not**
@@ -104,6 +105,7 @@
 | R1 | UPDATED HI-FRAME rebrand plan (`docs/REBRAND_PLAN.md`) | **done (docs, 2026-10-24)** |
 | R2 | **M0** rebrand tokens + nav/footer shell (`feat/rebrand`) | **done (2026-10-24)** |
 | R3 | **M1** cut Rentals / Getting Here / Nearby (public + admin + seeds) | **done (2026-10-24)** |
+| R4 | **M2** booking → dynamic external link; remove the F5/F6 backend | **done (2026-10-24)** |
 
 ## Completed milestones
 
@@ -392,12 +394,29 @@
   migration, no data loss.
 - `npm run build` is green and the removed routes are gone from the route table.
 
+### R4 — M2: booking → dynamic external link; F5/F6 backend removed (2026-10-24)
+- Added a generic **`booking_url`** setting (`DEFAULT_SETTINGS`, seeded `""`) editable at
+  **`/admin/settings`** ("Booking form URL"), validated as an `http(s)://` URL when non-empty.
+- Every booking CTA — the nav "Book Now", the footer "Bookings" link, the Home "Book a Visit"
+  card, the About "Plan Your Visit" button and the Do's & Don'ts "Continue to Booking" button —
+  now opens it in a **new tab**, falling back to **`/inquiries`** when unset. `/`, `/about`,
+  `/map` and `/dos-and-donts` became `force-dynamic` so an admin edit needs no redeploy.
+- Cut the F5/F6 backend: `/book`, `BookingForm`, `/api/bookings`, `lib/bookings.js`,
+  `lib/email.js`, `lib/mailer.js`, `lib/mail-settings.js`, `lib/mail-secrets.js`,
+  `/admin/bookings*`, `/admin/settings/email`, the booking/email admin form components and
+  server actions, the booking seeds, the `Bookings` inquiry topic, the dead booking CSS, and the
+  `nodemailer` dependency + Mailpit/`SMTP_*`/`SETTINGS_SECRET`/`SITE_URL` config.
+- The booking tables (`booking_types`, `time_slots`, `blocked_dates`, `bookings`; migration
+  `0005_bookings`) are **left dormant** — no drop migration, matching M1's handling of
+  `0003`/`0004`. `npm run build` is green and the removed routes are gone from the route table.
+
 ## In progress
 
-- **M2 — booking → dynamic external link** (`docs/REBRAND_PLAN.md`): add an admin-editable
-  `booking_url` setting, point every Book Now CTA at it (new tab, safe fallback when unset),
-  and remove the F5/F6 backend (`/book`, `/admin/bookings`, `lib/bookings.js`, the booking mail
-  hooks and `lib/mail-*`). Not started.
+- **M3 — page rebuilds** (`docs/REBRAND_PLAN.md`): rebuild **Home** (hero, Plan-Your-Visit
+  steps, Featured Species, map preview), **About** (Hero/Intro/Mission/Partners/Team),
+  **Species** (restyle, same content) and **Inquiries** (merged Do's & Don'ts + FAQ + form +
+  contact, dropping the legacy Safety Notes + Acknowledge bar). Run `figma-fidelity` on each
+  rebuilt page. Not started.
 
 ## Decisions (resolved 2026-10-08)
 
@@ -459,14 +478,14 @@ Detail in `docs/ADMIN_PLAN.md`:
 
 ## Next up
 
-- **UPDATED HI-FRAME rebrand** — `docs/REBRAND_PLAN.md`. **M0 and M1 done** (tokens +
-  nav/footer shell; Rentals/Getting Here/Nearby cut everywhere). Next: **M2 (booking → dynamic
-  form link, remove the F5/F6 backend)**, then M3 (page rebuilds), M4 (map embed), M5 (admin
-  cleanup + deploy).
-- **Configure booking email** (MBG side, no code) for the current live build: create a Google
+- **UPDATED HI-FRAME rebrand** — `docs/REBRAND_PLAN.md`. **M0, M1 and M2 done** (tokens +
+  nav/footer shell; Rentals/Getting Here/Nearby cut everywhere; booking is now an admin-editable
+  external form link with the F5/F6 backend removed). Next: **M3 (page rebuilds)**, then M4 (map
+  embed), M5 (admin cleanup + deploy).
+- **Configure booking email** (MBG side, no code) for the **current live build**: create a Google
   **App password** (2FA required), set **`SETTINGS_SECRET`** in the Coolify app env, then fill
   `/admin/settings/email` and use **Send test email**. *(The rebrand's M2 removes this flow;
-  keep it until the rebrand ships if you still want emails in the meantime.)*
+  keep it until the rebrand ships if you still want emails in the meantime.)
 - Then the remaining deferred extras (see below).
 
 ## Deferred / future

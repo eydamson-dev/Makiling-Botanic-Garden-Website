@@ -19,7 +19,9 @@ const COLUMNS = [
     title: "Visit",
     links: [
       { label: "Do's and don'ts", href: "/inquiries" },
-      { label: "Bookings", href: "/book" },
+      // Resolved at render from the admin-editable booking URL (M2). Unset
+      // falls back to the Inquiries page so the link is never inert.
+      { label: "Bookings", booking: true },
     ],
   },
   {
@@ -33,7 +35,10 @@ const COLUMNS = [
   },
 ];
 
-export default function SiteFooter() {
+export default function SiteFooter({ bookingUrl }) {
+  const bookingHref = bookingUrl || "/inquiries";
+  const bookingExternal = Boolean(bookingUrl);
+
   return (
     <footer className="footer">
       <div className="shell footer__inner">
@@ -68,7 +73,21 @@ export default function SiteFooter() {
                 <ul className="footer__col-links">
                   {column.links.map((link) => (
                     <li key={link.label}>
-                      <Link href={link.href}>{link.label}</Link>
+                      {link.booking ? (
+                        bookingExternal ? (
+                          <a
+                            href={bookingHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {link.label}
+                          </a>
+                        ) : (
+                          <Link href={bookingHref}>{link.label}</Link>
+                        )
+                      ) : (
+                        <Link href={link.href}>{link.label}</Link>
+                      )}
                     </li>
                   ))}
                 </ul>

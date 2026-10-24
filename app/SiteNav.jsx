@@ -13,12 +13,15 @@ const LINKS = [
   { label: "Inquiries", href: "/inquiries" },
 ];
 
-// M2 will replace this with the admin-editable external booking form URL.
-const BOOK_HREF = "/book";
+// The admin-editable external booking form URL (see docs/REBRAND_PLAN.md M2).
+// Unset falls back to the Inquiries page so the CTA is never inert.
+const BOOK_FALLBACK = "/inquiries";
 
-export default function SiteNav({ active }) {
+export default function SiteNav({ active, bookingUrl }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+
+  const bookHref = bookingUrl || BOOK_FALLBACK;
 
   // Close the menu whenever the route changes.
   useEffect(() => {
@@ -53,9 +56,21 @@ export default function SiteNav({ active }) {
         </Link>
 
         <div className="nav__actions">
-          <Link className="nav__cta" href={BOOK_HREF} onClick={close}>
-            Book Now
-          </Link>
+          {bookingUrl ? (
+            <a
+              className="nav__cta"
+              href={bookHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={close}
+            >
+              Book Now
+            </a>
+          ) : (
+            <Link className="nav__cta" href={bookHref} onClick={close}>
+              Book Now
+            </Link>
+          )}
 
           <button
             type="button"
