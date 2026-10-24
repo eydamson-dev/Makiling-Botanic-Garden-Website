@@ -1,9 +1,7 @@
-/* Styles for the additional HI-FRAME pages (about, species, rentals,
- * getting here, do's & don'ts, nearby, inquiries, bookings). Loaded after
- * globals.css so overrides here win. */
+/* Styles for the public pages (about, species, do's & don'ts, inquiries,
+ * bookings) plus the admin species forms. Loaded after globals.css so
+ * overrides here win. */
 
-/* --- Nav sizing: the rebranded nav is 5 links + "Book Now", so it uses the
- * globals.css sizes (wordmark 22, links 14, gap 22). --- */
 
 /* --- Layout primitives --- */
 .section {
@@ -479,12 +477,6 @@
   background: var(--peach);
   color: var(--green);
 }
-
-/* --- Rentals page --- */
-.rentals__filters {
-  margin-bottom: 40px;
-}
-
 .steps {
   margin-top: 40px;
   gap: 24px;
@@ -523,37 +515,6 @@
   font-size: 15px;
   line-height: 1.5;
 }
-
-.policies {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.policies__heading {
-  margin: 0;
-  font-size: 24px;
-  font-weight: 600;
-}
-
-.policies__list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  font-size: 16px;
-  line-height: 1.5;
-}
-
-.policies__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 8px;
-}
-
 /* --- Do's & Don'ts --- */
 .rules {
   display: grid;
@@ -697,208 +658,6 @@
   color: var(--white);
   font-size: 17px;
 }
-
-/* --- Nearby --- */
-.nearby__filters {
-  margin-bottom: 40px;
-}
-
-.nearby__map {
-  margin-top: 40px;
-  min-height: 420px;
-}
-
-.nearby__cta {
-  margin-top: 40px;
-}
-
-.day-plan {
-  margin-top: 40px;
-  gap: 24px;
-}
-
-.day-plan__card {
-  padding: 24px;
-  background: var(--white);
-  border-radius: 16px;
-}
-
-.day-plan__period {
-  margin: 0 0 8px;
-  color: var(--green);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-}
-
-.day-plan__title {
-  margin: 0 0 8px;
-  font-size: 20px;
-  font-weight: 600;
-}
-
-.day-plan__body {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.5;
-}
-
-/* --- Getting Here --- */
-.route-tabs {
-  margin-bottom: 32px;
-}
-
-.route-layout {
-  display: flex;
-  align-items: flex-start;
-  gap: 48px;
-}
-
-.route-steps {
-  flex: 1 1 auto;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.route-steps__heading {
-  margin: 0;
-  font-size: 28px;
-  font-weight: 600;
-}
-
-.route-steps__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.route-step {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  padding: 20px 24px;
-  background: var(--mist);
-  border-radius: 16px;
-}
-
-.route-step__num {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--green);
-  color: var(--white);
-  font-size: 16px;
-  font-weight: 600;
-}
-
-.route-step__title {
-  margin: 0 0 6px;
-  font-size: 19px;
-  font-weight: 600;
-}
-
-.route-step__body {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.5;
-}
-
-.route-steps__placeholder {
-  margin: 0;
-  padding: 24px;
-  border: 1.5px dashed var(--stone);
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.5);
-  font-size: 15px;
-  color: #5b5b52;
-}
-
-.route-map {
-  flex: 0 0 560px;
-  display: flex;
-  flex-direction: column;
-}
-
-.route-map__canvas {
-  flex: 1 1 auto;
-  min-height: 520px;
-  justify-content: flex-end;
-  align-items: flex-start;
-  text-align: left;
-  border-radius: 20px;
-  background: #d1d1cc;
-  color: #5b5b52;
-}
-
-.route-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  width: 100%;
-  margin-top: 32px;
-}
-
-.quick-facts {
-  list-style: none;
-}
-
-.fact-card {
-  padding: 28px;
-  background: var(--white);
-  border-radius: 16px;
-}
-
-.fact-card__label {
-  margin: 0 0 8px;
-  color: var(--green);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-}
-
-.fact-card__value {
-  margin: 0;
-  font-size: 17px;
-  line-height: 1.5;
-}
-
-.checklist {
-  margin-top: 32px;
-}
-
-.checklist__item {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 20px;
-  background: var(--peach);
-  border-radius: 16px;
-  font-size: 15px;
-  line-height: 1.4;
-}
-
-.checklist__check {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--green);
-  color: var(--white);
-  font-size: 14px;
-}
-
 /* --- Forms (inquiries + bookings) --- */
 .form-card {
   display: flex;
@@ -1482,14 +1241,12 @@
   }
 
   .split,
-  .booking-layout,
-  .route-layout {
+  .booking-layout {
     flex-direction: column;
   }
 
   .split__aside,
-  .booking-summary,
-  .route-map {
+  .booking-summary {
     flex: 1 1 auto;
     width: 100%;
   }
@@ -2270,180 +2027,6 @@
     flex-wrap: wrap;
   }
 }
-
-/* --- Rentals: card photo + lightbox carousel --------------------------- */
-
-.info-card__media--zoom {
-  position: relative;
-  display: block;
-  padding: 0;
-  border: none;
-  overflow: hidden;
-  cursor: zoom-in;
-  background: #eef1ea;
-}
-
-.info-card__media--zoom:focus-visible {
-  outline: 3px solid var(--green);
-  outline-offset: 2px;
-}
-
-.info-card__zoom-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.info-card__zoom-badge {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  padding: 4px 10px;
-  border-radius: 12px;
-  background: rgba(20, 30, 20, 0.72);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.carousel {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background: rgba(18, 24, 18, 0.84);
-}
-
-.carousel__stage {
-  position: relative;
-  max-width: min(960px, 100%);
-  max-height: 100%;
-}
-
-.carousel__img {
-  display: block;
-  max-width: 100%;
-  max-height: 80vh;
-  margin: 0 auto;
-  border-radius: 12px;
-}
-
-.carousel__close {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 40px;
-  height: 40px;
-  border: none;
-  border-radius: 50%;
-  background: rgba(20, 30, 20, 0.72);
-  color: #fff;
-  font-size: 22px;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.carousel__nav {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 44px;
-  height: 44px;
-  border: none;
-  border-radius: 50%;
-  background: rgba(20, 30, 20, 0.72);
-  color: #fff;
-  font-size: 26px;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.carousel__nav--prev {
-  left: 8px;
-}
-
-.carousel__nav--next {
-  right: 8px;
-}
-
-.carousel__nav:hover,
-.carousel__close:hover {
-  background: rgba(20, 30, 20, 0.92);
-}
-
-.carousel__count {
-  margin: 12px 0 0;
-  text-align: center;
-  color: #fff;
-  font-size: 14px;
-  font-weight: 600;
-}
-
-/* --- Admin: rental gallery uploader ------------------------------------ */
-
-.admin-gallery {
-  list-style: none;
-  margin: 0 0 16px;
-  padding: 0;
-  display: grid;
-  gap: 16px;
-}
-
-.admin-gallery__item {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-  background: #fff;
-  border: 1px solid #e2e6df;
-  border-radius: 12px;
-  padding: 12px 16px;
-}
-
-.admin-gallery__media {
-  position: relative;
-  flex: 0 0 96px;
-  width: 96px;
-  height: 96px;
-  border-radius: 10px;
-  overflow: hidden;
-  background: #eef1ea;
-}
-
-.admin-gallery__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.admin-gallery__primary {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  right: 0;
-  padding: 2px 6px;
-  background: rgba(20, 30, 20, 0.72);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 600;
-  text-align: center;
-}
-
-.admin-gallery__alt {
-  flex: 1 1 240px;
-  margin: 0;
-}
-
-.admin-gallery__alt .admin-field__input {
-  width: 100%;
-}
-
-
 /* Admin — email (SMTP) settings */
 
 .admin-subtitle--spaced {

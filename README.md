@@ -1,8 +1,8 @@
 # Makiling Botanic Garden — Website
 
 Server-rendered Next.js 16 (App Router) site that embeds the Unity WebGL build of the garden
-map and includes a Postgres-backed admin for inquiries, species &amp; plants, rentals, nearby
-places, bookings, and site content (FAQs, contact details, email notifications).
+map and includes a Postgres-backed admin for inquiries, species &amp; plants, bookings, and site
+content (FAQs, contact details, email notifications).
 
 ## Run locally
 
@@ -23,7 +23,7 @@ cp .env.example .env.local
 #   set DATABASE_URL=postgres://mbg:mbgpass@localhost:5432/mbg
 #   ADMIN_EMAIL / ADMIN_PASSWORD / ADMIN_NAME seed the first admin account.
 
-# 3. Create the tables and seed defaults (FAQ/settings, plants, rentals, places, admin):
+# 3. Create the tables and seed defaults (FAQ/settings, plants, admin):
 set -a; . ./.env.local; set +a
 npm run db:migrate
 npm run db:seed
@@ -106,14 +106,12 @@ Notes:
 ## Admin
 
 - `/admin/login` — sign in with the account seeded from `ADMIN_EMAIL`/`ADMIN_PASSWORD`.
-- `/admin` — dashboard (inquiry, species, rental and place counts).
+- `/admin` — dashboard (inquiry, species and booking counts).
 - `/admin/inquiries` — inbox: filter by status/topic, search, paginate.
 - `/admin/inquiries/[id]` — view a message, set status (`new → read → replied → closed`),
   add an internal note, reply by email.
 - `/admin/species` — add, edit, reorder, publish/hide, and delete plants; upload one photo
   each (stored under `public/uploads/`, on a volume in production).
-- `/admin/rentals` — CRUD for rentals (venue/equipment/service) with a photo gallery.
-- `/admin/nearby` — CRUD for nearby places with a photo gallery.
 - `/admin/bookings` — booking requests (list, detail, status `new → confirmed → completed /
   cancelled`, internal note, reply).
 - `/admin/bookings/settings` — what visitors can choose: visit types (name, description,
@@ -122,13 +120,12 @@ Notes:
 - `/admin/settings/email` — SMTP transport + which booking emails go out, with **Send test
   email** (see *Email notifications* above).
 
-The public `/inquiries`, `/species`, `/rentals`, `/nearby` and `/book` pages read their content
-from the database, so admin edits appear without a redeploy.
+The public `/inquiries`, `/species` and `/book` pages read their content from the database, so
+admin edits appear without a redeploy.
 
 Photos are uploaded through `POST /api/media` (admin-only) and saved under
-`public/uploads/<folder>/` (`species` for plants, `rentals` and `nearby` for galleries;
-`app/PhotoCarousel.jsx` shows a card's gallery in a lightbox). In production that directory is a
-Coolify volume, so uploads survive redeploys — see `AGENTS.md`.
+`public/uploads/species/` (one photo per plant). In production that directory is a Coolify
+volume, so uploads survive redeploys — see `AGENTS.md`.
 
 ## Deploy
 

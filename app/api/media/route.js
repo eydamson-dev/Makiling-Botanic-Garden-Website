@@ -4,8 +4,8 @@ import { savePhoto, ACCEPTED_TYPES } from "../../../lib/media";
 export const dynamic = "force-dynamic";
 
 // Admin-only image upload. Returns { path } for a form to store. The optional
-// `folder` field selects the destination (species | rentals); it defaults to
-// `species` so existing callers are unaffected.
+// `folder` field selects the destination (currently only `species`); it
+// defaults to `species` so existing callers are unaffected.
 export async function POST(request) {
   const user = await getCurrentUser();
   if (!user) {

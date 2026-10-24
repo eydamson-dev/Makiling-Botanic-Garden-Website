@@ -45,18 +45,16 @@ Route handlers, Server Actions, `proxy.js`, and request-time rendering are all a
   and securely by `requireUser()` next to each page's data.
 - **Admin UI:** `/admin` (dashboard), `/admin/inquiries` (inbox with filter/search/paging),
   `/admin/inquiries/[id]` (detail, status `new→read→replied→closed`, internal note, reply),
-  `/admin/species` (+ `/new`, `/[id]`) for plant CRUD, `/admin/rentals` (+ `/new`, `/[id]`) for
-  rental CRUD with a photo gallery, `/admin/nearby` (+ `/new`, `/[id]`) for nearby-place CRUD with
-  a photo gallery, `/admin/bookings` (+ `/[id]`, `/settings`) for booking requests and the
+  `/admin/species` (+ `/new`, `/[id]`) for plant CRUD, `/admin/bookings` (+ `/[id]`,
+  `/settings`) for booking requests and the
   bookable config (visit types, time slots, blocked dates, closed weekdays), and
   `/admin/settings` + `/admin/faqs` + `/admin/settings/email` (SMTP transport + which booking
   emails go out, with Send test email).
 - **Public API:** `POST /api/inquiries`; `POST /api/bookings` (server-validated, re-checking the
   schedule rules and generating a `MBG-xxxx` reference). Server-side validation lives in
   `lib/validation.js`; `lib/bookings.js` owns the schedule/config and calls the mail hooks in
-  `lib/email.js` (`notifyBooking()`, `notifyBookingStatus()`). The public
-  `/inquiries`, `/species`, `/rentals`, `/nearby` and `/book` pages are dynamic and read from the
-  database.
+  `lib/email.js` (`notifyBooking()`, `notifyBookingStatus()`). The public `/inquiries`,
+  `/species` and `/book` pages are dynamic and read from the database.
 - **Booking email (F6):** SMTP settings live in `site_settings` under `mail_*` keys
   (`lib/mail-settings.js`), edited at `/admin/settings/email`; the app password is
   AES-256-GCM-encrypted (`lib/mail-secrets.js`) with a key derived from **`SETTINGS_SECRET`**.
@@ -67,11 +65,9 @@ Route handlers, Server Actions, `proxy.js`, and request-time rendering are all a
   Every send is bounded and never fails a booking; local testing uses Mailpit (see README and
   `compose.yaml`).
 - **Uploads:** admin-only `POST /api/media` (`lib/media.js`, `savePhoto(file, folder)`) saves
-  images under `public/uploads/<folder>/` with random names — `species/` (one photo per plant),
-  `rentals/` and `nearby/` (an ordered gallery per item; the card shows the first and a lightbox
-  carousel, `app/PhotoCarousel.jsx`, shows the rest). The public `/species`, `/rentals` and
-  `/nearby` pages read from `lib/species.js` / `lib/rentals.js` / `lib/nearby.js` (published only,
-  display order) with shipped fallbacks. In production `public/uploads/` is a **Coolify volume**
+  images under `public/uploads/species/` with random names (one photo per plant). The public
+  `/species` page reads from `lib/species.js` (published only, display order) with shipped
+  fallbacks. In production `public/uploads/` is a **Coolify volume**
   (5 GB) so files survive redeploys; nginx serves `/uploads/` from disk
   (`location ^~ /uploads/`). Keep that block in sync if the path changes.
 - **Env vars** (`.env.example`): `DATABASE_URL`; for first-run seeding `ADMIN_EMAIL`,

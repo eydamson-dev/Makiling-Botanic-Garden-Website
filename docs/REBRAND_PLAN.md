@@ -88,7 +88,7 @@ pass.
 
 | # | Milestone | Status | Scope ||---|-----------|--------|-------|
 | **M0** | Rebrand tokens + shell | **done (2026-10-24)** | Rewrite `app/globals.css` tokens (palette + display font); `SiteNav` → 5 links + "Book Now"; new multi-column `SiteFooter`; restyle shared buttons/chips/cards/page-header |
-| **M1** | Cut pages | next | Remove `/rentals`, `/getting-here`, `/nearby`; `/admin/rentals`, `/admin/nearby`; `lib/rentals.js`, `lib/nearby.js`, `PhotoCarousel`; their seeds and `savePhoto` folder whitelist entries; nav links. Leave DB tables dormant |
+| **M1** | Cut pages | **done (2026-10-24)** | Removed `/rentals`, `/getting-here`, `/nearby`; `/admin/rentals`, `/admin/nearby`; `lib/rentals.js`, `lib/nearby.js`, `PhotoCarousel`, `RouteTabs`, the rental/place explorers + forms; their seeds, dashboard/nav entries, inquiry topic and `savePhoto` folders. DB tables left dormant |
 | **M2** | Booking → dynamic link | planned | Add a generic **form-URL setting** (e.g. `booking_url`) editable in admin; make every "Book Now" CTA open it (new tab, fallback when unset); remove the `/book` stepper page, `/admin/bookings`, and `lib/email.js` booking notifications (F5/F6) |
 | **M3** | Page rebuilds | planned | **Home** (hero, Plan-Your-Visit steps, Featured Species, map preview), **About** (Hero/Intro/Mission/Partners/Team), **Species** (restyle, same content), **Inquiries** (merged do/don't + FAQ + form + contact). `figma-fidelity` audit each page |
 | **M4** | Map embed | planned | Keep embedding the current 2D station map build; the **3D viewer + hotspots** is tracked in the Unity repo (fixtures → interaction scripts → WebGL build → copy into `public/build/`, re-add `<base href="/build/">`) |
@@ -131,6 +131,59 @@ Accepted deviations / follow-ups recorded for this milestone:
 - **"Book Now" still targets `/book`** — M2 replaces it with the configurable external form URL.
 - Page bodies (hero, card grids, plan-your-visit, featured species) deliberately still render
   the legacy layout; M3 rebuilds them.
+
+### M1 — implemented (2026-10-24, branch `feat/rebrand`)
+
+What was removed (public):
+
+- Routes `/rentals`, `/nearby`, `/getting-here` plus `RentalExplorer.jsx`,
+  `PlaceExplorer.jsx`, `PhotoCarousel.jsx`, `RouteTabs.jsx`.
+- `lib/rentals.js`, `lib/nearby.js`; the `rentals` / `nearby_places` seed defaults
+  (`RENTAL_CATEGORIES`, `DEFAULT_RENTALS`, `PLACE_CATEGORIES`, `DEFAULT_PLACES`) and their
+  seeding block in `scripts/seed.mjs`.
+- The dead CSS blocks in `app/pages.css` (rentals, policies, nearby/day-plan, getting-here,
+  the gallery lightbox and the admin gallery uploader).
+
+What was removed (admin):
+
+- `/admin/rentals` (+ `/new`, `/[id]`) and `/admin/nearby` (+ `/new`, `/[id]`), the rental /
+  place rows and forms, the rental + place server actions in `app/admin/actions.js`, the
+  dashboard cards and the `AdminShell` nav entries.
+- `savePhoto` folder whitelist reduced to `species`; `/api/media` comment updated.
+- The `Rentals` topic in `InquiryForm.jsx` and `lib/validation.js` (the server would otherwise
+  accept a topic the UI no longer offers).
+
+What changed elsewhere:
+
+- Home quick links cut to Book a Visit / Do's & Don'ts / Inquiries; Inquiries copy no longer
+  mentions rentals.
+- `README.md` and `AGENTS.md` describe the admin/public surface without rentals, places or the
+  gallery carousel; `docs/ADMIN_PLAN.md` carries a dated banner marking F3/F4 historical.
+
+What was deliberately kept:
+
+- The `rentals`, `rental_photos`, `nearby_places` and `place_photos` tables and migration
+  `0003_rentals` / `0004_nearby` (decision 2 — dormant, no drop migration, no data loss).
+- `/book`, `/admin/bookings` and the F5/F6 email flow — removed in **M2**, not here.
+- Existing uploads on the production volume (`/uploads/rentals`, `/uploads/nearby`) are not
+  deleted; nothing references them any more.
+
+Verification: `npm run build` is green and the route table no longer lists the removed routes;
+the remaining pages (`/`, `/about`, `/species`, `/inquiries`, `/map`, `/dos-and-donts`, `/book`,
+`/admin`) were smoke-tested locally.
+
+Accepted deviations / follow-ups:
+
+- The nav was already 5 links after M0, so M1 removes no nav entry; `SiteFooter` keeps the
+  comment recording that Rentals / Getting Here / Nearby are cut.
+- Home is still the legacy body with three quick-link cards; M3 rebuilds it.
+- **figma-fidelity audit (M1 delta):** 0 MISMATCH. Deferred to M3 with the rest of the legacy
+  Home body — the remaining `.card` surface now equals the page gradient bottom (`--mist` =
+  `#F2EEDD`) so the three quick-link cards read flat; card radius is 16 vs the design's 24px;
+  every card repeats an "Open →" affordance the canvas does not use; and the Do's & Don'ts
+  card still targets `/dos-and-donts` (decision 5 moves that content onto `/inquiries` in M3).
+  `/inquiries` copy/topics verified clean (the Figma lede still says "rentals"; the repo drops
+  it under decision 2).
 
 ### Verification / workflow
 
@@ -175,8 +228,9 @@ build lands, then swap it in (M4).
   actual 3D viewer rollout (the per-species viewer is `OrchidView` in progress).
 - `booking_url` needs a sensible default and a clear admin label so staff know it accepts any
   form URL.
-- Removing F5/F6 and rentals/nearby touches many modules; verify no dangling imports and that
-  `npm run build` stays green.
+- **M1 is complete** — no dangling rental/nearby imports remain and `npm run build` is green.
+  **M2 still has to remove F5/F6** (`/book`, `/admin/bookings`, `lib/email.js` booking hooks,
+  `lib/bookings.js`, `lib/mail-*`); re-run the build and the route check after that cut too.
 
 ## Suggested build order
 

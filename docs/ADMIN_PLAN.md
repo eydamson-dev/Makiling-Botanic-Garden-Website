@@ -8,6 +8,13 @@
   `README.md` / `AGENTS.md` (build + deployment).
 - **Agreed:** 2026-10-10, with the user.
 
+> **Update 2026-10-24 (rebrand R2/M1).** **F3 (rentals)** and **F4 (nearby)** were removed from
+> the site: the UPDATED HI-FRAME canvas drops both pages, so their public routes, admin screens,
+> `lib/rentals.js` / `lib/nearby.js`, seeds, media folders and the photo carousel are gone. The
+> `rentals` / `nearby_places` tables (and their photo tables) are left **dormant** in the
+> database — no drop migration. The F3/F4 sections below stay as the historical record. See
+> `docs/REBRAND_PLAN.md`.
+
 ## Why
 
 The site is currently a fully static Next.js export (`output: "export"`) with **all content

@@ -18,28 +18,10 @@ const QUICK_LINKS = [
     href: "/book",
   },
   {
-    icon: "▣",
-    title: "Rentals",
-    description: "Cottages, function spaces, and gear you can rent for your stay.",
-    href: "/rentals",
-  },
-  {
-    icon: "➜",
-    title: "Getting Here",
-    description: "Step-by-step routes by bus, jeepney, or car.",
-    href: "/getting-here",
-  },
-  {
     icon: "✓",
     title: "Do's & Don'ts",
     description: "Garden etiquette that keeps the plants — and you — safe.",
     href: "/dos-and-donts",
-  },
-  {
-    icon: "◎",
-    title: "Nearby in UP",
-    description: "More places to visit around UP Los Baños.",
-    href: "/nearby",
   },
   {
     icon: "?",
