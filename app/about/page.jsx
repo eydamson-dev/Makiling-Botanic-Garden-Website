@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import SiteFooter from "../SiteFooter";
 import SiteNav from "../SiteNav";
 import { getSiteSettings } from "../../lib/content";
@@ -7,142 +9,211 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "All About MBG — Makiling Botanic Gardens",
   description:
-    "The story, the numbers, and what makes the Makiling Botanic Garden a living repository of Philippine biodiversity.",
+    "The story, the mission, the people, and the partners behind the Makiling Botanic Garden.",
 };
 
-const STATS = [
+const MISSION = [
   {
-    value: "300 ha",
-    label: "Sanctuary on the slopes of Mt. Makiling Forest Reserve",
+    number: "01",
+    title: "Conservation",
+    body: "Protecting native and endangered species through cultivation.",
   },
-  { value: "1963", label: "Year MBG was established" },
-  { value: "1984", label: "Designated an ASEAN Heritage Park" },
   {
-    value: "UPLB",
-    label: "Managed by the University of the Philippines Los Baños",
+    number: "02",
+    title: "Research and education",
+    body: "Supporting students, researchers and visiting schools.",
+  },
+  {
+    number: "03",
+    title: "Public access",
+    body: "Opening the gardens for learning, recreation and reflection.",
   },
 ];
 
-const PILLARS = [
+const TEAM = [
   {
-    icon: "❀",
-    title: "Biodiversity conservation",
-    body: "Home to endemic and native species such as the Jade Vine, Rafflesia manillana, and the woody vine kabatete.",
+    name: "Ms. Maria Clara Dela Cruz",
+    role: "Garden Manager",
+    photo: "/images/about/team-1.png",
   },
   {
-    icon: "✎",
-    title: "Environmental education",
-    body: "A living classroom where visitors learn about plants, ecology, and why habitats are worth protecting.",
+    name: "Ms. Juliana Montes",
+    role: "Head Botanist",
+    photo: "/images/about/team-2.png",
   },
   {
-    icon: "⚲",
-    title: "Research & ecotourism",
-    body: "An active site for ecological research and responsible, nature-based tourism.",
+    name: "Sir Juan Dela Cruz",
+    role: "Education Officer",
+    photo: "/images/about/team-3.png",
+  },
+  {
+    name: "Sir Nathan Gonzales",
+    role: "Visitor Services",
+    photo: "/images/about/team-4.png",
   },
 ];
 
 export default async function AboutPage() {
   const settings = await getSiteSettings();
-  const bookingHref = settings.booking_url || "/inquiries";
-  const bookingExternal = Boolean(settings.booking_url);
 
   return (
-    <div className="page">
+    <div className="page about-page">
       <SiteNav active="/about" bookingUrl={settings.booking_url} />
 
-      <section className="section" aria-labelledby="story-title">
-        <div className="shell split split--centered">
-          <div className="about-story__copy">
-            <p className="section-eyebrow">OUR STORY</p>
-            <h1 className="about-story__title" id="story-title">
-              Grown with care, shared with everyone
-            </h1>
-            <p className="about-story__body">
-              MBG Botanic Gardens began as a small teaching plot and has grown
-              into a living classroom for the community — every path, label, and
-              bloom tended by hand.
-            </p>
-          </div>
-          <div
-            className="media-ph about-story__media"
-            role="img"
-            aria-label="Gardens founding photo (placeholder)"
-          />
+      <section className="about-hero" aria-labelledby="about-title">
+        <div className="shell">
+          <h1 className="about-hero__title" id="about-title">
+            About us
+          </h1>
         </div>
       </section>
 
-      <section className="section section--tint" aria-labelledby="glance-title">
+      <section className="about-intro" aria-labelledby="intro-title">
         <div className="shell">
-          <div className="section-head section-head--center">
-            <p className="section-eyebrow">AT A GLANCE</p>
-            <h2 className="section-head__title" id="glance-title">
-              Makiling Botanic Garden in numbers
+          <div className="about-intro__row">
+            <h2 className="about-intro__title" id="intro-title">
+              Crafting a living museum from a forestry teaching plot
             </h2>
-          </div>
-          <ul className="grid grid--4 about__stats">
-            {STATS.map((stat) => (
-              <li className="stat" key={stat.value}>
-                <span className="stat__value">{stat.value}</span>
-                <span className="stat__label">{stat.label}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="special-title">
-        <div className="shell">
-          <div className="section-head section-head--center">
-            <p className="section-eyebrow">WHY IT MATTERS</p>
-            <h2 className="section-head__title" id="special-title">
-              A living repository of Philippine biodiversity
-            </h2>
-          </div>
-          <ul className="grid grid--3 about__pillars">
-            {PILLARS.map((pillar) => (
-              <li className="pillar" key={pillar.title}>
-                <span className="pillar__icon" aria-hidden="true">
-                  {pillar.icon}
-                </span>
-                <h3 className="pillar__title">{pillar.title}</h3>
-                <p className="pillar__body">{pillar.body}</p>
-              </li>
-            ))}
-          </ul>
-          <div className="center-row about__cta">
-            <a className="btn btn--primary" href="/species">
-              Explore the Species
-            </a>
-            <a
-              className="btn btn--secondary"
-              href={bookingHref}
-              {...(bookingExternal
-                ? { target: "_blank", rel: "noopener noreferrer" }
-                : {})}
-            >
-              Plan Your Visit
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section className="section section--tint" aria-labelledby="visit-title">
-        <div className="shell">
-          <p className="section-eyebrow">PLAN YOUR VISIT</p>
-          <div className="split split--centered visit-details">
-            <div className="hours-card">
-              <h2 className="hours-card__title" id="visit-title">
-                Visiting Hours
-              </h2>
-              <p className="hours-card__row">Tue – Sun &nbsp; 8:00 AM – 5:00 PM</p>
-              <p className="hours-card__row">Monday &nbsp; Closed for maintenance</p>
+            <div className="about-intro__body">
+              <p>
+                Makiling Botanic Gardens began as a small teaching and research
+                plot under UP Los Baños and has grown into a living collection of
+                native and endemic Philippine flora.
+              </p>
+              <p>
+                Today it serves as a conservation site, an outdoor classroom and
+                an open space for the community.
+              </p>
             </div>
-            <a className="map-placeholder visit-details__map" href="/map">
-              [map] embedded mini-map to grounds — open the interactive map →
-            </a>
+          </div>
+
+          <div className="about-intro__media">
+            <Image
+              src="/images/about/intro-1.jpg"
+              alt="Gardeners tending the MBG collection"
+              width={2000}
+              height={1333}
+              sizes="(max-width: 1080px) 100vw, 50vw"
+              priority
+            />
+            <Image
+              src="/images/about/intro-2.jpg"
+              alt="A path through the Makiling Botanic Gardens"
+              width={2000}
+              height={1333}
+              sizes="(max-width: 1080px) 100vw, 50vw"
+            />
           </div>
         </div>
       </section>
+
+      <section className="about-mission" aria-labelledby="mission-title">
+        <div className="shell">
+          <h2 className="about-mission__title" id="mission-title">
+            Why we exist?
+          </h2>
+          <ol className="about-mission__grid">
+            {MISSION.map((item) => (
+              <li className="mission-step" key={item.number}>
+                <span className="mission-step__number">{item.number}</span>
+                <h3 className="mission-step__title">{item.title}</h3>
+                <p className="mission-step__body">{item.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="about-partners" aria-labelledby="partners-title">
+        <div className="shell">
+          <h2 className="about-partners__title" id="partners-title">
+            Partner institutions
+          </h2>
+          <div className="about-partners__row">
+            <div className="about-partner about-partner--empty">
+              <span>Partner logo</span>
+            </div>
+            <div className="about-partner">
+              <Image
+                src="/images/about/partner-1.png"
+                alt="Partner institution logo"
+                width={3002}
+                height={859}
+                sizes="240px"
+              />
+            </div>
+            <div className="about-partner">
+              <Image
+                src="/images/about/partner-2.png"
+                alt="Partner institution logo"
+                width={793}
+                height={1080}
+                sizes="160px"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="about-team" aria-labelledby="team-title">
+        <div className="shell">
+          <h2 className="about-team__title" id="team-title">
+            Meet the MBG management
+          </h2>
+          <ul className="about-team__grid">
+            {TEAM.map((member) => (
+              <li className="team-card" key={member.name}>
+                <Image
+                  className="team-card__photo"
+                  src={member.photo}
+                  alt=""
+                  width={100}
+                  height={100}
+                  sizes="(max-width: 760px) 100vw, 25vw"
+                />
+                <h3 className="team-card__name">{member.name}</h3>
+                <p className="team-card__role">{member.role}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="about-garden" aria-labelledby="garden-title">
+        <div className="shell">
+          <h2 className="about-garden__title" id="garden-title">
+            Our garden
+          </h2>
+          <div className="about-garden__row">
+            <Image
+              src="/images/about/garden-1.png"
+              alt="A shaded walkway in the garden"
+              width={853}
+              height={1280}
+              sizes="(max-width: 760px) 100vw, 33vw"
+            />
+            <Image
+              src="/images/about/garden-2.png"
+              alt="Orchids growing at MBG"
+              width={853}
+              height={1280}
+              sizes="(max-width: 760px) 100vw, 33vw"
+            />
+            <Image
+              src="/images/about/garden-3.png"
+              alt="The garden canopy"
+              width={961}
+              height={1280}
+              sizes="(max-width: 760px) 100vw, 33vw"
+            />
+          </div>
+        </div>
+      </section>
+
+      <div className="mountain-band" aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/decor/mountain.svg" alt="" />
+      </div>
 
       <SiteFooter bookingUrl={settings.booking_url} />
     </div>

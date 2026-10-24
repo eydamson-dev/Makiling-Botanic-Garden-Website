@@ -20,7 +20,7 @@ export default async function SpeciesPage() {
   ]);
 
   return (
-    <div className="page">
+    <div className="page species-page">
       <SiteNav active="/species" bookingUrl={settings.booking_url} />
 
       <PageHeader
@@ -31,22 +31,10 @@ export default async function SpeciesPage() {
 
       <SpeciesExplorer species={species} categories={SPECIES_CATEGORIES} />
 
-      <section className="section section--tint" aria-labelledby="help-title">
-        <div className="shell help-strip">
-          <div>
-            <h2 className="help-strip__title" id="help-title">
-              Can&apos;t find a plant?
-            </h2>
-            <p className="help-strip__body">
-              Ask the MBG team about any species, label, or 3D model you spotted
-              on your walk.
-            </p>
-          </div>
-          <a className="btn btn--peach" href="/inquiries">
-            Send an Inquiry
-          </a>
-        </div>
-      </section>
+      <div className="mountain-band" aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/decor/mountain.svg" alt="" />
+      </div>
 
       <SiteFooter bookingUrl={settings.booking_url} />
     </div>

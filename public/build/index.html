@@ -65,6 +65,9 @@
         frameworkUrl: buildUrl + "/WebGL.framework.js",
         codeUrl: buildUrl + "/WebGL.wasm",
         streamingAssetsUrl: "StreamingAssets",
+        // Alpha-enabled context so the transparent camera clear composites over
+        // the page photograph (docs/HANDOFF.md, M3/M4).
+        webglContextAttributes: { alpha: true, preserveDrawingBuffer: false, powerPreference: 2 },
 
         // If you have a custom web site structure, or want to place multiple Unity build instances on the same page,
         // you can pass fullscreenElementID: "my-unity-fullscreen-container-id", in this configuration field to

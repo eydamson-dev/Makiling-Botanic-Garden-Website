@@ -6,31 +6,26 @@ import { getSiteSettings } from "../lib/content";
 
 export const dynamic = "force-dynamic";
 
-const PLANT_FACTS = [
-  { label: "COMMON NAME", value: "Jade Vine" },
-  { label: "SCIENTIFIC NAME", value: "Strongylodon macrobotrys" },
-  { label: "NATIVE TO", value: "Philippine rainforests" },
-  { label: "LOCAL SIGNIFICANCE", value: "Used in traditional textile dye" },
-];
-
-const QUICK_LINKS = [
+const PLAN_STEPS = [
   {
-    icon: "✎",
-    title: "Book a Visit",
-    description: "Reserve your day visit, guided tour, or group slot online.",
-    booking: true,
+    number: "01",
+    title: "Check the guidelines",
+    body: "Read the do's and don'ts before you go.",
   },
   {
-    icon: "✓",
-    title: "Do's & Don'ts",
-    description: "Garden etiquette that keeps the plants — and you — safe.",
-    href: "/dos-and-donts",
+    number: "02",
+    title: "Book your slot",
+    body: "Reserve a walk-in, group tour or rental.",
   },
   {
-    icon: "?",
-    title: "Inquiries",
-    description: "Questions? Message the MBG team.",
-    href: "/inquiries",
+    number: "03",
+    title: "Travel to MBG",
+    body: "Find the route from Manila or around Laguna.",
+  },
+  {
+    number: "04",
+    title: "Explore and enjoy",
+    body: "Follow the trails and meet the collection.",
   },
 ];
 
@@ -38,59 +33,72 @@ const MAP_HREF = "/map";
 
 export default async function Home() {
   const settings = await getSiteSettings();
-  const bookingHref = settings.booking_url || "/inquiries";
-  const bookingExternal = Boolean(settings.booking_url);
 
   return (
-    <div className="page">
+    <div className="page landing-page">
       <SiteNav active="/" bookingUrl={settings.booking_url} />
 
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="shell hero__inner">
-          <p className="hero__eyebrow">every leaf has a story to tell</p>
-          <h1 className="hero__title" id="hero-title">
-            Wander through living stories at MBG
-          </h1>
-          <p className="hero__lede">
-            A multimedia journey through the gardens — walk the paths, meet the
-            plants, and see the grounds come alive in 3D.
-          </p>
-          <div className="hero__actions">
-            <a
-              className="btn btn--primary"
-              href={MAP_HREF}
-              target="_blank"
-              rel="noopener"
-            >
-              Explore the Map
-            </a>
-            <a className="btn btn--secondary" href="#featured">
-              Meet a Plant
-            </a>
-          </div>
-          <div
-            className="hero__media"
-            role="img"
-            aria-label="The Makiling Botanic Gardens grounds"
+      <div className="landing">
+        <section className="landing-hero" aria-labelledby="hero-title">
+          <Image
+            className="landing-hero__photo"
+            src="/images/hero.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
           />
-        </div>
-      </section>
+          <div className="landing-hero__content">
+            <h1 className="landing-hero__title" id="hero-title">
+              <span>Wander through</span>
+              <span>Living stories at MBG</span>
+            </h1>
+            <p className="landing-hero__lede">
+              A botanic garden at the foot of Mt. Makiling — rare orchids, native
+              trees, guided walks and spaces to gather.
+            </p>
+            <div className="landing-hero__actions">
+              <a
+                className="btn btn--paper"
+                href={MAP_HREF}
+                target="_blank"
+                rel="noopener"
+              >
+                Explore the Map
+              </a>
+              <a className="btn btn--ghost" href="/species">
+                Meet a Plant
+              </a>
+            </div>
+          </div>
+        </section>
 
-      <section className="map-teaser" aria-labelledby="map-teaser-title">
-        <div className="shell map-teaser__inner">
-          <p className="map-teaser__eyebrow">FIND YOUR WAY</p>
-          <h2 className="map-teaser__title" id="map-teaser-title">
-            Explore the gardens, zone by zone
-          </h2>
+        <div className="landing-mid">
+          <img
+            className="landing-wave landing-wave--top"
+            src="/images/decor/wave-top.svg"
+            alt=""
+            aria-hidden="true"
+          />
+
+          <img
+            className="landing-script landing-script--top"
+            src="/images/decor/script-top.svg"
+            alt=""
+            aria-hidden="true"
+            width={726}
+            height={343}
+          />
+
           <a
-            className="map-preview"
+            className="landing-map"
             href={MAP_HREF}
             target="_blank"
             rel="noopener"
             aria-label="Open the interactive map"
           >
             <Image
-              className="map-preview__img"
+              className="landing-map__img"
               src="/images/garden-map.jpg"
               alt="Illustrated map of the Makiling Botanic Gardens"
               width={1112}
@@ -98,85 +106,85 @@ export default async function Home() {
               priority
             />
           </a>
-          <a
-            className="btn btn--peach"
-            href={MAP_HREF}
-            target="_blank"
-            rel="noopener"
+
+          <img
+            className="landing-script landing-script--bottom"
+            src="/images/decor/script-bottom.svg"
+            alt=""
+            aria-hidden="true"
+            width={793}
+            height={375}
+          />
+
+          <img
+            className="landing-wave landing-wave--mid"
+            src="/images/decor/wave-mid.svg"
+            alt=""
+            aria-hidden="true"
+          />
+
+          <div className="landing-photo landing-photo--plants" aria-hidden="true">
+            <Image
+              className="landing-photo__img"
+              src="/images/home/plant-band.webp"
+              alt=""
+              width={1440}
+              height={1118}
+              sizes="100vw"
+            />
+          </div>
+
+          <section
+            className="landing-featured"
+            id="featured"
+            aria-labelledby="featured-title"
           >
-            Open Full Map →
-          </a>
-        </div>
-      </section>
-
-      <section className="featured" id="featured" aria-labelledby="featured-title">
-        <div className="shell featured__inner">
-          <h2 className="featured__eyebrow" id="featured-title">
-            TODAY&apos;S FEATURED PLANT
-          </h2>
-          <div className="featured__row">
-            <div className="viewer">
-              <div className="viewer__model" aria-hidden="true" />
-              <p className="viewer__caption">
-                ⟲ drag to rotate · pinch to zoom · tap hotspots
-              </p>
-            </div>
-            <div className="facts">
-              {PLANT_FACTS.map((fact) => (
-                <div className="fact" key={fact.label}>
-                  <p className="fact__label">{fact.label}</p>
-                  <p className="fact__value">{fact.value}</p>
-                </div>
-              ))}
-              <figure className="quote">
-                <blockquote className="quote__text">
-                  &ldquo;It blooms just once a season — visitors travel just to
-                  catch it.&rdquo;
-                </blockquote>
-                <figcaption className="quote__by">
-                  — Manong Ed, Head Gardener
-                </figcaption>
-              </figure>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="plan" id="plan" aria-labelledby="plan-title">
-        <div className="shell plan__inner">
-          <div className="plan__heading">
-            <p className="section-eyebrow">PLAN YOUR VISIT</p>
-            <h2 className="section-title" id="plan-title">
-              Everything you need before you go
+            <h2 className="landing-featured__title" id="featured-title">
+              Get to know our featured plants
             </h2>
-          </div>
-          <div className="plan__grid">
-            {QUICK_LINKS.map((item) => {
-              const href = item.booking ? bookingHref : item.href;
-              const external = item.booking && bookingExternal;
-              return (
-                <a
-                  className="card"
-                  key={item.title}
-                  href={href}
-                  {...(external
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
-                >
-                  <span className="card__icon" aria-hidden="true">
-                    {item.icon}
-                  </span>
-                  <h3 className="card__title">{item.title}</h3>
-                  <p className="card__desc">{item.description}</p>
-                  <span className="card__link">Open →</span>
-                </a>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+            <a className="btn btn--peach" href="/species">
+              See all species
+            </a>
+          </section>
 
-      <SiteFooter bookingUrl={settings.booking_url} />
+          <section className="landing-plan" id="plan" aria-labelledby="plan-title">
+            <div className="landing-plan__head">
+              <h2 className="landing-plan__title" id="plan-title">
+                Simple steps to plan your visit
+              </h2>
+            </div>
+            <ol className="landing-plan__steps">
+              {PLAN_STEPS.map((step) => (
+                <li className="landing-step" key={step.number}>
+                  <span className="landing-step__number">{step.number}</span>
+                  <h3 className="landing-step__title">{step.title}</h3>
+                  <p className="landing-step__body">{step.body}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <div className="landing-photo landing-photo--gate" aria-hidden="true">
+            <Image
+              className="landing-photo__img"
+              src="/images/home/gate-band.jpg"
+              alt=""
+              width={2400}
+              height={1600}
+              sizes="100vw"
+            />
+          </div>
+
+          <img
+            className="landing-wave landing-wave--footer"
+            src="/images/decor/wave-footer.svg"
+            alt=""
+            aria-hidden="true"
+          />
+        </div>
+
+        <SiteFooter bookingUrl={settings.booking_url} />
+      </div>
     </div>
   );
 }
