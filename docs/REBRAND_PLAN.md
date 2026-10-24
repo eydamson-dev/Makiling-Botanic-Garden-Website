@@ -311,3 +311,86 @@ build lands, then swap it in (M4).
 4. **M3** page rebuilds (Home → About → Species → Inquiries).
 5. **M4** map embed (station map now; 3D later).
 6. **M5** admin cleanup + deploy.
+
+## M3 — page rebuilds + map embed (2026-10-25)
+
+Rebuilt Home, About, Species & Plants, Inquiries and Explore the Map against the
+`UPDATED HIFRAME` canvas, then audited every page with the `figma-fidelity` subagent.
+
+### Layout
+
+- **One 1440 canvas for every page.** `.page` is now `max-width: 1440px; margin-inline:auto;
+  overflow:hidden; position:relative` (`app/globals.css`). Nav, sections and footer all live
+  inside it, so a wide viewport letterboxes evenly instead of letting sections escape to
+  full-bleed. The nav is absolutely positioned inside `.page`, so it overlays the hero as the
+  artboard does. Gutters take the page's own colour (`body:has(.map-page)` for the cream Map
+  page). This supersedes the earlier per-section full-bleed treatment.
+- **Section gutters 64px** on About/Species/Inquiries (`.about-page .shell` …), matching the
+  frames; Home keeps its own artboard coordinates.
+
+### Type
+
+- **Display face is Inter Bold, not Marcellus/Fleur De Leah.** The design nominally uses
+  **ITC Flora Bold** (commercial, not supplied); the Figma renders fall back to an
+  Inter-style sans, so `--font-display` and `--font-script` both map to Inter at weight 700
+  (`app/layout.jsx` loads Inter only). Headings that the frames set in caps now carry
+  `text-transform: uppercase` (About hero/team/garden, Species header, Map title).
+- Home hero H1 stays **64/65px** to match the *rendered* frame. The Figma API reports 76/78px,
+  but the 1440 render measures a ~49px cap height, i.e. ~64–68px; the render is the reference.
+
+### Home
+
+- Hero photo replaced with the frame's tree photograph (`imageRef 77b8203e…`) →
+  `public/images/hero.jpg` (1440×1920), painted with `<Image fill>` behind the two Figma
+  gradients.
+- **Curved script lines are the exact Figma vector exports** (`public/images/decor/script-top.svg`,
+  `script-bottom.svg`), placed at the measured ink offsets. This replaces the earlier
+  approximated `textPath`, which could not reproduce ITC Flora's rotated glyphs.
+- Plant band uses the transparent PNG-derived `public/images/home/plant-band.webp` (41 KB) so
+  the wavy top edge survives; waves are the Figma node boxes with `object-fit: contain`.
+- Horizontal overflow is clipped by `.landing`/`.page`.
+
+### Explore the Map (M4)
+
+- Rebuilt from the cream card layout to the Figma composition: a full-bleed forest photograph
+  (`public/images/map/forest-bg.webp`, 1440×2244) with the two Figma overlays, a 64px cream
+  uppercase `EXPLORE THE GROUNDS` title, the italic caption **below** it, a single 1203×1314
+  map surface at (118, 569) and the 122px zoom pill at (1199, 1540). The `SELECTED ZONE`
+  sidebar and the static map thumbnail were removed; they are not in frame `300:659`.
+- **Zoom buttons are visual only** for now (the Unity build owns camera control).
+- **The Unity canvas is transparent** so the island floats over the photograph, as designed.
+  Requires three things, all applied: camera clear alpha 0 in the scene (and in
+  `MapSceneBuilder`), URP `m_AllowPostProcessAlphaOutput` enabled, and
+  `webglContextAttributes.alpha` in the generated `public/build/index.html`. See the Unity
+  project's `docs/HANDOFF.md`.
+- The embedded build keeps its **native aspect**, so the island is centre-cropped inside the
+  1203×1314 frame; the Figma reference is a static image stretched to fill that box. Accepted.
+
+### Data layer
+
+- `getFaqs` / `getSiteSettings` / `getPublicSpecies` no longer log an error when
+  `DATABASE_URL` is unset: "no database configured" is a supported mode that returns
+  `db/content-defaults.mjs`. `lib/db.js` exposes `isDatabaseConfigured()`; genuine database
+  failures still log.
+
+### Audit outcome (figma-fidelity)
+
+All five pages were audited against frames `270:393`, `300:124`, `347:529`, `354:596` and
+`300:659`. Fixed from that report: Map rebuild; About casing + 64px gutters + team/garden
+spacing; Species lede second sentence, hidden scientific/description (cards back to 612px),
+status-tag size/colour, full-opacity "View 3D profile", always-visible "Load more"; Inquiries
+FAQ 80px/40px rhythm, italic 16px Do's eyebrow, 112px head→cards clearance; footer 37px brand
+gaps, `#1A250F` fill on About/Species/Inquiries, sentence-case "Explore"; nav contained in the
+canvas.
+
+Accepted deviations (not defects):
+
+- Inter Bold in place of ITC Flora Bold, and Home's 64/65px hero type (render-matched).
+- Photographic page backdrops on About/Species/Inquiries are **not** implemented; those pages
+  keep the flat `#202E13` field. The frames composite a photo behind the whole page, but the
+  available crops are low-resolution and the flat field keeps text contrast predictable.
+- Home mid gradient stays flat `#202E13` at ≥1200 for the same reason.
+- Decorative wave ribbons use the exported hairline vectors rather than a 50px stroke; at
+  render size the difference is confined to the stroke texture.
+- Species cards are non-navigating placeholders and species photos are gradient placeholders
+  without a database (see "Canvas gaps").

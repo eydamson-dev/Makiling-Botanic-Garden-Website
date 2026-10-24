@@ -4,6 +4,22 @@ const nextConfig = {
   output: "standalone",
   images: { unoptimized: true },
 
+  // `next dev` blocks HMR/asset requests whose Origin differs from the server
+  // host. Allow the loopback aliases so opening the dev server as 127.0.0.1
+  // (instead of localhost) does not spam cross-origin warnings.
+  allowedDevOrigins: ["127.0.0.1", "localhost"],
+
+  // M3 merges the standalone Do's & Don'ts page into /inquiries.
+  async redirects() {
+    return [
+      {
+        source: "/dos-and-donts",
+        destination: "/inquiries",
+        permanent: true,
+      },
+    ];
+  },
+
   // Cache headers for the Unity WebGL payload and media. In production nginx
   // serves /build/ straight from disk with the same rules (see nginx.conf);
   // these apply to `next dev` and to any asset Next serves itself.

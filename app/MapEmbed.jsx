@@ -42,16 +42,21 @@ export default function MapEmbed() {
     const style = doc.createElement("style");
     style.id = "embed-normalize";
     style.textContent = `
-      html, body { overflow: hidden !important; }
+      html, body { overflow: hidden !important; background: transparent !important; }
       #unity-container.unity-desktop {
         left: 0 !important;
         top: 0 !important;
         transform: none !important;
         width: 100% !important;
         height: 100% !important;
+        background: transparent !important;
       }
       #unity-fullscreen-container { width: 100% !important; height: 100% !important; }
+      /* The Figma frame floats the 3D island over the forest photograph, so the
+         player must not paint its own background. */
+      #unity-canvas, .unity-desktop canvas { background: transparent !important; }
       #unity-footer { display: none !important; }
+      #unity-loading-bar, #unity-logo, #unity-build-title { display: none !important; }
     `;
     doc.head.appendChild(style);
   };

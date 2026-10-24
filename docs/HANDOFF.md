@@ -28,7 +28,7 @@
 
 ## Snapshot
 
-- **Last updated:** 2026-10-24
+- **Last updated:** 2026-10-25
 - **Branch:** **`M0`–`M2` + the save-toast follow-up are merged into `main`** (`e182f9e`, PR
   #10) — **not deployed**; the live site still runs the legacy build. `feat/rebrand` (and
   `feat/rebrand-m2`) remain at the pre-merge tip `2894e7f`; **branch M3 from `main`**.
@@ -37,7 +37,10 @@
   2026-10-13 (PRs #2–#8), plus **F6 (booking email notifications)** merged and deployed
   2026-10-14 (PR #9). **F3/F4 were removed from the app by rebrand M1** and **F5/F6 by M2**
   (tables left dormant); the live site still runs all of them until the rebrand ships.
-- **Current focus:** **UPDATED HI-FRAME rebrand** — a new Figma canvas (`267:179`) reskins the
+- **Current focus:** **M3 shipped** — Home, About, Species & Plants, Inquiries **and Explore the
+  Map** are rebuilt to the `UPDATED HIFRAME` canvas on `feat/rebrand-m3`, audited with
+  `figma-fidelity`, and merged/deployed (see `docs/REBRAND_PLAN.md` § "M3 — page rebuilds +
+  map embed"). **UPDATED HI-FRAME rebrand** — a new Figma canvas (`267:179`) reskins the
   site and restructures the IA (cut Rentals/Getting Here/Nearby, booking becomes an external
   form link, Do's & Don'ts merges into Inquiries). Plan + decisions live in
   **`docs/REBRAND_PLAN.md`**. **M0 (rebrand tokens + nav/footer shell)**, **M1 (cut
@@ -110,8 +113,25 @@
 | R3 | **M1** cut Rentals / Getting Here / Nearby (public + admin + seeds) | **done (2026-10-24)** |
 | R4 | **M2** booking → dynamic external link; remove the F5/F6 backend | **done (2026-10-24)** |
 | R5 | **M2 follow-up** — admin save notifications ("Saved." toasts) | **done (2026-10-24)** |
+| R6 | **M3** page rebuilds (Home, About, Species, Inquiries) + **M4** Explore the Map + full audit | **done (2026-10-25)** |
 
 ## Completed milestones
+
+### R6 — M3 page rebuilds + M4 map embed (2026-10-25)
+- Home, About, Species & Plants and Inquiries rebuilt to the `UPDATED HIFRAME` canvas; the
+  `/dos-and-donts` page merged into `/inquiries` (308 redirect).
+- Every page now shares one **1440px centred canvas** (`.page`), so wide viewports letterbox
+  evenly: nav, sections and footer all stay inside the artboard width.
+- Home hero uses the frame's tree photograph; the two curved script lines are the **exact Figma
+  vector exports**; the plant band uses a transparent WebP so its wavy edge survives.
+- **Explore the Map rebuilt** to frame `300:659`: full-bleed forest photograph, 64px cream
+  uppercase title, caption below it, one 1203×1314 map surface and a visual-only zoom pill.
+  The Unity canvas is now **transparent** (camera alpha 0 + URP alpha output + an
+  alpha-enabled WebGL context), so the island floats over the photograph.
+- Ran the `figma-fidelity` subagent over all five pages; fixed its HIGH/MEDIUM findings
+  (casing, gutters, Species card body, Inquiries rhythm, footer rhythm) and recorded the
+  remaining deviations in `docs/REBRAND_PLAN.md`.
+- `npm run build` green; evidence in `docs/evidence/m3-*.jpeg`.
 
 ### W0 — Initial static site (2026-10-04 → 2026-10-07)
 - Static Next.js export embedding the Unity WebGL map at `/map` (same-origin iframe).
@@ -525,9 +545,13 @@ Detail in `docs/ADMIN_PLAN.md`:
 
 ## Known issues
 
-- **No plant 3D assets yet.** The Species cards and site copy reference rotating 3D models,
-  but the map repo is sprite-based and per-species Unity Web builds don't exist yet — so
-  species cards are intentionally non-navigating.
+- **No plant 3D assets yet.** The Species lede carries the design's "Tap any card to rotate the
+  3D model" line, but the map repo is sprite-based and per-species Unity Web builds don't exist
+  yet — so species cards stay non-navigating and "View 3D profile" is inert (accepted
+  deviation, `docs/REBRAND_PLAN.md`).
+- **The embedded map keeps its native aspect** inside the 1203×1314 Figma box, so the island is
+  centre-cropped; the Figma reference is a static image stretched to fill the box. Also, the
+  Map zoom pill is visual only — the Unity build owns camera control.
 - **All content forms are live.** Inquiries and bookings both submit to Postgres and are
   handled in `/admin` (`/inquiries`, `/book`).
 - **Booking emails are live once configured** (F6). Until MBG sets an app password + recipient

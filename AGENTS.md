@@ -51,8 +51,9 @@ Route handlers, Server Actions, `proxy.js`, and request-time rendering are all a
   per-field validation errors stay inline. **An action that deletes the row rendering its own
   toast must report via a redirect** — the row unmounts first and the toast would never appear.
 - **Public API:** `POST /api/inquiries` (server-validated; `lib/validation.js`). The public
-  `/`, `/about`, `/map`, `/inquiries`, `/species` and `/dos-and-donts` pages are dynamic and
-  read their content from the database.
+  `/`, `/about`, `/map`, `/inquiries` and `/species` pages are dynamic and
+  read their content from the database. The standalone `/dos-and-donts` page was merged into
+  `/inquiries` (M3); the old path 308-redirects there via `next.config.mjs`.
 - **Booking (M2):** there is no in-app booking form. Every "Book Now" CTA opens an
   **admin-editable external form URL** (`booking_url`, a `site_settings` key, in a new tab)
   and falls back to `/inquiries` when unset. See `docs/REBRAND_PLAN.md`.
