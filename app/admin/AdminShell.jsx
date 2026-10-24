@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { logoutAction } from "./actions";
+import AdminToastProvider from "./AdminToast";
 
 const NAV = [
   { key: "dashboard", label: "Dashboard", href: "/admin" },
@@ -50,7 +51,9 @@ export default function AdminShell({ user, active, children }) {
         </div>
       </header>
 
-      <main className="admin-main">{children}</main>
+      <AdminToastProvider>
+        <main className="admin-main">{children}</main>
+      </AdminToastProvider>
     </div>
   );
 }

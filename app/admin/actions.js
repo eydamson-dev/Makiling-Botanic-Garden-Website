@@ -56,21 +56,26 @@ export async function logoutAction() {
   redirect("/admin/login");
 }
 
-export async function updateInquiryAction(formData) {
+export async function updateInquiryAction(prevState, formData) {
   await requireUser();
 
   const id = Number(formData.get("id"));
   const status = String(formData.get("status") || "");
   const note = String(formData.get("note") || "").trim();
 
-  if (!Number.isInteger(id) || id <= 0) return;
-  if (!STATUSES.includes(status)) return;
+  if (!Number.isInteger(id) || id <= 0) {
+    return { ok: false, message: "That inquiry no longer exists." };
+  }
+  if (!STATUSES.includes(status)) {
+    return { ok: false, message: "Pick a valid status." };
+  }
 
   await updateInquiry(id, { status, note: note || null });
 
   revalidatePath(`/admin/inquiries/${id}`);
   revalidatePath("/admin/inquiries");
   revalidatePath("/admin");
+  return { ok: true, message: "Inquiry updated." };
 }
 
 const MAX_SETTING_LENGTH = 300;
@@ -100,7 +105,7 @@ export async function saveSettingsAction(prevState, formData) {
   await updateSettings(entries);
   revalidatePath("/inquiries");
   revalidatePath("/admin/settings");
-  return { ok: true, message: "Saved. The site is updated." };
+  return { ok: true, message: "Settings saved." };
 }
 
 export async function saveFaqAction(prevState, formData) {
@@ -125,31 +130,42 @@ export async function saveFaqAction(prevState, formData) {
 
   revalidatePath("/admin/faqs");
   revalidatePath("/inquiries");
-  return { ok: true, message: id ? "Saved." : "Added." };
+  return { ok: true, message: id ? "FAQ saved." : "FAQ added." };
 }
 
-export async function deleteFaqAction(formData) {
+export async function deleteFaqAction(prevState, formData) {
   await requireUser();
 
   const id = Number(formData.get("id"));
-  if (!Number.isInteger(id) || id <= 0) return;
+  if (!Number.isInteger(id) || id <= 0) {
+    return { ok: false, message: "That FAQ no longer exists." };
+  }
 
   await deleteFaq(id);
   revalidatePath("/admin/faqs");
   revalidatePath("/inquiries");
+  // The row unmounts together with the FAQ it belongs to, so a toast rendered
+  // from its action state would never appear. Hand the outcome over in the URL
+  // instead (same pattern as deleting a species).
+  redirect("/admin/faqs?notice=faq-deleted");
 }
 
-export async function moveFaqAction(formData) {
+export async function moveFaqAction(prevState, formData) {
   await requireUser();
 
   const id = Number(formData.get("id"));
   const direction = String(formData.get("direction") ?? "");
-  if (!Number.isInteger(id) || id <= 0) return;
-  if (direction !== "up" && direction !== "down") return;
+  if (!Number.isInteger(id) || id <= 0) {
+    return { ok: false, message: "That FAQ no longer exists." };
+  }
+  if (direction !== "up" && direction !== "down") {
+    return { ok: false, message: "Unknown direction." };
+  }
 
   await moveFaq(id, direction);
   revalidatePath("/admin/faqs");
   revalidatePath("/inquiries");
+  return { ok: true, message: "FAQ order updated." };
 }
 
 // -- Species --------------------------------------------------------------
@@ -218,7 +234,7 @@ export async function createSpeciesAction(prevState, formData) {
   const id = await createSpecies(parsed.data);
   revalidatePath("/species");
   revalidatePath("/admin/species");
-  redirect(`/admin/species/${id}`);
+  redirect(`/admin/species/${id}?notice=species-added`);
 }
 
 export async function updateSpeciesAction(prevState, formData) {
@@ -256,32 +272,39 @@ export async function updateSpeciesAction(prevState, formData) {
   revalidatePath("/species");
   revalidatePath("/admin/species");
   revalidatePath(`/admin/species/${id}`);
-  return { ok: true, message: "Saved." };
+  return { ok: true, message: "Species saved." };
 }
 
-export async function deleteSpeciesAction(formData) {
+export async function deleteSpeciesAction(prevState, formData) {
   await requireUser();
 
   const id = Number(formData.get("id"));
-  if (!Number.isInteger(id) || id <= 0) return;
+  if (!Number.isInteger(id) || id <= 0) {
+    return { ok: false, message: "That species no longer exists." };
+  }
 
   const photoPath = await deleteSpecies(id);
   if (photoPath) await deleteUpload(photoPath);
 
   revalidatePath("/species");
   revalidatePath("/admin/species");
-  redirect("/admin/species");
+  redirect("/admin/species?notice=species-deleted");
 }
 
-export async function moveSpeciesAction(formData) {
+export async function moveSpeciesAction(prevState, formData) {
   await requireUser();
 
   const id = Number(formData.get("id"));
   const direction = String(formData.get("direction") ?? "");
-  if (!Number.isInteger(id) || id <= 0) return;
-  if (direction !== "up" && direction !== "down") return;
+  if (!Number.isInteger(id) || id <= 0) {
+    return { ok: false, message: "That species no longer exists." };
+  }
+  if (direction !== "up" && direction !== "down") {
+    return { ok: false, message: "Unknown direction." };
+  }
 
   await moveSpecies(id, direction);
   revalidatePath("/species");
   revalidatePath("/admin/species");
+  return { ok: true, message: "Species order updated." };
 }

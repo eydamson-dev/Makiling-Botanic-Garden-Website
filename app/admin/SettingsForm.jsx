@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { saveSettingsAction } from "./actions";
+import { SaveToast } from "./AdminToast";
 
 const FIELDS = [
   { key: "contact_facebook", label: "Facebook Messenger", placeholder: "[Official MBG page]" },
@@ -29,14 +30,7 @@ export default function SettingsForm({ settings }) {
         immediately.
       </p>
 
-      {state?.message ? (
-        <p
-          className={state.ok ? "admin-alert admin-alert--ok" : "admin-alert admin-alert--error"}
-          role="status"
-        >
-          {state.message}
-        </p>
-      ) : null}
+      <SaveToast state={state} />
 
       {FIELDS.map((field) => (
         <label className="admin-field" key={field.key}>

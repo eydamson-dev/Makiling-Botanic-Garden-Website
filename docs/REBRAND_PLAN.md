@@ -233,6 +233,30 @@ Accepted deviations / follow-ups:
   its own labeled section.
 - The legacy Home body still renders the three quick-link cards; M3 rebuilds it.
 
+### M2 follow-up — admin save notifications (2026-10-24, same branch)
+
+Requested by the user after verifying M2 ("show a notification when we are saving anything").
+
+- `app/admin/AdminToast.jsx`: an `AdminToastProvider` (mounted by `AdminShell`, bottom-right
+  stack, success = green "✓"/`role="status"`, error = red "!"/`role="alert"`, auto-dismiss
+  ~4.5 s, dismissible, respects `prefers-reduced-motion`), plus two consumers:
+  `SaveToast` (renders nothing; surfaces a `useActionState` result) and `FlashToast` (announces
+  a `?notice=` code handed over by a redirecting action, then strips the param with
+  `router.replace` so a reload does not repeat it).
+- All mutations report: settings; FAQ add/save/delete/reorder; species save/reorder; inquiry
+  status/note. The inquiry Update panel moved to a client component
+  (`app/admin/InquiryUpdateForm.jsx`) that takes `statusOptions` as a prop, so no client bundle
+  imports the db-backed `lib/inquiries`. Action results were normalised to `{ ok, message }`
+  (messages shortened). **Per-field validation errors stay inline** — toasts only report the
+  completed outcome, not form field problems.
+- **Silent-delete bug found and fixed during verification:** deleting a FAQ removed the row that
+  rendered its toast, so the toast never appeared (verified with a MutationObserver — the node
+  was never inserted). `deleteFaqAction` now redirects to `/admin/faqs?notice=faq-deleted`,
+  matching the species deletes. Rule: *an action that deletes the row rendering its own toast
+  must report via a URL notice.*
+- Verified in the browser (dev server) across every surface, including an error toast and the
+  flash-notice URL stripping; `npm run build` green. Evidence: `docs/evidence/admin-toast-*.jpeg`.
+
 ### Verification / workflow
 
 - `npm run build` after each milestone (no lint/test/typecheck script exists).

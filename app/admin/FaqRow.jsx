@@ -2,16 +2,23 @@
 
 import { useActionState } from "react";
 import { saveFaqAction, deleteFaqAction, moveFaqAction } from "./actions";
+import { SaveToast } from "./AdminToast";
 
 export default function FaqRow({ faq, index, count }) {
   const [state, formAction, pending] = useActionState(saveFaqAction, {});
+  const [moveState, moveAction] = useActionState(moveFaqAction, {});
+  const [deleteState, deleteAction] = useActionState(deleteFaqAction, {});
 
   return (
     <li className="admin-faq">
+      <SaveToast state={state} />
+      <SaveToast state={moveState} />
+      <SaveToast state={deleteState} />
+
       <div className="admin-faq__head">
         <span className="admin-faq__index">Question {index + 1}</span>
         <div className="admin-faq__actions">
-          <form action={moveFaqAction}>
+          <form action={moveAction}>
             <input type="hidden" name="id" value={faq.id} />
             <button
               className="admin-btn admin-btn--icon"
@@ -34,7 +41,7 @@ export default function FaqRow({ faq, index, count }) {
               ↓
             </button>
           </form>
-          <form action={deleteFaqAction}>
+          <form action={deleteAction}>
             <input type="hidden" name="id" value={faq.id} />
             <button className="admin-btn admin-btn--danger" type="submit">
               Delete
@@ -62,14 +69,6 @@ export default function FaqRow({ faq, index, count }) {
           <button className="admin-btn admin-btn--primary" type="submit" disabled={pending}>
             {pending ? "Saving…" : "Save"}
           </button>
-          {state?.message ? (
-            <span
-              className={state.ok ? "admin-saved" : "field__error"}
-              role="status"
-            >
-              {state.message}
-            </span>
-          ) : null}
         </div>
       </form>
     </li>

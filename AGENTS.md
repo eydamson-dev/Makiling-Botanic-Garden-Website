@@ -45,7 +45,11 @@ Route handlers, Server Actions, `proxy.js`, and request-time rendering are all a
 - **Admin UI:** `/admin` (dashboard), `/admin/inquiries` (inbox with filter/search/paging),
   `/admin/inquiries/[id]` (detail, status `new→read→replied→closed`, internal note, reply),
   `/admin/species` (+ `/new`, `/[id]`) for plant CRUD, and `/admin/settings` (contact/hours +
-  the **booking form URL** that drives every "Book Now" CTA) + `/admin/faqs`.
+  the **booking form URL** that drives every "Book Now" CTA) + `/admin/faqs`. Every mutating
+  admin form announces its outcome through a toast (`app/admin/AdminToast.jsx`: `SaveToast` for
+  `useActionState` forms, `FlashToast` for a `?notice=` code passed by redirecting actions);
+  per-field validation errors stay inline. **An action that deletes the row rendering its own
+  toast must report via a redirect** — the row unmounts first and the toast would never appear.
 - **Public API:** `POST /api/inquiries` (server-validated; `lib/validation.js`). The public
   `/`, `/about`, `/map`, `/inquiries`, `/species` and `/dos-and-donts` pages are dynamic and
   read their content from the database.

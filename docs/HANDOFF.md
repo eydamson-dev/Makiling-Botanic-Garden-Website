@@ -42,7 +42,8 @@
   **`docs/REBRAND_PLAN.md`**. **M0 (rebrand tokens + nav/footer shell)**, **M1 (cut
   Rentals/Getting Here/Nearby + their admin/seed code)** and **M2 (booking → dynamic external
   link; remove the F5/F6 backend)** are implemented on `feat/rebrand`; **M3 (page rebuilds:
-  Home → About → Species → Inquiries)** is next.
+  Home → About → Species → Inquiries)** is next. An **M2 follow-up — admin save notifications
+  (toasts)** — was added at the user's request and rides the same branch (R5).
 - **PRs:** [#2](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/2) (F0+F1)
   merged `c33be64`; [#3](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/3)
   (deploy hotfix) merged `d74f531`; [#4](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/4)
@@ -68,9 +69,9 @@
   `SETTINGS_SECRET`) — the code is live but logs-only until that is done.
 - **Next task:** the **UPDATED HI-FRAME rebrand**, planned in **`docs/REBRAND_PLAN.md`**
   (M0–M5). **M0 (tokens + nav/footer shell), M1 (cut Rentals/Getting Here/Nearby) and M2
-  (booking → dynamic external link; F5/F6 backend removed) are done** on `feat/rebrand`;
-  **M3 (page rebuilds)** is next. After that, the remaining deferred extras
-  (see **Deferred / future**).
+  (booking → dynamic external link; F5/F6 backend removed), plus the R5 save-notification
+  follow-up, are done** on `feat/rebrand`; **M3 (page rebuilds)** is next. After that, the
+  remaining deferred extras (see **Deferred / future**).
 - **Run it locally:** a Docker Postgres container named `mbg-pg` (user/db `mbg`, host port
   **55432**) plus `.env.local`. `README.md` → *Run locally* has the steps; `compose.yaml` runs
   the whole stack (`docker compose up --build`, app on `:8080`). The `db:*` scripts do **not**
@@ -106,6 +107,7 @@
 | R2 | **M0** rebrand tokens + nav/footer shell (`feat/rebrand`) | **done (2026-10-24)** |
 | R3 | **M1** cut Rentals / Getting Here / Nearby (public + admin + seeds) | **done (2026-10-24)** |
 | R4 | **M2** booking → dynamic external link; remove the F5/F6 backend | **done (2026-10-24)** |
+| R5 | **M2 follow-up** — admin save notifications ("Saved." toasts) | **done (2026-10-24)** |
 
 ## Completed milestones
 
@@ -409,6 +411,26 @@
 - The booking tables (`booking_types`, `time_slots`, `blocked_dates`, `bookings`; migration
   `0005_bookings`) are **left dormant** — no drop migration, matching M1's handling of
   `0003`/`0004`. `npm run build` is green and the removed routes are gone from the route table.
+
+### R5 — M2 follow-up: admin save notifications (2026-10-24)
+- Requested by the user after verifying M2: **every admin save now announces its outcome** in a
+  bottom-right toast (green "✓ …" on success, red "! …" with `role="alert"` on failure;
+  auto-dismiss ~4.5 s, dismissible). `app/admin/AdminToast.jsx` holds the provider (mounted by
+  `AdminShell`), `<SaveToast state={state} />` (renders nothing; surfaces a `useActionState`
+  result) and `<FlashToast />` (reads a `?notice=` code from a redirect and strips it).
+- Every mutation reports back: settings, FAQ add/save/delete/reorder, species save/reorder,
+  and the inquiry status/note panel (moved into a new client component,
+  `app/admin/InquiryUpdateForm.jsx`, so the client never imports the db-backed `lib/inquiries`).
+  `createSpeciesAction` → `/admin/species/<id>?notice=species-added`, `deleteSpeciesAction` →
+  `/admin/species?notice=species-deleted`. Per-field validation errors stay **inline**.
+- **Bug found and fixed while verifying:** `deleteFaqAction` was silent — the FAQ row unmounts
+  with its own `<SaveToast>`, so the toast never rendered (proved with a MutationObserver: the
+  node was never added). It now redirects to `/admin/faqs?notice=faq-deleted`, the same handover
+  the species deletes use. Deleting anything that removes its own row must report via the URL.
+- Verified in the browser on the dev server: settings save, FAQ add (form resets)/save/reorder/
+  delete, species save/reorder/create/delete, inquiry update, and an error toast (`role="alert"`,
+  red). Flash notices appear once, the `?notice=` param is stripped, and a reload does not
+  repeat them. `npm run build` is green. Evidence: `docs/evidence/admin-toast-*.jpeg`.
 
 ## In progress
 
