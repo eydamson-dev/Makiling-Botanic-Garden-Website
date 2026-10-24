@@ -137,7 +137,8 @@ Accepted deviations / follow-ups recorded for this milestone:
 - `npm run build` after each milestone (no lint/test/typecheck script exists).
 - Run the **`figma-fidelity`** subagent on every rebuilt Figma-backed page before reporting
   done; resolve findings or record accepted deviations in `docs/REBRAND_PLAN.md`.
-- One `feat/*` branch per milestone → PR with test steps + evidence (no self-merge).
+- Work on the single `feat/rebrand` branch, with a **PR refresh at each milestone checkpoint**
+  (M0, M1, …) carrying test steps + evidence (no self-merge).
 
 ## Canvas gaps (WIP — confirm before treating as final)
 
