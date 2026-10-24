@@ -29,8 +29,9 @@
 ## Snapshot
 
 - **Last updated:** 2026-10-24
-- **Branch:** `feat/rebrand` (M0 + M1 + M2; not merged — PR #10). M2 was built on
-  `feat/rebrand-m2` (based on the M1 tip) and pushed to `feat/rebrand`.
+- **Branch:** **`M0`–`M2` + the save-toast follow-up are merged into `main`** (`e182f9e`, PR
+  #10) — **not deployed**; the live site still runs the legacy build. `feat/rebrand` (and
+  `feat/rebrand-m2`) remain at the pre-merge tip `2894e7f`; **branch M3 from `main`**.
 - **Admin/backend:** F0 + F1 (inquiries) + **F1b (FAQ & contact editor)** + **F2 (species &
   plants)** + **F3 (rentals)** + **F4 (nearby)** + **F5 (bookings)** merged and deployed
   2026-10-13 (PRs #2–#8), plus **F6 (booking email notifications)** merged and deployed
@@ -40,10 +41,10 @@
   site and restructures the IA (cut Rentals/Getting Here/Nearby, booking becomes an external
   form link, Do's & Don'ts merges into Inquiries). Plan + decisions live in
   **`docs/REBRAND_PLAN.md`**. **M0 (rebrand tokens + nav/footer shell)**, **M1 (cut
-  Rentals/Getting Here/Nearby + their admin/seed code)** and **M2 (booking → dynamic external
-  link; remove the F5/F6 backend)** are implemented on `feat/rebrand`; **M3 (page rebuilds:
-  Home → About → Species → Inquiries)** is next. An **M2 follow-up — admin save notifications
-  (toasts)** — was added at the user's request and rides the same branch (R5).
+  Rentals/Getting Here/Nearby + their admin/seed code)**, **M2 (booking → dynamic external
+  link; remove the F5/F6 backend)** and the **M2 follow-up — admin save notifications (toasts)**
+  are **merged into `main`** (`e182f9e`, PR #10, not deployed); **M3 (page rebuilds:
+  Home → About → Species → Inquiries)** is next.
 - **PRs:** [#2](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/2) (F0+F1)
   merged `c33be64`; [#3](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/3)
   (deploy hotfix) merged `d74f531`; [#4](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/4)
@@ -52,7 +53,8 @@
   (rentals) merged `d7f2c48`; [#7](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/7)
   (nearby + local dev tooling) merged `f46563f`; [#8](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/8)
   (bookings) merged `ad049be`; [#9](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/9)
-  (booking email notifications) merged `ec57b02`.
+  (booking email notifications) merged `ec57b02`; [#10](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/10)
+  (rebrand M0–M2 + admin save toasts) merged `e182f9e`.
 - **Live:** <https://makilingbotanicgardens.com> — Coolify + Cloudflare Tunnel; Postgres
   provisioned in Coolify. See `AGENTS.md`.
 - **Figma source:** "INITIAL \"MBG\" WEBSITE" (`rMr6PAgg6ZPWsDdQwbPGgk`), canvas
@@ -70,8 +72,8 @@
 - **Next task:** the **UPDATED HI-FRAME rebrand**, planned in **`docs/REBRAND_PLAN.md`**
   (M0–M5). **M0 (tokens + nav/footer shell), M1 (cut Rentals/Getting Here/Nearby) and M2
   (booking → dynamic external link; F5/F6 backend removed), plus the R5 save-notification
-  follow-up, are done** on `feat/rebrand`; **M3 (page rebuilds)** is next. After that, the
-  remaining deferred extras (see **Deferred / future**).
+  follow-up, are merged into `main`** (`e182f9e`) — start M3 from `main`. **M3 (page rebuilds)**
+  is next. After that, the remaining deferred extras (see **Deferred / future**).
 - **Run it locally:** a Docker Postgres container named `mbg-pg` (user/db `mbg`, host port
   **55432**) plus `.env.local`. `README.md` → *Run locally* has the steps; `compose.yaml` runs
   the whole stack (`docker compose up --build`, app on `:8080`). The `db:*` scripts do **not**
@@ -431,6 +433,8 @@
   delete, species save/reorder/create/delete, inquiry update, and an error toast (`role="alert"`,
   red). Flash notices appear once, the `?notice=` param is stripped, and a reload does not
   repeat them. `npm run build` is green. Evidence: `docs/evidence/admin-toast-*.jpeg`.
+- **Merged** into `main` as `e182f9e` (PR #10) on the user's verification, **not deployed** — the
+  live site still runs the legacy build until the rebrand ships (M3–M5).
 
 ## In progress
 
