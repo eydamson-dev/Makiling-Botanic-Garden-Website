@@ -1,20 +1,35 @@
 :root {
+  /* UPDATED HI-FRAME botanical palette (2026-10-24 rebrand) */
   --white: #ffffff;
-  --green: #2c5a36;
-  --ink: #21211c;
+  --paper: #f2eedd;
+  --ink: #1a250f;
+  --green: #2d3b21;
+  --green-deep: #202e13;
+  --green-mid: #3e5c43;
+  --olive: #7c9665;
+  --olive-cta: #8c8c51;
+  --sand: #bbbb78;
+  --cream: #e9e991;
+  --cream-soft: #ebebab;
+  --sage: #c9cdb5;
+  --pink: #f091ab;
+  --purple: #8a38f5;
   --peach: #ffe6cd;
-  --mist: #e5f0e5;
-  --stone: #d1d1cc;
-  --map-green: #3d6b47;
-  --featured-green: #527c43;
-  --page-top: #d3fae1;
-  --page-bottom: #8ac142;
+  --mist: #f2eedd;
+  --stone: #d9ddd3;
+  --map-green: #202e13;
+  --featured-green: #7c9665;
+  --page-top: #f7f4e6;
+  --page-bottom: #f2eedd;
 
   --shell: 1440px;
   --pad-x: 80px;
   --section-y: 100px;
   --radius-card: 16px;
   --radius-pill: 30px;
+
+  /* Display face: free lookalike until licensed ITC Flora is supplied. */
+  --font-display: var(--font-flora), "Fleur De Leah", cursive;
 }
 
 * {
@@ -43,6 +58,18 @@ img {
   max-width: 100%;
 }
 
+/* Display face for the big, botanical headings (rebrand). */
+.hero__title,
+.page-header__title,
+.map-teaser__title,
+.featured__eyebrow,
+.section-title,
+.footer__brand-title,
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
 .shell {
   width: 100%;
   max-width: var(--shell);
@@ -54,41 +81,100 @@ img {
   background: linear-gradient(180deg, var(--page-top) 0%, var(--page-bottom) 100%);
 }
 
-/* Buttons */
+/* Buttons — UPDATED HI-FRAME: 5px radius, compact, pink on hover. */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 14px 28px;
-  border: 1.5px solid transparent;
-  border-radius: var(--radius-pill);
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease,
+    border-color 0.18s ease;
 }
 
 .btn--primary {
   background: var(--green);
+  color: var(--paper);
+}
+
+.btn--primary:hover,
+.btn--primary:focus-visible {
+  background: var(--pink);
+  border-color: var(--pink);
   color: var(--white);
 }
 
 .btn--secondary {
-  background: var(--white);
-  color: var(--green);
-  border-color: var(--green);
+  background: var(--paper);
+  color: #1f3a24;
+}
+
+.btn--secondary:hover,
+.btn--secondary:focus-visible {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: var(--white);
 }
 
 .btn--peach {
-  background: var(--peach);
-  color: var(--green);
+  background: var(--cream);
+  color: #1f3a24;
+}
+
+.btn--peach:hover,
+.btn--peach:focus-visible {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: var(--white);
+}
+
+/* Outline CTA ("Meet a Plant" in the new design). Default: paper outline on a
+ * dark section; hover switches to pink. On light sections a page can override
+ * the colour with --btn-outline-color. */
+.btn--ghost {
+  background: transparent;
+  border-color: var(--btn-outline-color, var(--paper));
+  color: var(--btn-outline-color, var(--paper));
+}
+
+.btn--ghost:hover,
+.btn--ghost:focus-visible {
+  background: transparent;
+  border-color: var(--pink);
+  color: var(--pink);
+}
+
+/* Olive CTA ("See all species"). Hover goes transparent with a light outline. */
+.btn--olive {
+  background: var(--olive-cta);
+  color: var(--paper);
+}
+
+.btn--olive:hover,
+.btn--olive:focus-visible {
+  background: transparent;
+  border-color: var(--btn-outline-color, var(--white));
+  color: var(--paper);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
 }
 
 /* Nav */
 .nav {
   position: relative;
   z-index: 20;
-  background: var(--white);
-  padding-block: 21px;
+  background: rgba(32, 46, 19, 0.94);
+  color: var(--paper);
+  padding-block: 23.5px;
+  box-shadow: 0 4px 4px rgba(32, 46, 19, 0.6);
 }
 
 .nav__inner {
@@ -111,9 +197,10 @@ img {
 }
 
 .nav__wordmark {
-  color: var(--green);
+  color: var(--white);
+  font-family: var(--font-display);
   font-size: 22px;
-  font-weight: 600;
+  font-weight: 400;
   white-space: nowrap;
 }
 
@@ -121,30 +208,47 @@ img {
   order: 2;
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 26px;
   flex-wrap: wrap;
 }
 
 .nav__link {
-  color: var(--ink);
+  color: var(--sand);
   font-size: 14px;
   font-weight: 400;
   white-space: nowrap;
+  transition: color 0.15s ease, font-weight 0.15s ease;
+}
+
+.nav__link:hover,
+.nav__link:focus-visible {
+  color: var(--white);
+  font-weight: 600;
 }
 
 .nav__link[aria-current="page"] {
-  color: var(--green);
+  color: var(--cream);
   font-weight: 600;
 }
 
 .nav__cta {
-  padding: 8px 18px;
-  border-radius: var(--radius-pill);
-  background: var(--green);
-  color: var(--white);
+  padding: 14px 28px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: var(--white);
+  color: rgba(32, 46, 19, 0.87);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.nav__cta:hover,
+.nav__cta:focus-visible {
+  background: var(--pink);
+  border-color: #5a0f0f;
+  color: var(--white);
 }
 
 .nav__actions {
@@ -172,7 +276,7 @@ img {
   width: 22px;
   height: 2px;
   border-radius: 2px;
-  background: var(--green);
+  background: var(--cream);
   transition: transform 0.18s ease, opacity 0.18s ease;
 }
 
@@ -211,8 +315,8 @@ img {
     flex-wrap: nowrap;
     gap: 0;
     padding: 6px var(--pad-x) 20px;
-    background: var(--white);
-    box-shadow: 0 18px 28px rgba(33, 33, 28, 0.12);
+    background: var(--green-deep);
+    box-shadow: 0 18px 28px rgba(16, 24, 10, 0.45);
     opacity: 0;
     visibility: hidden;
     transform: translateY(-6px);
@@ -229,7 +333,7 @@ img {
   .nav__link {
     padding: 15px 0;
     font-size: 16px;
-    border-top: 1px solid rgba(33, 33, 28, 0.08);
+    border-top: 1px solid rgba(242, 238, 221, 0.14);
   }
 
   .nav__link:first-child {
@@ -563,28 +667,121 @@ img {
   font-weight: 600;
 }
 
-/* Footer */
+/* Footer (rebrand: multi-column) */
 .footer {
-  background: var(--ink);
-  padding-block: 40px;
+  background: #1a250f;
+  color: var(--sage);
+  padding-block: 84px 32px;
 }
 
-.footer__inner {
+.footer__inner,
+.footer__bottom {
+  padding-inline: 64px;
+}
+
+.footer__logo {
+  width: 143px;
+  height: 152px;
+  margin-bottom: 18px;
+  object-fit: contain;
+}
+
+.footer__grid {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 48px;
 }
 
-.footer p {
-  margin: 0;
-  font-size: 14px;
-  color: var(--white);
+.footer__brand {
+  width: 506px;
+  max-width: 100%;
+  flex-shrink: 0;
 }
 
 .footer__links {
-  color: var(--peach);
+  display: flex;
+  gap: 72px;
+}
+
+.footer__brand-title {
+  margin: 0 0 10px;
+  color: var(--paper);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.footer__tagline {
+  margin: 0 0 20px;
+  color: var(--sage);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.footer__subscribe {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--paper);
+}
+
+.footer__subscribe input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--green-deep);
+  font: inherit;
+  font-size: 13px;
+}
+
+.footer__subscribe input::placeholder {
+  color: #6b6f62;
+}
+
+.footer__col-title {
+  margin: 0 0 12px;
+  color: var(--sage);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.footer__col-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 300;
+}
+
+.footer__col-links a {
+  color: var(--sand);
+}
+
+.footer__col-links a:hover,
+.footer__col-links a:focus-visible {
+  color: var(--cream);
+  text-decoration: underline;
+}
+
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  color: var(--sage);
+  font-size: 12px;
+}
+
+.footer__bottom p {
+  margin: 0;
 }
 
 /* Interactive map page */
@@ -783,6 +980,19 @@ img {
     width: 100%;
     height: auto;
   }
+
+  .footer__grid {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .footer__brand {
+    width: 100%;
+  }
+
+  .footer__links {
+    gap: 48px;
+  }
 }
 
 @media (max-width: 760px) {
@@ -821,5 +1031,23 @@ img {
 
   .map-header__title {
     font-size: 34px;
+  }
+
+  .footer__grid {
+    gap: 32px;
+  }
+
+  .footer__links {
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+
+  .footer__inner,
+  .footer__bottom {
+    padding-inline: 20px;
+  }
+
+  .footer__bottom {
+    margin-top: 32px;
   }
 }

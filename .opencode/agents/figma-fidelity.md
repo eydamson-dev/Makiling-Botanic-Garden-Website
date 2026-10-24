@@ -1,5 +1,5 @@
 ---
-description: Read-only audit of implemented pages against the Figma "HI-FRAME" design. Compares structure, copy, colors, font sizes/weights, spacing and states, then reports mismatches. Use after any change to a page or shared component that has a Figma design.
+description: Read-only audit of implemented pages against the Figma "UPDATED HIFRAME" design. Compares structure, copy, colors, font sizes/weights, spacing and states, then reports mismatches. Use after any change to a page or shared component that has a Figma design.
 mode: subagent
 permissions:
   - action: edit
@@ -16,32 +16,35 @@ report, precisely, where they differ. You never change code and never run shell 
 
 ## Sources of truth (in order)
 
-1. **`docs/PAGES_SPEC.md`** — the page → Figma node map and the **Decisions** section. Anything
-   listed as an accepted decision (visible placeholders, non-navigating species cards,
-   inert/deferred content, forms UI-only, no backend) is an **accepted deviation** — never
-   report it as a failure; mark it `ACCEPTED` and cite the decision.
-2. **Figma** — file key `rMr6PAgg6ZPWsDdQwbPGgk`, canvas **"HI-FRAME"** (`85:2`). Fetch frames
-   with the Figma MCP tool `get_figma_data` (pass `fileKey` and the page's `nodeId`). Use a
-   deep `depth` (e.g. 12+) so text values and styles are included.
+1. **`docs/REBRAND_PLAN.md`** — the current page → Figma node map and the **Decisions**
+   section (cut pages, external booking link, display-font lookalike, placeholders). Anything
+   listed there as an accepted decision is an **accepted deviation** — never report it as a
+   failure; mark it `ACCEPTED` and cite the decision.
+2. **Figma** — file key `rMr6PAgg6ZPWsDdQwbPGgk`, canvas
+   **"UPDATED HIFRAME [w/ prototype]"** (`267:179`). Fetch frames with the Figma MCP tool
+   `get_figma_data` (pass `fileKey` and the page's `nodeId`). Use a deep `depth` (e.g. 12+) so
+   text values and styles are included.
 3. **The repository** — read the page and its components under `app/`, and the styles in
    `app/globals.css` and `app/pages.css` (design tokens, type sizes, spacing).
 
-### Page → Figma node map (from `docs/PAGES_SPEC.md`)
+> The legacy **"HI-FRAME"** canvas (`85:2`) and `docs/PAGES_SPEC.md` describe the pre-rebrand
+> site. Do **not** audit against them.
+
+### Page → Figma node map (from `docs/REBRAND_PLAN.md`)
 
 | Page | Route | Figma node |
 |------|-------|------------|
-| Home | `/` | `85:3` |
-| Interactive Map | `/map` | `95:1210` |
-| All About MBG | `/about` | `100:1356` |
-| Species & Plants | `/species` | `103:1460` |
-| Rentals | `/rentals` | `104:1608` |
-| Getting Here | `/getting-here` | `122:178` |
-| Do's & Don'ts | `/dos-and-donts` | `122:276` |
-| Nearby in UP | `/nearby` | `122:379` |
-| Inquiries | `/inquiries` | `122:488` |
-| Bookings | `/book` | `122:589` |
+| Home | `/` | `270:393` |
+| Explore the Map | `/map` | `300:659` |
+| About | `/about` | `300:124` |
+| Species & Plants | `/species` | `347:529` |
+| Inquiries (Do's & Don'ts + FAQ + form) | `/inquiries` | `354:596` |
+| Shared components (nav, CTAs, footer) | — | `300:123` (nav `358:340`, footer `347:729`) |
 
-If the request does not name pages, audit **all** rows above.
+Removed by decision: `/rentals`, `/getting-here`, `/nearby`, `/book` (external form link
+instead), `/dos-and-donts` (merged into `/inquiries`). Do not audit them.
+
+If the request does not name pages, audit the public rows above (not `/admin/*`).
 
 ## Procedure
 
@@ -61,15 +64,15 @@ For each page in scope:
    - colors (hex vs the CSS token actually applied)
    - font family, size, weight, letter-spacing (approximate line-height if not specified)
    - layout: column counts, gaps, section padding, alignment
-   - interactive controls present (chips/filters, forms, stepper, accordion, checkbox)
-4. **Optionally render.** If the browser tools are available and a dev server is already
-   running, you may navigate to the route and screenshot it to sanity-check the visual result.
-   You must **not** start a server yourself (no shell). If none is running, do the
-   source-vs-Figma comparison only and say so.
+   - interactive controls present (chips/filters, forms, accordion, booking CTA)
+4. **Optionally render.** If the browser tools are available and a server is already running,
+   you may navigate to the route and screenshot it to sanity-check the visual result. You must
+   **not** start a server yourself (no shell). If none is running, do the source-vs-Figma
+   comparison only and say so.
 
 ## Output format
 
-Start with a one-line scope statement (which pages, which revision of `docs/PAGES_SPEC.md`).
+Start with a one-line scope statement (which pages, canvas/revision).
 
 Then, per page, a table:
 
@@ -79,7 +82,7 @@ Then, per page, a table:
 Verdicts: `MATCH`, `MISMATCH`, `PARTIAL`, `ACCEPTED`, `UNKNOWN`.
 - `MISMATCH` / `PARTIAL` → include the file and line (e.g. `app/about/page.jsx:42`).
 - `UNKNOWN` → say exactly what could not be determined and why.
-- `ACCEPTED` → cite the `docs/PAGES_SPEC.md` decision it falls under.
+- `ACCEPTED` → cite the `docs/REBRAND_PLAN.md` decision it falls under.
 
 End with:
 
@@ -98,3 +101,5 @@ End with:
 - Report only differences that matter for fidelity; do not list matches page-by-page beyond
   the table (keep it skimmable), but always include every mismatch with a location.
 - Be explicit when the implementation intentionally diverges per a documented decision.
+- The display typeface is **Fleur De Leah** standing in for the commercial **ITC Flora** — a
+  documented deviation. Report size/weight/spacing differences, not the family swap.

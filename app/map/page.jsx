@@ -3,6 +3,9 @@ import Image from "next/image";
 import MapEmbed from "../MapEmbed";
 import SiteFooter from "../SiteFooter";
 import SiteNav from "../SiteNav";
+import { getSiteSettings } from "../../lib/content";
+
+export const dynamic = "force-dynamic";
 
 const NOTABLE_PLANTS = [
   "Jade Vine",
@@ -16,10 +19,12 @@ export const metadata = {
     "Open the interactive 3D map of the Makiling Botanic Gardens and explore the grounds zone by zone.",
 };
 
-export default function MapPage() {
+export default async function MapPage() {
+  const settings = await getSiteSettings();
+
   return (
     <div className="page">
-      <SiteNav active="/map" />
+      <SiteNav active="/map" bookingUrl={settings.booking_url} />
 
       <section className="map-header" aria-labelledby="map-header-title">
         <div className="shell">
@@ -66,7 +71,7 @@ export default function MapPage() {
         </div>
       </section>
 
-      <SiteFooter />
+      <SiteFooter bookingUrl={settings.booking_url} />
     </div>
   );
 }

@@ -3,6 +3,7 @@ import SiteFooter from "../SiteFooter";
 import SiteNav from "../SiteNav";
 import SpeciesExplorer from "../SpeciesExplorer";
 import { getPublicSpecies, SPECIES_CATEGORIES } from "../../lib/species";
+import { getSiteSettings } from "../../lib/content";
 
 export const dynamic = "force-dynamic";
 
@@ -13,11 +14,14 @@ export const metadata = {
 };
 
 export default async function SpeciesPage() {
-  const species = await getPublicSpecies();
+  const [species, settings] = await Promise.all([
+    getPublicSpecies(),
+    getSiteSettings(),
+  ]);
 
   return (
     <div className="page">
-      <SiteNav active="/species" />
+      <SiteNav active="/species" bookingUrl={settings.booking_url} />
 
       <PageHeader
         eyebrow="every plant has a name and a story"
@@ -44,7 +48,7 @@ export default async function SpeciesPage() {
         </div>
       </section>
 
-      <SiteFooter />
+      <SiteFooter bookingUrl={settings.booking_url} />
     </div>
   );
 }

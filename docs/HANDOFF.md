@@ -28,14 +28,22 @@
 
 ## Snapshot
 
-- **Last updated:** 2026-10-14
-- **Branch:** `main`
+- **Last updated:** 2026-10-24
+- **Branch:** `feat/rebrand` (M0 + M1 + M2; not merged — PR #10). M2 was built on
+  `feat/rebrand-m2` (based on the M1 tip) and pushed to `feat/rebrand`.
 - **Admin/backend:** F0 + F1 (inquiries) + **F1b (FAQ & contact editor)** + **F2 (species &
   plants)** + **F3 (rentals)** + **F4 (nearby)** + **F5 (bookings)** merged and deployed
   2026-10-13 (PRs #2–#8), plus **F6 (booking email notifications)** merged and deployed
-  2026-10-14 (PR #9). All planned features are done.
-- **Current focus:** nothing in progress. Booking email must still be **configured** by MBG
-  (Google App password + `SETTINGS_SECRET`) before it actually sends — see **Next up**.
+  2026-10-14 (PR #9). **F3/F4 were removed from the app by rebrand M1** and **F5/F6 by M2**
+  (tables left dormant); the live site still runs all of them until the rebrand ships.
+- **Current focus:** **UPDATED HI-FRAME rebrand** — a new Figma canvas (`267:179`) reskins the
+  site and restructures the IA (cut Rentals/Getting Here/Nearby, booking becomes an external
+  form link, Do's & Don'ts merges into Inquiries). Plan + decisions live in
+  **`docs/REBRAND_PLAN.md`**. **M0 (rebrand tokens + nav/footer shell)**, **M1 (cut
+  Rentals/Getting Here/Nearby + their admin/seed code)** and **M2 (booking → dynamic external
+  link; remove the F5/F6 backend)** are implemented on `feat/rebrand`; **M3 (page rebuilds:
+  Home → About → Species → Inquiries)** is next. An **M2 follow-up — admin save notifications
+  (toasts)** — was added at the user's request and rides the same branch (R5).
 - **PRs:** [#2](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/2) (F0+F1)
   merged `c33be64`; [#3](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/3)
   (deploy hotfix) merged `d74f531`; [#4](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/4)
@@ -47,18 +55,23 @@
   (booking email notifications) merged `ec57b02`.
 - **Live:** <https://makilingbotanicgardens.com> — Coolify + Cloudflare Tunnel; Postgres
   provisioned in Coolify. See `AGENTS.md`.
-- **Figma source:** "INITIAL \"MBG\" WEBSITE" (`rMr6PAgg6ZPWsDdQwbPGgk`), canvas "HI-FRAME"
-  (`85:2`).
+- **Figma source:** "INITIAL \"MBG\" WEBSITE" (`rMr6PAgg6ZPWsDdQwbPGgk`), canvas
+  **"UPDATED HIFRAME [w/ prototype]"** (`267:179`) — see `docs/REBRAND_PLAN.md`. The previous
+  canvas "HI-FRAME" (`85:2`) is the legacy design in `docs/PAGES_SPEC.md`.
 - **Stack:** Next.js 16 App Router, SSR (`output: "standalone"`) + Postgres, React 19.
 - **Verification:** `npm run build` (standalone) — no lint/test/typecheck script.
 
 ## Picking up in a new session
 
 - **State:** everything in `docs/ADMIN_PLAN.md` (F0–F6) is implemented, merged and deployed;
-  `main` is the source of truth and **nothing is in progress**. The one open item is the
-  **MBG-side email configuration** (Google App password + `SETTINGS_SECRET`) — the code is live
-  but logs-only until that is done.
-- **Next task:** the remaining deferred extras (see **Deferred / future**).
+  `main` is the source of truth. The live site is the **legacy HI-FRAME** design. The one open
+  item on it is the **MBG-side email configuration** (Google App password +
+  `SETTINGS_SECRET`) — the code is live but logs-only until that is done.
+- **Next task:** the **UPDATED HI-FRAME rebrand**, planned in **`docs/REBRAND_PLAN.md`**
+  (M0–M5). **M0 (tokens + nav/footer shell), M1 (cut Rentals/Getting Here/Nearby) and M2
+  (booking → dynamic external link; F5/F6 backend removed), plus the R5 save-notification
+  follow-up, are done** on `feat/rebrand`; **M3 (page rebuilds)** is next. After that, the
+  remaining deferred extras (see **Deferred / future**).
 - **Run it locally:** a Docker Postgres container named `mbg-pg` (user/db `mbg`, host port
   **55432**) plus `.env.local`. `README.md` → *Run locally* has the steps; `compose.yaml` runs
   the whole stack (`docker compose up --build`, app on `:8080`). The `db:*` scripts do **not**
@@ -90,6 +103,11 @@
 | F4 | Nearby: DB-backed `/nearby` + admin CRUD, freeform tags, photo gallery + carousel | **done — deployed** |
 | F5 | Bookings: DB-backed `/book` + admin requests inbox + bookable config (types/slots/closures) | **done — deployed** |
 | F6 | Booking email notifications: SMTP settings in the admin + staff/visitor emails | **done — deployed** |
+| R1 | UPDATED HI-FRAME rebrand plan (`docs/REBRAND_PLAN.md`) | **done (docs, 2026-10-24)** |
+| R2 | **M0** rebrand tokens + nav/footer shell (`feat/rebrand`) | **done (2026-10-24)** |
+| R3 | **M1** cut Rentals / Getting Here / Nearby (public + admin + seeds) | **done (2026-10-24)** |
+| R4 | **M2** booking → dynamic external link; remove the F5/F6 backend | **done (2026-10-24)** |
+| R5 | **M2 follow-up** — admin save notifications ("Saved." toasts) | **done (2026-10-24)** |
 
 ## Completed milestones
 
@@ -337,12 +355,90 @@
   password** (2FA required), fill in `/admin/settings/email` and use **Send test email**. Until
   then notifications are logged and skipped; bookings are unaffected.
 
+### Station map build refresh (2026-10-21)
+- Replaced `public/build/` with the Unity repo's new **2D station map** WebGL build (M6): the old
+  isometric/plant map is gone; the embed now shows `map.png` with five clickable `STATION 1–5`
+  pins that open a station popup (placeholder text).
+- Build: 50.7 MB total (`WebGL.wasm` 26.0 MB, `WebGL.data` 22.1 MB — up from ~15 MB because the
+  map is a single 2497x2719 texture). The hand-added **`<base href="/build/">`** was re-added
+  after copying the build, as required.
+- Fixed a white rim around the map: the source `map.png` carried a transparent gap between the
+  island and its baked drop shadow. The artwork was cleaned and the shadow rebuilt tight to the
+  silhouette in the Unity repo, then the build was regenerated.
+- Verified locally with `npm run build` and `npm start`: `/map` returns 200, the iframe loads
+  `/build/index.html`, and the station map renders with working pins/popups. Committed to the
+  website repo; **not deployed** — `/build/` still serves the previous build until a deploy.
+- Note for the next deploy: nginx caches `/build/Build/` for a day and Unity filenames are not
+  hashed, so returning visitors can keep the old `.wasm`/`.data` until that cache expires (the
+  HTML is `no-cache`).
+
+### R1 + R2 — UPDATED HI-FRAME rebrand: plan + M0 shell (2026-10-24)
+- Agreed the new Figma canvas **"UPDATED HIFRAME [w/ prototype]"** (`267:179`) as the design
+  source of truth and wrote **`docs/REBRAND_PLAN.md`** (node map, IA changes, decisions,
+  milestones M0–M5). The previous canvas (`85:2`) is now legacy in `docs/PAGES_SPEC.md`.
+- **M0 shipped** on `feat/rebrand`: new palette tokens + `Fleur De Leah` display stand-in for
+  the commercial ITC Flora, a 5-link nav with the Book Now CTA, the multi-column footer, and
+  restyled shared components (CTAs, chips, search, page header, section headings).
+- Replaced the opaque logo with the transparent Figma asset (`public/images/logo-mark.png`;
+  renamed so the 7-day `/images/*` cache cannot serve the old file).
+- Verified by the user at 1440px and 390px; **PR #10** carries M0 plus the rebrand docs.
+
+### R3 — M1: cut Rentals / Getting Here / Nearby (2026-10-24)
+- Removed the three public routes, their admin CRUD (`/admin/rentals`, `/admin/nearby`) and the
+  support code: `lib/rentals.js`, `lib/nearby.js`, `RentalExplorer`, `PlaceExplorer`,
+  `PhotoCarousel`, `RouteTabs`, the rental/place rows + forms, their server actions, dashboard
+  cards and admin nav entries.
+- Dropped their seeds (`DEFAULT_RENTALS` / `DEFAULT_PLACES` + categories), the `rentals` /
+  `nearby` upload folders, the `Rentals` inquiry topic, and the dead `pages.css` blocks; updated
+  the Home quick links, Inquiries copy, `README.md` and `AGENTS.md`, with a dated historical
+  banner in `docs/ADMIN_PLAN.md` for F3/F4.
+- The `rentals` / `nearby_places` tables (and their photo tables) are **left dormant** — no drop
+  migration, no data loss.
+- `npm run build` is green and the removed routes are gone from the route table.
+
+### R4 — M2: booking → dynamic external link; F5/F6 backend removed (2026-10-24)
+- Added a generic **`booking_url`** setting (`DEFAULT_SETTINGS`, seeded `""`) editable at
+  **`/admin/settings`** ("Booking form URL"), validated as an `http(s)://` URL when non-empty.
+- Every booking CTA — the nav "Book Now", the footer "Bookings" link, the Home "Book a Visit"
+  card, the About "Plan Your Visit" button and the Do's & Don'ts "Continue to Booking" button —
+  now opens it in a **new tab**, falling back to **`/inquiries`** when unset. `/`, `/about`,
+  `/map` and `/dos-and-donts` became `force-dynamic` so an admin edit needs no redeploy.
+- Cut the F5/F6 backend: `/book`, `BookingForm`, `/api/bookings`, `lib/bookings.js`,
+  `lib/email.js`, `lib/mailer.js`, `lib/mail-settings.js`, `lib/mail-secrets.js`,
+  `/admin/bookings*`, `/admin/settings/email`, the booking/email admin form components and
+  server actions, the booking seeds, the `Bookings` inquiry topic, the dead booking CSS, and the
+  `nodemailer` dependency + Mailpit/`SMTP_*`/`SETTINGS_SECRET`/`SITE_URL` config.
+- The booking tables (`booking_types`, `time_slots`, `blocked_dates`, `bookings`; migration
+  `0005_bookings`) are **left dormant** — no drop migration, matching M1's handling of
+  `0003`/`0004`. `npm run build` is green and the removed routes are gone from the route table.
+
+### R5 — M2 follow-up: admin save notifications (2026-10-24)
+- Requested by the user after verifying M2: **every admin save now announces its outcome** in a
+  bottom-right toast (green "✓ …" on success, red "! …" with `role="alert"` on failure;
+  auto-dismiss ~4.5 s, dismissible). `app/admin/AdminToast.jsx` holds the provider (mounted by
+  `AdminShell`), `<SaveToast state={state} />` (renders nothing; surfaces a `useActionState`
+  result) and `<FlashToast />` (reads a `?notice=` code from a redirect and strips it).
+- Every mutation reports back: settings, FAQ add/save/delete/reorder, species save/reorder,
+  and the inquiry status/note panel (moved into a new client component,
+  `app/admin/InquiryUpdateForm.jsx`, so the client never imports the db-backed `lib/inquiries`).
+  `createSpeciesAction` → `/admin/species/<id>?notice=species-added`, `deleteSpeciesAction` →
+  `/admin/species?notice=species-deleted`. Per-field validation errors stay **inline**.
+- **Bug found and fixed while verifying:** `deleteFaqAction` was silent — the FAQ row unmounts
+  with its own `<SaveToast>`, so the toast never rendered (proved with a MutationObserver: the
+  node was never added). It now redirects to `/admin/faqs?notice=faq-deleted`, the same handover
+  the species deletes use. Deleting anything that removes its own row must report via the URL.
+- Verified in the browser on the dev server: settings save, FAQ add (form resets)/save/reorder/
+  delete, species save/reorder/create/delete, inquiry update, and an error toast (`role="alert"`,
+  red). Flash notices appear once, the `?notice=` param is stripped, and a reload does not
+  repeat them. `npm run build` is green. Evidence: `docs/evidence/admin-toast-*.jpeg`.
+
 ## In progress
 
-- Nothing in progress. **F6 — Booking email notifications** merged and deployed 2026-10-14
-  (PR #9) — all planned features are complete. The only open item is the MBG-side email
-  configuration (Google App password + `SETTINGS_SECRET`), which the code does not need to be
-  live for: until it is set, notifications are logged and skipped.
+- **M3 — page rebuilds** (`docs/REBRAND_PLAN.md`): rebuild **Home** (hero, Plan-Your-Visit
+  steps, Featured Species, map preview), **About** (Hero/Intro/Mission/Partners/Team),
+  **Species** (restyle, same content) and **Inquiries** (merged Do's & Don'ts + FAQ + form +
+  contact, dropping the legacy Safety Notes + Acknowledge bar). Run `figma-fidelity` on each
+  rebuilt page. Not started.
 
 ## Decisions (resolved 2026-10-08)
 
@@ -404,9 +500,14 @@ Detail in `docs/ADMIN_PLAN.md`:
 
 ## Next up
 
-- **Configure booking email** (MBG side, no code): create a Google **App password** (2FA required),
-  set **`SETTINGS_SECRET`** in the Coolify app env, then fill `/admin/settings/email` and use
-  **Send test email**.
+- **UPDATED HI-FRAME rebrand** — `docs/REBRAND_PLAN.md`. **M0, M1 and M2 done** (tokens +
+  nav/footer shell; Rentals/Getting Here/Nearby cut everywhere; booking is now an admin-editable
+  external form link with the F5/F6 backend removed). Next: **M3 (page rebuilds)**, then M4 (map
+  embed), M5 (admin cleanup + deploy).
+- **Configure booking email** (MBG side, no code) for the **current live build**: create a Google
+  **App password** (2FA required), set **`SETTINGS_SECRET`** in the Coolify app env, then fill
+  `/admin/settings/email` and use **Send test email**. *(The rebrand's M2 removes this flow;
+  keep it until the rebrand ships if you still want emails in the meantime.)
 - Then the remaining deferred extras (see below).
 
 ## Deferred / future

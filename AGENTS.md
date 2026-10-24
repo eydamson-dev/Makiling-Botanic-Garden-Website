@@ -26,8 +26,7 @@ plus the embedded Unity WebGL garden map. `README.md` has run/build notes;
 - `npm run deploy` — triggers a Coolify deploy (see Deployment).
 - `docker compose up --build` — optional local **full stack** (Postgres + the production app
   image behind nginx, migrations/seed on start) on **:8080**; see `compose.yaml` / README. Uses
-  its own DB and volumes, not `.env.local`. It also runs **Mailpit** for booking-email capture
-  (SMTP `1025`, UI **http://localhost:8025**).
+  its own DB and volumes, not `.env.local`.
 
 `next build` fetches Inter via `next/font/google`, so builds need outbound network.
 
@@ -45,43 +44,27 @@ Route handlers, Server Actions, `proxy.js`, and request-time rendering are all a
   and securely by `requireUser()` next to each page's data.
 - **Admin UI:** `/admin` (dashboard), `/admin/inquiries` (inbox with filter/search/paging),
   `/admin/inquiries/[id]` (detail, status `new→read→replied→closed`, internal note, reply),
-  `/admin/species` (+ `/new`, `/[id]`) for plant CRUD, `/admin/rentals` (+ `/new`, `/[id]`) for
-  rental CRUD with a photo gallery, `/admin/nearby` (+ `/new`, `/[id]`) for nearby-place CRUD with
-  a photo gallery, `/admin/bookings` (+ `/[id]`, `/settings`) for booking requests and the
-  bookable config (visit types, time slots, blocked dates, closed weekdays), and
-  `/admin/settings` + `/admin/faqs` + `/admin/settings/email` (SMTP transport + which booking
-  emails go out, with Send test email).
-- **Public API:** `POST /api/inquiries`; `POST /api/bookings` (server-validated, re-checking the
-  schedule rules and generating a `MBG-xxxx` reference). Server-side validation lives in
-  `lib/validation.js`; `lib/bookings.js` owns the schedule/config and calls the mail hooks in
-  `lib/email.js` (`notifyBooking()`, `notifyBookingStatus()`). The public
-  `/inquiries`, `/species`, `/rentals`, `/nearby` and `/book` pages are dynamic and read from the
-  database.
-- **Booking email (F6):** SMTP settings live in `site_settings` under `mail_*` keys
-  (`lib/mail-settings.js`), edited at `/admin/settings/email`; the app password is
-  AES-256-GCM-encrypted (`lib/mail-secrets.js`) with a key derived from **`SETTINGS_SECRET`**.
-  Sending goes through `lib/mailer.js` (nodemailer; declared in `next.config.mjs` →
-  `serverExternalPackages`, and traced into `.next/standalone/node_modules`). Resolution order:
-  **database (enabled + complete) → `SMTP_*` env → log-only**. `mail_*` keys are deliberately
-  **not** in `DEFAULT_SETTINGS`, so the public `getSiteSettings()` path can never carry them.
-  Every send is bounded and never fails a booking; local testing uses Mailpit (see README and
-  `compose.yaml`).
+  `/admin/species` (+ `/new`, `/[id]`) for plant CRUD, and `/admin/settings` (contact/hours +
+  the **booking form URL** that drives every "Book Now" CTA) + `/admin/faqs`. Every mutating
+  admin form announces its outcome through a toast (`app/admin/AdminToast.jsx`: `SaveToast` for
+  `useActionState` forms, `FlashToast` for a `?notice=` code passed by redirecting actions);
+  per-field validation errors stay inline. **An action that deletes the row rendering its own
+  toast must report via a redirect** — the row unmounts first and the toast would never appear.
+- **Public API:** `POST /api/inquiries` (server-validated; `lib/validation.js`). The public
+  `/`, `/about`, `/map`, `/inquiries`, `/species` and `/dos-and-donts` pages are dynamic and
+  read their content from the database.
+- **Booking (M2):** there is no in-app booking form. Every "Book Now" CTA opens an
+  **admin-editable external form URL** (`booking_url`, a `site_settings` key, in a new tab)
+  and falls back to `/inquiries` when unset. See `docs/REBRAND_PLAN.md`.
 - **Uploads:** admin-only `POST /api/media` (`lib/media.js`, `savePhoto(file, folder)`) saves
-  images under `public/uploads/<folder>/` with random names — `species/` (one photo per plant),
-  `rentals/` and `nearby/` (an ordered gallery per item; the card shows the first and a lightbox
-  carousel, `app/PhotoCarousel.jsx`, shows the rest). The public `/species`, `/rentals` and
-  `/nearby` pages read from `lib/species.js` / `lib/rentals.js` / `lib/nearby.js` (published only,
-  display order) with shipped fallbacks. In production `public/uploads/` is a **Coolify volume**
+  images under `public/uploads/species/` with random names (one photo per plant). The public
+  `/species` page reads from `lib/species.js` (published only, display order) with shipped
+  fallbacks. In production `public/uploads/` is a **Coolify volume**
   (5 GB) so files survive redeploys; nginx serves `/uploads/` from disk
   (`location ^~ /uploads/`). Keep that block in sync if the path changes.
 - **Env vars** (`.env.example`): `DATABASE_URL`; for first-run seeding `ADMIN_EMAIL`,
-  `ADMIN_PASSWORD`, `ADMIN_NAME`. Booking email (optional): `SETTINGS_SECRET` (**required** to
-  store an app password — encrypts it at rest), `SMTP_HOST`/`SMTP_PORT`/`SMTP_SECURE`/
-  `SMTP_USER`/`SMTP_PASSWORD`/`MAIL_FROM`/`MAIL_NOTIFY_EMAIL` (development fallback only — the
-  admin page is the source of truth), `SMTP_ALLOW_INSECURE` (local capture tools), `SITE_URL`
-  (absolute URL used in emails). Never commit `.env*`.
-- Migrations and seeding run on container start via `scripts/start.sh`. F6 added **no**
-  migration — mail settings reuse `site_settings` (`key`/`value`).
+  `ADMIN_PASSWORD`, `ADMIN_NAME`. Never commit `.env*`.
+- Migrations and seeding run on container start via `scripts/start.sh`.
 
 ## Routing
 
@@ -161,8 +144,11 @@ loop against the tunnel's HTTP origin.
 
 ## Design fidelity (required)
 
-The HI-FRAME Figma file is the design source of truth. `docs/PAGES_SPEC.md` maps each page to
-its Figma node and records the accepted decisions/deviations.
+The Figma file **"INITIAL \"MBG\" WEBSITE"** (`rMr6PAgg6ZPWsDdQwbPGgk`) is the design source of
+truth. The current canvas is **"UPDATED HIFRAME [w/ prototype]"** (`267:179`); see
+**`docs/REBRAND_PLAN.md`** for the page/node map, decisions and milestones. The legacy
+**"HI-FRAME"** canvas (`85:2`) and its page spec are kept in `docs/PAGES_SPEC.md` as the
+historical reference for the pre-rebrand build — do not build new work against it.
 
 **After implementing or changing any page or shared component that has a Figma design, run the
 `figma-fidelity` subagent before reporting the work done.** It is a read-only auditor
@@ -171,9 +157,9 @@ frame — structure, copy, colors, font sizes/weights, spacing, states — and r
 with file:line references.
 
 - Resolve every `MISMATCH` / `PARTIAL` finding, or record it as an accepted deviation in
-  `docs/PAGES_SPEC.md` → Decisions with a reason.
+  `docs/REBRAND_PLAN.md` (or `docs/PAGES_SPEC.md` for legacy pages) with a reason.
 - Do not treat documented decisions (visible placeholders, non-navigating species cards,
-  deferred pages, bookings UI-only) as failures.
+  deferred pages, the external booking link) as failures.
 - The admin pages (`/admin/*`) have no Figma design and are **out of scope** for this audit.
 
 ## Conventions
@@ -182,9 +168,9 @@ with file:line references.
   (`npm run dev` / `npm start`) and Postgres on **`:5432`**. Don't silently invent ports; if a
   port is genuinely occupied, say so explicitly and use a documented offset.
 - The nav links all resolve now; do not add inert links or new pages unprompted.
-- **Inquiries and bookings** both submit to the backend and are handled in `/admin`; booking
-  notifications go out by email once configured (see *Booking email (F6)* above). Other forms
-  (if added) stay client-side UI-only until their own milestone — see `docs/ADMIN_PLAN.md`.
+- **Inquiries** submit to the backend and are handled in `/admin`. **Booking** is an external
+  form link (see *Booking (M2)* above), not an in-app form. Other forms (if added) stay
+  client-side UI-only until their own milestone — see `docs/ADMIN_PLAN.md`.
 
 ## Git workflow (required)
 

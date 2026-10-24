@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { saveSettingsAction } from "./actions";
+import { SaveToast } from "./AdminToast";
 
 const FIELDS = [
   { key: "contact_facebook", label: "Facebook Messenger", placeholder: "[Official MBG page]" },
@@ -10,6 +11,11 @@ const FIELDS = [
   { key: "office_hours", label: "Office hours", placeholder: "Tue – Sun, 8:00 AM – 5:00 PM · Closed Mondays" },
   { key: "location", label: "Location", placeholder: "Makiling Botanic Garden, UPLB, Los Baños, Laguna" },
   { key: "response_time", label: "Response time", placeholder: "[__] business days" },
+  {
+    key: "booking_url",
+    label: "Booking form URL",
+    placeholder: "https://forms.gle/… or https://…typeform.com/…",
+  },
 ];
 
 export default function SettingsForm({ settings }) {
@@ -19,17 +25,12 @@ export default function SettingsForm({ settings }) {
     <form className="admin-panel" action={formAction}>
       <h2 className="admin-subtitle">Contact &amp; hours</h2>
       <p className="admin-hint">
-        Shown on the public Inquiries page. Changes appear immediately.
+        Contact &amp; hours appear on the public Inquiries page. The booking form URL
+        powers every &ldquo;Book Now&rdquo; link and opens in a new tab. Changes appear
+        immediately.
       </p>
 
-      {state?.message ? (
-        <p
-          className={state.ok ? "admin-alert admin-alert--ok" : "admin-alert admin-alert--error"}
-          role="status"
-        >
-          {state.message}
-        </p>
-      ) : null}
+      <SaveToast state={state} />
 
       {FIELDS.map((field) => (
         <label className="admin-field" key={field.key}>

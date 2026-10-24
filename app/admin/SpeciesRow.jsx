@@ -1,14 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useActionState, useState } from "react";
 import { deleteSpeciesAction, moveSpeciesAction } from "./actions";
+import { SaveToast } from "./AdminToast";
 
 export default function SpeciesRow({ species, index, count }) {
   const [confirming, setConfirming] = useState(false);
+  const [moveState, moveAction] = useActionState(moveSpeciesAction, {});
+  const [deleteState, deleteAction] = useActionState(deleteSpeciesAction, {});
 
   return (
     <li className="admin-species-row">
+      <SaveToast state={moveState} />
+      <SaveToast state={deleteState} />
+
       <div className="admin-species-row__media">
         {species.photo_path ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -39,7 +45,7 @@ export default function SpeciesRow({ species, index, count }) {
       </div>
 
       <div className="admin-species-row__actions">
-        <form action={moveSpeciesAction} className="admin-species-row__move">
+        <form action={moveAction} className="admin-species-row__move">
           <input type="hidden" name="id" value={species.id} />
           <button
             className="admin-btn admin-btn--icon"
@@ -71,7 +77,7 @@ export default function SpeciesRow({ species, index, count }) {
         </Link>
 
         {confirming ? (
-          <form action={deleteSpeciesAction} className="admin-species-row__confirm">
+          <form action={deleteAction} className="admin-species-row__confirm">
             <input type="hidden" name="id" value={species.id} />
             <button className="admin-btn admin-btn--danger" type="submit">
               Confirm delete

@@ -5,6 +5,7 @@ import {
   createSpeciesAction,
   updateSpeciesAction,
 } from "./actions";
+import { SaveToast } from "./AdminToast";
 
 // Shared create/edit form. In edit mode `species` is the database row; in
 // create mode it is undefined. Uploading is a separate step: the file goes to
@@ -61,14 +62,7 @@ export default function SpeciesForm({ species, categories }) {
       <input type="hidden" name="photo_path" value={photoPath} />
       <input type="hidden" name="remove_photo" value={removePhoto ? "1" : "0"} />
 
-      {state?.message ? (
-        <p
-          className={state.ok ? "admin-alert admin-alert--ok" : "admin-alert admin-alert--error"}
-          role="status"
-        >
-          {state.message}
-        </p>
-      ) : null}
+      <SaveToast state={state} />
 
       <div className="admin-form-grid">
         <label className="admin-field">
@@ -212,11 +206,6 @@ export default function SpeciesForm({ species, categories }) {
         >
           {pending ? "Saving…" : isEdit ? "Save changes" : "Add species"}
         </button>
-        {state?.ok && state?.message ? (
-          <span className="admin-saved" role="status">
-            {state.message}
-          </span>
-        ) : null}
       </div>
     </form>
   );

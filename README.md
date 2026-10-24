@@ -1,8 +1,8 @@
 # Makiling Botanic Garden — Website
 
 Server-rendered Next.js 16 (App Router) site that embeds the Unity WebGL build of the garden
-map and includes a Postgres-backed admin for inquiries, species &amp; plants, rentals, nearby
-places, bookings, and site content (FAQs, contact details, email notifications).
+map and includes a Postgres-backed admin for inquiries, species &amp; plants, FAQs and site
+content (contact details, office hours, and the external booking form link).
 
 ## Run locally
 
@@ -23,7 +23,7 @@ cp .env.example .env.local
 #   set DATABASE_URL=postgres://mbg:mbgpass@localhost:5432/mbg
 #   ADMIN_EMAIL / ADMIN_PASSWORD / ADMIN_NAME seed the first admin account.
 
-# 3. Create the tables and seed defaults (FAQ/settings, plants, rentals, places, admin):
+# 3. Create the tables and seed defaults (FAQ/settings, plants, admin):
 set -a; . ./.env.local; set +a
 npm run db:migrate
 npm run db:seed
@@ -65,70 +65,28 @@ docker compose down            # stop (add -v to also drop the DB + uploads volu
 - The app is published on host **8080** so it does not collide with `npm run dev` on `3000`.
 - It brings its **own** Postgres and volumes (`db-data`, `uploads`); it does **not** use your
   `.env.local` or the `mbg-pg` container.
-- **Booking emails are captured by a bundled [Mailpit](https://mailpit.axllent.org) service** —
-  open **http://localhost:8025** to read them. Compose wires `SMTP_*` at the Mailpit service, so
-  the whole notification path (staff alert, visitor acknowledgement, status emails) works
-  locally without a real mailbox.
 - Override the DB/admin defaults with a `.env` file next to `compose.yaml` — compose reads
   `.env`, **not** `.env.local` (e.g. `ADMIN_PASSWORD=...`).
-
-## Email notifications (booking)
-
-Booking notifications are sent **from MBG's own mailbox over SMTP** — no mail service to host.
-Configure them in the admin at **`/admin/settings/email`** (stored in the database, so edits
-apply with no redeploy):
-
-1. Turn on **Send email notifications**.
-2. **Gmail:** enable 2-Step Verification on the account, create an **App password**
-   (Google Account → Security → App passwords), then set host `smtp.gmail.com`, port `465`,
-   secure on, the mailbox address as the SMTP user, and paste the **app password** (it is a
-   16-character code, *not* the account password).
-3. Set **Booking notifications go to** (defaults to the From address) and use **Send test
-   email** — it signs in first, so a wrong app password shows Google's own error.
-
-What goes out: a new request notifies the office (reply goes to the visitor) and/or
-acknowledges the visitor; setting a booking to **Confirmed** or **Cancelled** emails the
-visitor. Each is a toggle on the page. **A booking is never lost to a mail failure** — sends are
-time-bounded, errors are logged with the booking reference, and the request is always stored.
-
-Notes:
-
-- The app password is **encrypted at rest** (AES-256-GCM) with a key derived from
-  `SETTINGS_SECRET`. That variable must be set in the app environment before a password can be
-  saved; rotating it means re-entering the app password.
-- `SMTP_*` environment variables are only a **fallback** for local development (used when
-  nothing is saved in the admin); see `.env.example`.
-- For local capture without compose: `docker run -d --name mbg-mailpit -e
-  MP_SMTP_AUTH_ACCEPT_ANY=true -e MP_SMTP_AUTH_ALLOW_INSECURE=true -p 1025:1025 -p 8025:8025
-  axllent/mailpit:v1.31.5`, then set `SMTP_HOST=127.0.0.1 SMTP_PORT=1025 SMTP_SECURE=0
-  SMTP_USER=mbg@example.com SMTP_PASSWORD=mailpit` in `.env.local`.
 
 ## Admin
 
 - `/admin/login` — sign in with the account seeded from `ADMIN_EMAIL`/`ADMIN_PASSWORD`.
-- `/admin` — dashboard (inquiry, species, rental and place counts).
+- `/admin` — dashboard (inquiry and species counts).
 - `/admin/inquiries` — inbox: filter by status/topic, search, paginate.
 - `/admin/inquiries/[id]` — view a message, set status (`new → read → replied → closed`),
   add an internal note, reply by email.
 - `/admin/species` — add, edit, reorder, publish/hide, and delete plants; upload one photo
   each (stored under `public/uploads/`, on a volume in production).
-- `/admin/rentals` — CRUD for rentals (venue/equipment/service) with a photo gallery.
-- `/admin/nearby` — CRUD for nearby places with a photo gallery.
-- `/admin/bookings` — booking requests (list, detail, status `new → confirmed → completed /
-  cancelled`, internal note, reply).
-- `/admin/bookings/settings` — what visitors can choose: visit types (name, description,
-  min/max guests), time slots, closed weekdays, and blocked dates.
-- `/admin/settings` + `/admin/faqs` — contact/hours and FAQ content.
-- `/admin/settings/email` — SMTP transport + which booking emails go out, with **Send test
-  email** (see *Email notifications* above).
+- `/admin/settings` — contact/hours and the **booking form URL** that every "Book Now" CTA
+  opens (external, in a new tab).
+- `/admin/faqs` — add, edit, reorder, and delete FAQs.
 
-The public `/inquiries`, `/species`, `/rentals`, `/nearby` and `/book` pages read their content
-from the database, so admin edits appear without a redeploy.
+The public `/`, `/about`, `/map`, `/inquiries`, `/species` and `/dos-and-donts` pages read
+their content from the database, so admin edits appear without a redeploy.
 
 Photos are uploaded through `POST /api/media` (admin-only) and saved under
-`public/uploads/<folder>/` (`species` for plants, `rentals` and `nearby` for galleries;
-`app/PhotoCarousel.jsx` shows a card's gallery in a lightbox). In production that directory is a
-Coolify volume, so uploads survive redeploys — see `AGENTS.md`.
+`public/uploads/species/` (one photo per plant). In production that directory is a Coolify
+volume, so uploads survive redeploys — see `AGENTS.md`.
 
 ## Deploy
 
@@ -151,5 +109,5 @@ run with unpushed commits).
   Unity build.**
 - The map iframe is attached lazily and asks the Unity page to fill the frame
   (see `app/MapEmbed.jsx`).
-- The plan for the rest of the admin (bookings) is in
-  `docs/ADMIN_PLAN.md`; live progress is in `docs/HANDOFF.md`.
+- Admin/back-end history is in `docs/ADMIN_PLAN.md`; the rebrand plan (M0–M5) is in
+  `docs/REBRAND_PLAN.md`; live progress is in `docs/HANDOFF.md`.

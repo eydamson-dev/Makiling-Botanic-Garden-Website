@@ -1,15 +1,12 @@
 import Link from "next/link";
 import { logoutAction } from "./actions";
+import AdminToastProvider from "./AdminToast";
 
 const NAV = [
   { key: "dashboard", label: "Dashboard", href: "/admin" },
   { key: "inquiries", label: "Inquiries", href: "/admin/inquiries" },
-  { key: "bookings", label: "Bookings", href: "/admin/bookings" },
   { key: "species", label: "Species", href: "/admin/species" },
-  { key: "rentals", label: "Rentals", href: "/admin/rentals" },
-  { key: "nearby", label: "Nearby", href: "/admin/nearby" },
   { key: "settings", label: "Contact & hours", href: "/admin/settings" },
-  { key: "email", label: "Email", href: "/admin/settings/email" },
   { key: "faqs", label: "FAQs", href: "/admin/faqs" },
 ];
 
@@ -54,7 +51,9 @@ export default function AdminShell({ user, active, children }) {
         </div>
       </header>
 
-      <main className="admin-main">{children}</main>
+      <AdminToastProvider>
+        <main className="admin-main">{children}</main>
+      </AdminToastProvider>
     </div>
   );
 }

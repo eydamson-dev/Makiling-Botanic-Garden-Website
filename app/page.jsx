@@ -2,6 +2,9 @@ import Image from "next/image";
 
 import SiteFooter from "./SiteFooter";
 import SiteNav from "./SiteNav";
+import { getSiteSettings } from "../lib/content";
+
+export const dynamic = "force-dynamic";
 
 const PLANT_FACTS = [
   { label: "COMMON NAME", value: "Jade Vine" },
@@ -15,31 +18,13 @@ const QUICK_LINKS = [
     icon: "✎",
     title: "Book a Visit",
     description: "Reserve your day visit, guided tour, or group slot online.",
-    href: "/book",
-  },
-  {
-    icon: "▣",
-    title: "Rentals",
-    description: "Cottages, function spaces, and gear you can rent for your stay.",
-    href: "/rentals",
-  },
-  {
-    icon: "➜",
-    title: "Getting Here",
-    description: "Step-by-step routes by bus, jeepney, or car.",
-    href: "/getting-here",
+    booking: true,
   },
   {
     icon: "✓",
     title: "Do's & Don'ts",
     description: "Garden etiquette that keeps the plants — and you — safe.",
     href: "/dos-and-donts",
-  },
-  {
-    icon: "◎",
-    title: "Nearby in UP",
-    description: "More places to visit around UP Los Baños.",
-    href: "/nearby",
   },
   {
     icon: "?",
@@ -51,10 +36,14 @@ const QUICK_LINKS = [
 
 const MAP_HREF = "/map";
 
-export default function Home() {
+export default async function Home() {
+  const settings = await getSiteSettings();
+  const bookingHref = settings.booking_url || "/inquiries";
+  const bookingExternal = Boolean(settings.booking_url);
+
   return (
     <div className="page">
-      <SiteNav active="/" />
+      <SiteNav active="/" bookingUrl={settings.booking_url} />
 
       <section className="hero" aria-labelledby="hero-title">
         <div className="shell hero__inner">
@@ -162,21 +151,32 @@ export default function Home() {
             </h2>
           </div>
           <div className="plan__grid">
-            {QUICK_LINKS.map((item) => (
-              <a className="card" key={item.title} href={item.href}>
-                <span className="card__icon" aria-hidden="true">
-                  {item.icon}
-                </span>
-                <h3 className="card__title">{item.title}</h3>
-                <p className="card__desc">{item.description}</p>
-                <span className="card__link">Open →</span>
-              </a>
-            ))}
+            {QUICK_LINKS.map((item) => {
+              const href = item.booking ? bookingHref : item.href;
+              const external = item.booking && bookingExternal;
+              return (
+                <a
+                  className="card"
+                  key={item.title}
+                  href={href}
+                  {...(external
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                >
+                  <span className="card__icon" aria-hidden="true">
+                    {item.icon}
+                  </span>
+                  <h3 className="card__title">{item.title}</h3>
+                  <p className="card__desc">{item.description}</p>
+                  <span className="card__link">Open →</span>
+                </a>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      <SiteFooter />
+      <SiteFooter bookingUrl={settings.booking_url} />
     </div>
   );
 }

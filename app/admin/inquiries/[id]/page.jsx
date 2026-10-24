@@ -7,8 +7,8 @@ import {
   STATUS_LABELS,
   formatReference,
 } from "../../../../lib/inquiries";
-import { updateInquiryAction } from "../../actions";
 import AdminShell from "../../AdminShell";
+import InquiryUpdateForm from "../../InquiryUpdateForm";
 
 export const dynamic = "force-dynamic";
 
@@ -94,40 +94,13 @@ export default async function AdminInquiryDetailPage({ params }) {
         </div>
 
         <aside className="admin-detail__side">
-          <form action={updateInquiryAction} className="admin-panel">
-            <input type="hidden" name="id" value={inquiry.id} />
-            <h2 className="admin-subtitle">Update</h2>
-
-            <label className="admin-field">
-              <span className="admin-field__label">Status</span>
-              <select
-                className="admin-field__input"
-                name="status"
-                defaultValue={inquiry.status}
-              >
-                {STATUSES.map((item) => (
-                  <option key={item} value={item}>
-                    {STATUS_LABELS[item]}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className="admin-field">
-              <span className="admin-field__label">Internal note</span>
-              <textarea
-                className="admin-field__input admin-field__input--area"
-                name="note"
-                rows={4}
-                defaultValue={inquiry.note || ""}
-                placeholder="Notes visible only to staff"
-              />
-            </label>
-
-            <button className="admin-btn admin-btn--primary" type="submit">
-              Save
-            </button>
-          </form>
+          <InquiryUpdateForm
+            inquiry={inquiry}
+            statusOptions={STATUSES.map((item) => ({
+              value: item,
+              label: STATUS_LABELS[item],
+            }))}
+          />
 
           <div className="admin-panel">
             <h2 className="admin-subtitle">Reply</h2>

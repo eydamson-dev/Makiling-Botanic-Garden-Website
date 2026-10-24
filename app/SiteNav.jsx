@@ -7,21 +7,21 @@ import { usePathname } from "next/navigation";
 
 const LINKS = [
   { label: "Home", href: "/" },
-  { label: "About MBG", href: "/about" },
+  { label: "About", href: "/about" },
   { label: "Explore Map", href: "/map" },
   { label: "Species & Plants", href: "/species" },
-  { label: "Rentals", href: "/rentals" },
-  { label: "Getting Here", href: "/getting-here" },
-  { label: "Do's & Don'ts", href: "/dos-and-donts" },
-  { label: "Nearby", href: "/nearby" },
   { label: "Inquiries", href: "/inquiries" },
 ];
 
-const BOOK_HREF = "/book";
+// The admin-editable external booking form URL (see docs/REBRAND_PLAN.md M2).
+// Unset falls back to the Inquiries page so the CTA is never inert.
+const BOOK_FALLBACK = "/inquiries";
 
-export default function SiteNav({ active }) {
+export default function SiteNav({ active, bookingUrl }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+
+  const bookHref = bookingUrl || BOOK_FALLBACK;
 
   // Close the menu whenever the route changes.
   useEffect(() => {
@@ -46,7 +46,7 @@ export default function SiteNav({ active }) {
         <Link className="nav__brand" href="/" onClick={close}>
           <Image
             className="nav__logo"
-            src="/images/logo.png"
+            src="/images/logo-mark.png"
             alt=""
             width={66}
             height={71}
@@ -56,9 +56,21 @@ export default function SiteNav({ active }) {
         </Link>
 
         <div className="nav__actions">
-          <Link className="nav__cta" href={BOOK_HREF} onClick={close}>
-            Book a Visit
-          </Link>
+          {bookingUrl ? (
+            <a
+              className="nav__cta"
+              href={bookHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={close}
+            >
+              Book Now
+            </a>
+          ) : (
+            <Link className="nav__cta" href={bookHref} onClick={close}>
+              Book Now
+            </Link>
+          )}
 
           <button
             type="button"

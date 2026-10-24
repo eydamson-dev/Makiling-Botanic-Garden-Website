@@ -36,8 +36,6 @@ services:
     depends_on:
       db:
         condition: service_healthy
-      mailpit:
-        condition: service_started
     environment:
       # Service name `db` resolves on the compose network.
       DATABASE_URL: postgres://${POSTGRES_USER:-mbg}:${POSTGRES_PASSWORD:-mbgpass}@db:5432/${POSTGRES_DB:-mbg}
@@ -45,34 +43,12 @@ services:
       ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@makilingbotanicgardens.com}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-11111111}
       ADMIN_NAME: ${ADMIN_NAME:-MBG Admin}
-      # Booking notifications are captured by the `mailpit` service below
-      # (open http://localhost:8025). Mailpit accepts any SMTP credentials.
-      # In production these are omitted: the admin fills /admin/settings/email.
-      SMTP_HOST: mailpit
-      SMTP_PORT: 1025
-      SMTP_SECURE: 0
-      SMTP_USER: mbg@example.com
-      SMTP_PASSWORD: mailpit
-      MAIL_FROM: MBG Website <mbg@example.com>
-      MAIL_NOTIFY_EMAIL: office@example.com
-      # Encrypts the SMTP app password stored by /admin/settings/email.
-      SETTINGS_SECRET: ${SETTINGS_SECRET:-local-compose-settings-secret}
-      SITE_URL: http://localhost:8080
     volumes:
       # Uploaded photos survive `docker compose down` (drop with `down -v`).
       - uploads:/app/public/uploads
     ports:
       # Host 8080 so it does not collide with `npm run dev` on 3000.
       - "8080:80"
-
-  # Local email capture for booking notifications (SMTP 1025, UI 8025).
-  mailpit:
-    image: axllent/mailpit:v1.31.5
-    environment:
-      MP_SMTP_AUTH_ACCEPT_ANY: "true"
-      MP_SMTP_AUTH_ALLOW_INSECURE: "true"
-    ports:
-      - "8025:8025"
 
 volumes:
   db-data:

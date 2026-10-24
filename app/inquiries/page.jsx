@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Inquiries — Makiling Botanic Gardens",
   description:
-    "Questions about visiting, rentals, or bookings at the Makiling Botanic Garden? Send the MBG team a message.",
+    "Questions about visiting or bookings at the Makiling Botanic Garden? Send the MBG team a message.",
 };
 
 export default async function InquiriesPage() {
@@ -26,12 +26,12 @@ export default async function InquiriesPage() {
 
   return (
     <div className="page">
-      <SiteNav active="/inquiries" />
+      <SiteNav active="/inquiries" bookingUrl={settings.booking_url} />
 
       <PageHeader
         eyebrow="we would love to hear from you"
         title="Inquiries"
-        lede="Questions about visiting, rentals, or bookings? Send us a message and the MBG team will get back to you."
+        lede="Questions about visiting or bookings? Send us a message and the MBG team will get back to you."
       />
 
       <section className="section section--white" aria-label="Contact the MBG team">
@@ -73,7 +73,7 @@ export default async function InquiriesPage() {
         </div>
       </section>
 
-      <SiteFooter />
+      <SiteFooter bookingUrl={settings.booking_url} />
     </div>
   );
 }

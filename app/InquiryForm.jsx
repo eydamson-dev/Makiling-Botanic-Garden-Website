@@ -5,8 +5,6 @@ import { useState } from "react";
 const TOPICS = [
   "General inquiry",
   "Visiting",
-  "Rentals",
-  "Bookings",
   "Other",
 ];
 
