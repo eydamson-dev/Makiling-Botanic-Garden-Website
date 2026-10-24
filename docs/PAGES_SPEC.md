@@ -10,6 +10,12 @@
 - **Status:** implemented on branch `feat/additional-pages` (see `HANDOFF.md`); this document
   remains the design reference.
 
+> **⚠️ Legacy design (as of 2026-10-24).** The **"HI-FRAME"** canvas (`85:2`) documented here
+> has been superseded by the new **"UPDATED HIFRAME [w/ prototype]"** canvas (`267:179`), which
+> rebrands the site and restructures the IA. See **`docs/REBRAND_PLAN.md`** for the new
+> source of truth, decisions and milestones. Keep this document as the historical reference for
+> the pre-rebrand build; **do not implement new work against it.**
+
 ## Scope
 
 Build these pages from the HI-FRAME designs; all are implemented (the `Species Detail` page

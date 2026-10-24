@@ -7,16 +7,13 @@ import { usePathname } from "next/navigation";
 
 const LINKS = [
   { label: "Home", href: "/" },
-  { label: "About MBG", href: "/about" },
+  { label: "About", href: "/about" },
   { label: "Explore Map", href: "/map" },
   { label: "Species & Plants", href: "/species" },
-  { label: "Rentals", href: "/rentals" },
-  { label: "Getting Here", href: "/getting-here" },
-  { label: "Do's & Don'ts", href: "/dos-and-donts" },
-  { label: "Nearby", href: "/nearby" },
   { label: "Inquiries", href: "/inquiries" },
 ];
 
+// M2 will replace this with the admin-editable external booking form URL.
 const BOOK_HREF = "/book";
 
 export default function SiteNav({ active }) {
@@ -46,7 +43,7 @@ export default function SiteNav({ active }) {
         <Link className="nav__brand" href="/" onClick={close}>
           <Image
             className="nav__logo"
-            src="/images/logo.png"
+            src="/images/logo-mark.png"
             alt=""
             width={66}
             height={71}
@@ -57,7 +54,7 @@ export default function SiteNav({ active }) {
 
         <div className="nav__actions">
           <Link className="nav__cta" href={BOOK_HREF} onClick={close}>
-            Book a Visit
+            Book Now
           </Link>
 
           <button

@@ -2,25 +2,8 @@
  * getting here, do's & don'ts, nearby, inquiries, bookings). Loaded after
  * globals.css so overrides here win. */
 
-/* --- Nav sizing: the expanded 9-link menu needs a slightly tighter nav than
- * the original 6-link design. Documented deviation. --- */
-.nav__wordmark {
-  font-size: 20px;
-}
-
-.nav__links {
-  gap: 14px;
-}
-
-.nav__link {
-  font-size: 13px;
-}
-
-@media (max-width: 1320px) {
-  .nav__wordmark {
-    display: none;
-  }
-}
+/* --- Nav sizing: the rebranded nav is 5 links + "Book Now", so it uses the
+ * globals.css sizes (wordmark 22, links 14, gap 22). --- */
 
 /* --- Layout primitives --- */
 .section {
@@ -28,7 +11,7 @@
 }
 
 .section--tint {
-  background: rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.45);
 }
 
 .section--mist {
@@ -36,7 +19,7 @@
 }
 
 .section--peach {
-  background: rgba(255, 230, 205, 0.38);
+  background: rgba(240, 145, 171, 0.14);
 }
 
 .section--white {
@@ -96,35 +79,43 @@
   gap: 24px;
 }
 
-/* --- Page header --- */
+/* --- Page header (UPDATED HI-FRAME: photo band with green overlay) --- */
 .page-header {
-  background: rgba(255, 255, 255, 0.5);
+  background-color: var(--green-deep);
+  background-image: var(--page-header-image, none),
+    linear-gradient(180deg, rgba(31, 58, 36, 0.9) 0%, var(--green-deep) 100%);
+  background-size: cover;
+  background-position: center;
+  color: var(--paper);
 }
 
 .page-header__inner {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding-block: 56px 48px;
+  gap: 25px;
+  padding-block: 87px 48px;
 }
 
 .page-header__eyebrow {
   margin: 0;
-  color: var(--green);
+  color: var(--pink);
   font-size: 16px;
   font-style: italic;
 }
 
 .page-header__title {
   margin: 0;
-  font-size: 52px;
-  font-weight: 600;
-  line-height: 1.1;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 64px;
+  font-weight: 400;
+  line-height: 1;
 }
 
 .page-header__lede {
   max-width: 760px;
   margin: 0;
+  color: var(--paper);
   font-size: 18px;
   line-height: 1.5;
 }
@@ -143,24 +134,27 @@
 
 .section-head__title {
   margin: 0;
-  font-size: 36px;
-  font-weight: 600;
-  line-height: 1.2;
+  font-family: var(--font-display);
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
 }
 
 /* --- Chips + search --- */
 .chip-row {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 12px;
 }
 
 .chip {
   padding: 9px 18px;
-  border: 1px solid var(--green);
+  border: 1px solid var(--green-deep);
   border-radius: 20px;
   background: var(--white);
-  color: var(--green);
+  color: var(--green-deep);
   font: inherit;
   font-size: 14px;
   font-weight: 400;
@@ -168,8 +162,8 @@
 }
 
 .chip[aria-pressed="true"] {
-  background: var(--green);
-  border-color: var(--green);
+  background: var(--green-deep);
+  border-color: var(--green-deep);
   color: var(--white);
   font-weight: 600;
 }
@@ -179,7 +173,6 @@
   align-items: center;
   gap: 10px;
   width: 100%;
-  max-width: 560px;
   padding: 14px 24px;
   border: 1.5px solid #d9ddd3;
   border-radius: var(--radius-pill);
@@ -194,6 +187,11 @@
   background: transparent;
   font: inherit;
   font-size: 16px;
+  color: #5b5b52;
+}
+
+.search input::placeholder {
+  color: #5b5b52;
 }
 
 .empty-state {
@@ -333,7 +331,7 @@
 .species__controls {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 53px;
 }
 
 .help-strip {

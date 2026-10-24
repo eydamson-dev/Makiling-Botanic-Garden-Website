@@ -28,14 +28,18 @@
 
 ## Snapshot
 
-- **Last updated:** 2026-10-21
-- **Branch:** `main`
+- **Last updated:** 2026-10-24
+- **Branch:** `feat/rebrand` (M0 committed; not merged)
 - **Admin/backend:** F0 + F1 (inquiries) + **F1b (FAQ & contact editor)** + **F2 (species &
   plants)** + **F3 (rentals)** + **F4 (nearby)** + **F5 (bookings)** merged and deployed
   2026-10-13 (PRs #2–#8), plus **F6 (booking email notifications)** merged and deployed
   2026-10-14 (PR #9). All planned features are done.
-- **Current focus:** nothing in progress. Booking email must still be **configured** by MBG
-  (Google App password + `SETTINGS_SECRET`) before it actually sends — see **Next up**.
+- **Current focus:** **UPDATED HI-FRAME rebrand** — a new Figma canvas (`267:179`) reskins the
+  site and restructures the IA (cut Rentals/Getting Here/Nearby, booking becomes an external
+  form link, Do's & Don'ts merges into Inquiries). Plan + decisions live in
+  **`docs/REBRAND_PLAN.md`**. **M0 (rebrand tokens + nav/footer shell) is implemented** on
+  `feat/rebrand`; **M1 (cut pages)** is next. Booking email must still be **configured** by MBG
+  (Google App password + `SETTINGS_SECRET`) for the current live build — see **Next up**.
 - **PRs:** [#2](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/2) (F0+F1)
   merged `c33be64`; [#3](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/3)
   (deploy hotfix) merged `d74f531`; [#4](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/4)
@@ -47,18 +51,21 @@
   (booking email notifications) merged `ec57b02`.
 - **Live:** <https://makilingbotanicgardens.com> — Coolify + Cloudflare Tunnel; Postgres
   provisioned in Coolify. See `AGENTS.md`.
-- **Figma source:** "INITIAL \"MBG\" WEBSITE" (`rMr6PAgg6ZPWsDdQwbPGgk`), canvas "HI-FRAME"
-  (`85:2`).
+- **Figma source:** "INITIAL \"MBG\" WEBSITE" (`rMr6PAgg6ZPWsDdQwbPGgk`), canvas
+  **"UPDATED HIFRAME [w/ prototype]"** (`267:179`) — see `docs/REBRAND_PLAN.md`. The previous
+  canvas "HI-FRAME" (`85:2`) is the legacy design in `docs/PAGES_SPEC.md`.
 - **Stack:** Next.js 16 App Router, SSR (`output: "standalone"`) + Postgres, React 19.
 - **Verification:** `npm run build` (standalone) — no lint/test/typecheck script.
 
 ## Picking up in a new session
 
 - **State:** everything in `docs/ADMIN_PLAN.md` (F0–F6) is implemented, merged and deployed;
-  `main` is the source of truth and **nothing is in progress**. The one open item is the
-  **MBG-side email configuration** (Google App password + `SETTINGS_SECRET`) — the code is live
-  but logs-only until that is done.
-- **Next task:** the remaining deferred extras (see **Deferred / future**).
+  `main` is the source of truth. The live site is the **legacy HI-FRAME** design. The one open
+  item on it is the **MBG-side email configuration** (Google App password +
+  `SETTINGS_SECRET`) — the code is live but logs-only until that is done.
+- **Next task:** the **UPDATED HI-FRAME rebrand**, planned in **`docs/REBRAND_PLAN.md`**
+  (M0–M5). Docs are complete; implementation starts with M0 (rebrand tokens + nav/footer).
+  After that, the remaining deferred extras (see **Deferred / future**).
 - **Run it locally:** a Docker Postgres container named `mbg-pg` (user/db `mbg`, host port
   **55432**) plus `.env.local`. `README.md` → *Run locally* has the steps; `compose.yaml` runs
   the whole stack (`docker compose up --build`, app on `:8080`). The `db:*` scripts do **not**
@@ -90,6 +97,8 @@
 | F4 | Nearby: DB-backed `/nearby` + admin CRUD, freeform tags, photo gallery + carousel | **done — deployed** |
 | F5 | Bookings: DB-backed `/book` + admin requests inbox + bookable config (types/slots/closures) | **done — deployed** |
 | F6 | Booking email notifications: SMTP settings in the admin + staff/visitor emails | **done — deployed** |
+| R1 | UPDATED HI-FRAME rebrand plan (`docs/REBRAND_PLAN.md`) | **done (docs, 2026-10-24)** |
+| R2 | **M0** rebrand tokens + nav/footer shell (`feat/rebrand`) | **done (2026-10-24)** |
 
 ## Completed milestones
 
@@ -421,9 +430,14 @@ Detail in `docs/ADMIN_PLAN.md`:
 
 ## Next up
 
-- **Configure booking email** (MBG side, no code): create a Google **App password** (2FA required),
-  set **`SETTINGS_SECRET`** in the Coolify app env, then fill `/admin/settings/email` and use
-  **Send test email**.
+- **UPDATED HI-FRAME rebrand** — `docs/REBRAND_PLAN.md`. **M0 done** (tokens + nav/footer
+  shell). Next: **M1 (cut Rentals/Getting Here/Nearby + their admin/seed code)**, then M2
+  (booking → dynamic form link), M3 (page rebuilds), M4 (map embed), M5 (admin cleanup +
+  deploy).
+- **Configure booking email** (MBG side, no code) for the current live build: create a Google
+  **App password** (2FA required), set **`SETTINGS_SECRET`** in the Coolify app env, then fill
+  `/admin/settings/email` and use **Send test email**. *(The rebrand's M2 removes this flow;
+  keep it until the rebrand ships if you still want emails in the meantime.)*
 - Then the remaining deferred extras (see below).
 
 ## Deferred / future

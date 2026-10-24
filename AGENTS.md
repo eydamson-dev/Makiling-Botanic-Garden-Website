@@ -161,8 +161,11 @@ loop against the tunnel's HTTP origin.
 
 ## Design fidelity (required)
 
-The HI-FRAME Figma file is the design source of truth. `docs/PAGES_SPEC.md` maps each page to
-its Figma node and records the accepted decisions/deviations.
+The Figma file **"INITIAL \"MBG\" WEBSITE"** (`rMr6PAgg6ZPWsDdQwbPGgk`) is the design source of
+truth. The current canvas is **"UPDATED HIFRAME [w/ prototype]"** (`267:179`); see
+**`docs/REBRAND_PLAN.md`** for the page/node map, decisions and milestones. The legacy
+**"HI-FRAME"** canvas (`85:2`) and its page spec are kept in `docs/PAGES_SPEC.md` as the
+historical reference for the pre-rebrand build — do not build new work against it.
 
 **After implementing or changing any page or shared component that has a Figma design, run the
 `figma-fidelity` subagent before reporting the work done.** It is a read-only auditor
@@ -171,9 +174,9 @@ frame — structure, copy, colors, font sizes/weights, spacing, states — and r
 with file:line references.
 
 - Resolve every `MISMATCH` / `PARTIAL` finding, or record it as an accepted deviation in
-  `docs/PAGES_SPEC.md` → Decisions with a reason.
+  `docs/REBRAND_PLAN.md` (or `docs/PAGES_SPEC.md` for legacy pages) with a reason.
 - Do not treat documented decisions (visible placeholders, non-navigating species cards,
-  deferred pages, bookings UI-only) as failures.
+  deferred pages, the external booking link) as failures.
 - The admin pages (`/admin/*`) have no Figma design and are **out of scope** for this audit.
 
 ## Conventions
