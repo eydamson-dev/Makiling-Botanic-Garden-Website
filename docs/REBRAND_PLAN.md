@@ -387,9 +387,11 @@ canvas.
 Accepted deviations (not defects):
 
 - Inter Bold in place of ITC Flora Bold, and Home's 64/65px hero type (render-matched).
-- Photographic page backdrops on About/Species/Inquiries are **not** implemented; those pages
-  keep the flat `#202E13` field. The frames composite a photo behind the whole page, but the
-  available crops are low-resolution and the flat field keeps text contrast predictable.
+- Photographic page backdrop: **About** now uses the Figma page image (`about-background.jpg`,
+  1440px) with the olive wash and green fade. Species/Inquiries still keep the flat `#202E13`
+  field; the low-resolution crops there keep text contrast predictable.
+- About → Partners: the middle logo has **no** drop shadow, although Figma `346:426` has
+  `0 4px 4px rgba(0,0,0,0.25)`. Removed at the user's request.
 - Home mid gradient stays flat `#202E13` at ≥1200 for the same reason.
 - Decorative wave ribbons use the exported hairline vectors rather than a 50px stroke; at
   render size the difference is confined to the stroke texture.
