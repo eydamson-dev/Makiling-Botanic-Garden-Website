@@ -1,6 +1,7 @@
 # UPDATED HI-FRAME — Rebrand & Restructure Plan
 
-- **Status:** implementing — **M0–M2 done** on `feat/rebrand` (2026-10-24); M3–M5 pending.
+- **Status:** **implemented and live** — M0–M5 done (M3/M4 shipped 2026-10-25, fidelity pass
+  2026-10-26). The 3D viewer remains a Unity-repo follow-up (M4 keeps the 2D station map).
 - **Companion documents:** `HANDOFF.md` (live tracker), `PAGES_SPEC.md` (legacy design
   reference), `ADMIN_PLAN.md` (admin/backend).
 
@@ -90,9 +91,9 @@ pass.
 | **M0** | Rebrand tokens + shell | **done (2026-10-24)** | Rewrite `app/globals.css` tokens (palette + display font); `SiteNav` → 5 links + "Book Now"; new multi-column `SiteFooter`; restyle shared buttons/chips/cards/page-header |
 | **M1** | Cut pages | **done (2026-10-24)** | Removed `/rentals`, `/getting-here`, `/nearby`; `/admin/rentals`, `/admin/nearby`; `lib/rentals.js`, `lib/nearby.js`, `PhotoCarousel`, `RouteTabs`, the rental/place explorers + forms; their seeds, dashboard/nav entries, inquiry topic and `savePhoto` folders. DB tables left dormant |
 | **M2** | Booking → dynamic link | **done (2026-10-24)** | Add a generic **form-URL setting** (e.g. `booking_url`) editable in admin; make every "Book Now" CTA open it (new tab, fallback when unset); remove the `/book` stepper page, `/admin/bookings`, and `lib/email.js` booking notifications (F5/F6) |
-| **M3** | Page rebuilds | planned | **Home** (hero, Plan-Your-Visit steps, Featured Species, map preview), **About** (Hero/Intro/Mission/Partners/Team), **Species** (restyle, same content), **Inquiries** (merged do/don't + FAQ + form + contact). `figma-fidelity` audit each page |
-| **M4** | Map embed | planned | Keep embedding the current 2D station map build; the **3D viewer + hotspots** is tracked in the Unity repo (fixtures → interaction scripts → WebGL build → copy into `public/build/`, re-add `<base href="/build/">`) |
-| **M5** | Admin + deploy | planned | Booking-link setting UI, prune admin nav, `npm run build`, PR, deploy |
+| **M3** | Page rebuilds | **done (2026-10-25)** | **Home** (hero, Plan-Your-Visit steps, Featured Species, map preview), **About** (Hero/Intro/Mission/Partners/Team), **Species** (restyle, same content), **Inquiries** (merged do/don't + FAQ + form + contact). `figma-fidelity` audit each page |
+| **M4** | Map embed | **done (2026-10-25; 3D viewer deferred to the Unity repo)** | Keep embedding the current 2D station map build; the **3D viewer + hotspots** is tracked in the Unity repo (fixtures → interaction scripts → WebGL build → copy into `public/build/`, re-add `<base href="/build/">`) |
+| **M5** | Admin + deploy | **done (2026-10-26)** | Booking-link setting UI, prune admin nav, `npm run build`, PR, deploy |
 
 ### M0 — implemented (2026-10-24, branch `feat/rebrand`)
 

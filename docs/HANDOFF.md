@@ -28,26 +28,20 @@
 
 ## Snapshot
 
-- **Last updated:** 2026-10-25
-- **Branch:** **`M0`–`M2` + the save-toast follow-up are merged into `main`** (`e182f9e`, PR
-  #10) — **not deployed**; the live site still runs the legacy build. `feat/rebrand` (and
-  `feat/rebrand-m2`) remain at the pre-merge tip `2894e7f`; **branch M3 from `main`**.
-- **Admin/backend:** F0 + F1 (inquiries) + **F1b (FAQ & contact editor)** + **F2 (species &
-  plants)** + **F3 (rentals)** + **F4 (nearby)** + **F5 (bookings)** merged and deployed
-  2026-10-13 (PRs #2–#8), plus **F6 (booking email notifications)** merged and deployed
-  2026-10-14 (PR #9). **F3/F4 were removed from the app by rebrand M1** and **F5/F6 by M2**
-  (tables left dormant); the live site still runs all of them until the rebrand ships.
-- **Current focus:** **M3 shipped** — Home, About, Species & Plants, Inquiries **and Explore the
-  Map** are rebuilt to the `UPDATED HIFRAME` canvas on `feat/rebrand-m3`, audited with
-  `figma-fidelity`, and merged/deployed (see `docs/REBRAND_PLAN.md` § "M3 — page rebuilds +
-  map embed"). **UPDATED HI-FRAME rebrand** — a new Figma canvas (`267:179`) reskins the
-  site and restructures the IA (cut Rentals/Getting Here/Nearby, booking becomes an external
-  form link, Do's & Don'ts merges into Inquiries). Plan + decisions live in
-  **`docs/REBRAND_PLAN.md`**. **M0 (rebrand tokens + nav/footer shell)**, **M1 (cut
-  Rentals/Getting Here/Nearby + their admin/seed code)**, **M2 (booking → dynamic external
-  link; remove the F5/F6 backend)** and the **M2 follow-up — admin save notifications (toasts)**
-  are **merged into `main`** (`e182f9e`, PR #10, not deployed); **M3 (page rebuilds:
-  Home → About → Species → Inquiries)** is next.
+- **Last updated:** 2026-10-26
+- **Branch:** **`main` is the source of truth and is deployed.** Pushing to `main` deploys
+  automatically via `.github/workflows/deploy.yml` (GitHub Actions → the Coolify deploy API);
+  `npm run deploy` remains a manual fallback. All feature branches, evidence prereleases and
+  stale worktrees have been cleaned up.
+- **Live:** the **UPDATED HIFRAME** rebrand (M0–M5) plus the 2026-10-26 fidelity pass is live
+  at <https://makilingbotanicgardens.com> (PRs #10–#12). The legacy HI-FRAME build is retired.
+- **Admin/backend:** F0–F6 shipped earlier; rebrand M1/M2 removed the rentals/nearby and
+  bookings/email surfaces (tables left dormant). Public surface: `/`, `/about`, `/map`,
+  `/species`, `/inquiries`; admin: `/admin`, `/admin/inquiries`, `/admin/species`,
+  `/admin/settings`, `/admin/faqs`.
+- **Current focus:** **nothing open.** R7 (the 2026-10-26 fidelity pass) is merged
+  (`2f0308f`, PR #12) and deployed. Remaining items are external (Unity 3D viewer) or
+  content/credentials — see *Deferred / future*.
 - **PRs:** [#2](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/2) (F0+F1)
   merged `c33be64`; [#3](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/3)
   (deploy hotfix) merged `d74f531`; [#4](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/4)
@@ -57,9 +51,11 @@
   (nearby + local dev tooling) merged `f46563f`; [#8](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/8)
   (bookings) merged `ad049be`; [#9](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/9)
   (booking email notifications) merged `ec57b02`; [#10](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/10)
-  (rebrand M0–M2 + admin save toasts) merged `e182f9e`.
+  (rebrand M0–M2 + admin save toasts) merged `e182f9e`; [#11](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/11)
+  (M3 page rebuilds + M4 map) merged `a39c1df`; [#12](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/12)
+  (UI fidelity pass) merged `2f0308f`.
 - **Live:** <https://makilingbotanicgardens.com> — Coolify + Cloudflare Tunnel; Postgres
-  provisioned in Coolify. See `AGENTS.md`.
+  provisioned in Coolify. Auto-deploy from `main` is on (see *Deployment* in `AGENTS.md`).
 - **Figma source:** "INITIAL \"MBG\" WEBSITE" (`rMr6PAgg6ZPWsDdQwbPGgk`), canvas
   **"UPDATED HIFRAME [w/ prototype]"** (`267:179`) — see `docs/REBRAND_PLAN.md`. The previous
   canvas "HI-FRAME" (`85:2`) is the legacy design in `docs/PAGES_SPEC.md`.
@@ -68,22 +64,20 @@
 
 ## Picking up in a new session
 
-- **State:** everything in `docs/ADMIN_PLAN.md` (F0–F6) is implemented, merged and deployed;
-  `main` is the source of truth. The live site is the **legacy HI-FRAME** design. The one open
-  item on it is the **MBG-side email configuration** (Google App password +
-  `SETTINGS_SECRET`) — the code is live but logs-only until that is done.
-- **Next task:** the **UPDATED HI-FRAME rebrand**, planned in **`docs/REBRAND_PLAN.md`**
-  (M0–M5). **M0 (tokens + nav/footer shell), M1 (cut Rentals/Getting Here/Nearby) and M2
-  (booking → dynamic external link; F5/F6 backend removed), plus the R5 save-notification
-  follow-up, are merged into `main`** (`e182f9e`) — start M3 from `main`. **M3 (page rebuilds)**
-  is next. After that, the remaining deferred extras (see **Deferred / future**).
+- **State:** the **UPDATED HIFRAME rebrand is live**; `main` is deployed and is the source of
+  truth. Nothing in the app plan is open. `docs/REBRAND_PLAN.md` records the milestones and
+  accepted deviations.
+- **Next task:** the **3D viewer + hotspots** belongs to the Unity map repo (fixtures →
+  interaction scripts → WebGL build → copy into `public/build/`, re-add `<base href="/build/">`).
+  Website-side, the remaining items are content/credential work (see *Deferred / future* and
+  *Known issues*).
 - **Run it locally:** a Docker Postgres container named `mbg-pg` (user/db `mbg`, host port
   **55432**) plus `.env.local`. `README.md` → *Run locally* has the steps; `compose.yaml` runs
   the whole stack (`docker compose up --build`, app on `:8080`). The `db:*` scripts do **not**
   read `.env.local` — source it first: `set -a; . ./.env.local; set +a`.
 - **Database:** migrations in `db/migrations.mjs`, currently through **`0005_bookings`**;
   `db/content-defaults.mjs` holds the seed/fallback content. Both run on container start.
-- **Deploy:** `npm run deploy` (Coolify) — ships whatever is pushed to `origin/main`.
+- **Deploy:** push to `main` (auto-deploy) or run `npm run deploy` manually.
 - **Required check:** run the `figma-fidelity` subagent after any Figma-backed page/component
   change, before reporting done (see `AGENTS.md`).
 
@@ -114,6 +108,7 @@
 | R4 | **M2** booking → dynamic external link; remove the F5/F6 backend | **done (2026-10-24)** |
 | R5 | **M2 follow-up** — admin save notifications ("Saved." toasts) | **done (2026-10-24)** |
 | R6 | **M3** page rebuilds (Home, About, Species, Inquiries) + **M4** Explore the Map + full audit | **done (2026-10-25)** |
+| R7 | **UI fidelity pass** on all five rebrand pages + push-to-main deploy | **done — merged + deployed (2026-10-26)** |
 
 ## Completed milestones
 
@@ -402,7 +397,7 @@
   silhouette in the Unity repo, then the build was regenerated.
 - Verified locally with `npm run build` and `npm start`: `/map` returns 200, the iframe loads
   `/build/index.html`, and the station map renders with working pins/popups. Committed to the
-  website repo; **not deployed** — `/build/` still serves the previous build until a deploy.
+  website repo and **deployed with the rebrand on 2026-10-26**.
 - Note for the next deploy: nginx caches `/build/Build/` for a day and Unity filenames are not
   hashed, so returning visitors can keep the old `.wasm`/`.data` until that cache expires (the
   HTML is `no-cache`).
@@ -466,14 +461,15 @@
   delete, species save/reorder/create/delete, inquiry update, and an error toast (`role="alert"`,
   red). Flash notices appear once, the `?notice=` param is stripped, and a reload does not
   repeat them. `npm run build` is green. Evidence: `docs/evidence/admin-toast-*.jpeg`.
-- **Merged** into `main` as `e182f9e` (PR #10) on the user's verification, **not deployed** — the
-  live site still runs the legacy build until the rebrand ships (M3–M5).
+- **Merged** into `main` as `e182f9e` (PR #10) on the user's verification; **since deployed
+  with the rebrand** (2026-10-26).
 
 ## In progress
 
-- **UI fidelity pass (R7)** on `feat/ui-fidelity` — the five rebrand pages were re-audited and
-  fixed against the UPDATED HIFRAME canvas. Awaiting manual verification of the PR before
-  merge/deploy. See `docs/REBRAND_PLAN.md` → "UI fidelity pass — rebrand pages (2026-10-26)".
+- **Nothing open.** R7 (the 2026-10-26 fidelity pass) is merged (`2f0308f`, PR #12) and
+  deployed; the repo has one branch (`main`), no worktrees, and no evidence prereleases.
+  Remaining work is external (Unity 3D viewer) or content/credentials — see *Deferred / future*
+  and *Known issues*.
 
 ## Decisions (resolved 2026-10-08)
 
@@ -551,8 +547,6 @@ Detail in `docs/ADMIN_PLAN.md`:
 - Deferred admin extras: inquiry spam protection (Turnstile), inquiry email notifications,
   inquiry delete/archive, roles/audit, announcement banner, Unity map plant data (the map repo's
   `PlantDefinition` ScriptableObjects stay local — decision 16).
-- Booking emails could later move to a transactional provider if Gmail's deliverability or its
-  ~500-recipients/day limit becomes a problem — only the settings values change.
 
 ## Known issues
 
@@ -563,17 +557,11 @@ Detail in `docs/ADMIN_PLAN.md`:
 - **The embedded map keeps its native aspect** inside the 1203×1314 Figma box, so the island is
   centre-cropped; the Figma reference is a static image stretched to fill the box. Also, the
   Map zoom pill is visual only — the Unity build owns camera control.
-- **All content forms are live.** Inquiries and bookings both submit to Postgres and are
-  handled in `/admin` (`/inquiries`, `/book`).
-- **Booking emails are live once configured** (F6). Until MBG sets an app password + recipient
-  on `/admin/settings/email`, sends are **logged and skipped** — the booking is still stored and
-  the confirmation screen says the office will confirm. Inquiry emails remain intentionally off
-  (decision 15), and there is still no spam protection on inquiries (deferred by decision).
-- **Gmail is the target sender**, so notification mail comes from the mailbox address (display
-  name "Makiling Botanic Garden") unless a domain alias is verified in Gmail; Gmail's free daily
-  sending limit (~500 recipients) applies. A provider API is the later fix if that bites.
-- **Placeholder content** throughout the Figma design (rates, policies, FAQ answers, contact
-  details, most card images).
+- **Inquiries are the only in-app form.** The booking CTA opens an admin-editable external
+  form URL (`booking_url`, in a new tab, `/inquiries` fallback) — there is no `/book` page and
+  the app sends no booking email after M2.
+- **Placeholder content** in the design (FAQ answers, contact details, some card images);
+  species photos are DB-driven where uploaded.
 - **Species photos need the production volume.** Uploads write to `public/uploads/`; without
   the Coolify volume mounted at `/app/public/uploads`, they are lost on the next redeploy
   (see `AGENTS.md`).
