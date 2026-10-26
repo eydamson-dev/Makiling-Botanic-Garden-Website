@@ -72,4 +72,10 @@ COPY nginx.conf /etc/nginx/nginx.conf
 # Coolify routes traffic to this container port.
 EXPOSE 80
 
+# Health check. node is present in this image; curl/wget are not, so Coolify's
+# generated curl/wget check could never pass. Coolify detects a Dockerfile
+# HEALTHCHECK and uses it instead of generating its own.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
+  CMD node -e "fetch('http://127.0.0.1:80/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+
 CMD ["sh", "scripts/start.sh"]
