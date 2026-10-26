@@ -163,9 +163,11 @@ export default async function AboutPage() {
 
       <section className="about-team" aria-labelledby="team-title">
         <div className="shell">
-          <h2 className="about-team__title" id="team-title">
-            Meet the MBG management
-          </h2>
+          <div className="about-team__header">
+            <h2 className="about-team__title" id="team-title">
+              Meet the MBG management
+            </h2>
+          </div>
           <ul className="about-team__grid">
             {TEAM.map((member) => (
               <li className="team-card" key={member.name}>
