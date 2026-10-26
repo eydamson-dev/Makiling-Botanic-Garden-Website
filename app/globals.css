@@ -44,8 +44,8 @@ html {
 
 body {
   margin: 0;
-  /* Gutter colour outside the centred canvas; pages that are not dark green
-     override this below. */
+  /* Gutter colour outside the centred 1440 canvas. All public pages are dark
+     green, so the same field surrounds every page. */
   background: var(--green-deep);
   color: var(--ink);
   font-family: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto,
@@ -1252,11 +1252,6 @@ img {
   .footer__bottom {
     margin-top: 32px;
   }
-}
-
-/* The map page is the one light (cream) canvas, so its gutters match it. */
-body:has(.map-page) {
-  background: var(--page-bottom);
 }
 
 /* About / Species / Inquiries use the darker footer fill from their frames. */

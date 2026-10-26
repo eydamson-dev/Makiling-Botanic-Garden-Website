@@ -122,10 +122,11 @@ loop against the tunnel's HTTP origin.
 - **Postgres:** create a Coolify Postgres service and set `DATABASE_URL` in the app's env
   (plus `ADMIN_EMAIL`/`ADMIN_PASSWORD` for the first deploy). `scripts/start.sh` waits for
   the database, migrates, seeds, then starts Next + nginx.
-- **Media volume:** add a **Coolify volume (5 GB) mounted at `/app/public/uploads`** so
-  species photos survive redeploys. It is app-scoped (a Docker named volume), not shared
-  between Coolify projects. Without it, uploads are written to the container and lost on the
-  next deploy. `public/uploads/` is git-ignored and created automatically on first upload.
+- **Media volume:** a **Coolify volume (5 GB) mounted at `/app/public/uploads`** keeps uploads
+  across redeploys. It is app-scoped (a Docker named volume), not shared between Coolify
+  projects. The app now has `mbg-uploads` attached at that path (2026-10-26); keep it attached.
+  Without it, uploads are written to the container and lost on the next deploy. `public/uploads/`
+  is git-ignored and created automatically on first upload.
 - **nginx must forward the client's `Host` including port** (`proxy_set_header Host $http_host`)
   and set `X-Forwarded-Host`. Next 16 validates Server Action requests by comparing `Host`
   with `Origin`; a stripped port breaks admin login with "Invalid Server Actions request".
