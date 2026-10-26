@@ -55,7 +55,8 @@
   (rebrand M0–M2 + admin save toasts) merged `e182f9e`; [#11](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/11)
   (M3 page rebuilds + M4 map) merged `a39c1df`; [#12](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/12)
   (UI fidelity pass) merged `2f0308f`; [#14](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/14)
-  (R8 — About/Inquiries backgrounds, partners, Do/Don't marks) merged to `main`.
+  (R8 — About/Inquiries backgrounds, partners, Do/Don't marks) merged `d252dbb`; [#15](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/15)
+  (Species background, footer seam, mountain bands) merged `afa6c89`.
 - **Live:** <https://makilingbotanicgardens.com> — Coolify + Cloudflare Tunnel; Postgres
   provisioned in Coolify. Auto-deploy from `main` is on (see *Deployment* in `AGENTS.md`).
 - **Figma source:** "INITIAL \"MBG\" WEBSITE" (`rMr6PAgg6ZPWsDdQwbPGgk`), canvas
@@ -114,7 +115,7 @@
 
 ## Completed milestones
 
-### R8 — About & Inquiries visual fixes (2026-10-26, PR #14)
+### R8 — About, Inquiries, Species & footer visual fixes (2026-10-26, PRs #14–#15)
 - **About:** Figma page photo + olive wash/fade behind the page; hero line-height 60px; fixed
   Intro/Mission/Partners/Team heights on desktop (responsive below 1080px); Team heading centred
   in its 121px header; partners row shows the first SVG logo, 153px slots, no middle shadow
