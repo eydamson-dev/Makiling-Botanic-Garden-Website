@@ -239,6 +239,8 @@
 .info-card__visual {
   position: relative;
   overflow: hidden;
+  min-height: 404px;
+  background: linear-gradient(160deg, var(--green-mid), var(--green-deep));
 }
 
 .info-card__visual::after {
@@ -260,6 +262,12 @@
   border-radius: 0;
   object-fit: cover;
   background: linear-gradient(160deg, var(--green-mid), var(--green-deep));
+}
+
+/* A DB row can outlive its uploaded file (e.g. before the volume is mounted).
+   Hide the broken <img> and let the visual's gradient stand in. */
+.info-card__media--missing {
+  visibility: hidden;
 }
 
 .info-card__body {

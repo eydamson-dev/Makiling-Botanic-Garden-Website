@@ -324,8 +324,8 @@ Rebuilt Home, About, Species & Plants, Inquiries and Explore the Map against the
   overflow:hidden; position:relative` (`app/globals.css`). Nav, sections and footer all live
   inside it, so a wide viewport letterboxes evenly instead of letting sections escape to
   full-bleed. The nav is absolutely positioned inside `.page`, so it overlays the hero as the
-  artboard does. Gutters take the page's own colour (`body:has(.map-page)` for the cream Map
-  page). This supersedes the earlier per-section full-bleed treatment.
+  artboard does. Gutters use the dark page field (`body` background `--green-deep`) on every
+  page. This supersedes the earlier per-section full-bleed treatment.
 - **Section gutters 64px** on About/Species/Inquiries (`.about-page .shell` …), matching the
   frames; Home keeps its own artboard coordinates.
 

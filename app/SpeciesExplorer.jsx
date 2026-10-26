@@ -1,6 +1,36 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+
+/**
+ * Uploaded photos are DB references, so a file can go missing (for example
+ * before the uploads volume existed). Hide the broken image and let the card's
+ * gradient placeholder show instead. The effect catches failures that happen
+ * before hydration, when the onError handler is not attached yet.
+ */
+function SpeciesPhoto({ src, alt }) {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const img = ref.current;
+    if (img && img.complete && img.naturalWidth === 0) {
+      img.classList.add("info-card__media--missing");
+    }
+  }, [src]);
+
+  return (
+    <img
+      ref={ref}
+      className="info-card__media info-card__media--photo"
+      src={src}
+      alt={alt}
+      loading="lazy"
+      onError={(event) => {
+        event.currentTarget.classList.add("info-card__media--missing");
+      }}
+    />
+  );
+}
 
 export default function SpeciesExplorer({ species = [], categories = [] }) {
   const [query, setQuery] = useState("");
@@ -63,9 +93,7 @@ export default function SpeciesExplorer({ species = [], categories = [] }) {
                   {plant.photo ? (
                     // Uploaded media is served by nginx / Next; Next image
                     // optimization is disabled (next.config.mjs).
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      className="info-card__media info-card__media--photo"
+                    <SpeciesPhoto
                       src={plant.photo}
                       alt={plant.photoAlt || plant.name}
                     />

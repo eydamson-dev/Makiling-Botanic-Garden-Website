@@ -564,5 +564,8 @@ Detail in `docs/ADMIN_PLAN.md`:
   species photos are DB-driven where uploaded.
 - **Species photos need the production volume.** Uploads write to `public/uploads/`; without
   the Coolify volume mounted at `/app/public/uploads`, they are lost on the next redeploy
-  (see `AGENTS.md`).
+  (see `AGENTS.md`). The volume was missing until 2026-10-26, so the six uploaded species
+  photos were lost and must be **re-uploaded in `/admin/species`**. Until then the cards show
+  the gradient placeholder (a 404 image is hidden by `SpeciesPhoto` in
+  `app/SpeciesExplorer.jsx`).
 - Build requires outbound network (`next/font/google`).
