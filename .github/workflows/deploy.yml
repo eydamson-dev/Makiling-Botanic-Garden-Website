@@ -14,6 +14,16 @@ name: Deploy
 on:
   push:
     branches: [main]
+    # Docs-only / workflow-only pushes do not deploy. To skip a build on a code
+    # push, put [skip deploy] in the commit message.
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - '.github/**'
+      - '.opencode/**'
+      - '.gitignore'
+      - '.gitattributes'
+      - 'LICENSE*'
   workflow_dispatch:
 
 # Never run two deploys of the same app at once; let the running one finish.
@@ -23,6 +33,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: ${{ github.event_name != 'push' || ! contains(github.event.head_commit.message, '[skip deploy]') }}
     runs-on: ubuntu-latest
     steps:
       - name: Trigger the Coolify deployment and wait for it
