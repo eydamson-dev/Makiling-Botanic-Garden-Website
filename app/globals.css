@@ -845,6 +845,8 @@ img {
 
 /* Footer (rebrand: multi-column) */
 .footer {
+  position: relative;
+  margin-top: -1px;
   background: var(--green-deep);
   color: var(--sage);
   padding-block: 84px 32px;

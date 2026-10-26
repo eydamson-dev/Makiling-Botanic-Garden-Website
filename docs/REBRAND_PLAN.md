@@ -390,7 +390,8 @@ Accepted deviations (not defects):
 - Photographic page backdrop: **About** uses the Figma page image (`about-background.jpg`,
   1440px) with the olive wash and green fade; **Inquiries** uses its Figma photo
   (`inquiries/inquiries-background.jpg`) with the same overlay, and its form section is the
-  translucent `rgba(32,46,19,0.46)` from the frame. Species still keeps the flat `#202E13` field.
+  translucent `rgba(32,46,19,0.46)` from the frame; **Species & Plants** uses the same Figma photo
+  with its own overlay (`rgba(31,58,36,0.49)` + the cream fade) and a transparent page header.
 - About → Partners: the middle logo has **no** drop shadow, although Figma `346:426` has
   `0 4px 4px rgba(0,0,0,0.25)`. Removed at the user's request.
 - Home mid gradient stays flat `#202E13` at ≥1200 for the same reason.
