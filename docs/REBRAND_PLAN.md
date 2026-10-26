@@ -392,9 +392,10 @@ Accepted deviations (not defects):
   (`inquiries/inquiries-background.jpg`) with the same overlay, and its form section is the
   translucent `rgba(32,46,19,0.46)` from the frame; **Species & Plants** uses the same Figma photo
   with its own overlay (`rgba(31,58,36,0.49)` + the cream fade) and a transparent page header.
-- Mountain band silhouettes (`decor/mountain.svg`, `decor/mountain-inquiries.svg`) use the
-  footer colour `#1A250F` instead of the Figma `#202E13`, so the band reads as one piece with the
-  footer on About, Species and Inquiries.
+- Mountain band silhouettes (`decor/mountain.svg`, `decor/mountain-inquiries.svg`) are filled
+  `#1A250F` (the footer colour) instead of the Figma `#202E13`, and the SVGs' extra 20% black
+  shade layer is removed. That shade made the band render darker than the footer. The band now
+  reads as one piece with the footer on About, Species and Inquiries.
 - About → Partners: the middle logo has **no** drop shadow, although Figma `346:426` has
   `0 4px 4px rgba(0,0,0,0.25)`. Removed at the user's request.
 - Home mid gradient stays flat `#202E13` at ≥1200 for the same reason.
