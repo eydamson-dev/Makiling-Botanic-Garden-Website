@@ -225,6 +225,7 @@
 }
 
 .info-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -254,7 +255,7 @@
 
 .info-card__media {
   width: 100%;
-  height: 428px;
+  height: 404px;
   border: 0;
   border-radius: 0;
   object-fit: cover;
@@ -293,7 +294,13 @@
    surface stays 612px tall; they remain in the DOM for screen readers. */
 .info-card__scientific,
 .info-card__desc {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
   color: var(--sage);
   font-size: 15px;
   line-height: 1.5;
@@ -341,12 +348,33 @@
   row-gap: 91px;
 }
 
+/* Figma's card surface is 612px tall; uploaded photos and the hidden meta
+   lines must not change that height. */
+.species__grid .info-card {
+  min-height: 612px;
+}
+
+.species__grid .info-card__body {
+  flex: 1 1 auto;
+  padding: 18px 24px 24px;
+}
+
+.species__grid .info-card__action {
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+/* Frame: the "Load more" row sits 91px below the last card row. */
+.species__inner > .center-row {
+  margin-top: 59px;
+}
+
 .btn--load-more {
   padding: 14px 28px;
-  border: 1.5px solid var(--green);
+  border: 1.5px solid #2c5a36;
   border-radius: var(--radius-pill);
   background: var(--paper);
-  color: #1f3a24;
+  color: #2c5a36;
   font-size: 16px;
   font-weight: 600;
 }
@@ -484,7 +512,7 @@
 }
 
 .about-mission {
-  padding: 64px 0 42px;
+  padding: 10px 0 42px;
   background: var(--green-deep);
 }
 
@@ -495,14 +523,24 @@
   font-size: clamp(40px, 4.6vw, 60px);
   font-weight: 700;
   letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* The frame sets this heading on a curved path; the SVG is the exact Figma
+   vector export (626px wide in the 1440 frame). */
+.about-mission__title img {
+  display: block;
+  width: 626px;
+  max-width: 100%;
+  height: auto;
 }
 
 .about-mission__grid {
   display: grid;
-  grid-template-columns: 0.95fr 1.1fr 0.95fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 125px;
   margin: 0;
-  padding: 0;
+  padding: 0 13px;
   list-style: none;
 }
 
@@ -547,6 +585,7 @@
   font-size: clamp(32px, 3.6vw, 46px);
   font-weight: 700;
   letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .about-partners__row {
@@ -594,7 +633,7 @@
 }
 
 .about-team__title {
-  margin: 0 0 75px;
+  margin: 0 0 37px;
   color: var(--cream);
   font-family: var(--font-display);
   font-size: clamp(28px, 3vw, 40px);
@@ -644,7 +683,8 @@
 }
 
 .about-garden__title {
-  margin: 0 0 32px;
+  margin: 0 0 44px;
+  padding-left: 29px;
   color: var(--cream);
   font-family: var(--font-display);
   font-size: clamp(40px, 4.6vw, 64px);
@@ -1088,12 +1128,17 @@
 }
 
 .inquiries-page .faq__question {
-  color: var(--green-deep);
+  padding: 22px 28px;
+  color: #21211c;
   font-size: 18px;
 }
 
+.inquiries-page .faq__answer {
+  padding-top: 10px;
+}
+
 .inquiries-page .faq__mark {
-  color: var(--green);
+  color: #2c5a36;
   font-size: 22px;
   font-weight: 600;
 }
@@ -1102,8 +1147,9 @@
   color: #5b5b52;
 }
 
-.inquiries-rules {
-  background: rgba(32, 46, 19, 0.55);
+.inquiries-page .inquiries-rules {
+  background: transparent;
+  padding-block: 64px 40px;
 }
 
 .inquiries-rules__head {
@@ -1199,6 +1245,10 @@
   gap: 40px;
 }
 
+.inquiries-page .split__aside {
+  gap: 20px;
+}
+
 .inquiries-page .form-card {
   padding: 36px;
   border: 1.5px solid var(--stone);
@@ -1208,7 +1258,7 @@
 }
 
 .inquiries-page .form-card__title {
-  color: var(--green-deep);
+  color: #21211c;
   font-size: 28px;
 }
 
@@ -1217,10 +1267,11 @@
 }
 
 .inquiries-page .field__label {
-  color: var(--green);
+  color: #2c5a36;
 }
 
 .inquiries-page .field__input {
+  height: 48px;
   border-color: var(--stone);
   border-radius: 12px;
 }
@@ -1235,6 +1286,7 @@
 
 .inquiries-page .checkbox-row {
   gap: 12px;
+  color: #5b5b52;
   font-size: 14px;
 }
 
@@ -1257,6 +1309,7 @@
   padding: 14px 28px;
   border-radius: var(--radius-pill);
   background: #2c5a36;
+  color: var(--white);
   font-size: 16px;
   font-weight: 600;
 }
@@ -1275,12 +1328,13 @@
 }
 
 .inquiries-page .contact-card__title {
-  color: var(--green-deep);
+  margin-bottom: 18px;
+  color: #21211c;
   font-size: 26px;
 }
 
 .inquiries-page .contact-card__row dt {
-  color: var(--green);
+  color: #2c5a36;
 }
 
 .inquiries-page .contact-card__row dd {
@@ -1295,6 +1349,7 @@
 }
 
 .inquiries-page .contact-card--note .contact-card__title {
+  margin-bottom: 6px;
   color: var(--green-deep);
   font-size: 16px;
 }
@@ -2235,18 +2290,23 @@
   font-size: 12px;
 }
 
-/* The rebrand frames use a 64px side gutter on About, Species and Inquiries
-   (Home keeps its own artboard coordinates). */
-.about-page .shell,
-.species-page .shell,
-.inquiries-page .shell {
+/* About uses a 64px side gutter in the frame; Species and Inquiries keep the
+   default 80px (Home keeps its own artboard coordinates). The nav uses the
+   frame's 80px padding on every page, including About. */
+.about-page .shell {
   padding-inline: 64px;
 }
 
+.about-page .nav__inner {
+  padding-inline: var(--pad-x);
+}
+
 @media (max-width: 760px) {
-  .about-page .shell,
-  .species-page .shell,
-  .inquiries-page .shell {
+  .about-page .shell {
     padding-inline: 20px;
+  }
+
+  .about-page .nav__inner {
+    padding-inline: var(--pad-x);
   }
 }

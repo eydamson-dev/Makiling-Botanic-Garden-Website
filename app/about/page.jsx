@@ -109,8 +109,14 @@ export default async function AboutPage() {
 
       <section className="about-mission" aria-labelledby="mission-title">
         <div className="shell">
-          <h2 className="about-mission__title" id="mission-title">
-            Why we exist?
+          <h2
+            className="about-mission__title"
+            id="mission-title"
+            aria-label="Why we exist?"
+          >
+            {/* Exact Figma vector of the curved heading (frame 300:152). */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/about/mission-title.svg" alt="" aria-hidden="true" />
           </h2>
           <ol className="about-mission__grid">
             {MISSION.map((item) => (

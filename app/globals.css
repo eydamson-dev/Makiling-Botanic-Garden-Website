@@ -256,7 +256,7 @@ img {
 }
 
 .nav__link[aria-current="page"] {
-  color: var(--cream);
+  color: var(--white);
   font-weight: 600;
 }
 
@@ -947,8 +947,9 @@ img {
 
 .footer__col-links a:hover,
 .footer__col-links a:focus-visible {
-  color: var(--cream);
-  text-decoration: underline;
+  color: var(--paper);
+  font-weight: 400;
+  text-decoration: none;
 }
 
 .footer__bottom {
@@ -1015,6 +1016,10 @@ img {
   display: none;
 }
 
+.map-mountain {
+  display: none;
+}
+
 .map-embed {
   width: 100%;
   height: 100%;
@@ -1055,7 +1060,7 @@ img {
   }
 
   .map-stage__tagline {
-    margin-top: 21px;
+    margin-top: 36px;
     margin-left: 9px;
   }
 
@@ -1067,11 +1072,13 @@ img {
     height: 1314px;
     max-width: none;
     margin: 0;
+    box-shadow: 0 13px 22.7px rgba(6, 10, 7, 1);
   }
 
   .map-zoom {
     display: flex;
     flex-direction: column;
+    gap: 15px;
     position: absolute;
     left: 1199px;
     top: 1422px;
@@ -1086,15 +1093,30 @@ img {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 61px;
-    font-size: 30px;
-    font-weight: 400;
-    line-height: 1;
+    height: 122px;
     user-select: none;
   }
 
-  .map-zoom__btn + .map-zoom__btn {
-    border-top: 1px solid rgba(32, 46, 19, 0.25);
+  .map-zoom__btn img {
+    display: block;
+    width: 87.69px;
+    height: 87.69px;
+  }
+
+  .map-mountain {
+    display: block;
+    position: absolute;
+    left: -38px;
+    top: 1892px;
+    width: 1495px;
+    height: 428px;
+    pointer-events: none;
+  }
+
+  .map-mountain img {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 }
 
