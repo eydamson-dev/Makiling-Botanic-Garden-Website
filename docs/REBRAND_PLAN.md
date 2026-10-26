@@ -397,7 +397,10 @@ Accepted deviations (not defects):
   shade layer is removed. That shade made the band render darker than the footer. The band now
   reads as one piece with the footer on About, Species and Inquiries.
 - Map: the mountain silhouette (`map/mountain-footer.svg`) uses `#1A250F` so it shows against
-  the section; the base `.footer` is now `#1A250F` (Figma footer fill) on every page.
+  the section; the base `.footer` is now `#1A250F` (Figma footer fill) on every page. The
+  silhouette is anchored to the bottom of the map section (`bottom: 0`) so it meets the footer
+  like the other pages' bands — pinning it to a fixed `top` left it 104px behind the footer,
+  which cut its outline with a straight edge.
 - Image renames: changed decor/map SVGs were given new filenames because `/images/*` is cached
   for a week (`next.config.mjs`), so an edited file would stay stale in browsers.
 - About → Partners: the middle logo has **no** drop shadow, although Figma `346:426` has
