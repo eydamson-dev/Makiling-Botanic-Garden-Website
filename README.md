@@ -98,9 +98,12 @@ A Postgres service provides the database; set `DATABASE_URL` in the app's enviro
 Migrations and seeding run automatically when the container starts. Full deployment details
 are in `AGENTS.md`.
 
-Redeploy with `npm run deploy` — it triggers a Coolify build and waits for the result. It
-deploys whatever is pushed to `origin/main`, so commit and push first (the script refuses to
-run with unpushed commits).
+**Pushing to `main` deploys automatically** via `.github/workflows/deploy.yml` (GitHub
+Actions → Coolify's deploy API, using the `COOLIFY_URL` and `COOLIFY_TOKEN` repository
+secrets). It builds whatever is pushed to `origin/main` and waits for the result.
+
+`npm run deploy` remains a manual fallback: it triggers the same Coolify build, refuses to
+run with unpushed commits, and does not commit/push.
 
 ## Notes
 

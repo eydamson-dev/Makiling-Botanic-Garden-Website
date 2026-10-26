@@ -139,6 +139,11 @@ loop against the tunnel's HTTP origin.
   `ports_mappings 3000:80`, Git LFS enabled, repo access via an SSH deploy key.
   Redeploy with `npm run deploy` (`scripts/deploy.mjs`): it triggers a Coolify build and
   waits for the result, refuses to run with unpushed commits, and does not commit/push.
+- **Push-to-deploy:** pushing to `main` deploys automatically via
+  `.github/workflows/deploy.yml` (GitHub Actions → Coolify deploy API for the app UUID
+  above, using the `COOLIFY_URL` + `COOLIFY_TOKEN` repository secrets). Coolify's
+  **Auto deploy** is **Manual** so the workflow is the single trigger; `npm run deploy`
+  remains a manual fallback.
 - Keep Coolify's force-HTTPS **off** (app `is_force_https_enabled=false`, server proxy
   `redirect_enabled=false`); re-enabling either breaks the tunnel with a redirect loop.
 - The Dockerfile fails fast with a clear message if the Unity binaries are LFS pointers.
