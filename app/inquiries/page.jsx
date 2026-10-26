@@ -79,13 +79,17 @@ export default async function InquiriesPage() {
           <div className="rules">
             <div className="rules__card rules__card--do">
               <h3 className="rules__title">
-                <span className="rules__icon" aria-hidden="true" />
+                <span className="rules__icon" aria-hidden="true">
+                  ✓
+                </span>
                 Do
               </h3>
               <ul className="rules__list">
                 {DOS.map((rule) => (
                   <li className="rules__item" key={rule}>
-                    <span className="rules__dot" aria-hidden="true" />
+                    <span className="rules__dot" aria-hidden="true">
+                      ✓
+                    </span>
                     {rule}
                   </li>
                 ))}
@@ -97,7 +101,9 @@ export default async function InquiriesPage() {
                 <span
                   className="rules__icon rules__icon--no"
                   aria-hidden="true"
-                />
+                >
+                  ✕
+                </span>
                 Don&apos;t
               </h3>
               <ul className="rules__list">
@@ -106,7 +112,9 @@ export default async function InquiriesPage() {
                     <span
                       className="rules__dot rules__dot--no"
                       aria-hidden="true"
-                    />
+                    >
+                      ✕
+                    </span>
                     {rule}
                   </li>
                 ))}
