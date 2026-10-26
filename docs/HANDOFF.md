@@ -28,7 +28,7 @@
 
 ## Snapshot
 
-- **Last updated:** 2026-10-26
+- **Last updated:** 2026-10-26 (R8 merged)
 - **Branch:** **`main` is the source of truth and is deployed.** Pushing to `main` deploys
   automatically via `.github/workflows/deploy.yml` (GitHub Actions → the Coolify deploy API);
   `npm run deploy` remains a manual fallback. All feature branches, evidence prereleases and
@@ -40,7 +40,8 @@
   `/species`, `/inquiries`; admin: `/admin`, `/admin/inquiries`, `/admin/species`,
   `/admin/settings`, `/admin/faqs`.
 - **Current focus:** **nothing open.** R7 (the 2026-10-26 fidelity pass) is merged
-  (`2f0308f`, PR #12) and deployed. Remaining items are external (Unity 3D viewer) or
+  (`2f0308f`, PR #12) and deployed; R8 (About/Inquiries backgrounds, partners, Do/Don't marks)
+  is merged via PR #14. Remaining items are external (Unity 3D viewer) or
   content/credentials — see *Deferred / future*.
 - **PRs:** [#2](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/2) (F0+F1)
   merged `c33be64`; [#3](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/3)
@@ -53,7 +54,8 @@
   (booking email notifications) merged `ec57b02`; [#10](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/10)
   (rebrand M0–M2 + admin save toasts) merged `e182f9e`; [#11](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/11)
   (M3 page rebuilds + M4 map) merged `a39c1df`; [#12](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/12)
-  (UI fidelity pass) merged `2f0308f`.
+  (UI fidelity pass) merged `2f0308f`; [#14](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/14)
+  (R8 — About/Inquiries backgrounds, partners, Do/Don't marks) merged to `main`.
 - **Live:** <https://makilingbotanicgardens.com> — Coolify + Cloudflare Tunnel; Postgres
   provisioned in Coolify. Auto-deploy from `main` is on (see *Deployment* in `AGENTS.md`).
 - **Figma source:** "INITIAL \"MBG\" WEBSITE" (`rMr6PAgg6ZPWsDdQwbPGgk`), canvas
@@ -111,6 +113,21 @@
 | R7 | **UI fidelity pass** on all five rebrand pages + push-to-main deploy | **done — merged + deployed (2026-10-26)** |
 
 ## Completed milestones
+
+### R8 — About & Inquiries visual fixes (2026-10-26, PR #14)
+- **About:** Figma page photo + olive wash/fade behind the page; hero line-height 60px; fixed
+  Intro/Mission/Partners/Team heights on desktop (responsive below 1080px); Team heading centred
+  in its 121px header; partners row shows the first SVG logo, 153px slots, no middle shadow
+  (deliberate deviation).
+- **Inquiries:** Figma photo background; transparent header/FAQ; translucent form section;
+  Do ✓ / Don't ✕ glyphs on badges and rule dots with the Figma colours.
+- **Bug found:** a bare colour in `background-image` silently invalidates the whole declaration,
+  so the build passed while the background vanished. Use gradient layers for overlays.
+- **Assets:** backgrounds shipped as 1440px JPEGs (were 24 MB PNG); `partner-0.svg` added.
+- **Ops:** `mbg-pg` (Postgres, host 55432) had been stopped; `docker start mbg-pg` restores it.
+  Port 5432 is now another project's Postgres, so `.env.local` must keep 55432.
+- Evidence: `npm run build` green; `figma-fidelity` audits (no MISMATCH left except the accepted
+  partner shadow and the documented font substitution). Plan detail in `docs/REBRAND_PLAN.md`.
 
 ### R7 — UI fidelity pass on the rebrand pages (2026-10-26)
 - Second `figma-fidelity` audit of all five live pages against the UPDATED HIFRAME canvas;
