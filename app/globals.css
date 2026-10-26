@@ -847,7 +847,7 @@ img {
 .footer {
   position: relative;
   margin-top: -1px;
-  background: var(--green-deep);
+  background: var(--ink);
   color: var(--sage);
   padding-block: 84px 32px;
 }
