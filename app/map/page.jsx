@@ -34,8 +34,19 @@ export default async function MapPage() {
 
         {/* Visual only for now: the Unity build owns camera control. */}
         <div className="map-zoom" aria-hidden="true">
-          <span className="map-zoom__btn">-</span>
-          <span className="map-zoom__btn">+</span>
+          <span className="map-zoom__btn">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/map/zoom-out.svg" alt="" />
+          </span>
+          <span className="map-zoom__btn">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/map/zoom-in.svg" alt="" />
+          </span>
+        </div>
+
+        <div className="map-mountain" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/map/mountain.svg" alt="" />
         </div>
       </section>
 

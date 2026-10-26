@@ -394,3 +394,49 @@ Accepted deviations (not defects):
   render size the difference is confined to the stroke texture.
 - Species cards are non-navigating placeholders and species photos are gradient placeholders
   without a database (see "Canvas gaps").
+
+## UI fidelity pass — rebrand pages (2026-10-26)
+
+A second `figma-fidelity` pass audited all five live pages (`/`, `/about`, `/map`,
+`/species`, `/inquiries`) against the same UPDATED HIFRAME frames and fixed the drift that
+survived M3. No HIGH findings: section order, copy and controls were already correct.
+
+Fixed:
+
+- **Gutters** — About keeps the frame's **64px**; Species and Inquiries returned to **80px**;
+  the nav is **80px on every page** (the old 64px override also shrank the nav on About).
+- **Nav current link** — `#FFFFFF` / 600, matching the frames. This supersedes the M0 note
+  that only a hover state existed.
+- **Footer links** — hover is `#F2EEDD` at weight 400 with no underline (component `298:88`).
+- **Home** — the hero "Explore the Map" CTA and the map-preview card no longer open the
+  internal `/map` route in a new tab.
+- **Species** — cards are exactly **612px**, media **404px**, the invisible scientific/
+  description lines are out of flow, the card body starts **18px** below the photo, and
+  "Load more species" sits **91px** below the grid with the frame's `#2C5A36` border/text.
+- **About** — the Mission heading is the **exact Figma vector export**
+  (`public/images/about/mission-title.svg`, 626px, curved path and uppercase), Mission padding
+  is `10px 0 42px`, the three steps are equal columns inset **13px**, "Partner institutions"
+  renders uppercase, the team heading gap is **37px**, and "Our garden" is inset to **93px**.
+- **Inquiries** — the **mountain band** above the footer is restored (exact Figma SVG), the
+  extra dark tint over the Do's band is gone, section padding is `64px 0 40px`, the FAQ
+  question→answer gap is 10px, the FAQ/form/contact colours match (`#21211C`, `#2C5A36`,
+  `#5B5B52`), the contact column gap is 20px and inputs are 48px tall.
+- **Explore the Map** — the Figma **mountain silhouette** is added at page y2010 (x −38)
+  from its vector export, the **zoom control** is 259px tall (2 × 122px buttons, 15px gap,
+  87.69px charm icons) instead of 123px of text glyphs, the map surface carries the frame's
+  `0 13 22.7 rgba(6,10,7,1)` shadow, and the tagline sits 103px below the title.
+
+Accepted after this pass (not defects):
+
+- **Do's/Don't circles stay empty** — commit `7734ebe` removed the ✓/✕ glyphs at the user's
+  request ("like the design"). The API still reports glyph text nodes, but the shipped
+  decision is the empty circle.
+- **Mountain band heights** — the Figma SVGs carry their drop-shadow bleed (About/Species
+  423px, Inquiries 384px against 396/357px frame boxes), so the bands render slightly taller
+  and stack above the footer rather than tucking under it.
+- **Nav vs page-header offset** — Species/Inquiries keep the nav in flow, so their page
+  header starts 23px lower than the artboard's y95 origin. The title/copy spacing is correct.
+- **Home featured-header shadow** (`0 4 4 rgba(0,0,0,.25)`) is not applied to the title block;
+  the rest of the featured band matches.
+- **Map pins + STATION chips** are supplied by the Unity build, not the website DOM.
+

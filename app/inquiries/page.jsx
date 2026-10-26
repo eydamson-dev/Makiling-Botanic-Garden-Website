@@ -146,6 +146,11 @@ export default async function InquiriesPage() {
         </div>
       </section>
 
+      <div className="mountain-band" aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/decor/mountain-inquiries.svg" alt="" />
+      </div>
+
       <SiteFooter bookingUrl={settings.booking_url} />
     </div>
   );

@@ -58,12 +58,7 @@ export default async function Home() {
               trees, guided walks and spaces to gather.
             </p>
             <div className="landing-hero__actions">
-              <a
-                className="btn btn--paper"
-                href={MAP_HREF}
-                target="_blank"
-                rel="noopener"
-              >
+              <a className="btn btn--paper" href={MAP_HREF}>
                 Explore the Map
               </a>
               <a className="btn btn--ghost" href="/species">
@@ -93,8 +88,6 @@ export default async function Home() {
           <a
             className="landing-map"
             href={MAP_HREF}
-            target="_blank"
-            rel="noopener"
             aria-label="Open the interactive map"
           >
             <Image

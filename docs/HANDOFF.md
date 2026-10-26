@@ -117,6 +117,19 @@
 
 ## Completed milestones
 
+### R7 — UI fidelity pass on the rebrand pages (2026-10-26)
+- Second `figma-fidelity` audit of all five live pages against the UPDATED HIFRAME canvas;
+  **no HIGH findings** (sections/copy/order already correct).
+- Fixed the remaining visible drift: About 64px vs Species/Inquiries/nav 80px gutters; white
+  nav current link; footer hover; Home internal links opening in a new tab; Species 612px
+  cards / 404px media / 91px Load-more rhythm; About curved Mission vector heading + casing +
+  insets; Inquiries mountain band, Do's tint, FAQ/contact rhythm and colours; Map mountain
+  silhouette, 259px zoom control, canvas shadow and tagline offset.
+- Two new Figma vector exports: `public/images/about/mission-title.svg`, the Map mountain and
+  zoom icons, and `public/images/decor/mountain-inquiries.svg`.
+- `npm run build` green; evidence in `docs/evidence/ui-fidelity-*.jpeg`. Plan-level detail and
+  the accepted deviations live in `docs/REBRAND_PLAN.md` → "UI fidelity pass".
+
 ### R6 — M3 page rebuilds + M4 map embed (2026-10-25)
 - Home, About, Species & Plants and Inquiries rebuilt to the `UPDATED HIFRAME` canvas; the
   `/dos-and-donts` page merged into `/inquiries` (308 redirect).
@@ -458,11 +471,9 @@
 
 ## In progress
 
-- **M3 — page rebuilds** (`docs/REBRAND_PLAN.md`): rebuild **Home** (hero, Plan-Your-Visit
-  steps, Featured Species, map preview), **About** (Hero/Intro/Mission/Partners/Team),
-  **Species** (restyle, same content) and **Inquiries** (merged Do's & Don'ts + FAQ + form +
-  contact, dropping the legacy Safety Notes + Acknowledge bar). Run `figma-fidelity` on each
-  rebuilt page. Not started.
+- **UI fidelity pass (R7)** on `feat/ui-fidelity` — the five rebrand pages were re-audited and
+  fixed against the UPDATED HIFRAME canvas. Awaiting manual verification of the PR before
+  merge/deploy. See `docs/REBRAND_PLAN.md` → "UI fidelity pass — rebrand pages (2026-10-26)".
 
 ## Decisions (resolved 2026-10-08)
 
