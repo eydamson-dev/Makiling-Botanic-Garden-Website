@@ -390,7 +390,19 @@ Accepted deviations (not defects):
 - Photographic page backdrop: **About** uses the Figma page image (`about-background.jpg`,
   1440px) with the olive wash and green fade; **Inquiries** uses its Figma photo
   (`inquiries/inquiries-background.jpg`) with the same overlay, and its form section is the
-  translucent `rgba(32,46,19,0.46)` from the frame. Species still keeps the flat `#202E13` field.
+  translucent `rgba(32,46,19,0.46)` from the frame; **Species & Plants** uses the same Figma photo
+  with its own overlay (`rgba(31,58,36,0.49)` + the cream fade) and a transparent page header.
+- Mountain band silhouettes (`decor/mountain-band.svg`, `decor/mountain-band-inquiries.svg`) are filled
+  `#1A250F` (the footer colour) instead of the Figma `#202E13`, and the SVGs' extra 20% black
+  shade layer is removed. That shade made the band render darker than the footer. The band now
+  reads as one piece with the footer on About, Species and Inquiries.
+- Map: the mountain silhouette (`map/mountain-footer.svg`) uses `#1A250F` so it shows against
+  the section; the base `.footer` is now `#1A250F` (Figma footer fill) on every page. The
+  silhouette is anchored to the bottom of the map section (`bottom: 0`) so it meets the footer
+  like the other pages' bands — pinning it to a fixed `top` left it 104px behind the footer,
+  which cut its outline with a straight edge.
+- Image renames: changed decor/map SVGs were given new filenames because `/images/*` is cached
+  for a week (`next.config.mjs`), so an edited file would stay stale in browsers.
 - About → Partners: the middle logo has **no** drop shadow, although Figma `346:426` has
   `0 4px 4px rgba(0,0,0,0.25)`. Removed at the user's request.
 - Home mid gradient stays flat `#202E13` at ≥1200 for the same reason.

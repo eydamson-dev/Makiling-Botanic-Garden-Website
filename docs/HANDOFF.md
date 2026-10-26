@@ -124,6 +124,12 @@
 - **Bug found:** a bare colour in `background-image` silently invalidates the whole declaration,
   so the build passed while the background vanished. Use gradient layers for overlays.
 - **Assets:** backgrounds shipped as 1440px JPEGs (were 24 MB PNG); `partner-0.svg` added.
+- **Species:** Figma photo background with its overlay/fade; transparent page header.
+- **Footer:** base footer is `#1A250F` on every page; a 1px `margin-top:-1px` overlap removes the
+  sub-pixel seam line above it. The Map silhouette is anchored to the bottom of its section so
+  the footer no longer cuts a straight edge across it.
+- **Caching:** changed `/images/*` assets are renamed (week-long cache) — e.g.
+  `decor/mountain-band.svg`, `map/mountain-footer.svg`.
 - **Ops:** `mbg-pg` (Postgres, host 55432) had been stopped; `docker start mbg-pg` restores it.
   Port 5432 is now another project's Postgres, so `.env.local` must keep 55432.
 - Evidence: `npm run build` green; `figma-fidelity` audits (no MISMATCH left except the accepted

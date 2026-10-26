@@ -845,7 +845,9 @@ img {
 
 /* Footer (rebrand: multi-column) */
 .footer {
-  background: var(--green-deep);
+  position: relative;
+  margin-top: -1px;
+  background: var(--ink);
   color: var(--sage);
   padding-block: 84px 32px;
 }
@@ -1107,9 +1109,9 @@ img {
     display: block;
     position: absolute;
     left: -38px;
-    top: 1892px;
+    bottom: 0;
     width: 1495px;
-    height: 428px;
+    height: auto;
     pointer-events: none;
   }
 

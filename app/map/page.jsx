@@ -46,7 +46,7 @@ export default async function MapPage() {
 
         <div className="map-mountain" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/map/mountain.svg" alt="" />
+          <img src="/images/map/mountain-footer.svg" alt="" />
         </div>
       </section>
 
