@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireUser } from "../../../../lib/auth";
 import { getSpecies, SPECIES_CATEGORIES } from "../../../../lib/species";
+import { getSpeciesModelHotspots } from "../../../../lib/map2";
 import AdminShell from "../../AdminShell";
 import SpeciesForm from "../../SpeciesForm";
 
@@ -15,8 +16,10 @@ export default async function EditSpeciesPage({ params }) {
   if (!Number.isInteger(numericId) || numericId <= 0) notFound();
 
   let species = null;
+  let hotspots = [];
   try {
     species = await getSpecies(numericId);
+    if (species) hotspots = await getSpeciesModelHotspots(numericId);
   } catch (error) {
     console.error("getSpecies failed:", error.message);
   }
@@ -32,7 +35,11 @@ export default async function EditSpeciesPage({ params }) {
 
       <h1 className="admin-title">Edit: {species.common_name}</h1>
 
-      <SpeciesForm species={species} categories={SPECIES_CATEGORIES} />
+      <SpeciesForm
+        species={species}
+        categories={SPECIES_CATEGORIES}
+        hotspots={hotspots}
+      />
     </AdminShell>
   );
 }

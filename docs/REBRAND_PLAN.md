@@ -293,6 +293,11 @@ Conclusion: the 3D viewer is **started but not complete**, and belongs to the Un
 roadmap (not this website plan). The site should keep embedding the station map until the 3D
 build lands, then swap it in (M4).
 
+> **Superseded for the website (2026-10-27):** the 3D viewer and its Figma UI are now implemented
+> natively at `/map2` — PixiJS map + lazy Three.js/R3F model viewer with hotspots — instead of a
+> Unity WebGL build. `/map` still serves the Unity station map until Map2 is reviewed and
+> accepted. See `docs/MAP2_PLAN.md`.
+
 ## Known issues / follow-ups
 
 - The station-map build is prepared in the website repo but **not yet deployed** (see

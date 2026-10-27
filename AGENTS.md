@@ -13,6 +13,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Server-rendered Next.js 16 (App Router) site with a **Postgres-backed admin** (inquiries),
 plus the embedded Unity WebGL garden map. `README.md` has run/build notes;
 `docs/HANDOFF.md` tracks live progress; `docs/ADMIN_PLAN.md` is the admin/back-end plan;
+`docs/MAP2_PLAN.md` is the planned PixiJS `/map2` map + Three.js species viewer;
 `docs/PAGES_SPEC.md` maps pages to their Figma designs.
 
 ## Commands
@@ -74,6 +75,30 @@ Routes are served by Next; there is no static `.html` fallback any more. Local d
 
 - `jsconfig.json` defines the `@/*` alias, but existing code uses **relative imports** — keep
   matching the surrounding style.
+
+## Map2 (`/map2`, PixiJS + Three.js)
+
+A second, web-native map ships at **`/map2`** (unlinked, `noindex`) alongside the Unity `/map`.
+See `docs/MAP2_PLAN.md` for the plan and history.
+
+- **Map:** PixiJS renders `/public/images/map2/map.webp` (the Unity station-map artwork);
+  station pins/labels are React DOM buttons positioned from normalized coordinates, so they are
+  keyboard-accessible. Pan/zoom is implemented in `app/map2/GardenMap.jsx` (no viewport library).
+- **Station popup:** `app/map2/StationCard.jsx` (Figma `362:321`) lists linked species and opens
+  the profile. The profile (`SpeciesProfile.jsx` → `ModelViewer.jsx`, Figma `329:1431`) is
+  dynamically imported (Three.js + R3F) only when requested. Hotspots are DOM buttons projected
+  from model space each frame.
+- **3D assets:** `public/models/map2/*.glb` (Draco-compressed, WebP textures, ≤15 MB),
+  `*-poster.webp` fallbacks, and the Draco decoder in `public/draco/`. Export script lives
+  outside the repo (Blender headless); models are normalized to 1 unit with their base at y=0.
+  Admin model uploads go to the persisted `/uploads/models/` volume.
+- **Data:** migration `0006_map2` (`map2_stations`, `map2_station_species`, `map2_hotspots`,
+  species profile/model columns). `lib/map2.js` holds public payload shaping + admin CRUD; the
+  five seeded stations are in `db/content-defaults.mjs` and created by `scripts/seed.mjs`.
+- **Admin:** `/admin/map2-stations` (+ `/new`, `/[id]`) with a visual placement picker,
+  species assignment, station/species model uploads and hotspot rows. Species hotspots are edited
+  on `/admin/species/[id]`.
+- **Do not** treat `/map2` as the public map yet; `/map` stays in the nav until Map2 is accepted.
 
 ## Unity map (Git LFS)
 

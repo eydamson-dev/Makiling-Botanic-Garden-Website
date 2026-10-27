@@ -28,21 +28,19 @@
 
 ## Snapshot
 
-- **Last updated:** 2026-10-26 (R8 merged)
-- **Branch:** **`main` is the source of truth and is deployed.** Pushing to `main` deploys
-  automatically via `.github/workflows/deploy.yml` (GitHub Actions → the Coolify deploy API);
-  `npm run deploy` remains a manual fallback. All feature branches, evidence prereleases and
-  stale worktrees have been cleaned up.
+- **Last updated:** 2026-10-27 (Map2 v1 on `feat/map2-pixijs-threejs`)
+- **Branch:** `feat/map2-pixijs-threejs` holds the Map2 preview; `main` is still the deployed
+  source of truth. Pushing `main` deploys via `.github/workflows/deploy.yml`; `npm run deploy`
+  remains a manual fallback.
 - **Live:** the **UPDATED HIFRAME** rebrand (M0–M5) plus the 2026-10-26 fidelity pass is live
   at <https://makilingbotanicgardens.com> (PRs #10–#12). The legacy HI-FRAME build is retired.
 - **Admin/backend:** F0–F6 shipped earlier; rebrand M1/M2 removed the rentals/nearby and
   bookings/email surfaces (tables left dormant). Public surface: `/`, `/about`, `/map`,
   `/species`, `/inquiries`; admin: `/admin`, `/admin/inquiries`, `/admin/species`,
   `/admin/settings`, `/admin/faqs`.
-- **Current focus:** **nothing open.** R7 (the 2026-10-26 fidelity pass) is merged
-  (`2f0308f`, PR #12) and deployed; R8 (About/Inquiries backgrounds, partners, Do/Don't marks)
-  is merged via PR #14. Remaining items are external (Unity 3D viewer) or
-  content/credentials — see *Deferred / future*.
+- **Current focus:** **Map2 v1 preview** — a web-native replacement for the Unity map at
+  `/map2` (PixiJS map + Three.js species viewer + admin station editor). Unlinked until the user
+  reviews it; `/map` and its Unity build are unchanged. See `docs/MAP2_PLAN.md`.
 - **PRs:** [#2](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/2) (F0+F1)
   merged `c33be64`; [#3](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/3)
   (deploy hotfix) merged `d74f531`; [#4](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/4)
@@ -70,10 +68,14 @@
 - **State:** the **UPDATED HIFRAME rebrand is live**; `main` is deployed and is the source of
   truth. Nothing in the app plan is open. `docs/REBRAND_PLAN.md` records the milestones and
   accepted deviations.
-- **Next task:** the **3D viewer + hotspots** belongs to the Unity map repo (fixtures →
-  interaction scripts → WebGL build → copy into `public/build/`, re-add `<base href="/build/">`).
-  Website-side, the remaining items are content/credential work (see *Deferred / future* and
-  *Known issues*).
+- **Next task:** **Map2** (`docs/MAP2_PLAN.md`) — a native `/map2` route in this repo using
+  PixiJS for the station map and a lazy-loaded Three.js viewer for Blender GLB species models,
+  with stations/species/placement/model uploads managed in `/admin`. The current Unity `/map`
+  stays live and unchanged until Map2 is reviewed and accepted.
+  The earlier **3D viewer + hotspots** work in the Unity map repo (fixtures → interaction scripts
+  → WebGL build → copy into `public/build/`, re-add `<base href="/build/">`) is superseded for the
+  website by Map2; other website-side items are content/credential work (see *Deferred / future*
+  and *Known issues*).
 - **Run it locally:** a Docker Postgres container named `mbg-pg` (user/db `mbg`, host port
   **55432**) plus `.env.local`. `README.md` → *Run locally* has the steps; `compose.yaml` runs
   the whole stack (`docker compose up --build`, app on `:8080`). The `db:*` scripts do **not**
@@ -114,6 +116,28 @@
 | R7 | **UI fidelity pass** on all five rebrand pages + push-to-main deploy | **done — merged + deployed (2026-10-26)** |
 
 ## Completed milestones
+
+### Map2 v1 — PixiJS map + Three.js species viewer (2026-10-27, branch)
+
+- New `/map2` route (unlinked, `noindex`): the existing station-map artwork rendered in PixiJS
+  with DOM station pins, bounded drag pan, wheel/pinch zoom and working zoom buttons.
+- Station popup follows Figma `362:321` (photo, eyebrow, title, description, notable plants) and
+  opens a separate 3D profile dialog (`329:1431`) with orbit/zoom/reset, poster fallback and
+  clickable hotspots.
+- Five Blender models exported from the Unity repo's `Assets/Models/3dMBG.blend`: tree fern,
+  red bloom, vanilla, rafflesia, pavilion. Exported as Draco GLBs with 1024px WebP textures
+  (total ~1.8 MB with posters) and transparent poster renders.
+- Database migration `0006_map2`: stations, station↔species links, species profile/model fields,
+  and hotspots owned by a station or species. `lib/map2.js` shapes the public payload and admin
+  CRUD; seed data creates the five stations and their models.
+- Admin: `/admin/map2-stations` list/create/edit/delete/reorder with a click-or-drag placement
+  picker, species assignment, GLB/poster upload (15 MB cap) and hotspot rows. Species editor
+  gained profile facts, the 3D model fields and hotspot editing.
+- Verified: `npm run build` green; all five models load in the browser; hotspot clicks open their
+  info card; admin station/species saves return their toasts; Lighthouse accessibility 98
+  (missing `<main>` fixed). Mobile uses a bottom-sheet card and pin-only map labels.
+- Current limits: seed station/species copy is temporary; hotspot coordinates are seeded and
+  editable but not yet visually draggable; `/map` remains the linked experience.
 
 ### R8 — About, Inquiries, Species & footer visual fixes (2026-10-26, PRs #14–#15)
 - **About:** Figma page photo + olive wash/fade behind the page; hero line-height 60px; fixed
@@ -490,10 +514,9 @@
 
 ## In progress
 
-- **Nothing open.** R7 (the 2026-10-26 fidelity pass) is merged (`2f0308f`, PR #12) and
-  deployed; the repo has one branch (`main`), no worktrees, and no evidence prereleases.
-  Remaining work is external (Unity 3D viewer) or content/credentials — see *Deferred / future*
-  and *Known issues*.
+- **Map2 v1** on `feat/map2-pixijs-threejs`: implemented, self-verified and awaiting the user's
+  manual review (PR hand-off). Nothing is merged or deployed.
+- R7/R8 remain merged and deployed; remaining non-Map2 work is content/credentials.
 
 ## Decisions (resolved 2026-10-08)
 
@@ -567,7 +590,11 @@ Detail in `docs/ADMIN_PLAN.md`:
 
 ## Deferred / future
 
-- `03 — Species Detail` + per-species Unity Web builds.
+- **Map2 follow-ups** — visually draggable hotspot placement, multi-station species, a real
+  content pass replacing the seed copy, and the eventual navigation switch from `/map` to
+  `/map2`. See `docs/MAP2_PLAN.md`.
+- `03 — Species Detail` + per-species Unity Web builds (superseded for the website by Map2's
+  3D viewer).
 - Deferred admin extras: inquiry spam protection (Turnstile), inquiry email notifications,
   inquiry delete/archive, roles/audit, announcement banner, Unity map plant data (the map repo's
   `PlantDefinition` ScriptableObjects stay local — decision 16).

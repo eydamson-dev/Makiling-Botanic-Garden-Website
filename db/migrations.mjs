@@ -193,4 +193,67 @@ export const migrations = [
       `create index if not exists bookings_date_idx on bookings (date)`,
     ],
   },
+  {
+    id: "0006_map2",
+    statements: [
+      // Optional profile + 3D fields on species (used by Map2, ignored elsewhere).
+      `alter table species add column if not exists bloom_season text`,
+      `alter table species add column if not exists conservation_status text`,
+      `alter table species add column if not exists model_path text`,
+      `alter table species add column if not exists model_poster_path text`,
+      `alter table species add column if not exists model_scale numeric(7,4) not null default 1`,
+      `alter table species add column if not exists model_rotation_y numeric(7,2) not null default 0`,
+      `alter table species add column if not exists model_camera_distance numeric(7,4) not null default 2.4`,
+
+      `create table if not exists map2_stations (
+        id serial primary key,
+        title text not null,
+        eyebrow text,
+        description text,
+        photo_path text,
+        photo_alt text,
+        map_x numeric(7,6) not null default 0.5 check (map_x >= 0 and map_x <= 1),
+        map_y numeric(7,6) not null default 0.5 check (map_y >= 0 and map_y <= 1),
+        model_path text,
+        model_poster_path text,
+        model_scale numeric(7,4) not null default 1,
+        model_rotation_y numeric(7,2) not null default 0,
+        model_camera_distance numeric(7,4) not null default 2.4,
+        position integer not null default 0,
+        published boolean not null default true,
+        created_at timestamptz not null default now(),
+        updated_at timestamptz not null default now()
+      )`,
+      `create index if not exists map2_stations_position_idx on map2_stations (position, id)`,
+
+      `create table if not exists map2_station_species (
+        station_id integer not null references map2_stations(id) on delete cascade,
+        species_id integer not null references species(id) on delete cascade,
+        position integer not null default 0,
+        is_featured boolean not null default false,
+        primary key (station_id, species_id)
+      )`,
+      `create index if not exists map2_station_species_station_idx
+        on map2_station_species (station_id, position)`,
+
+      // Hotspots belong to exactly one owner: a station model or a species model.
+      `create table if not exists map2_hotspots (
+        id serial primary key,
+        station_id integer references map2_stations(id) on delete cascade,
+        species_id integer references species(id) on delete cascade,
+        label text not null,
+        description text,
+        x numeric(7,6) not null check (x >= 0 and x <= 1),
+        y numeric(7,6) not null check (y >= 0 and y <= 1),
+        z numeric(7,6) not null check (z >= 0 and z <= 1),
+        position integer not null default 0,
+        created_at timestamptz not null default now(),
+        check ((station_id is not null) <> (species_id is not null))
+      )`,
+      `create index if not exists map2_hotspots_station_idx
+        on map2_hotspots (station_id, position, id)`,
+      `create index if not exists map2_hotspots_species_idx
+        on map2_hotspots (species_id, position, id)`,
+    ],
+  },
 ];
