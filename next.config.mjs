@@ -17,6 +17,27 @@ const nextConfig = {
         destination: "/inquiries",
         permanent: true,
       },
+      // The admin Species and Map2-stations sections merged into "Map & Plants".
+      {
+        source: "/admin/species",
+        destination: "/admin/map/plants",
+        permanent: true,
+      },
+      {
+        source: "/admin/species/:path*",
+        destination: "/admin/map/plants/:path*",
+        permanent: true,
+      },
+      {
+        source: "/admin/map2-stations",
+        destination: "/admin/map/stations",
+        permanent: true,
+      },
+      {
+        source: "/admin/map2-stations/:path*",
+        destination: "/admin/map/stations/:path*",
+        permanent: true,
+      },
     ];
   },
 

@@ -64,7 +64,7 @@ export default async function AdminHome() {
 
       <h2 className="admin-subtitle">Species &amp; Plants</h2>
       <section className="admin-cards" aria-label="Species counts">
-        <Link className="admin-stat admin-stat--link" href="/admin/species">
+        <Link className="admin-stat admin-stat--link" href="/admin/map/plants">
           <span className="admin-stat__value">{species.total}</span>
           <span className="admin-stat__label">Total species</span>
         </Link>
@@ -79,8 +79,8 @@ export default async function AdminHome() {
       </section>
 
       <p className="admin-lead">
-        <Link className="admin-btn admin-btn--secondary" href="/admin/species">
-          Manage species &amp; plants
+        <Link className="admin-btn admin-btn--secondary" href="/admin/map">
+          Manage map &amp; plants
         </Link>
       </p>
     </AdminShell>

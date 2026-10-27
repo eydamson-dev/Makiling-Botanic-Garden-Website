@@ -32,6 +32,7 @@ import {
   moveMap2Station,
   getMap2Station,
   setMap2StationSpecies,
+  setSpeciesStations,
   setMap2Hotspots,
 } from "../../lib/map2";
 import { deleteUpload } from "../../lib/media";
@@ -239,6 +240,15 @@ function parseSpeciesForm(formData) {
   const removePhoto = formData.get("remove_photo") === "1";
   const removeModel = formData.get("remove_model") === "1";
 
+  const stationIds = [
+    ...new Set(
+      formData
+        .getAll("station_ids")
+        .map((value) => Number(value))
+        .filter((value) => Number.isInteger(value) && value > 0),
+    ),
+  ];
+
   const rawPhoto = String(formData.get("photo_path") ?? "").trim();
   const photoPath = rawPhoto.startsWith("/uploads/") ? rawPhoto : null;
   const modelPath = removeModel
@@ -287,6 +297,7 @@ function parseSpeciesForm(formData) {
       model_poster_path: posterPath,
       removeModel,
     },
+    stationIds,
   };
 }
 
@@ -307,11 +318,12 @@ export async function createSpeciesAction(prevState, formData) {
   }
 
   const id = await createSpecies(parsed.data);
+  await setSpeciesStations(id, parsed.stationIds);
   await setMap2Hotspots({ speciesId: id }, hotspots.spots);
   revalidatePath("/species");
   revalidatePath("/map2");
-  revalidatePath("/admin/species");
-  redirect(`/admin/species/${id}?notice=species-added`);
+  revalidatePath("/admin/map/plants");
+  redirect(`/admin/map/plants/${id}?notice=species-added`);
 }
 
 export async function updateSpeciesAction(prevState, formData) {
@@ -376,11 +388,12 @@ export async function updateSpeciesAction(prevState, formData) {
     model_path: modelPath,
     model_poster_path: posterPath,
   });
+  await setSpeciesStations(id, parsed.stationIds);
   await setMap2Hotspots({ speciesId: id }, hotspots.spots);
   revalidatePath("/species");
   revalidatePath("/map2");
-  revalidatePath("/admin/species");
-  revalidatePath(`/admin/species/${id}`);
+  revalidatePath("/admin/map/plants");
+  revalidatePath(`/admin/map/plants/${id}`);
   return { ok: true, message: "Species saved." };
 }
 
@@ -396,8 +409,8 @@ export async function deleteSpeciesAction(prevState, formData) {
   if (photoPath) await deleteUpload(photoPath);
 
   revalidatePath("/species");
-  revalidatePath("/admin/species");
-  redirect("/admin/species?notice=species-deleted");
+  revalidatePath("/admin/map/plants");
+  redirect("/admin/map/plants?notice=species-deleted");
 }
 
 export async function moveSpeciesAction(prevState, formData) {
@@ -414,7 +427,7 @@ export async function moveSpeciesAction(prevState, formData) {
 
   await moveSpecies(id, direction);
   revalidatePath("/species");
-  revalidatePath("/admin/species");
+  revalidatePath("/admin/map/plants");
   return { ok: true, message: "Species order updated." };
 }
 
@@ -512,8 +525,8 @@ export async function createMap2StationAction(prevState, formData) {
   await setMap2Hotspots({ stationId: id }, hotspots.spots);
   revalidatePath("/map2");
   revalidatePath("/species");
-  revalidatePath("/admin/map2-stations");
-  redirect(`/admin/map2-stations/${id}?notice=station-added`);
+  revalidatePath("/admin/map/stations");
+  redirect(`/admin/map/stations/${id}?notice=station-added`);
 }
 
 export async function updateMap2StationAction(prevState, formData) {
@@ -569,8 +582,8 @@ export async function updateMap2StationAction(prevState, formData) {
   await setMap2Hotspots({ stationId: id }, hotspots.spots);
   revalidatePath("/map2");
   revalidatePath("/species");
-  revalidatePath("/admin/map2-stations");
-  revalidatePath(`/admin/map2-stations/${id}`);
+  revalidatePath("/admin/map/stations");
+  revalidatePath(`/admin/map/stations/${id}`);
   return { ok: true, message: "Station saved." };
 }
 
@@ -590,8 +603,8 @@ export async function deleteMap2StationAction(prevState, formData) {
   await deleteMap2Station(id);
   revalidatePath("/map2");
   revalidatePath("/species");
-  revalidatePath("/admin/map2-stations");
-  redirect("/admin/map2-stations?notice=station-deleted");
+  revalidatePath("/admin/map/stations");
+  redirect("/admin/map/stations?notice=station-deleted");
 }
 
 export async function moveMap2StationAction(prevState, formData) {
@@ -608,6 +621,6 @@ export async function moveMap2StationAction(prevState, formData) {
 
   await moveMap2Station(id, direction);
   revalidatePath("/map2");
-  revalidatePath("/admin/map2-stations");
+  revalidatePath("/admin/map/stations");
   return { ok: true, message: "Station order updated." };
 }

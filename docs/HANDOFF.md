@@ -35,7 +35,7 @@
   at <https://makilingbotanicgardens.com> (PRs #10–#12). The legacy HI-FRAME build is retired.
 - **Admin/backend:** F0–F6 shipped earlier; rebrand M1/M2 removed the rentals/nearby and
   bookings/email surfaces (tables left dormant). Public surface: `/`, `/about`, `/map`,
-  `/species`, `/inquiries`; admin: `/admin`, `/admin/inquiries`, `/admin/species`,
+  `/species`, `/inquiries`; admin: `/admin`, `/admin/inquiries`, `/admin/map` (Stations | Plants),
   `/admin/settings`, `/admin/faqs`.
 - **Current focus:** **nothing open.** Map2 v1 is merged and live; the public **Explore Map**
   and **Directions** links target `/map2`, and `/map` still serves the unchanged Unity build
@@ -131,9 +131,11 @@
 - Database migration `0006_map2`: stations, station↔species links, species profile/model fields,
   and hotspots owned by a station or species. `lib/map2.js` shapes the public payload and admin
   CRUD; seed data creates the five stations and their models.
-- Admin: `/admin/map2-stations` list/create/edit/delete/reorder with a click-or-drag placement
-  picker, species assignment, GLB/poster upload (15 MB cap) and hotspot rows. Species editor
-  gained profile facts, the 3D model fields and hotspot editing.
+- Admin: the **Map & Plants** section (merged 2026-10-27) — `/admin/map/stations`
+  list/create/edit/delete/reorder with a click-or-drag placement picker, plant assignment,
+  GLB/poster upload (15 MB cap) and hotspot rows; `/admin/map/plants` edits the plant profile,
+  model, hotspots and its station links from the reverse side. The 3D-model uploader is shared
+  (`app/admin/ModelUpload.jsx`); old admin URLs redirect.
 - Verified: `npm run build` green; all five models load in the browser; hotspot clicks open their
   info card; admin station/species saves return their toasts; Lighthouse accessibility 98
   (missing `<main>` fixed). Mobile uses a bottom-sheet card and pin-only map labels.
@@ -149,6 +151,12 @@
 - **Map popups (2026-10-27):** the station card now opens beside the clicked pin instead of the
   map's top-right corner (bottom sheet on phones); the 3D hotspot info card now opens at the
   clicked hotspot instead of a fixed corner.
+- **Admin merge (2026-10-27):** the separate `Species` and `Map2 stations` admin sections became
+  one **Map & Plants** section at `/admin/map` with `Stations` / `Plants` tabs and card grids.
+  Station and plant cards cross-link to each other; plant cards flag "Not on map". The plant
+  editor gained a reverse "Stations" picker, and the 3D-model uploader is shared
+  (`app/admin/ModelUpload.jsx`). Old `/admin/species*` and `/admin/map2-stations*` URLs
+  308-redirect to the new section.
 
 ### R8 — About, Inquiries, Species & footer visual fixes (2026-10-26, PRs #14–#15)
 - **About:** Figma page photo + olive wash/fade behind the page; hero line-height 60px; fixed
@@ -293,7 +301,7 @@
 ### F2 — Species & Plants (2026-10-10)
 - Made `/species` dynamic: `species` table (migration `0002_species`), `lib/species.js`, and a
   `DEFAULT_SPECIES` fallback; the six design plants are seeded on first run.
-- Admin `/admin/species` (+ `/new`, `/[id]`): add/edit, reorder, publish/hide, delete with an
+- Admin `/admin/map/plants` (+ `/new`, `/[id]`): add/edit, reorder, publish/hide, delete with an
   inline confirm, and one photo per species. Status tag is freeform; categories are the fixed
   Figma set (`Native, Endemic, Orchids, Vines, Medicinal, Endangered`).
 - Photos upload through admin-only `POST /api/media` (`lib/media.js`) into
@@ -510,8 +518,8 @@
 - Every mutation reports back: settings, FAQ add/save/delete/reorder, species save/reorder,
   and the inquiry status/note panel (moved into a new client component,
   `app/admin/InquiryUpdateForm.jsx`, so the client never imports the db-backed `lib/inquiries`).
-  `createSpeciesAction` → `/admin/species/<id>?notice=species-added`, `deleteSpeciesAction` →
-  `/admin/species?notice=species-deleted`. Per-field validation errors stay **inline**.
+  `createSpeciesAction` → `/admin/map/plants/<id>?notice=species-added`, `deleteSpeciesAction` →
+  `/admin/map/plants?notice=species-deleted`. Per-field validation errors stay **inline**.
 - **Bug found and fixed while verifying:** `deleteFaqAction` was silent — the FAQ row unmounts
   with its own `<SaveToast>`, so the toast never rendered (proved with a MutationObserver: the
   node was never added). It now redirects to `/admin/faqs?notice=faq-deleted`, the same handover
@@ -627,7 +635,7 @@ Detail in `docs/ADMIN_PLAN.md`:
 - **Species photos need the production volume.** Uploads write to `public/uploads/`; without
   the Coolify volume mounted at `/app/public/uploads`, they are lost on the next redeploy
   (see `AGENTS.md`). The volume was missing until 2026-10-26, so the six uploaded species
-  photos were lost and must be **re-uploaded in `/admin/species`**. Until then the cards show
+  photos were lost and must be **re-uploaded in `/admin/map/plants`**. Until then the cards show
   the gradient placeholder (a 404 image is hidden by `SpeciesPhoto` in
   `app/SpeciesExplorer.jsx`).
 - Build requires outbound network (`next/font/google`).

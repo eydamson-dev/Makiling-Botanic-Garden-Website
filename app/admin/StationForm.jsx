@@ -7,6 +7,7 @@ import {
 } from "./actions";
 import { SaveToast } from "./AdminToast";
 import HotspotFields from "./HotspotFields";
+import ModelUpload from "./ModelUpload";
 import StationPlacementPicker from "./StationPlacementPicker";
 
 export default function StationForm({
@@ -25,16 +26,7 @@ export default function StationForm({
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState("");
   const photoRef = useRef(null);
-
-  const [modelPath, setModelPath] = useState(station?.model_path || "");
-  const [modelPoster, setModelPoster] = useState(
-    station?.model_poster_path || "",
-  );
-  const [removeModel, setRemoveModel] = useState(false);
   const [modelUploading, setModelUploading] = useState(false);
-  const [modelError, setModelError] = useState("");
-  const modelRef = useRef(null);
-  const posterRef = useRef(null);
 
   async function upload(file, kind, folder) {
     const body = new FormData();
@@ -62,45 +54,10 @@ export default function StationForm({
     }
   }
 
-  async function handleModel(event) {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    setModelUploading(true);
-    setModelError("");
-    try {
-      setModelPath(await upload(file, "model", null));
-      setRemoveModel(false);
-    } catch (error) {
-      setModelError(error.message);
-    } finally {
-      setModelUploading(false);
-      if (modelRef.current) modelRef.current.value = "";
-    }
-  }
-
-  async function handlePoster(event) {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    setModelUploading(true);
-    setModelError("");
-    try {
-      setModelPoster(await upload(file, null, "models"));
-      setRemoveModel(false);
-    } catch (error) {
-      setModelError(error.message);
-    } finally {
-      setModelUploading(false);
-      if (posterRef.current) posterRef.current.value = "";
-    }
-  }
-
   return (
     <form className="admin-panel" action={formAction}>
       {isEdit ? <input type="hidden" name="id" value={station.id} /> : null}
       <input type="hidden" name="photo_path" value={photoPath} />
-      <input type="hidden" name="model_path" value={modelPath} />
-      <input type="hidden" name="model_poster_path" value={modelPoster} />
-      <input type="hidden" name="remove_model" value={removeModel ? "1" : "0"} />
 
       <SaveToast state={state} />
 
@@ -194,10 +151,10 @@ export default function StationForm({
       />
 
       <fieldset className="admin-fieldset">
-        <legend className="admin-field__label">Notable species</legend>
+        <legend className="admin-field__label">Plants here</legend>
         <p className="admin-hint">
-          These appear on the station card. Species with a 3D model can open the
-          viewer.
+          The same links can also be set from a plant&apos;s Stations field.
+          Plants with a 3D model can open the viewer.
         </p>
         <div className="admin-checks">
           {speciesOptions.map((species) => (
@@ -217,68 +174,16 @@ export default function StationForm({
         </div>
       </fieldset>
 
-      <fieldset className="admin-fieldset">
-        <legend className="admin-field__label">Station 3D model (optional)</legend>
-        <p className="admin-hint">
-          Use this only when the station itself is the 3D subject (for example a
-          pavilion). Otherwise leave it empty and let a species provide the model.
-        </p>
-
-        {modelPath ? (
-          <p className="admin-hint">
-            Current model: <code>{modelPath}</code>
-          </p>
-        ) : (
-          <p className="admin-hint">No station model attached.</p>
-        )}
-        {modelPoster ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img className="admin-photo" src={modelPoster} alt="" />
-        ) : null}
-
-        <label className="admin-field">
-          <span className="admin-field__label">Model (.glb)</span>
-          <input
-            ref={modelRef}
-            className="admin-field__input"
-            type="file"
-            accept=".glb,model/gltf-binary"
-            onChange={handleModel}
-            disabled={modelUploading}
-          />
-        </label>
-        <label className="admin-field">
-          <span className="admin-field__label">Poster image</span>
-          <input
-            ref={posterRef}
-            className="admin-field__input"
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            onChange={handlePoster}
-            disabled={modelUploading}
-          />
-        </label>
-        {modelPath || modelPoster ? (
-          <button
-            className="admin-btn admin-btn--danger"
-            type="button"
-            onClick={() => {
-              setModelPath("");
-              setModelPoster("");
-              setRemoveModel(true);
-            }}
-            disabled={modelUploading}
-          >
-            Remove 3D model
-          </button>
-        ) : null}
-        {modelUploading ? <p className="admin-hint">Uploading…</p> : null}
-        {modelError ? <span className="field__error">{modelError}</span> : null}
-      </fieldset>
+      <ModelUpload
+        initialModel={station?.model_path || ""}
+        initialPoster={station?.model_poster_path || ""}
+        hint="Use this only when the station itself is the 3D subject (for example a pavilion). Otherwise leave it empty and let a plant provide the model."
+        onBusyChange={setModelUploading}
+      />
 
       <HotspotFields
         initial={hotspots}
-        hint="Hotspots for the station's own 3D model. Species hotspots are edited on the species form."
+        hint="Hotspots for the station's own 3D model. Plant hotspots are edited on the plant form."
       />
 
       <label className="admin-check">

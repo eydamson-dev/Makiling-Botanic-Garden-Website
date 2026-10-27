@@ -238,14 +238,16 @@ small hotspot popup inside the 3D viewer. Position edits never require re-export
 3. Extend the media service and `/api/media` with distinct, explicitly validated image and model
    modes. Add `stations` and `models` folders; accept only GLB initially with a deliberate size
    limit, random names, and safe deletion/reference checks.
-4. Add `/admin/map2-stations`, `/admin/map2-stations/new`, `/admin/map2-stations/[id]` using
-   `AdminShell`, Server Actions, auth guard, inline errors, SaveToast and redirect-after-delete.
+4. Add the station admin (now `/admin/map/stations`, + `/new`, `/[id]`) using `AdminShell`, Server
+   Actions, auth guard, inline errors, SaveToast and redirect-after-delete.
 5. Build the placement picker as a client component: click/drag over the exact map image, convert
    pixels ↔ normalized coordinates, clamp to `0..1`, live preview.
 6. Extend the species form/actions with profile facts, model/poster fields and viewer transform
    values. Species must still publish and render on `/species` with no model.
-7. Station/species association editor: search/select, primary species, display order. Revalidate
-   `/map2`, `/admin/map2-stations` and the relevant species routes on save/delete/reorder.
+7. Station/species association editor: search/select, primary species, display order (now
+   editable from both the station and plant sides in `/admin/map`). Revalidate
+   `/map2`, `/admin/map/stations`, `/admin/map/plants` and the relevant public routes on
+   save/delete/reorder.
 8. Replace fixtures with `getPublicMap2Data`; create the five live stations via the admin; verify
    unpublished, missing-image and model-less cases.
 9. Keep the nav's Explore Map link on `/map` until Map2 is accepted. Expose `/map2` directly for
