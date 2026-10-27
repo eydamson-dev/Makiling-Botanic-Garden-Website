@@ -1,6 +1,6 @@
 # Map2 — PixiJS Map + Three.js Species Viewer (plan)
 
-- **Status:** **v1 implemented** on `feat/map2-pixijs-threejs` (2026-10-27), awaiting review.
+- **Status:** **v1 implemented** on `feat/map2-pixijs-threejs` (2026-10-27), PR #16, awaiting review.
   `/map` (Unity) stays live and unchanged until Map2 is reviewed and accepted.
 - **Implementation summary:** `/map2` uses PixiJS for the map, DOM pins, Figma-style station
   cards, a lazy Three.js/R3F profile dialog, DB-backed stations/species/hotspots, and admin

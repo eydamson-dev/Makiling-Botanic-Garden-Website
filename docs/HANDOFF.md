@@ -117,7 +117,7 @@
 
 ## Completed milestones
 
-### Map2 v1 — PixiJS map + Three.js species viewer (2026-10-27, branch)
+### Map2 v1 — PixiJS map + Three.js species viewer (2026-10-27, PR #16)
 
 - New `/map2` route (unlinked, `noindex`): the existing station-map artwork rendered in PixiJS
   with DOM station pins, bounded drag pan, wheel/pinch zoom and working zoom buttons.
