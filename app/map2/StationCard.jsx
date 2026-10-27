@@ -4,7 +4,12 @@ import { speciesProfile, stationProfile } from "./profiles";
 
 // Station popup from Figma 362:321: photo, station eyebrow/title, description,
 // notable species, and the entry point to the 3D species viewer.
-export default function StationCard({ station, onClose, onOpenProfile }) {
+export default function StationCard({
+  station,
+  cardRef,
+  onClose,
+  onOpenProfile,
+}) {
   const profileSpecies =
     station.species.find((s) => s.featured && s.model) ||
     station.species.find((s) => s.model) ||
@@ -23,6 +28,7 @@ export default function StationCard({ station, onClose, onOpenProfile }) {
 
   return (
     <aside
+      ref={cardRef}
       className="map2-card"
       aria-labelledby={`station-${station.id}-title`}
       role="dialog"
@@ -87,7 +93,7 @@ export default function StationCard({ station, onClose, onOpenProfile }) {
             className="map2-btn map2-btn--primary"
             onClick={openPrimaryModel}
           >
-            View in 3D
+            View 3D profile
           </button>
         ) : null}
         <button type="button" className="map2-btn" onClick={onClose}>

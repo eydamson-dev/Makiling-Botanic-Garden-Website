@@ -302,12 +302,11 @@ small hotspot popup inside the 3D viewer. Position edits never require re-export
   placeholder copy and zone photographs are not used.
 - **Station 5 profile.** The pavilion uses the profile shell with a `STATION PROFILE` eyebrow;
   Figma has no landmark variant.
-- **Species card actions (2026-10-27).** `/species` cards carry up to two links into `/map2`:
-  “View in 3D” when the plant has a model and “Find on map” when it is linked to a station. The
-  Figma card `347:688` shows a single right-aligned “View 3D profile” affordance; the label is
-  kept consistent with Map2's “View in 3D” button, and the second link plus the conditional row
-  (no link, or an empty action band, for plants with neither) are new functionality. Cards
-  remain right-aligned like the frame.
+- **Species card actions (2026-10-27).** `/species` lists only species linked to a published
+  station, so every card has exactly one right-aligned action: “View 3D profile” when the plant
+  has a model, otherwise “Find on map”. This matches the Figma card `347:688`'s single
+  right-aligned affordance; the label is restored to the frame's “View 3D profile”, and “Find on
+  map” (→ `/map2?station=<id>`) is the one new label the frame has no counterpart for.
 
 ## Out of scope
 

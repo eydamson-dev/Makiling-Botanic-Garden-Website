@@ -413,10 +413,10 @@ Accepted deviations (not defects):
 - Home mid gradient stays flat `#202E13` at ≥1200 for the same reason.
 - Decorative wave ribbons use the exported hairline vectors rather than a 50px stroke; at
   render size the difference is confined to the stroke texture.
-- Species cards link to `/map2` when a plant is mapped and/or modeled (2026-10-27): “View in 3D”
-  → `/map2?species=<id>` when it has a model, “Find on map” → `/map2?station=<id>` when it is
-  linked to a station. Species with neither stay non-navigating. Species photos are gradient
-  placeholders without a database (see "Canvas gaps").
+- `/species` lists only species linked to a published station (2026-10-27); each card has one
+  action: “View 3D profile” → `/map2?species=<id>` when the plant has a model, otherwise
+  “Find on map” → `/map2?station=<id>`. Species photos are gradient placeholders without a
+  database (see "Canvas gaps").
 
 ## UI fidelity pass — rebrand pages (2026-10-26)
 

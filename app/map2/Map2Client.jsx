@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import GardenMap from "./GardenMap";
 import StationCard from "./StationCard";
 import { speciesProfile } from "./profiles";
@@ -14,6 +14,9 @@ const SpeciesProfile = dynamic(() => import("./SpeciesProfile"), {
 export default function Map2Client({ data }) {
   const [stationId, setStationId] = useState(null);
   const [profile, setProfile] = useState(null);
+  const [resizeToken, setResizeToken] = useState(0);
+  const layoutRef = useRef(null);
+  const cardRef = useRef(null);
 
   // A species can sit on any station; find the one that owns it so a
   // /map2?species=<id> deep link can highlight the pin and open its profile.
@@ -76,6 +79,72 @@ export default function Map2Client({ data }) {
     return () => window.removeEventListener("popstate", onPopState);
   }, [findSpecies]);
 
+  // Keep the station card next to the pin the visitor clicked instead of
+  // parking it in the map's top-right corner. The marker is positioned
+  // imperatively by GardenMap, so wait a frame (or a few, on a cold deep link)
+  // until it leaves its initial off-screen slot.
+  useEffect(() => {
+    if (!stationId) return;
+
+    let raf = 0;
+    let attempts = 0;
+
+    const place = () => {
+      const layout = layoutRef.current;
+      const card = cardRef.current;
+      if (!layout || !card) return;
+
+      // Phones use the bottom-sheet layout; inline offsets would break it.
+      if (window.matchMedia("(max-width: 880px)").matches) {
+        card.style.left = "";
+        card.style.top = "";
+        card.style.right = "";
+        card.style.visibility = "visible";
+        return;
+      }
+
+      const marker = layout.querySelector(".map2-marker.is-selected");
+      const layoutRect = layout.getBoundingClientRect();
+      const markerRect = marker?.getBoundingClientRect();
+
+      if (markerRect && markerRect.left > -1000) {
+        const cardW = card.offsetWidth || 400;
+        const cardH = card.offsetHeight || 400;
+        const pinX = markerRect.left + markerRect.width / 2 - layoutRect.left;
+        const pinY = markerRect.top - layoutRect.top;
+
+        let left = pinX + 28;
+        if (left + cardW > layoutRect.width) left = pinX - cardW - 28;
+        left = Math.max(8, Math.min(left, layoutRect.width - cardW - 8));
+
+        let top = pinY - cardH / 2;
+        top = Math.max(8, Math.min(top, layoutRect.height - cardH - 8));
+
+        card.style.left = `${left}px`;
+        card.style.top = `${top}px`;
+        card.style.right = "auto";
+        card.style.visibility = "visible";
+        return;
+      }
+
+      attempts += 1;
+      if (attempts < 90) {
+        raf = requestAnimationFrame(place);
+      } else {
+        card.style.visibility = "visible";
+      }
+    };
+
+    raf = requestAnimationFrame(place);
+    return () => cancelAnimationFrame(raf);
+  }, [stationId, resizeToken]);
+
+  useEffect(() => {
+    const onResize = () => setResizeToken((value) => value + 1);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
   const selectStation = useCallback((selected) => {
     setStationId(selected.id);
     setProfile(null);
@@ -113,7 +182,7 @@ export default function Map2Client({ data }) {
   }, [closeStation, profile, station]);
 
   return (
-    <div className="map2-layout">
+    <div className="map2-layout" ref={layoutRef}>
       <GardenMap
         stations={data.stations}
         selectedId={station?.id ?? null}
@@ -124,6 +193,7 @@ export default function Map2Client({ data }) {
       {station ? (
         <StationCard
           station={station}
+          cardRef={cardRef}
           onClose={closeStation}
           onOpenProfile={setProfile}
         />

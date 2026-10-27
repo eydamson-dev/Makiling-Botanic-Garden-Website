@@ -140,12 +140,15 @@
 - **Merged** as `4ef2398` and deployed; production smoke test passed (5 markers, model + hotspots
   load, `/map` still 200). Current limits: seed copy is temporary; hotspot coordinates are seeded
   and editable but not yet visually draggable.
-- **Species page alignment (2026-10-27):** `getPublicSpecies()` now reports `hasModel`, `onMap`,
-  `stationId` and `stationTitle`. Cards show “View in 3D” (`/map2?species=<id>`) for modeled
-  plants and “Find on map” (`/map2?station=<id>`) for mapped ones; the inert placeholder is
-  gone. `/map2?species=` opens the 3D profile directly (station pin highlighted when the plant is
-  mapped), resolving even species that are not yet linked to a station. Station admin actions
-  revalidate `/species`.
+- **Species page alignment (2026-10-27):** `/species` now lists only species linked to a
+  published station, so every card has one right-aligned action: “View 3D profile”
+  (`/map2?species=<id>`) when the plant has a model, otherwise “Find on map”
+  (`/map2?station=<id>`). `getPublicSpecies()` reports `hasModel`, `onMap`, `stationId` and
+  `stationTitle`; the inert placeholder is gone. `/map2?species=` opens the 3D profile directly.
+  Station admin actions revalidate `/species`.
+- **Map popups (2026-10-27):** the station card now opens beside the clicked pin instead of the
+  map's top-right corner (bottom sheet on phones); the 3D hotspot info card now opens at the
+  clicked hotspot instead of a fixed corner.
 
 ### R8 — About, Inquiries, Species & footer visual fixes (2026-10-26, PRs #14–#15)
 - **About:** Figma page photo + olive wash/fade behind the page; hero line-height 60px; fixed

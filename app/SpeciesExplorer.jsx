@@ -88,53 +88,54 @@ export default function SpeciesExplorer({ species = [], categories = [] }) {
 
         {visible.length > 0 ? (
           <ul className="grid grid--3 species__grid">
-            {shown.map((plant) => (
-              <li className="info-card" key={plant.id}>
-                <div className="info-card__visual">
-                  {plant.photo ? (
-                    // Uploaded media is served by nginx / Next; Next image
-                    // optimization is disabled (next.config.mjs).
-                    <SpeciesPhoto
-                      src={plant.photo}
-                      alt={plant.photoAlt || plant.name}
-                    />
-                  ) : (
-                    <div
-                      className="info-card__media media-ph"
-                      aria-hidden="true"
-                    />
-                  )}
-                </div>
-                <div className="info-card__body">
-                  {plant.tag ? (
-                    <span className="info-card__tag">{plant.tag}</span>
-                  ) : null}
-                  <h3 className="info-card__title">{plant.name}</h3>
-                  <p className="info-card__scientific">{plant.scientific}</p>
-                  <p className="info-card__desc">{plant.description}</p>
-                  {plant.onMap || plant.hasModel ? (
-                    <div className="info-card__actions">
-                      {plant.hasModel ? (
-                        <Link
-                          className="info-card__action"
-                          href={`/map2?species=${plant.id}`}
-                        >
-                          View in 3D →
+            {shown.map((plant) => {
+              const action = plant.hasModel
+                ? {
+                    href: `/map2?species=${plant.id}`,
+                    label: "View 3D profile →",
+                  }
+                : plant.onMap
+                  ? {
+                      href: `/map2?station=${plant.stationId}`,
+                      label: "Find on map →",
+                    }
+                  : null;
+
+              return (
+                <li className="info-card" key={plant.id}>
+                  <div className="info-card__visual">
+                    {plant.photo ? (
+                      // Uploaded media is served by nginx / Next; Next image
+                      // optimization is disabled (next.config.mjs).
+                      <SpeciesPhoto
+                        src={plant.photo}
+                        alt={plant.photoAlt || plant.name}
+                      />
+                    ) : (
+                      <div
+                        className="info-card__media media-ph"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </div>
+                  <div className="info-card__body">
+                    {plant.tag ? (
+                      <span className="info-card__tag">{plant.tag}</span>
+                    ) : null}
+                    <h3 className="info-card__title">{plant.name}</h3>
+                    <p className="info-card__scientific">{plant.scientific}</p>
+                    <p className="info-card__desc">{plant.description}</p>
+                    {action ? (
+                      <div className="info-card__actions">
+                        <Link className="info-card__action" href={action.href}>
+                          {action.label}
                         </Link>
-                      ) : null}
-                      {plant.onMap ? (
-                        <Link
-                          className="info-card__action"
-                          href={`/map2?station=${plant.stationId}`}
-                        >
-                          Find on map →
-                        </Link>
-                      ) : null}
-                    </div>
-                  ) : null}
-                </div>
-              </li>
-            ))}
+                      </div>
+                    ) : null}
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         ) : (
           <p className="empty-state">
