@@ -140,6 +140,12 @@
 - **Merged** as `4ef2398` and deployed; production smoke test passed (5 markers, model + hotspots
   load, `/map` still 200). Current limits: seed copy is temporary; hotspot coordinates are seeded
   and editable but not yet visually draggable.
+- **Species page alignment (2026-10-27):** `getPublicSpecies()` now reports `hasModel`, `onMap`,
+  `stationId` and `stationTitle`. Cards show “View in 3D” (`/map2?species=<id>`) for modeled
+  plants and “Find on map” (`/map2?station=<id>`) for mapped ones; the inert placeholder is
+  gone. `/map2?species=` opens the 3D profile directly (station pin highlighted when the plant is
+  mapped), resolving even species that are not yet linked to a station. Station admin actions
+  revalidate `/species`.
 
 ### R8 — About, Inquiries, Species & footer visual fixes (2026-10-26, PRs #14–#15)
 - **About:** Figma page photo + olive wash/fade behind the page; hero line-height 60px; fixed
@@ -603,10 +609,10 @@ Detail in `docs/ADMIN_PLAN.md`:
 
 ## Known issues
 
-- **No plant 3D assets yet.** The Species lede carries the design's "Tap any card to rotate the
-  3D model" line, but the map repo is sprite-based and per-species Unity Web builds don't exist
-  yet — so species cards stay non-navigating and "View 3D profile" is inert (accepted
-  deviation, `docs/REBRAND_PLAN.md`).
+- **Plant 3D assets exist (2026-10-27).** Five models ship under `public/models/map2/`, and
+  species cards link into `/map2`: “View in 3D” (`?species=<id>`) for modeled plants and
+  “Find on map” (`?station=<id>`) for mapped ones. The old inert “View 3D profile” placeholder
+  and the “models not built” note are gone.
 - **The embedded map keeps its native aspect** inside the 1203×1314 Figma box, so the island is
   centre-cropped; the Figma reference is a static image stretched to fill the box. Also, the
   Map zoom pill is visual only — the Unity build owns camera control.

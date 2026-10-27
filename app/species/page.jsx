@@ -26,7 +26,7 @@ export default async function SpeciesPage() {
       <PageHeader
         eyebrow="every plant has a name and a story"
         title="Species & Plants"
-        lede="Browse the flora of Makiling Botanic Garden. Tap any card to rotate the 3D model and read the plant's profile."
+        lede="Browse the flora of Makiling Botanic Garden. Explore modeled plants in 3D, or find them on the garden map."
       />
 
       <SpeciesExplorer species={species} categories={SPECIES_CATEGORIES} />

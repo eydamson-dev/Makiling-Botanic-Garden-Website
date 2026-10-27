@@ -330,16 +330,29 @@
   font-style: italic;
 }
 
+.info-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px 20px;
+  align-self: stretch;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
 .info-card__action {
-  align-self: flex-end;
-  margin-top: 4px;
   color: var(--white);
   font-size: 15px;
   font-weight: 600;
+  text-decoration: none;
 }
 
-.info-card__action--muted {
-  cursor: default;
+.info-card__action:hover,
+.info-card__action:focus-visible {
+  color: var(--cream);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .info-card--ghost {
@@ -376,11 +389,6 @@
 .species__grid .info-card__body {
   flex: 1 1 auto;
   padding: 18px 24px 24px;
-}
-
-.species__grid .info-card__action {
-  margin-top: auto;
-  padding-top: 4px;
 }
 
 /* Frame: the "Load more" row sits 91px below the last card row. */

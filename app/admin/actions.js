@@ -511,6 +511,7 @@ export async function createMap2StationAction(prevState, formData) {
   await setMap2StationSpecies(id, parsed.speciesIds);
   await setMap2Hotspots({ stationId: id }, hotspots.spots);
   revalidatePath("/map2");
+  revalidatePath("/species");
   revalidatePath("/admin/map2-stations");
   redirect(`/admin/map2-stations/${id}?notice=station-added`);
 }
@@ -567,6 +568,7 @@ export async function updateMap2StationAction(prevState, formData) {
   await setMap2StationSpecies(id, parsed.speciesIds);
   await setMap2Hotspots({ stationId: id }, hotspots.spots);
   revalidatePath("/map2");
+  revalidatePath("/species");
   revalidatePath("/admin/map2-stations");
   revalidatePath(`/admin/map2-stations/${id}`);
   return { ok: true, message: "Station saved." };
@@ -587,6 +589,7 @@ export async function deleteMap2StationAction(prevState, formData) {
   }
   await deleteMap2Station(id);
   revalidatePath("/map2");
+  revalidatePath("/species");
   revalidatePath("/admin/map2-stations");
   redirect("/admin/map2-stations?notice=station-deleted");
 }

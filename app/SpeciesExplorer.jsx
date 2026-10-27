@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 /**
@@ -111,12 +112,26 @@ export default function SpeciesExplorer({ species = [], categories = [] }) {
                   <h3 className="info-card__title">{plant.name}</h3>
                   <p className="info-card__scientific">{plant.scientific}</p>
                   <p className="info-card__desc">{plant.description}</p>
-                  <span
-                    className="info-card__action info-card__action--muted"
-                    title="Available once plant 3D models are built"
-                  >
-                    View 3D profile →
-                  </span>
+                  {plant.onMap || plant.hasModel ? (
+                    <div className="info-card__actions">
+                      {plant.hasModel ? (
+                        <Link
+                          className="info-card__action"
+                          href={`/map2?species=${plant.id}`}
+                        >
+                          View in 3D →
+                        </Link>
+                      ) : null}
+                      {plant.onMap ? (
+                        <Link
+                          className="info-card__action"
+                          href={`/map2?station=${plant.stationId}`}
+                        >
+                          Find on map →
+                        </Link>
+                      ) : null}
+                    </div>
+                  ) : null}
                 </div>
               </li>
             ))}
