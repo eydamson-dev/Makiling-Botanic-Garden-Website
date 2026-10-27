@@ -1,8 +1,8 @@
 # Map2 — PixiJS Map + Three.js Species Viewer (plan)
 
-- **Status:** **v1 implemented** on `feat/map2-pixijs-threejs` (2026-10-27), PR #16. The public
-  nav/footer **Explore Map** and **Directions** links and Home map CTAs now target `/map2`;
-  `/map` remains directly accessible with the unchanged Unity build.
+- **Status:** **merged and live** (2026-10-27, PR #16 / `4ef2398`). The public nav/footer
+  **Explore Map** and **Directions** links and Home map CTAs target `/map2`; `/map` remains
+  directly accessible with the unchanged Unity build.
 - **Implementation summary:** `/map2` uses PixiJS for the map, DOM pins, Figma-style station
   cards, a lazy Three.js/R3F profile dialog, DB-backed stations/species/hotspots, and admin
   station + species editors. Five Draco GLBs with WebP textures were exported from the Unity

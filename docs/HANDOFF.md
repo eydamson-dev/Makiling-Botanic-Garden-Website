@@ -28,19 +28,18 @@
 
 ## Snapshot
 
-- **Last updated:** 2026-10-27 (Map2 v1 on `feat/map2-pixijs-threejs`)
-- **Branch:** `feat/map2-pixijs-threejs` holds the Map2 preview; `main` is still the deployed
-  source of truth. Pushing `main` deploys via `.github/workflows/deploy.yml`; `npm run deploy`
-  remains a manual fallback.
+- **Last updated:** 2026-10-27 (Map2 v1 merged + deployed)
+- **Branch:** `main` is the deployed source of truth (PR #16 merged as `4ef2398`). Pushing
+  `main` deploys via `.github/workflows/deploy.yml`; `npm run deploy` remains a manual fallback.
 - **Live:** the **UPDATED HIFRAME** rebrand (M0–M5) plus the 2026-10-26 fidelity pass is live
   at <https://makilingbotanicgardens.com> (PRs #10–#12). The legacy HI-FRAME build is retired.
 - **Admin/backend:** F0–F6 shipped earlier; rebrand M1/M2 removed the rentals/nearby and
   bookings/email surfaces (tables left dormant). Public surface: `/`, `/about`, `/map`,
   `/species`, `/inquiries`; admin: `/admin`, `/admin/inquiries`, `/admin/species`,
   `/admin/settings`, `/admin/faqs`.
-- **Current focus:** **Map2 v1** — the web-native map at `/map2` (PixiJS + Three.js + admin
-  station editor) is now the public **Explore Map**/Directions target. `/map` still serves the
-  unchanged Unity build directly. See `docs/MAP2_PLAN.md`.
+- **Current focus:** **nothing open.** Map2 v1 is merged and live; the public **Explore Map**
+  and **Directions** links target `/map2`, and `/map` still serves the unchanged Unity build
+  directly. Remaining items are content/credentials (see *Deferred / future*).
 - **PRs:** [#2](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/2) (F0+F1)
   merged `c33be64`; [#3](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/3)
   (deploy hotfix) merged `d74f531`; [#4](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/4)
@@ -117,7 +116,7 @@
 
 ## Completed milestones
 
-### Map2 v1 — PixiJS map + Three.js species viewer (2026-10-27, PR #16)
+### Map2 v1 — PixiJS map + Three.js species viewer (2026-10-27, PR #16, merged)
 - **Navigation:** “Explore Map” (nav + footer), “Directions” and the Home map CTAs now target
   `/map2`; `/map` stays available directly with the unchanged Unity build.
 
@@ -138,8 +137,9 @@
 - Verified: `npm run build` green; all five models load in the browser; hotspot clicks open their
   info card; admin station/species saves return their toasts; Lighthouse accessibility 98
   (missing `<main>` fixed). Mobile uses a bottom-sheet card and pin-only map labels.
-- Current limits: seed station/species copy is temporary; hotspot coordinates are seeded and
-  editable but not yet visually draggable; `/map` remains the linked experience.
+- **Merged** as `4ef2398` and deployed; production smoke test passed (5 markers, model + hotspots
+  load, `/map` still 200). Current limits: seed copy is temporary; hotspot coordinates are seeded
+  and editable but not yet visually draggable.
 
 ### R8 — About, Inquiries, Species & footer visual fixes (2026-10-26, PRs #14–#15)
 - **About:** Figma page photo + olive wash/fade behind the page; hero line-height 60px; fixed
@@ -516,9 +516,8 @@
 
 ## In progress
 
-- **Map2 v1** on `feat/map2-pixijs-threejs`: implemented, self-verified and awaiting the user's
-  manual review (PR #16). The public nav/footer/Home map links now point to `/map2` on this
-  branch. Nothing is merged or deployed.
+- **Nothing open.** Map2 v1 is merged (`4ef2398`, PR #16) and deployed; `/map2` is the public
+  Explore Map target while `/map` remains available directly.
 - R7/R8 remain merged and deployed; remaining non-Map2 work is content/credentials.
 
 ## Decisions (resolved 2026-10-08)
