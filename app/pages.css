@@ -2461,3 +2461,92 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Admin — searchable multi-select (station ↔ plants) */
+.admin-picker__selected {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 12px;
+}
+
+.admin-chip--button {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.admin-chip--button:hover,
+.admin-chip--button:focus-visible {
+  background: #dfe9d7;
+}
+
+.admin-chip--more {
+  background: #f2f3f0;
+  color: #5b5b52;
+  cursor: default;
+}
+
+.admin-picker__list {
+  margin-top: 10px;
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid #e2e6df;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.admin-picker__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 0;
+  border-bottom: 1px solid #eef0ec;
+  background: transparent;
+  color: #333;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.admin-picker__item:last-child {
+  border-bottom: 0;
+}
+
+.admin-picker__item:hover {
+  background: #f4f7f1;
+}
+
+.admin-picker__item.is-selected {
+  background: #eef3e9;
+}
+
+.admin-picker__check {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border: 1px solid #b9c2b2;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.admin-picker__item.is-selected .admin-picker__check {
+  border-color: #2c5a36;
+  background: #2c5a36;
+}
+
+.admin-picker__label {
+  flex: 1 1 auto;
+  font-size: 14px;
+}
+
+.admin-picker__meta {
+  color: #8a8a80;
+  font-size: 12px;
+}

@@ -99,7 +99,6 @@ export default function Map2Client({ data }) {
         card.style.left = "";
         card.style.top = "";
         card.style.right = "";
-        card.style.visibility = "visible";
         return;
       }
 
@@ -123,15 +122,12 @@ export default function Map2Client({ data }) {
         card.style.left = `${left}px`;
         card.style.top = `${top}px`;
         card.style.right = "auto";
-        card.style.visibility = "visible";
         return;
       }
 
       attempts += 1;
       if (attempts < 90) {
         raf = requestAnimationFrame(place);
-      } else {
-        card.style.visibility = "visible";
       }
     };
 

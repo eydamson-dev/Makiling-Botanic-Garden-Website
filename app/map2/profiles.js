@@ -1,27 +1,5 @@
-// Shared payloads for the Map2 3D viewer dialog. Both the station card and the
-// /map2?species=<id> deep link build the same shape so the dialog always renders
-// the same fields.
-
-export function stationProfile(station) {
-  return {
-    kind: "station",
-    eyebrow: "STATION PROFILE",
-    title: station.title,
-    scientific: "",
-    description: station.description,
-    facts: [
-      station.eyebrow ? { label: "STATION", value: station.eyebrow } : null,
-      station.species.length
-        ? {
-            label: "NOTABLE PLANTS",
-            value: station.species.map((species) => species.name).join(", "),
-          }
-        : null,
-    ].filter(Boolean),
-    model: station.model,
-    hotspots: station.hotspots,
-  };
-}
+// Shared payload for the Map2 3D viewer dialog. Stations never own a 3D model;
+// the viewer always describes a plant/species.
 
 export function speciesProfile(species) {
   return {

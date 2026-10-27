@@ -1479,8 +1479,6 @@ img {
   background: #2d3b21;
   color: #fff;
   box-shadow: 0 18px 40px rgba(6, 10, 7, 0.55);
-  /* Map2Client places the card next to the clicked pin, then reveals it. */
-  visibility: hidden;
 }
 
 .map2-card__photo {

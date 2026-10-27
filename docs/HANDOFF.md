@@ -127,14 +127,16 @@
   clickable hotspots.
 - Five Blender models exported from the Unity repo's `Assets/Models/3dMBG.blend`: tree fern,
   red bloom, vanilla, rafflesia, pavilion. Exported as Draco GLBs with 1024px WebP textures
-  (total ~1.8 MB with posters) and transparent poster renders.
+  (total ~1.8 MB with posters) and transparent poster renders. The pavilion was a temporary test
+  model; **stations do not own models** (migration `0007` cleared them), so only the four plant
+  models are used.
 - Database migration `0006_map2`: stations, station↔species links, species profile/model fields,
   and hotspots owned by a station or species. `lib/map2.js` shapes the public payload and admin
-  CRUD; seed data creates the five stations and their models.
+  CRUD; seed data creates the five stations and their plant links.
 - Admin: the **Map & Plants** section (merged 2026-10-27) — `/admin/map/stations`
-  list/create/edit/delete/reorder with a click-or-drag placement picker, plant assignment,
-  GLB/poster upload (15 MB cap) and hotspot rows; `/admin/map/plants` edits the plant profile,
-  model, hotspots and its station links from the reverse side. The 3D-model uploader is shared
+  list/create/edit/delete/reorder with a click-or-drag placement picker and a searchable plant
+  picker; `/admin/map/plants` edits the plant profile, model, hotspots and its station links from
+  the reverse side. The 3D-model uploader is shared
   (`app/admin/ModelUpload.jsx`); old admin URLs redirect.
 - Verified: `npm run build` green; all five models load in the browser; hotspot clicks open their
   info card; admin station/species saves return their toasts; Lighthouse accessibility 98

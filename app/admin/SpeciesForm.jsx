@@ -5,6 +5,7 @@ import { createSpeciesAction, updateSpeciesAction } from "./actions";
 import { SaveToast } from "./AdminToast";
 import HotspotFields from "./HotspotFields";
 import ModelUpload from "./ModelUpload";
+import MultiPicker from "./MultiPicker";
 
 // Shared create/edit form. In edit mode `species` is the database row; in
 // create mode it is undefined. Uploading is a separate step: the file goes to
@@ -178,33 +179,19 @@ export default function SpeciesForm({
         </div>
       </fieldset>
 
-      <fieldset className="admin-fieldset">
-        <legend className="admin-field__label">Stations</legend>
-        <p className="admin-hint">
-          Tick the stations where this plant grows. Only plants linked to a
-          station appear on the public Species page and the map.
-        </p>
-        {stations.length === 0 ? (
-          <p className="admin-hint">No stations yet.</p>
-        ) : (
-          <div className="admin-checks">
-            {stations.map((station) => (
-              <label className="admin-check" key={station.id}>
-                <input
-                  type="checkbox"
-                  name="station_ids"
-                  value={station.id}
-                  defaultChecked={linkedStationIds.includes(station.id)}
-                />
-                <span>
-                  {station.title}
-                  {!station.published ? " · hidden" : ""}
-                </span>
-              </label>
-            ))}
-          </div>
-        )}
-      </fieldset>
+      <MultiPicker
+        name="station_ids"
+        label="Stations"
+        hint="Search and tick the stations where this plant grows. Only linked plants appear on the public Species page and the map."
+        options={stations.map((station) => ({
+          value: station.id,
+          label: station.title,
+          meta: station.published ? "" : "hidden",
+        }))}
+        initialValues={linkedStationIds}
+        searchPlaceholder="Search stations…"
+        emptyLabel="Not linked to a station."
+      />
 
       <fieldset className="admin-fieldset">
         <legend className="admin-field__label">Photo</legend>

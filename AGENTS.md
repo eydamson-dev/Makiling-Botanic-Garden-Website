@@ -100,9 +100,9 @@ See `docs/MAP2_PLAN.md` for the plan and history.
   species profile/model columns). `lib/map2.js` holds public payload shaping + admin CRUD; the
   five seeded stations are in `db/content-defaults.mjs` and created by `scripts/seed.mjs`.
 - **Admin:** the merged **Map & Plants** section at `/admin/map` — `Stations`
-  (`/admin/map/stations`, + `/new`, `/[id]`) with a visual placement picker, plant assignment,
-  station model uploads and hotspot rows; `Plants` (`/admin/map/plants`, + `/new`, `/[id]`) with
-  the plant profile, model, hotspots and a reverse "Stations" picker. Old
+  (`/admin/map/stations`, + `/new`, `/[id]`) with a visual placement picker and a searchable
+  plant picker; `Plants` (`/admin/map/plants`, + `/new`, `/[id]`) with the plant profile, model,
+  hotspots and a reverse "Stations" picker. Stations never own 3D models. Old
   `/admin/map2-stations*` and `/admin/species*` URLs 308-redirect here.
 - **Navigation:** the nav/footer “Explore Map” and “Directions” links and the Home map CTAs
   point to `/map2`. `/map` still serves the Unity build at its own URL.

@@ -54,8 +54,8 @@ existing Unity-powered `/map` experience. The new experience uses:
 - **Stations:** keep the five established map positions, taken from
   `Assets/Game/Editor/MapSceneBuilder.cs` and normalized against the `2497×2719` artwork:
   `(.2453,.6786)`, `(.2036,.7742)`, `(.2565,.3137)`, `(.4632,.2725)`, `(.6938,.2387)`.
-- **Station/species model:** one-to-many is supported; the initial seed links one 3D object per
-  station.
+- **Station/species model:** one-to-many is supported (a station has many plants; a plant can be
+  at many stations). **Only plants own 3D models** — stations never do.
 - **3D models:** five objects in `Assets/Models/3dMBG.blend` (Unity map repo):
 
   | Station | Blender group | Objects | Subject |
@@ -66,7 +66,8 @@ existing Unity-powered `/map` experience. The new experience uses:
   | 4 | `rafflesia` | `Object_4`, `Object_5`, `Object_6` | rafflesia bloom |
   | 5 | `pavilion` | `Mesh.002` | garden pavilion |
 
-  Station 5 is intentionally a **pavilion/landmark** profile rather than a plant specimen.
+  The pavilion was exported as a **temporary test model** and is not used: station models were
+  removed (migration `0007`), so every 3D viewer describes a plant.
 - **Model pipeline:** export each group from the `.blend` with Blender headless (normalized
   bounds, max dimension 1, bottom at origin), cap textures at 1024 px, compress geometry with
   Draco, and publish a transparent poster render. The `.blend` stays in the Unity repo and is
@@ -302,8 +303,6 @@ small hotspot popup inside the 3D viewer. Position edits never require re-export
 - **Type substitution.** ITC Flora Bold is replaced by the site display font (decisions above).
 - **Seed content and imagery.** Station/species copy and card crops are temporary; the Figma
   placeholder copy and zone photographs are not used.
-- **Station 5 profile.** The pavilion uses the profile shell with a `STATION PROFILE` eyebrow;
-  Figma has no landmark variant.
 - **Species card actions (2026-10-27).** `/species` lists only species linked to a published
   station, so every card has exactly one right-aligned action: “View 3D profile” when the plant
   has a model, otherwise “Find on map”. This matches the Figma card `347:688`'s single

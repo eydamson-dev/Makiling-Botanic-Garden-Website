@@ -6,15 +6,13 @@ import {
   updateMap2StationAction,
 } from "./actions";
 import { SaveToast } from "./AdminToast";
-import HotspotFields from "./HotspotFields";
-import ModelUpload from "./ModelUpload";
+import MultiPicker from "./MultiPicker";
 import StationPlacementPicker from "./StationPlacementPicker";
 
 export default function StationForm({
   station,
   speciesOptions = [],
   linkedSpeciesIds = [],
-  hotspots = [],
 }) {
   const isEdit = Boolean(station);
   const [state, formAction, pending] = useActionState(
@@ -26,18 +24,6 @@ export default function StationForm({
   const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState("");
   const photoRef = useRef(null);
-  const [modelUploading, setModelUploading] = useState(false);
-
-  async function upload(file, kind, folder) {
-    const body = new FormData();
-    body.append("file", file);
-    if (kind) body.append("kind", kind);
-    if (folder) body.append("folder", folder);
-    const response = await fetch("/api/media", { method: "POST", body });
-    const result = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(result.error || "Upload failed.");
-    return result.path;
-  }
 
   async function handlePhoto(event) {
     const file = event.target.files?.[0];
@@ -45,7 +31,13 @@ export default function StationForm({
     setUploading(true);
     setUploadError("");
     try {
-      setPhotoPath(await upload(file, null, "stations"));
+      const body = new FormData();
+      body.append("file", file);
+      body.append("folder", "stations");
+      const response = await fetch("/api/media", { method: "POST", body });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "Upload failed.");
+      setPhotoPath(result.path);
     } catch (error) {
       setUploadError(error.message);
     } finally {
@@ -150,40 +142,18 @@ export default function StationForm({
         initialY={station?.map_y ?? 0.5}
       />
 
-      <fieldset className="admin-fieldset">
-        <legend className="admin-field__label">Plants here</legend>
-        <p className="admin-hint">
-          The same links can also be set from a plant&apos;s Stations field.
-          Plants with a 3D model can open the viewer.
-        </p>
-        <div className="admin-checks">
-          {speciesOptions.map((species) => (
-            <label className="admin-check" key={species.id}>
-              <input
-                type="checkbox"
-                name="species_ids"
-                value={species.id}
-                defaultChecked={linkedSpeciesIds.includes(species.id)}
-              />
-              <span>
-                {species.common_name}
-                {species.model_path ? " · 3D" : ""}
-              </span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-
-      <ModelUpload
-        initialModel={station?.model_path || ""}
-        initialPoster={station?.model_poster_path || ""}
-        hint="Use this only when the station itself is the 3D subject (for example a pavilion). Otherwise leave it empty and let a plant provide the model."
-        onBusyChange={setModelUploading}
-      />
-
-      <HotspotFields
-        initial={hotspots}
-        hint="Hotspots for the station's own 3D model. Plant hotspots are edited on the plant form."
+      <MultiPicker
+        name="species_ids"
+        label="Plants here"
+        hint="Search and tick the plants that grow at this station. Plants with a 3D model can open the viewer."
+        options={speciesOptions.map((species) => ({
+          value: species.id,
+          label: species.common_name,
+          meta: species.model_path ? "3D" : "",
+        }))}
+        initialValues={linkedSpeciesIds}
+        searchPlaceholder="Search plants…"
+        emptyLabel="No plants linked yet."
       />
 
       <label className="admin-check">
@@ -199,7 +169,7 @@ export default function StationForm({
         <button
           className="admin-btn admin-btn--primary"
           type="submit"
-          disabled={pending || uploading || modelUploading}
+          disabled={pending || uploading}
         >
           {pending ? "Saving…" : isEdit ? "Save station" : "Add station"}
         </button>

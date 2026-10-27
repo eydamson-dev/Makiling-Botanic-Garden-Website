@@ -36,9 +36,6 @@ export default function StationCard({ station, plants = [], index, count }) {
             <span className="admin-badge admin-badge--tag">{station.eyebrow}</span>
           ) : null}
           {!station.published ? <span className="admin-badge">Hidden</span> : null}
-          {station.model_path ? (
-            <span className="admin-badge">Station 3D</span>
-          ) : null}
         </div>
 
         <h3 className="admin-card__title">{station.title}</h3>
@@ -50,7 +47,7 @@ export default function StationCard({ station, plants = [], index, count }) {
 
         {plants.length ? (
           <div className="admin-card__links">
-            {plants.map((plant) => (
+            {plants.slice(0, 3).map((plant) => (
               <Link
                 key={plant.species_id}
                 className="admin-chip"
@@ -59,6 +56,17 @@ export default function StationCard({ station, plants = [], index, count }) {
                 {plant.common_name}
               </Link>
             ))}
+            {plants.length > 3 ? (
+              <span
+                className="admin-chip admin-chip--more"
+                title={plants
+                  .slice(3)
+                  .map((plant) => plant.common_name)
+                  .join(", ")}
+              >
+                +{plants.length - 3} more
+              </span>
+            ) : null}
           </div>
         ) : (
           <p className="admin-card__meta admin-card__meta--muted">

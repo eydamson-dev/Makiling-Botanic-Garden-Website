@@ -443,20 +443,10 @@ function parseMap2StationForm(formData) {
   const description = String(formData.get("description") ?? "").trim();
   const photoAlt = String(formData.get("photo_alt") ?? "").trim();
   const published = formData.get("published") === "on";
-  const removeModel = formData.get("remove_model") === "1";
   const photoPath = assetPath(formData.get("photo_path"), [
     "/uploads/stations/",
     "/images/map2/",
   ]);
-  const modelPath = removeModel
-    ? null
-    : assetPath(formData.get("model_path"), ["/uploads/models/", "/models/map2/"]);
-  const posterPath = removeModel
-    ? null
-    : assetPath(formData.get("model_poster_path"), [
-        "/uploads/models/",
-        "/models/map2/",
-      ]);
 
   const mapX = Number(formData.get("map_x"));
   const mapY = Number(formData.get("map_y"));
@@ -495,10 +485,7 @@ function parseMap2StationForm(formData) {
       photo_alt: photoAlt || null,
       map_x: mapX,
       map_y: mapY,
-      model_path: modelPath,
-      model_poster_path: posterPath,
       published,
-      removeModel,
     },
     speciesIds,
   };
@@ -508,21 +495,16 @@ export async function createMap2StationAction(prevState, formData) {
   await requireUser();
 
   const parsed = parseMap2StationForm(formData);
-  const hotspots = parseHotspots(formData);
-  if (parsed.errors || hotspots.errors.length > 0) {
+  if (parsed.errors) {
     return {
       ok: false,
-      errors: {
-        ...(parsed.errors || {}),
-        ...(hotspots.errors.length ? { hotspots: hotspots.errors[0] } : {}),
-      },
+      errors: parsed.errors,
       message: "Please fix the highlighted fields.",
     };
   }
 
   const id = await createMap2Station(parsed.data);
   await setMap2StationSpecies(id, parsed.speciesIds);
-  await setMap2Hotspots({ stationId: id }, hotspots.spots);
   revalidatePath("/map2");
   revalidatePath("/species");
   revalidatePath("/admin/map/stations");
@@ -538,14 +520,10 @@ export async function updateMap2StationAction(prevState, formData) {
   }
 
   const parsed = parseMap2StationForm(formData);
-  const hotspots = parseHotspots(formData);
-  if (parsed.errors || hotspots.errors.length > 0) {
+  if (parsed.errors) {
     return {
       ok: false,
-      errors: {
-        ...(parsed.errors || {}),
-        ...(hotspots.errors.length ? { hotspots: hotspots.errors[0] } : {}),
-      },
+      errors: parsed.errors,
       message: "Please fix the highlighted fields.",
     };
   }
@@ -553,33 +531,8 @@ export async function updateMap2StationAction(prevState, formData) {
   const current = await getMap2Station(id);
   if (!current) return { ok: false, message: "That station no longer exists." };
 
-  let modelPath = parsed.data.model_path;
-  let posterPath = parsed.data.model_poster_path;
-  if (parsed.data.removeModel) {
-    if (current.model_path) await deleteUpload(current.model_path);
-    if (current.model_poster_path) await deleteUpload(current.model_poster_path);
-    modelPath = null;
-    posterPath = null;
-  } else {
-    if (modelPath && modelPath !== current.model_path) {
-      if (current.model_path) await deleteUpload(current.model_path);
-    } else {
-      modelPath = current.model_path;
-    }
-    if (posterPath && posterPath !== current.model_poster_path) {
-      if (current.model_poster_path) await deleteUpload(current.model_poster_path);
-    } else {
-      posterPath = current.model_poster_path;
-    }
-  }
-
-  await updateMap2Station(id, {
-    ...parsed.data,
-    model_path: modelPath,
-    model_poster_path: posterPath,
-  });
+  await updateMap2Station(id, parsed.data);
   await setMap2StationSpecies(id, parsed.speciesIds);
-  await setMap2Hotspots({ stationId: id }, hotspots.spots);
   revalidatePath("/map2");
   revalidatePath("/species");
   revalidatePath("/admin/map/stations");
@@ -595,11 +548,6 @@ export async function deleteMap2StationAction(prevState, formData) {
     return { ok: false, message: "That station no longer exists." };
   }
 
-  const current = await getMap2Station(id);
-  if (current) {
-    if (current.model_path) await deleteUpload(current.model_path);
-    if (current.model_poster_path) await deleteUpload(current.model_poster_path);
-  }
   await deleteMap2Station(id);
   revalidatePath("/map2");
   revalidatePath("/species");

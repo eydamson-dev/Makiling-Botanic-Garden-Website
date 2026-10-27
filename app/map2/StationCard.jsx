@@ -1,6 +1,6 @@
 "use client";
 
-import { speciesProfile, stationProfile } from "./profiles";
+import { speciesProfile } from "./profiles";
 
 // Station popup from Figma 362:321: photo, station eyebrow/title, description,
 // notable species, and the entry point to the 3D species viewer.
@@ -15,14 +15,9 @@ export default function StationCard({
     station.species.find((s) => s.model) ||
     null;
 
-  const hasStationModel = Boolean(station.model);
-  const hasModel = hasStationModel || Boolean(profileSpecies);
+  const hasModel = Boolean(profileSpecies);
 
   function openPrimaryModel() {
-    if (hasStationModel) {
-      onOpenProfile?.(stationProfile(station));
-      return;
-    }
     if (profileSpecies) onOpenProfile?.(speciesProfile(profileSpecies));
   }
 

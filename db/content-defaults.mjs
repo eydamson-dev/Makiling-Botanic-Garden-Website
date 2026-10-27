@@ -253,26 +253,6 @@ export const DEFAULT_MAP2_STATIONS = [
     photo_alt: "Illustrated map detail of the forest pavilion",
     map_x: 0.6938,
     map_y: 0.2387,
-    model_path: "/models/map2/pavilion.glb",
-    model_poster_path: "/models/map2/pavilion-poster.webp",
-    hotspots: [
-      {
-        label: "Roof",
-        description:
-          "The broad pitched roof sheds monsoon rain and keeps the deck dry.",
-        x: 0.5,
-        y: 0.82,
-        z: 0.5,
-      },
-      {
-        label: "Deck",
-        description:
-          "An open timber deck provides seating and a lookout over the forest edge.",
-        x: 0.5,
-        y: 0.18,
-        z: 0.5,
-      },
-    ],
     species: "Waling-Waling Orchid",
   },
 ];

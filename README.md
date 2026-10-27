@@ -77,7 +77,7 @@ docker compose down            # stop (add -v to also drop the DB + uploads volu
   add an internal note, reply by email.
 - `/admin/map` — **Map & Plants**, with `Stations` and `Plants` tabs:
   - `/admin/map/stations` — add, edit, reorder, publish/hide and delete stations; drag pins on the
-    map, assign plants, upload a station model, edit hotspots.
+    map and search/assign the plants that grow there.
   - `/admin/map/plants` — add, edit, reorder, publish/hide and delete plants; photo, 3D model,
     hotspots, and the stations they grow at. Uploads land under `public/uploads/` (a volume in
     production).
