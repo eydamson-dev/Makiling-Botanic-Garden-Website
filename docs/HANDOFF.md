@@ -28,8 +28,8 @@
 
 ## Snapshot
 
-- **Last updated:** 2026-10-27 (Map2 v1 merged + deployed)
-- **Branch:** `main` is the deployed source of truth (PR #16 merged as `4ef2398`). Pushing
+- **Last updated:** 2026-10-27 (species/map alignment + merged admin, PR #17 merged + deployed)
+- **Branch:** `main` is the deployed source of truth (PR #17 merged as `a022adf`). Pushing
   `main` deploys via `.github/workflows/deploy.yml`; `npm run deploy` remains a manual fallback.
 - **Live:** the **UPDATED HIFRAME** rebrand (M0–M5) plus the 2026-10-26 fidelity pass is live
   at <https://makilingbotanicgardens.com> (PRs #10–#12). The legacy HI-FRAME build is retired.
@@ -141,9 +141,10 @@
 - Verified: `npm run build` green; all five models load in the browser; hotspot clicks open their
   info card; admin station/species saves return their toasts; Lighthouse accessibility 98
   (missing `<main>` fixed). Mobile uses a bottom-sheet card and pin-only map labels.
-- **Merged** as `4ef2398` and deployed; production smoke test passed (5 markers, model + hotspots
-  load, `/map` still 200). Current limits: seed copy is temporary; hotspot coordinates are seeded
-  and editable but not yet visually draggable.
+- **Merged** as `a022adf` (PR #17) and deployed; production smoke test passed (`/species` shows
+  the five mapped species with the right single action, `/map2?station=5` has no 3D button,
+  `/map2?station=1` opens the profile, old admin URLs 308-redirect). Current limits: seed copy is
+  temporary; hotspot coordinates are seeded and editable but not yet visually draggable.
 - **Species page alignment (2026-10-27):** `/species` now lists only species linked to a
   published station, so every card has one right-aligned action: “View 3D profile”
   (`/map2?species=<id>`) when the plant has a model, otherwise “Find on map”
@@ -535,8 +536,9 @@
 
 ## In progress
 
-- **Nothing open.** Map2 v1 is merged (`4ef2398`, PR #16) and deployed; `/map2` is the public
-  Explore Map target while `/map` remains available directly.
+- **Nothing open.** Map2 v1 and the species/map alignment + merged admin are merged (`a022adf`,
+  PR #17) and deployed; `/map2` is the public Explore Map target while `/map` remains available
+  directly.
 - R7/R8 remain merged and deployed; remaining non-Map2 work is content/credentials.
 
 ## Decisions (resolved 2026-10-08)
