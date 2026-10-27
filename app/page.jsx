@@ -29,7 +29,7 @@ const PLAN_STEPS = [
   },
 ];
 
-const MAP_HREF = "/map";
+const MAP_HREF = "/map2";
 
 export default async function Home() {
   const settings = await getSiteSettings();
