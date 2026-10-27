@@ -54,8 +54,8 @@ existing Unity-powered `/map` experience. The new experience uses:
 - **Stations:** keep the five established map positions, taken from
   `Assets/Game/Editor/MapSceneBuilder.cs` and normalized against the `2497×2719` artwork:
   `(.2453,.6786)`, `(.2036,.7742)`, `(.2565,.3137)`, `(.4632,.2725)`, `(.6938,.2387)`.
-- **Station/species model:** one-to-many is supported; the initial seed links one 3D object per
-  station.
+- **Station/species model:** one-to-many is supported (a station has many plants; a plant can be
+  at many stations). **Only plants own 3D models** — stations never do.
 - **3D models:** five objects in `Assets/Models/3dMBG.blend` (Unity map repo):
 
   | Station | Blender group | Objects | Subject |
@@ -66,7 +66,8 @@ existing Unity-powered `/map` experience. The new experience uses:
   | 4 | `rafflesia` | `Object_4`, `Object_5`, `Object_6` | rafflesia bloom |
   | 5 | `pavilion` | `Mesh.002` | garden pavilion |
 
-  Station 5 is intentionally a **pavilion/landmark** profile rather than a plant specimen.
+  The pavilion was exported as a **temporary test model** and is not used: station models were
+  removed (migration `0007`), so every 3D viewer describes a plant.
 - **Model pipeline:** export each group from the `.blend` with Blender headless (normalized
   bounds, max dimension 1, bottom at origin), cap textures at 1024 px, compress geometry with
   Draco, and publish a transparent poster render. The `.blend` stays in the Unity repo and is
@@ -238,14 +239,16 @@ small hotspot popup inside the 3D viewer. Position edits never require re-export
 3. Extend the media service and `/api/media` with distinct, explicitly validated image and model
    modes. Add `stations` and `models` folders; accept only GLB initially with a deliberate size
    limit, random names, and safe deletion/reference checks.
-4. Add `/admin/map2-stations`, `/admin/map2-stations/new`, `/admin/map2-stations/[id]` using
-   `AdminShell`, Server Actions, auth guard, inline errors, SaveToast and redirect-after-delete.
+4. Add the station admin (now `/admin/map/stations`, + `/new`, `/[id]`) using `AdminShell`, Server
+   Actions, auth guard, inline errors, SaveToast and redirect-after-delete.
 5. Build the placement picker as a client component: click/drag over the exact map image, convert
    pixels ↔ normalized coordinates, clamp to `0..1`, live preview.
 6. Extend the species form/actions with profile facts, model/poster fields and viewer transform
    values. Species must still publish and render on `/species` with no model.
-7. Station/species association editor: search/select, primary species, display order. Revalidate
-   `/map2`, `/admin/map2-stations` and the relevant species routes on save/delete/reorder.
+7. Station/species association editor: search/select, primary species, display order (now
+   editable from both the station and plant sides in `/admin/map`). Revalidate
+   `/map2`, `/admin/map/stations`, `/admin/map/plants` and the relevant public routes on
+   save/delete/reorder.
 8. Replace fixtures with `getPublicMap2Data`; create the five live stations via the admin; verify
    unpublished, missing-image and model-less cases.
 9. Keep the nav's Explore Map link on `/map` until Map2 is accepted. Expose `/map2` directly for
@@ -300,8 +303,11 @@ small hotspot popup inside the 3D viewer. Position edits never require re-export
 - **Type substitution.** ITC Flora Bold is replaced by the site display font (decisions above).
 - **Seed content and imagery.** Station/species copy and card crops are temporary; the Figma
   placeholder copy and zone photographs are not used.
-- **Station 5 profile.** The pavilion uses the profile shell with a `STATION PROFILE` eyebrow;
-  Figma has no landmark variant.
+- **Species card actions (2026-10-27).** `/species` lists only species linked to a published
+  station, so every card has exactly one right-aligned action: “View 3D profile” when the plant
+  has a model, otherwise “Find on map”. This matches the Figma card `347:688`'s single
+  right-aligned affordance; the label is restored to the frame's “View 3D profile”, and “Find on
+  map” (→ `/map2?station=<id>`) is the one new label the frame has no counterpart for.
 
 ## Out of scope
 

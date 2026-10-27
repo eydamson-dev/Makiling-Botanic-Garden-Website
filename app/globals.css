@@ -1851,14 +1851,18 @@ img {
 
 .map2-hotspot-card {
   position: absolute;
-  left: 18px;
-  bottom: 70px;
   z-index: 4;
-  width: min(320px, calc(100% - 36px));
+  width: min(280px, 60%);
   padding: 16px 40px 16px 16px;
   border-radius: 12px;
   background: var(--paper);
   color: var(--green-deep);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  transform: translate(-50%, calc(-100% - 16px));
+}
+
+.map2-hotspot-card--below {
+  transform: translate(-50%, 16px);
 }
 
 .map2-hotspot-card__label {

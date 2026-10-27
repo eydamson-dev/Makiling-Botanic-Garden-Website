@@ -256,4 +256,15 @@ export const migrations = [
         on map2_hotspots (species_id, position, id)`,
     ],
   },
+  {
+    id: "0007_station_models_removed",
+    statements: [
+      // Stations no longer own 3D models; all models belong to plants. Clear the
+      // temporary station model test data and its hotspots (columns stay dormant).
+      `update map2_stations
+        set model_path = null, model_poster_path = null
+        where model_path is not null or model_poster_path is not null`,
+      `delete from map2_hotspots where station_id is not null`,
+    ],
+  },
 ];

@@ -177,6 +177,7 @@ export default function ModelViewer({ model, hotspots = [] }) {
   const [resetToken, setResetToken] = useState(0);
   const hotspotRefs = useRef(new Map());
   const cameraState = useRef(null);
+  const stageRef = useRef(null);
 
   useEffect(() => {
     setReady(false);
@@ -187,7 +188,7 @@ export default function ModelViewer({ model, hotspots = [] }) {
 
   return (
     <div className="map2-viewer">
-      <div className="map2-viewer__stage">
+      <div className="map2-viewer__stage" ref={stageRef}>
         {failed && model.poster ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -252,7 +253,17 @@ export default function ModelViewer({ model, hotspots = [] }) {
                 activeHotspot?.id === hotspot.id ? " is-active" : ""
               }`}
               style={{ left: -9999, top: -9999, opacity: 0 }}
-              onClick={() => setActiveHotspot(hotspot)}
+              onClick={(event) => {
+                const element = event.currentTarget;
+                const x = Number.parseFloat(element.style.left) || 0;
+                const y = Number.parseFloat(element.style.top) || 0;
+                const stageWidth = stageRef.current?.clientWidth || 0;
+                const half = stageWidth ? Math.min(150, stageWidth / 2) : 0;
+                const left = stageWidth
+                  ? Math.min(Math.max(x, half), stageWidth - half)
+                  : x;
+                setActiveHotspot({ ...hotspot, left, top: y });
+              }}
             >
               <span className="map2-hotspot__dot" aria-hidden="true" />
               <span className="map2-hotspot__text">{hotspot.label}</span>
@@ -271,7 +282,13 @@ export default function ModelViewer({ model, hotspots = [] }) {
         </div>
 
         {activeHotspot ? (
-          <div className="map2-hotspot-card" role="status">
+          <div
+            className={`map2-hotspot-card${
+              activeHotspot.top < 170 ? " map2-hotspot-card--below" : ""
+            }`}
+            style={{ left: activeHotspot.left, top: activeHotspot.top }}
+            role="status"
+          >
             <p className="map2-hotspot-card__label">{activeHotspot.label}</p>
             <p className="map2-hotspot-card__text">
               {activeHotspot.description}

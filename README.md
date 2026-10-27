@@ -75,8 +75,13 @@ docker compose down            # stop (add -v to also drop the DB + uploads volu
 - `/admin/inquiries` — inbox: filter by status/topic, search, paginate.
 - `/admin/inquiries/[id]` — view a message, set status (`new → read → replied → closed`),
   add an internal note, reply by email.
-- `/admin/species` — add, edit, reorder, publish/hide, and delete plants; upload one photo
-  each (stored under `public/uploads/`, on a volume in production).
+- `/admin/map` — **Map & Plants**, with `Stations` and `Plants` tabs:
+  - `/admin/map/stations` — add, edit, reorder, publish/hide and delete stations; drag pins on the
+    map and search/assign the plants that grow there.
+  - `/admin/map/plants` — add, edit, reorder, publish/hide and delete plants; photo, 3D model,
+    hotspots, and the stations they grow at. Uploads land under `public/uploads/` (a volume in
+    production).
+  - Old `/admin/species*` and `/admin/map2-stations*` URLs redirect here.
 - `/admin/settings` — contact/hours and the **booking form URL** that every "Book Now" CTA
   opens (external, in a new tab).
 - `/admin/faqs` — add, edit, reorder, and delete FAQs.

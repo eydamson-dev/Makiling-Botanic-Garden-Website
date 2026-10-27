@@ -1,38 +1,29 @@
 "use client";
 
+import { speciesProfile } from "./profiles";
+
 // Station popup from Figma 362:321: photo, station eyebrow/title, description,
 // notable species, and the entry point to the 3D species viewer.
-export default function StationCard({ station, onClose, onOpenProfile }) {
-  const speciesWithModel = station.species.find((s) => s.model);
-  const hasModel = Boolean(station.model) || Boolean(speciesWithModel);
+export default function StationCard({
+  station,
+  cardRef,
+  onClose,
+  onOpenProfile,
+}) {
   const profileSpecies =
     station.species.find((s) => s.featured && s.model) ||
     station.species.find((s) => s.model) ||
     null;
 
-  function openStationModel() {
-    onOpenProfile?.({
-      kind: "station",
-      eyebrow: "STATION PROFILE",
-      title: station.title,
-      scientific: "",
-      description: station.description,
-      facts: [
-        station.eyebrow ? { label: "STATION", value: station.eyebrow } : null,
-        station.species.length
-          ? {
-              label: "NOTABLE PLANTS",
-              value: station.species.map((s) => s.name).join(", "),
-            }
-          : null,
-      ].filter(Boolean),
-      model: station.model,
-      hotspots: station.hotspots,
-    });
+  const hasModel = Boolean(profileSpecies);
+
+  function openPrimaryModel() {
+    if (profileSpecies) onOpenProfile?.(speciesProfile(profileSpecies));
   }
 
   return (
     <aside
+      ref={cardRef}
       className="map2-card"
       aria-labelledby={`station-${station.id}-title`}
       role="dialog"
@@ -76,28 +67,7 @@ export default function StationCard({ station, onClose, onOpenProfile }) {
                     <button
                       type="button"
                       className="map2-card__plant"
-                      onClick={() =>
-                        onOpenProfile?.({
-                          kind: "species",
-                          eyebrow: "SPECIES PROFILE",
-                          title: species.name,
-                          scientific: species.scientific,
-                          description: species.description,
-                          facts: [
-                            species.bloomSeason
-                              ? { label: "BLOOM SEASON", value: species.bloomSeason }
-                              : null,
-                            species.conservationStatus
-                              ? {
-                                  label: "CONSERVATION STATUS",
-                                  value: species.conservationStatus,
-                                }
-                              : null,
-                          ].filter(Boolean),
-                          model: species.model,
-                          hotspots: species.hotspots,
-                        })
-                      }
+                      onClick={() => onOpenProfile?.(speciesProfile(species))}
                     >
                       {species.name}
                     </button>
@@ -116,36 +86,9 @@ export default function StationCard({ station, onClose, onOpenProfile }) {
           <button
             type="button"
             className="map2-btn map2-btn--primary"
-            onClick={() => {
-              if (station.model) {
-                openStationModel();
-                return;
-              }
-              const species = profileSpecies;
-              if (!species) return;
-              onOpenProfile?.({
-                kind: "species",
-                eyebrow: "SPECIES PROFILE",
-                title: species.name,
-                scientific: species.scientific,
-                description: species.description,
-                facts: [
-                  species.bloomSeason
-                    ? { label: "BLOOM SEASON", value: species.bloomSeason }
-                    : null,
-                  species.conservationStatus
-                    ? {
-                        label: "CONSERVATION STATUS",
-                        value: species.conservationStatus,
-                      }
-                    : null,
-                ].filter(Boolean),
-                model: species.model,
-                hotspots: species.hotspots,
-              });
-            }}
+            onClick={openPrimaryModel}
           >
-            View in 3D
+            View 3D profile
           </button>
         ) : null}
         <button type="button" className="map2-btn" onClick={onClose}>

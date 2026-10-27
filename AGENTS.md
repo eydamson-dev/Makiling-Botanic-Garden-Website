@@ -45,12 +45,15 @@ Route handlers, Server Actions, `proxy.js`, and request-time rendering are all a
   and securely by `requireUser()` next to each page's data.
 - **Admin UI:** `/admin` (dashboard), `/admin/inquiries` (inbox with filter/search/paging),
   `/admin/inquiries/[id]` (detail, status `new→read→replied→closed`, internal note, reply),
-  `/admin/species` (+ `/new`, `/[id]`) for plant CRUD, and `/admin/settings` (contact/hours +
-  the **booking form URL** that drives every "Book Now" CTA) + `/admin/faqs`. Every mutating
-  admin form announces its outcome through a toast (`app/admin/AdminToast.jsx`: `SaveToast` for
-  `useActionState` forms, `FlashToast` for a `?notice=` code passed by redirecting actions);
-  per-field validation errors stay inline. **An action that deletes the row rendering its own
-  toast must report via a redirect** — the row unmounts first and the toast would never appear.
+  `/admin/map` — the merged **Map & Plants** section with `Stations` and `Plants` tabs:
+  `/admin/map/stations` (+ `/new`, `/[id]`) and `/admin/map/plants` (+ `/new`, `/[id]`) — and
+  `/admin/settings` (contact/hours + the **booking form URL** that drives every "Book Now" CTA)
+  + `/admin/faqs`. Every mutating admin form announces its outcome through a toast
+  (`app/admin/AdminToast.jsx`: `SaveToast` for `useActionState` forms, `FlashToast` for a
+  `?notice=` code passed by redirecting actions); per-field validation errors stay inline.
+  **An action that deletes the row rendering its own toast must report via a redirect** — the
+  row unmounts first and the toast would never appear. Old `/admin/species*` and
+  `/admin/map2-stations*` URLs 308-redirect to the new section.
 - **Public API:** `POST /api/inquiries` (server-validated; `lib/validation.js`). The public
   `/`, `/about`, `/map`, `/inquiries` and `/species` pages are dynamic and
   read their content from the database. The standalone `/dos-and-donts` page was merged into
@@ -96,9 +99,11 @@ See `docs/MAP2_PLAN.md` for the plan and history.
 - **Data:** migration `0006_map2` (`map2_stations`, `map2_station_species`, `map2_hotspots`,
   species profile/model columns). `lib/map2.js` holds public payload shaping + admin CRUD; the
   five seeded stations are in `db/content-defaults.mjs` and created by `scripts/seed.mjs`.
-- **Admin:** `/admin/map2-stations` (+ `/new`, `/[id]`) with a visual placement picker,
-  species assignment, station/species model uploads and hotspot rows. Species hotspots are edited
-  on `/admin/species/[id]`.
+- **Admin:** the merged **Map & Plants** section at `/admin/map` — `Stations`
+  (`/admin/map/stations`, + `/new`, `/[id]`) with a visual placement picker and a searchable
+  plant picker; `Plants` (`/admin/map/plants`, + `/new`, `/[id]`) with the plant profile, model,
+  hotspots and a reverse "Stations" picker. Stations never own 3D models. Old
+  `/admin/map2-stations*` and `/admin/species*` URLs 308-redirect here.
 - **Navigation:** the nav/footer “Explore Map” and “Directions” links and the Home map CTAs
   point to `/map2`. `/map` still serves the Unity build at its own URL.
 
