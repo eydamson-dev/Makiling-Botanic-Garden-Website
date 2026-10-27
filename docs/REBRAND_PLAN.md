@@ -417,6 +417,11 @@ Accepted deviations (not defects):
   action: “View 3D profile” → `/map2?species=<id>` when the plant has a model, otherwise
   “Find on map” → `/map2?station=<id>`. Species photos are gradient placeholders without a
   database (see "Canvas gaps").
+- `/species` lede second sentence is “Explore modeled plants in 3D, or find them on the garden
+  map.” instead of the frame's “Tap any card to rotate the 3D model and read the plant's
+  profile.” — the cards are links, not tappable surfaces (2026-10-27).
+- Species card action hover (`#E9E991` + underline) is an extra state the frame does not define
+  (2026-10-27).
 
 ## UI fidelity pass — rebrand pages (2026-10-26)
 
