@@ -78,7 +78,8 @@ Routes are served by Next; there is no static `.html` fallback any more. Local d
 
 ## Map2 (`/map2`, PixiJS + Three.js)
 
-A second, web-native map ships at **`/map2`** (unlinked, `noindex`) alongside the Unity `/map`.
+A second, web-native map ships at **`/map2`** — now the public **Explore Map** target —
+alongside the Unity `/map`, which remains directly accessible.
 See `docs/MAP2_PLAN.md` for the plan and history.
 
 - **Map:** PixiJS renders `/public/images/map2/map.webp` (the Unity station-map artwork);
@@ -98,7 +99,8 @@ See `docs/MAP2_PLAN.md` for the plan and history.
 - **Admin:** `/admin/map2-stations` (+ `/new`, `/[id]`) with a visual placement picker,
   species assignment, station/species model uploads and hotspot rows. Species hotspots are edited
   on `/admin/species/[id]`.
-- **Do not** treat `/map2` as the public map yet; `/map` stays in the nav until Map2 is accepted.
+- **Navigation:** the nav/footer “Explore Map” and “Directions” links and the Home map CTAs
+  point to `/map2`. `/map` still serves the Unity build at its own URL.
 
 ## Unity map (Git LFS)
 

@@ -11,7 +11,7 @@ const COLUMNS = [
     links: [
       { label: "Home", href: "/" },
       { label: "About", href: "/about" },
-      { label: "Explore Map", href: "/map" },
+      { label: "Explore Map", href: "/map2" },
       { label: "Species & Plants", href: "/species" },
     ],
   },
@@ -29,7 +29,7 @@ const COLUMNS = [
     links: [
       { label: "Inquiries", href: "/inquiries" },
       { label: "Office hours", href: "/inquiries" },
-      { label: "Directions", href: "/map" },
+      { label: "Directions", href: "/map2" },
       { label: "Support", href: "/inquiries" },
     ],
   },

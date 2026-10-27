@@ -38,9 +38,9 @@
   bookings/email surfaces (tables left dormant). Public surface: `/`, `/about`, `/map`,
   `/species`, `/inquiries`; admin: `/admin`, `/admin/inquiries`, `/admin/species`,
   `/admin/settings`, `/admin/faqs`.
-- **Current focus:** **Map2 v1 preview** — a web-native replacement for the Unity map at
-  `/map2` (PixiJS map + Three.js species viewer + admin station editor). Unlinked until the user
-  reviews it; `/map` and its Unity build are unchanged. See `docs/MAP2_PLAN.md`.
+- **Current focus:** **Map2 v1** — the web-native map at `/map2` (PixiJS + Three.js + admin
+  station editor) is now the public **Explore Map**/Directions target. `/map` still serves the
+  unchanged Unity build directly. See `docs/MAP2_PLAN.md`.
 - **PRs:** [#2](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/2) (F0+F1)
   merged `c33be64`; [#3](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/3)
   (deploy hotfix) merged `d74f531`; [#4](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/4)
@@ -118,6 +118,8 @@
 ## Completed milestones
 
 ### Map2 v1 — PixiJS map + Three.js species viewer (2026-10-27, PR #16)
+- **Navigation:** “Explore Map” (nav + footer), “Directions” and the Home map CTAs now target
+  `/map2`; `/map` stays available directly with the unchanged Unity build.
 
 - New `/map2` route (unlinked, `noindex`): the existing station-map artwork rendered in PixiJS
   with DOM station pins, bounded drag pan, wheel/pinch zoom and working zoom buttons.
@@ -515,7 +517,8 @@
 ## In progress
 
 - **Map2 v1** on `feat/map2-pixijs-threejs`: implemented, self-verified and awaiting the user's
-  manual review (PR hand-off). Nothing is merged or deployed.
+  manual review (PR #16). The public nav/footer/Home map links now point to `/map2` on this
+  branch. Nothing is merged or deployed.
 - R7/R8 remain merged and deployed; remaining non-Map2 work is content/credentials.
 
 ## Decisions (resolved 2026-10-08)
