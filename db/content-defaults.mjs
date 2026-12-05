@@ -264,6 +264,6 @@ export const DEFAULT_SETTINGS = {  contact_facebook: "[Official MBG page]",
   location: "Makiling Botanic Garden, UPLB, Los Baños, Laguna",
   response_time: "[__] business days",
   // External booking form (Google Forms, Typeform, …). Empty means "unset":
-  // every Book Now CTA falls back to /inquiries. See docs/REBRAND_PLAN.md M2.
+  // every Book Now CTA falls back to /faq. See docs/REBRAND_PLAN.md M2.
   booking_url: "",
 };

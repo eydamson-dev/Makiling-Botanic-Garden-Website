@@ -9,14 +9,16 @@ const nextConfig = {
   // (instead of localhost) does not spam cross-origin warnings.
   allowedDevOrigins: ["127.0.0.1", "localhost"],
 
-  // M3 merges the standalone Do's & Don'ts page into /inquiries.
+  // M3 merges the standalone Do's & Don'ts page into /faq.
   async redirects() {
     return [
       {
         source: "/dos-and-donts",
-        destination: "/inquiries",
+        destination: "/faq",
         permanent: true,
       },
+      // R0 (docs/redesign/R0-foundation.md): Inquiries became the FAQ page.
+      { source: "/inquiries", destination: "/faq", permanent: true },
       // The admin Species and Map2-stations sections merged into "Map & Plants".
       {
         source: "/admin/species",

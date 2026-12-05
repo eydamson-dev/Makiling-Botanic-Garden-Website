@@ -34,7 +34,7 @@ export default async function AdminFaqsPage() {
       ) : null}
 
       <p className="admin-hint">
-        Shown in the FAQ accordion on the public Inquiries page. Changes appear
+        Shown in the FAQ accordion on the public FAQ page. Changes appear
         immediately.
       </p>
 

@@ -113,7 +113,7 @@ export async function saveSettingsAction(prevState, formData) {
   }
 
   await updateSettings(entries);
-  revalidatePath("/inquiries");
+  revalidatePath("/faq");
   revalidatePath("/admin/settings");
   return { ok: true, message: "Settings saved." };
 }
@@ -139,7 +139,7 @@ export async function saveFaqAction(prevState, formData) {
   }
 
   revalidatePath("/admin/faqs");
-  revalidatePath("/inquiries");
+  revalidatePath("/faq");
   return { ok: true, message: id ? "FAQ saved." : "FAQ added." };
 }
 
@@ -153,7 +153,7 @@ export async function deleteFaqAction(prevState, formData) {
 
   await deleteFaq(id);
   revalidatePath("/admin/faqs");
-  revalidatePath("/inquiries");
+  revalidatePath("/faq");
   // The row unmounts together with the FAQ it belongs to, so a toast rendered
   // from its action state would never appear. Hand the outcome over in the URL
   // instead (same pattern as deleting a species).
@@ -174,7 +174,7 @@ export async function moveFaqAction(prevState, formData) {
 
   await moveFaq(id, direction);
   revalidatePath("/admin/faqs");
-  revalidatePath("/inquiries");
+  revalidatePath("/faq");
   return { ok: true, message: "FAQ order updated." };
 }
 

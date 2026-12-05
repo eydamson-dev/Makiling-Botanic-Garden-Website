@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 // Footer link columns from the UPDATED HI-FRAME footer, adapted to the new IA:
-// Rentals / Getting Here / Nearby are cut, Do's & Don'ts lives on /inquiries,
+// Rentals / Getting Here / Nearby are cut, Do's & Don'ts lives on /faq,
 // and the design's "Services" slot maps to Explore Map (there is no services
 // page). See docs/REBRAND_PLAN.md.
 const COLUMNS = [
@@ -18,25 +18,25 @@ const COLUMNS = [
   {
     title: "Visit",
     links: [
-      { label: "Do's and don'ts", href: "/inquiries" },
+      { label: "Do's and don'ts", href: "/faq" },
       // Resolved at render from the admin-editable booking URL (M2). Unset
-      // falls back to the Inquiries page so the link is never inert.
+      // falls back to the FAQ page so the link is never inert.
       { label: "Bookings", booking: true },
     ],
   },
   {
     title: "Contact",
     links: [
-      { label: "Inquiries", href: "/inquiries" },
-      { label: "Office hours", href: "/inquiries" },
+      { label: "Inquiries", href: "/faq" },
+      { label: "Office hours", href: "/faq" },
       { label: "Directions", href: "/map2" },
-      { label: "Support", href: "/inquiries" },
+      { label: "Support", href: "/faq" },
     ],
   },
 ];
 
 export default function SiteFooter({ bookingUrl }) {
-  const bookingHref = bookingUrl || "/inquiries";
+  const bookingHref = bookingUrl || "/faq";
   const bookingExternal = Boolean(bookingUrl);
 
   return (
