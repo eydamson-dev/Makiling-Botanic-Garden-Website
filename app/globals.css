@@ -1057,8 +1057,10 @@ img {
 }
 
 @media (min-width: 1200px) {
+  /* Ends where the old absolute 455px mountain band began; the footer's own
+     band now follows the stage (R0 T4). */
   .map-stage {
-    height: 2244px;
+    height: 1789px;
     padding: 0;
   }
 
