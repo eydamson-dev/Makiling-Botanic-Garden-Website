@@ -28,18 +28,20 @@ Status: **approved by the owner** (2026-12-05).
 ## Progress
 
 Each task's commit updates its row here and the **Status** line under its heading.
-✅ done · 🟡 in progress · ⬜ not started.
+✅ done · 🟡 in progress · ⬜ not started. **Model** is the recommended Claude model for the
+build session (Haiku 5.5 = mechanical, fully specified work; Sonnet 5.5 = multi-file edits with
+routine verification; Opus 5.5 = layout/stacking judgment and visual fidelity against Figma).
 
-| Task | Status | Commit | Outcome |
-|------|--------|--------|---------|
-| T1 Source assets → `assets/source/` (LFS) | ✅ Done | `d3147e6` | 4 files in LFS; all checks pass |
-| T2 ITC Flora via `next/font/local` | ✅ Done | `feat(fonts): self-host ITC Flora…` | Flora loads and renders; no overflow at 1440/1080/390 |
-| T3 `/faq` route, nav link, redirects | ⬜ Not started | — | — |
-| T4 New footer | ⬜ Not started | — | — |
-| T5 Forest backdrop | ⬜ Not started | — | — |
-| T6 `CurvedTitle` | ⬜ Not started | — | — |
-| T7 figma-fidelity agent | ⬜ Not started | — | — |
-| T8 Docs, audit, evidence, PR | 🟡 In progress | (step 1 with T2) | Step 1 done: `before-*.png` (6 pages, 1440) |
+| Task | Model | Status | Commit | Outcome |
+|------|-------|--------|--------|---------|
+| T1 Source assets → `assets/source/` (LFS) | Haiku | ✅ Done | `d3147e6` | 4 files in LFS; all checks pass |
+| T2 ITC Flora via `next/font/local` | Sonnet | ✅ Done | `bd14f9b` | Flora loads and renders; no overflow at 1440/1080/390 |
+| T3 `/faq` route, nav link, redirects | Sonnet | ⬜ Not started | — | — |
+| T4 New footer | Opus | ⬜ Not started | — | — |
+| T5 Forest backdrop | Opus | ⬜ Not started | — | — |
+| T6 `CurvedTitle` | Sonnet | ⬜ Not started | — | — |
+| T7 figma-fidelity agent | Haiku | ⬜ Not started | — | — |
+| T8 Docs, audit, evidence, PR | Opus | 🟡 In progress | (step 1 with T2) | Step 1 done: `before-*.png` (6 pages, 1440) |
 
 ## Decisions
 
@@ -164,6 +166,8 @@ directories, which are emptied by the moves.
 
 ### T1 — Source assets to `assets/source/` in Git LFS
 
+**Model:** Haiku 5.5 (grunt). File moves and fixed checks; nothing to decide.
+
 **Status: ✅ Done** (`d3147e6`). All four test-plan checks passed: `filter: lfs`; `git lfs ls-files`
 lists 7 files (4 new + 3 existing); the index holds a pointer (`size 19778664` for `map.glb`);
 `resources/` is gone. Branch cut from `origin/feat/redesign` at `bc2c569` (the plan commit on top
@@ -196,7 +200,9 @@ Commit: `chore(assets): move map and plant sources to assets/source in Git LFS`
 
 ### T2 — ITC Flora through `next/font/local`
 
-**Status: ✅ Done** (commit `feat(fonts): self-host ITC Flora via next/font/local as the display face`).
+**Model:** Sonnet 5.5. Small, specified edits, but the visual pass across six pages needs judgment about overflow.
+
+**Status: ✅ Done** (`bd14f9b`).
 Verified: `.nav__wordmark` and `h1` compute to `flora, "flora Fallback", Inter, …`; both
 `FloraStd_*.woff2` load (200) from `/_next/static/media/`; `grep font-flora app` finds only the
 definition and the two `:root` lines. An automated overflow check of every Flora-set element on
@@ -255,6 +261,8 @@ Commit: `feat(fonts): self-host ITC Flora via next/font/local as the display fac
 
 ### T3 — `/faq` route, nav link, redirects
 
+**Model:** Sonnet 5.5. Many small specified edits across seven files plus curl/form/booking checks; Haiku can do the `git mv` and greps.
+
 **Status: ⬜ Not started.**
 
 **Grunt:** perform the `git mv`; after the edits, grep the repo (excluding `docs/`,
@@ -299,6 +307,8 @@ Test plan:
 Commit: `feat(nav): FAQ’s link to /faq; redirect /inquiries and /dos-and-donts`
 
 ### T4 — New footer
+
+**Model:** Opus 5.5. New component and CSS matched to Figma, responsive stacking, and the fragile `.landing .footer` composition compared against the before shot.
 
 **Status: ⬜ Not started.**
 
@@ -453,6 +463,8 @@ Commit: `feat(footer): RESULT footer with mountain band; drop per-page bands`
 
 ### T5 — Forest backdrop on all six pages
 
+**Model:** Opus 5.5. Stacking contexts (`isolation`, `z-index: -1`) against the Landing absolute nav, `/map2` fixed overlays and the mobile menu; easy to break subtly.
+
 **Status: ⬜ Not started.**
 
 **Grunt:** after the edits, grep `app/` for `hero.jpg`, `about-background.jpg`,
@@ -540,6 +552,8 @@ Commit: `feat(layout): shared ForestBackdrop on every public page`
 
 ### T6 — `CurvedTitle` component
 
+**Model:** Sonnet 5.5. The component is given verbatim; the work is the scratch page, screenshots and an a11y-tree check.
+
 **Status: ⬜ Not started.**
 
 **Grunt:** create and later delete the scratch page; run `git status --short app/r0-scratch` before
@@ -602,6 +616,8 @@ Commit: `feat(ui): CurvedTitle component (SVG textPath) for curved headings`
 
 ### T7 — Figma-fidelity auditor for Claude Code, pointed at the redesign
 
+**Model:** Haiku 5.5 (grunt). A file copy and two text edits.
+
 **Status: ⬜ Not started.**
 
 **Grunt:** copy the file and apply the two text edits below; report the diff.
@@ -624,6 +640,8 @@ In this session, run it through the Agent tool by name if it is listed. If it is
 Commit: `chore(agents): figma-fidelity auditor for Claude Code; RESULT as source of truth [skip deploy]`
 
 ### T8 — Docs, audit, evidence, PR
+
+**Model:** Opus 5.5 to run the audit and fix or triage its findings; Haiku (grunt) can take the screenshots and the build. Docs edits and the PR body are Sonnet-level.
 
 **Status: 🟡 In progress.** Step 1 done: `docs/evidence/r0/before-{home,about,species,inquiries,map,map2}.png`
 (1440 wide, full page, headless Chromium), taken before T2's code change and committed with T2.
