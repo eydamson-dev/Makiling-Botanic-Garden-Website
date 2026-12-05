@@ -73,7 +73,7 @@ function panel(title, sub, shot, regions) {
   // Dim mask: the whole panel minus every region (even-odd).
   const hole = boxes.map((b) => `M${b.x},${b.y}h${b.w}v${b.h}h${-b.w}z`).join("");
   const svg = `<svg width="${PANEL}" height="${h}" viewBox="0 0 ${PANEL} ${h}">
-    <path fill-rule="evenodd" fill="rgba(40,40,40,.72)" d="M0,0h${PANEL}v${h}h-${PANEL}z${hole}"/>
+    <path fill-rule="evenodd" fill="rgba(40,40,40,.4)" d="M0,0h${PANEL}v${h}h-${PANEL}z${hole}"/>
     ${boxes.map((b) => `<rect x="${b.x + 2}" y="${b.y + 2}" width="${b.w - 4}" height="${b.h - 4}" fill="none"
       stroke="${COLORS[(b.n - 1) % COLORS.length]}" stroke-width="4" ${b.n > 1 ? 'stroke-dasharray="12 6"' : ""}/>`).join("")}
   </svg>`;
@@ -124,7 +124,7 @@ for (const p of cfg.pages) {
       ${panel("FIGMA", p.figmaNode, figShot, figShot.rects)}
     </div>
     <ol>${legend}</ol>${notes}
-    <p class="note">Dimmed: not changed by this task (later milestones own it).</p>`, { waitUntil: "load" });
+    <p class="note">Dimmed: not meant to change in this task (later milestones own it). It stays readable: check it for side effects.</p>`, { waitUntil: "load" });
   const file = join(opt.out, `${cfg.task}-${p.name}-figma.jpg`);
   await page.screenshot({ path: file, fullPage: true, type: "jpeg", quality: 85 });
   await page.close();

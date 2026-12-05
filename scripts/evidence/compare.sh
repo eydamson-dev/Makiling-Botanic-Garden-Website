@@ -5,8 +5,9 @@
 #   DATABASE_URL=... scripts/evidence/compare.sh <old-ref> <new-ref> docs/evidence/r0/t4 t4 \
 #     home=/ about=/about faq=/inquiries,/faq
 #
-# With FIGMA_CONFIG=<task-dir>/<task>-figma.json it also writes the Old | New | Figma
-# images with the task's changes boxed (figma-compare.mjs), from the same two servers.
+# With FIGMA_CONFIG=<task-dir>/<task>-figma.json it writes the Old | New | Figma images
+# with the task's changes boxed (figma-compare.mjs), from the same two servers. A page the
+# config covers gets only that image; the plain old-vs-new image is for the other pages.
 #
 # Both builds read the same DATABASE_URL, so the only differences are the code's. Use a
 # throwaway database (migrated and seeded), not one with real data. The servers listen on
@@ -50,8 +51,17 @@ export PLAYWRIGHT_MODULE=$PW
 : "${CHROMIUM:=$(command -v chromium-browser || command -v chromium || true)}"
 export CHROMIUM
 
-node "$ROOT/scripts/evidence/compare.mjs" --old http://127.0.0.1:3011 --new http://127.0.0.1:3012 \
-  --out "$OUT" --prefix "$PREFIX" "$@"
+# Pages in FIGMA_CONFIG get the three-panel image instead of the plain comparison.
+PAGES=("$@")
+if [ -n "${FIGMA_CONFIG:-}" ]; then
+  FIGMA_PAGES=" $(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1])).pages.map((p) => p.name).join(" "))' "$FIGMA_CONFIG") "
+  PAGES=()
+  for A in "$@"; do [[ "$FIGMA_PAGES" == *" ${A%%=*} "* ]] || PAGES+=("$A"); done
+fi
+if [ ${#PAGES[@]} -gt 0 ]; then
+  node "$ROOT/scripts/evidence/compare.mjs" --old http://127.0.0.1:3011 --new http://127.0.0.1:3012 \
+    --out "$OUT" --prefix "$PREFIX" "${PAGES[@]}"
+fi
 if [ -n "${FIGMA_CONFIG:-}" ]; then
   node "$ROOT/scripts/evidence/figma-compare.mjs" --old http://127.0.0.1:3011 --new http://127.0.0.1:3012 \
     --config "$FIGMA_CONFIG" --out "$OUT"

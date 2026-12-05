@@ -235,20 +235,24 @@ with file:line references.
   starts with its task (`t4-about-compare.jpg`), because release assets have no folders and
   names must stay unique. Evidence from before this layout (2026-12-05) is in
   `docs/evidence/archive/`.
-- **Old vs new, per task:** every task that changes a page gets a side-by-side comparison at
-  1440 wide, made by `scripts/evidence/compare.sh <old-ref> <new-ref> <task-dir> <task>
+- **Old vs new, per task:** every task that changes a page gets an old-vs-new image at 1440
+  wide, made by `scripts/evidence/compare.sh <old-ref> <new-ref> <task-dir> <task>
   <name>=<route>[,<new-route>] …` (old ref = the commit before the task, new ref = the task's
-  commit; needs a throwaway seeded `DATABASE_URL`; serves on `:3011`/`:3012`). It writes
-  `<task-dir>/<task>-<name>-compare.jpg`, e.g. `r0/t4/t4-about-compare.jpg`. A task with
-  nothing to show on screen records its before/after command output in
-  `<task>-<topic>-compare.md` instead.
-- **Old | New | Figma, per task (from R0 T5 on):** a task that changes a page with a Figma design
-  also gets a three-panel image with the task's changes in numbered boxes, everything else
-  dimmed, and a legend (what was there, what was built, what Figma has, and any deviation). Export
-  the page frames at 1× with the Figma MCP into `<task-dir>/figma-src/` (JPEG), describe the
-  regions and legend in `<task-dir>/<task>-figma.json`, and run `compare.sh` with
-  `FIGMA_CONFIG=<that file>`. It writes `<task>-<name>-figma.jpg`; the
-  format is in `scripts/evidence/figma-compare.mjs`, and `r0/t5/` is the example.
+  commit; needs a throwaway seeded `DATABASE_URL`; serves on `:3011`/`:3012`).
+  - **Page with a Figma design (from R0 T5 on):** one three-panel **Old | New | Figma** image
+    with the task's changes in numbered boxes, everything else lightly dimmed (still readable,
+    so side effects show), and a legend (what was there, what was built, what Figma has, and
+    any deviation). Export the page frames at 1× with the Figma MCP into
+    `<task-dir>/figma-src/` (JPEG), describe the regions and legend in
+    `<task-dir>/<task>-figma.json`, and run `compare.sh` with `FIGMA_CONFIG=<that file>`. It
+    writes `<task>-<name>-figma.jpg`; the format is in `scripts/evidence/figma-compare.mjs`,
+    and `r0/t5/` is the example. These pages get **no** separate two-panel image (decided
+    2026-12-06: it duplicated the Old and New panels).
+  - **Page without a Figma frame** (e.g. the Unity `/map`, or a breakpoint Figma doesn't
+    draw): the two-panel image `<task-dir>/<task>-<name>-compare.jpg`, e.g.
+    `r0/t4/t4-about-compare.jpg`. `compare.sh` makes it for every page not in `FIGMA_CONFIG`.
+  - **Nothing to show on screen:** record the before/after command output in
+    `<task>-<topic>-compare.md` instead.
 - **Do not merge.** The PR is the hand-off for the user's manual verification.
 - **Exception — the RESULT redesign (`docs/REDESIGN_PLAN.md`):** milestones branch from the
   integration branch **`feat/redesign`** and their PRs target it, not `main`, so production
