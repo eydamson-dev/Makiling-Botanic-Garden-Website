@@ -225,6 +225,11 @@ with file:line references.
     `gh release create pr-<n>-evidence docs/evidence/*.png --prerelease --target <branch>`, then
     reference the `releases/download/...` URLs in the PR body.
 - **Do not merge.** The PR is the hand-off for the user's manual verification.
+- **Exception — the RESULT redesign (`docs/REDESIGN_PLAN.md`):** milestones branch from the
+  integration branch **`feat/redesign`** and their PRs target it, not `main`, so production
+  (push-to-deploy on `main`) never shows a half-finished redesign. Keep `feat/redesign` current
+  by merging `main` into it (no rebase). It reaches `main` in one final PR, merged with a
+  **merge commit** so the milestone history survives.
 - After the user verifies, they will tell you to **merge and commit** to `main`, and
   **optionally push to production**. Only then merge/commit/deploy.
 - Never force-push or rewrite history. Never commit secrets (`git` ignores `.env*`; ship
