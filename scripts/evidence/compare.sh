@@ -2,7 +2,7 @@
 # Build two commits, serve each on its own port, and write old-vs-new comparison
 # images for the given pages (see compare.mjs for the page syntax).
 #
-#   DATABASE_URL=... scripts/evidence/compare.sh <old-ref> <new-ref> <out-dir> <prefix> \
+#   DATABASE_URL=... scripts/evidence/compare.sh <old-ref> <new-ref> docs/evidence/r0/t4 t4 \
 #     home=/ about=/about faq=/inquiries,/faq
 #
 # Both builds read the same DATABASE_URL, so the only differences are the code's. Use a

@@ -138,7 +138,7 @@ Each milestone (R0–R5, and the final ship) runs in its **own AI session**:
 4. **Approval:** the owner reviews the plan in the session. **No code before the plan is
    approved.** Approved changes to scope go into the plan file and this file's checklist.
 5. **Build** the milestone; keep its checklist ticked as tasks land. Each task ends with its
-   old-vs-new evidence in `docs/evidence/r<n>/` (`scripts/evidence/compare.sh`; rules in
+   old-vs-new evidence in its own folder, `docs/evidence/r<n>/t<k>/` (`scripts/evidence/compare.sh`; rules in
    `AGENTS.md` → *Git workflow*), and the plan's test plans name the pages to compare.
 6. **PR** into `feat/redesign` with test steps, test evidence (build, figma-fidelity audit,
    inline screenshots, including the per-task comparisons) and the row set to *In PR #n*. Not a draft once the work is done.

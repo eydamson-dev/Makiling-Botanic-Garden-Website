@@ -70,7 +70,7 @@ session sees only AGENTS.md, the vault Traps and Handoff, `docs/REDESIGN_PLAN.md
 - [ ] **Every task** has: a "Grunt" line naming concrete delegations; an exact file list (new files marked,
       no "files where needed"); numbered steps; a test plan with concrete checks (pages, breakpoints,
       states, admin flows, redirects); an **old-vs-new evidence** line (the `scripts/evidence/compare.sh`
-      call with its pages, into `docs/evidence/r<n>/`, or the command output to record when nothing
+      call with its pages, into `docs/evidence/r<n>/t<k>/`, or the command output to record when nothing
       changes on screen; see `AGENTS.md` → *Git workflow*); a commit message.
 - [ ] **Hook points are written in the steps:** each one as `file:line` at the base commit with the
       function or component name, and grunt checked during planning that every path and line exists. A

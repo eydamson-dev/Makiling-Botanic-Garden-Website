@@ -29,9 +29,10 @@ Status: **approved by the owner** (2026-12-05).
 
 Each task's commit updates its row here and the **Status** line under its heading.
 ✅ done · 🟡 in progress · ⬜ not started. Each task also leaves old-vs-new evidence in
-`docs/evidence/r0/` (`AGENTS.md` → *Git workflow*): T1 `t1-assets-compare.md`; T2
-`t2-<page>-compare.jpg` for the six pages; T3 `t3-faq-compare.jpg` and `t3-routes-compare.md`
-(backfilled 2026-12-05 with `scripts/evidence/compare.sh`). **Model** is the recommended Claude model and
+its own folder, `docs/evidence/r0/t<k>/` (`AGENTS.md` → *Git workflow*): `t1/t1-assets-compare.md`;
+`t2/t2-<page>-compare.jpg` for the six pages; `t3/t3-faq-compare.jpg` and `t3/t3-routes-compare.md`
+(backfilled 2026-12-05 with `scripts/evidence/compare.sh`). The pre-R0 shots are in
+`docs/evidence/r0/baseline/`. **Model** is the recommended Claude model and
 effort level (`/model`, `/effort`) for the build session. Haiku 5.5: mechanical, fully
 specified work. Sonnet 5.5: multi-file edits with routine verification. Opus 5.5:
 layout/stacking judgment and visual fidelity against Figma. Effort low: run the steps as
@@ -152,7 +153,7 @@ New: `app/fonts/FloraStd-Bold.woff2`, `app/fonts/FloraStd-Medium.woff2`, `app/fa
 `public/images/decor/footer-mountain.svg`, `assets/source/map.glb`,
 `assets/source/jadevine-house.blend`, `assets/source/donaluz-sample-plant.blend`,
 `assets/source/sample-plants-multiple.blend`, `.claude/agents/figma-fidelity.md`,
-`docs/evidence/r0/*` (`.png`, `.jpg` comparisons, `.md` command output).
+`docs/evidence/r0/<task>/*` and `docs/evidence/r0/baseline/*` (`.png`, `.jpg` comparisons, `.md` command output).
 
 Changed: `.gitattributes`, `.dockerignore`, `app/layout.jsx`, `app/globals.css`,
 `app/pages.css`, `app/SiteNav.jsx`, `app/SiteFooter.jsx`, `app/page.jsx`,
@@ -216,7 +217,7 @@ no horizontal scroll (the `/map2` station labels sit beside their pins by design
 wordmark is hidden by the existing ≤430px rule, so it cannot wrap. Some headings stay Inter
 because their rules never used `--font-display` (e.g. About "Crafting a living museum…"); R4
 handles them. Not caused by T2: the dev overlay's "issues" are the local DB being down (`mbg-pg`
-stopped, pages fall back to defaults) and a 404 on `/` that is also in `before-home.png`.
+stopped, pages fall back to defaults) and a 404 on `/` that is also in `baseline/before-home.png`.
 
 **Grunt:** move the two woff2 files and delete the rest; after the edit, grep for any remaining
 `Inter` display fallback comment and for `--font-flora` usages and report the hits.
@@ -468,11 +469,11 @@ Test plan:
   address have no hover. Viber opens `tel:`, Email opens `mailto:`.
 - `/` at 1440: the footer has no band, the wave decor is above it, and the `.landing .footer`
   absolute composition shows no gap or overlap against the visitor photo. Compare with the
-  pre-change screenshot from T8 step 1.
+  pre-change screenshot `docs/evidence/r0/baseline/before-home.png`.
 - 1080 and 390 wide: the footer stacks (brand, then columns side by side at ≤1080, stacked at
   ≤760), text is left-aligned, nothing overflows horizontally.
 - Keyboard: Tab reaches every footer link and shows the focus ring.
-- **Evidence (old vs new):** `scripts/evidence/compare.sh <commit before T4> <T4 commit> docs/evidence/r0 t4 home=/ about=/about species=/species faq=/faq map=/map map2=/map2` → `docs/evidence/r0/t4-*-compare.jpg`.
+- **Evidence (old vs new):** `scripts/evidence/compare.sh <commit before T4> <T4 commit> docs/evidence/r0/t4 t4 home=/ about=/about species=/species faq=/faq map=/map map2=/map2` → `docs/evidence/r0/t4/t4-*-compare.jpg`.
 
 Commit: `feat(footer): RESULT footer with mountain band; drop per-page bands`
 
@@ -562,7 +563,7 @@ Test plan:
   `pointer-events: none`).
 - 390 wide: the mobile nav menu opens above the backdrop; no horizontal scroll.
 - Network: `hero.jpg` is requested once per page; `/` preloads it (`priority`).
-- **Evidence (old vs new):** `scripts/evidence/compare.sh <commit before T5> <T5 commit> docs/evidence/r0 t5 home=/ about=/about species=/species faq=/faq map=/map map2=/map2` → `docs/evidence/r0/t5-*-compare.jpg`.
+- **Evidence (old vs new):** `scripts/evidence/compare.sh <commit before T5> <T5 commit> docs/evidence/r0/t5 t5 home=/ about=/about species=/species faq=/faq map=/map map2=/map2` → `docs/evidence/r0/t5/t5-*-compare.jpg`.
 
 Commit: `feat(layout): shared ForestBackdrop on every public page`
 
@@ -618,7 +619,7 @@ Files: new `app/CurvedTitle.jsx`; `app/globals.css`; scratch `app/r0-scratch/pag
    path="M 4 78 C 250 20, 520 115, 883 56" />` and
    `<CurvedTitle id="t-faq" text="Quick answers before you ask!" viewBox="0 0 1120 90"
    path="M 4 60 Q 560 10, 1116 60" />`. Screenshot it at 1440 and 390 into
-   `docs/evidence/r0/curved-title-1440.png` and `curved-title-390.png`, then delete
+   `docs/evidence/r0/t6/t6-curved-title-1440.png` and `t6-curved-title-390.png`, then delete
    `app/r0-scratch/`.
 
 Test plan:
@@ -627,7 +628,7 @@ Test plan:
 - Accessibility tree (DevTools): the h1 is named "Want to know about MBG?" once; the SVG is hidden.
 - `npm run build` passes with `CurvedTitle.jsx` unused. Delete the scratch page **before**
   the build.
-- **Evidence:** no page changes, so there is no old state; the `curved-title-1440/390.png`
+- **Evidence:** no page changes, so there is no old state; the `t6/t6-curved-title-1440/390.png`
   shots above are the task's evidence.
 
 Commit: `feat(ui): CurvedTitle component (SVG textPath) for curved headings`
@@ -654,7 +655,7 @@ Files: `.opencode/agents/figma-fidelity.md`; new `.claude/agents/figma-fidelity.
 Test plan: `/agents` (or the Agent tool's type list) shows `figma-fidelity` in the next session.
 In this session, run it through the Agent tool by name if it is listed. If it is not, give a
 `general-purpose` agent the file's body as its prompt.
-**Evidence (old vs new):** `docs/evidence/r0/t7-agent-compare.md`, the "Sources of truth"
+**Evidence (old vs new):** `docs/evidence/r0/t7/t7-agent-compare.md`, the "Sources of truth"
 section before and after (`git diff`), since nothing changes on screen.
 
 Commit: `chore(agents): figma-fidelity auditor for Claude Code; RESULT as source of truth [skip deploy]`
@@ -663,16 +664,16 @@ Commit: `chore(agents): figma-fidelity auditor for Claude Code; RESULT as source
 
 **Model:** Opus 5.5, high effort to run the audit and fix or triage its findings; Haiku (grunt) can take the screenshots and the build. Docs edits and the PR body are Sonnet-level.
 
-**Status: 🟡 In progress.** Step 1 done: `docs/evidence/r0/before-{home,about,species,inquiries,map,map2}.png`
+**Status: 🟡 In progress.** Step 1 done: `docs/evidence/r0/baseline/before-{home,about,species,inquiries,map,map2}.png`
 (1440 wide, full page, headless Chromium), taken before T2's code change and committed with T2.
 
 **Grunt:** take the screenshots (per the vault note `Tools/Instructions/Browser-Automation`),
 run `npm run build` and report its tail. Also prepare the release-asset upload command.
 
-Files: `AGENTS.md`, `README.md`, `docs/REDESIGN_PLAN.md`, `docs/evidence/r0/*`.
+Files: `AGENTS.md`, `README.md`, `docs/REDESIGN_PLAN.md`, `docs/evidence/r0/t8/*`.
 
 1. **Before T1's first code change**, take "before" screenshots at 1440 of `/`, `/about`,
-   `/species`, `/inquiries`, `/map`, `/map2` into `docs/evidence/r0/before-*.png`. These
+   `/species`, `/inquiries`, `/map`, `/map2` into `docs/evidence/r0/baseline/before-*.png`. These
    show the baseline for the Landing footer comparison and the PR.
 2. `AGENTS.md:58`–`60`: `/inquiries` → `/faq` in the dynamic-pages list (`:57`, `POST /api/inquiries`, stays). The sentence becomes
    "`/dos-and-donts` and `/inquiries` 308-redirect to `/faq` (R0)". `AGENTS.md:63`: "falls back
@@ -686,15 +687,15 @@ Files: `AGENTS.md`, `README.md`, `docs/REDESIGN_PLAN.md`, `docs/evidence/r0/*`.
 5. Run the figma-fidelity audit (T7) for the nav, footer and backdrop on `/about`, `/species`,
    `/faq` and `/` against the node map. Fix every `MISMATCH`/`PARTIAL` or record it under
    *Accepted deviations* with its reason.
-6. Milestone comparison: `scripts/evidence/compare.sh bc2c569 HEAD docs/evidence/r0 r0
-   home=/ about=/about species=/species faq=/inquiries,/faq map=/map map2=/map2` →
-   `r0-<page>-compare.jpg` (whole R0, old vs new at 1440). "After" screenshots at 390:
-   `after-<page>-390.png` for the same six pages; `nav-states.png` (a link
-   hovered and the active link); `book-now-hover.png`; `footer-1440.png` (the `/about` footer).
+6. Milestone evidence, all in `docs/evidence/r0/t8/`: `scripts/evidence/compare.sh bc2c569 HEAD
+   docs/evidence/r0/t8 t8 home=/ about=/about species=/species faq=/inquiries,/faq map=/map
+   map2=/map2` → `t8-<page>-compare.jpg` (whole R0, old vs new at 1440). "After" screenshots at
+   390: `t8-after-<page>-390.png` for the same six pages; `t8-nav-states.png` (a link hovered and
+   the active link); `t8-book-now-hover.png`; `t8-footer-1440.png` (the `/about` footer).
 7. `npm run build` passes.
 8. Push `feat/foundation-redesign`. Open the PR into **`feat/redesign`** with description,
    test steps, test evidence, and screenshots embedded inline via
-   `gh release create pr-<n>-evidence docs/evidence/r0/*.{png,jpg} --prerelease --target feat/foundation-redesign`
+   `gh release create pr-<n>-evidence docs/evidence/r0/*/*.{png,jpg} --prerelease --target feat/foundation-redesign`
    and the `releases/download/...` URLs. No AI attribution line. Do not merge.
 
 Test plan: open the PR page and check that every screenshot renders inline, that the
@@ -731,7 +732,7 @@ Commit: `docs(redesign): R0 docs, accepted deviations and evidence`
 | Flora metrics differ from Inter: headings wrap or overflow on old page layouts; missing glyphs | New | Inter is the per-glyph fallback. Visual pass at 1440/1080/390 on every page | T2 test |
 | Backdrop stacking (`isolation`, `z-index: -1`) breaks the Landing absolute nav, the `/map2` fixed overlays or the mobile menu | New | Stacking is contained per page; overlays are `position: fixed` with z ≥ 100; the backdrop has `pointer-events: none` | T5 tests (`/`, `/map2` profile, 390 menu) |
 | Old opaque page/section fills hide the backdrop | New | T5 step 4 clears `.landing`, `.landing-hero`, `.map-stage`, `.map2-stage` and the three page roots | T5 visual test |
-| The new footer height breaks the Landing's absolute `.landing .footer` (top 4805px) | New | Landing keeps `band={false}`; compare with the "before" screenshot | T4 `/` test, T8 step 1 |
+| The new footer height breaks the Landing's absolute `.landing .footer` (top 4805px) | New | Landing keeps `band={false}`; compare with `baseline/before-home.png` | T4 `/` test, T8 step 1 |
 | The fidelity auditor still reads REBRAND_PLAN and reports false mismatches | New | T7 repoints it to REDESIGN_PLAN / `546:225` | T7, T8 step 5 |
 | Footer contact (hard-coded) drifts from the FAQ contact card (`site_settings`) | New (D4, owner-accepted) | Recorded as a Decision in REDESIGN_PLAN; R5 revisits the contact card | T8 step 4 |
 | `/inquiries` bookmarks and search results | New | 308 to `/faq`, single hop | T3 curl tests |
@@ -746,7 +747,7 @@ Commit: `docs(redesign): R0 docs, accepted deviations and evidence`
 | ITC Flora (Flora Std Bold / Medium) in `app/fonts/` via `next/font/local`, woff2 only | T2 | `npm run build` pass; after-screenshots; figma-fidelity: nav wordmark/footer title font resolved |
 | Nav: "FAQ's" → `/faq`; `/inquiries` and `/dos-and-donts` 308-redirect to `/faq` | T3 | `curl -sI` output in the PR; nav screenshot; figma-fidelity nav findings resolved |
 | New footer (logo, Explore + Contact columns, wavy cream lines; newsletter + Privacy/Terms removed) | T4 | Footer screenshots 1440/390 for each page; figma-fidelity footer findings resolved |
-| Shared forest backdrop and curved-title (`TEXT_PATH`) component | T5, T6 | Six-page after-screenshots; `curved-title-1440/390.png` from the scratch page; build pass |
+| Shared forest backdrop and curved-title (`TEXT_PATH`) component | T5, T6 | Six-page after-screenshots; `t6/t6-curved-title-1440/390.png` from the scratch page; build pass |
 
 ## Open questions
 
