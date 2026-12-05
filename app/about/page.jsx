@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import ForestBackdrop from "../ForestBackdrop";
 import SiteFooter from "../SiteFooter";
 import SiteNav from "../SiteNav";
 import { getSiteSettings } from "../../lib/content";
@@ -57,7 +58,8 @@ export default async function AboutPage() {
   const settings = await getSiteSettings();
 
   return (
-    <div className="page about-page">
+    <div className="page about-page page--forest">
+      <ForestBackdrop shade={0.62} />
       <SiteNav active="/about" bookingUrl={settings.booking_url} />
 
       <section className="about-hero" aria-labelledby="about-title">

@@ -1,3 +1,4 @@
+import ForestBackdrop from "../ForestBackdrop";
 import SiteFooter from "../SiteFooter";
 import SiteNav from "../SiteNav";
 import { getSiteSettings } from "../../lib/content";
@@ -19,7 +20,8 @@ export default async function Map2Page() {
   ]);
 
   return (
-    <div className="page map2-page">
+    <div className="page map2-page page--forest">
+      <ForestBackdrop shade={0.77} height={2487} />
       <SiteNav active="/map2" bookingUrl={settings.booking_url} />
 
       <main>

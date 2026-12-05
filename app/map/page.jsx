@@ -1,3 +1,4 @@
+import ForestBackdrop from "../ForestBackdrop";
 import MapEmbed from "../MapEmbed";
 import SiteFooter from "../SiteFooter";
 import SiteNav from "../SiteNav";
@@ -15,7 +16,8 @@ export default async function MapPage() {
   const settings = await getSiteSettings();
 
   return (
-    <div className="page map-page">
+    <div className="page map-page page--forest">
+      <ForestBackdrop shade={0.77} height={2487} />
       <SiteNav active="/map" bookingUrl={settings.booking_url} />
 
       <section className="map-stage" aria-labelledby="map-title">

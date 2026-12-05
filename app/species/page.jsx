@@ -1,3 +1,4 @@
+import ForestBackdrop from "../ForestBackdrop";
 import PageHeader from "../PageHeader";
 import SiteFooter from "../SiteFooter";
 import SiteNav from "../SiteNav";
@@ -20,7 +21,8 @@ export default async function SpeciesPage() {
   ]);
 
   return (
-    <div className="page species-page">
+    <div className="page species-page page--forest">
+      <ForestBackdrop shade={0.69} height={2250} />
       <SiteNav active="/species" bookingUrl={settings.booking_url} />
 
       <PageHeader

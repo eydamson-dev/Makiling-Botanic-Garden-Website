@@ -98,6 +98,41 @@ img {
   background: linear-gradient(180deg, var(--page-top) 0%, var(--page-bottom) 100%);
 }
 
+/* Shared forest backdrop (app/ForestBackdrop.jsx). The page is its own stacking
+   context, so the backdrop's z-index -1 sits above the page fill and below content. */
+.page--forest {
+  isolation: isolate;
+  background: var(--green-deep);
+}
+
+.forest-backdrop {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: var(--forest-height, 100%);
+  max-height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.forest-backdrop__photo {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.forest-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, transparent calc(100% - 240px), var(--green-deep) 100%),
+    linear-gradient(
+      180deg,
+      rgb(0 0 0 / var(--forest-shade)) 0%,
+      rgb(32 46 19 / var(--forest-shade)) 100%
+    );
+}
+
 /* Buttons — UPDATED HI-FRAME: 5px radius, compact, pink on hover. */
 .btn {
   display: inline-flex;
@@ -401,7 +436,7 @@ img {
   max-width: 1440px;
   margin-inline: auto;
   overflow: hidden;
-  background: var(--green-deep);
+  background: transparent;
 }
 
 .landing-hero {
@@ -409,28 +444,8 @@ img {
   min-height: 100svh;
   padding: 150px 20px 80px;
   overflow: hidden;
-  background: var(--green-deep);
+  background: transparent;
   color: var(--cream);
-}
-
-.landing-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  width: 100%;
-  background-image:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(32, 46, 19, 0.55) 100%),
-    linear-gradient(180deg, rgba(32, 46, 19, 0.05) 22%, rgba(32, 46, 19, 0.53) 100%);
-  background-size: cover;
-  background-position: center;
-}
-
-/* `fill` sizes the image to the hero box; object-fit does the cropping. */
-.landing-hero__photo {
-  z-index: 0;
-  object-fit: cover;
-  object-position: center;
 }
 
 .landing-hero__content {
@@ -994,14 +1009,6 @@ img {
 .map-stage {
   position: relative;
   padding: 150px 24px 0;
-  background-image:
-    linear-gradient(180deg, rgba(131, 131, 81, 0) 0%, rgba(32, 46, 19, 0) 29%, #202e13 100%),
-    linear-gradient(180deg, rgba(45, 59, 33, 0.16) 0%, rgba(45, 59, 33, 0.43) 100%),
-    linear-gradient(180deg, rgba(32, 46, 19, 0.51), rgba(32, 46, 19, 0.51)),
-    url("/images/map/forest-bg.webp");
-  background-size: cover;
-  background-position: center top;
-  background-repeat: no-repeat;
 }
 
 .map-stage__title {
@@ -1270,14 +1277,6 @@ img {
 .map2-stage {
   position: relative;
   padding: 150px 24px 120px;
-  background-image:
-    linear-gradient(180deg, rgba(131, 131, 81, 0) 0%, rgba(32, 46, 19, 0) 29%, #202e13 100%),
-    linear-gradient(180deg, rgba(45, 59, 33, 0.16) 0%, rgba(45, 59, 33, 0.43) 100%),
-    linear-gradient(180deg, rgba(32, 46, 19, 0.51), rgba(32, 46, 19, 0.51)),
-    url("/images/map/forest-bg.webp");
-  background-size: cover;
-  background-position: center top;
-  background-repeat: no-repeat;
 }
 
 .map2-head {

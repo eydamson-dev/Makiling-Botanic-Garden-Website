@@ -1,4 +1,5 @@
 import FaqAccordion from "../FaqAccordion";
+import ForestBackdrop from "../ForestBackdrop";
 import InquiryForm from "../InquiryForm";
 import PageHeader from "../PageHeader";
 import SiteFooter from "../SiteFooter";
@@ -43,7 +44,8 @@ export default async function FaqPage() {
   ];
 
   return (
-    <div className="page inquiries-page">
+    <div className="page inquiries-page page--forest">
+      <ForestBackdrop shade={0.69} height={3221} />
       <SiteNav active="/faq" bookingUrl={settings.booking_url} />
 
       <PageHeader
