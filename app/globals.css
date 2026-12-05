@@ -167,6 +167,15 @@ img {
     );
 }
 
+/* About (Figma 550:772 frame fill): a flat .37 dark wash over a fade that reaches
+   .7 green at 74%, instead of the shared shade gradient. */
+.forest-backdrop--about::after {
+  background:
+    linear-gradient(180deg, transparent calc(100% - 240px), var(--green-deep) 100%),
+    linear-gradient(rgb(18 21 15 / 0.37), rgb(18 21 15 / 0.37)),
+    linear-gradient(180deg, rgb(123 161 90 / 0) 0%, rgb(32 46 19 / 0.7) 74%);
+}
+
 /* Buttons — UPDATED HI-FRAME: 5px radius, compact, pink on hover. */
 .btn {
   display: inline-flex;
@@ -388,6 +397,20 @@ img {
 
 .nav--open .nav__toggle-bar:nth-child(3) {
   transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Figma nav at 1440: start-aligned, 163px between brand, links and Book Now, with a
+   271px wordmark box. Narrower widths keep space-between. */
+@media (min-width: 1440px) {
+  .nav__inner {
+    justify-content: flex-start;
+    gap: 163px;
+  }
+
+  .nav__wordmark {
+    display: inline-block;
+    width: 271px;
+  }
 }
 
 @media (max-width: 1080px) {
@@ -677,6 +700,7 @@ img {
     position: absolute;
     inset: 0 0 auto 0;
     z-index: 20;
+    background: rgba(26, 37, 15, 0.94);
   }
 
   .landing {
@@ -915,6 +939,14 @@ img {
   background: linear-gradient(180deg, transparent 85%, var(--ink) 85%);
 }
 
+/* Figma's band box is 263 tall; the export's top 27px (scribble lines) spill over the
+   content above, as in the frame, so the footer block is 263 + 372. */
+.footer--band .footer__band {
+  position: relative;
+  margin-top: calc(-27 / 1442 * 100%);
+  pointer-events: none;
+}
+
 .footer__body {
   display: flex;
   flex-direction: column;
@@ -977,6 +1009,23 @@ img {
   align-self: flex-end;
   justify-content: flex-end;
   padding-top: 10px;
+}
+
+/* The inner-page footer instances (662:6869 …) override the top padding to 0 (the row
+   is centred in the 372px body). Stacked layouts (≤1080) keep their padding. */
+@media (min-width: 1081px) {
+  .footer--band .footer__body {
+    padding-top: 0;
+  }
+
+  /* Row content is end-aligned, with the link columns in a 651px frame. */
+  .footer__row {
+    justify-content: flex-end;
+  }
+
+  .footer__links {
+    width: 651px;
+  }
 }
 
 .footer__col {
