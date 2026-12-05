@@ -240,6 +240,13 @@ with file:line references.
   `<task-dir>/<task>-<name>-compare.jpg`, e.g. `r0/t4/t4-about-compare.jpg`. A task with
   nothing to show on screen records its before/after command output in
   `<task>-<topic>-compare.md` instead.
+- **Old | New | Figma, per task (from R0 T5 on):** a task that changes a page with a Figma design
+  also gets a three-panel image with the task's changes in numbered boxes, everything else
+  dimmed, and a legend (what was there, what was built, what Figma has, and any deviation). Export
+  the page frames at 1× with the Figma MCP into `<task-dir>/figma-src/` (JPEG), describe the
+  regions and legend in `<task-dir>/<task>-figma.json`, and run `compare.sh` with
+  `FIGMA_CONFIG=<that file>`. It writes `<task>-<name>-figma.jpg`; the
+  format is in `scripts/evidence/figma-compare.mjs`, and `r0/t5/` is the example.
 - **Do not merge.** The PR is the hand-off for the user's manual verification.
 - **Exception — the RESULT redesign (`docs/REDESIGN_PLAN.md`):** milestones branch from the
   integration branch **`feat/redesign`** and their PRs target it, not `main`, so production

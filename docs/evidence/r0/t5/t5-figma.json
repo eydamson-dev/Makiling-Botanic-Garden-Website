@@ -1,0 +1,259 @@
+{
+  "task": "t5",
+  "title": "Shared forest backdrop (ForestBackdrop)",
+  "oldRef": "6a1812d",
+  "newRef": "e6ca27e",
+  "pages": [
+    {
+      "name": "home",
+      "old": "/",
+      "new": "/",
+      "label": "/ (Landing)",
+      "figma": "figma-src/t5-figma-home.jpg",
+      "figmaNode": "Landing Page 550:770",
+      "regions": [
+        {
+          "title": "Forest photo behind the nav and hero",
+          "old": {
+            "sel": ".landing-hero"
+          },
+          "new": {
+            "sel": ".forest-backdrop"
+          },
+          "figma": {
+            "rect": [
+              0,
+              0,
+              1440,
+              1508
+            ]
+          },
+          "oldText": "the hero's own `<Image .landing-hero__photo>` (hero.jpg) with a .55 overlay, sized to the 1625 px hero box.",
+          "newText": "shared `<ForestBackdrop shade={0.52} height={1508} priority />`: hero.jpg, cover, overlay `rgba(0,0,0,.52)` → `rgba(32,46,19,.52)`.",
+          "figmaText": "\"picture bg\" `270:409`: same photo, 1508 px, the same .52 gradient. Matches."
+        },
+        {
+          "title": "Bottom edge of the photo",
+          "new": {
+            "sel": ".forest-backdrop",
+            "y0": -240
+          },
+          "figma": {
+            "rect": [
+              0,
+              1268,
+              1440,
+              240
+            ]
+          },
+          "newText": "240 px fade into `--green-deep`.",
+          "figmaText": "hard edge at 1508 px, but hidden behind the hero's dark wave, which R3 builds. Without that wave the current Landing would show the edge, so it fades instead: accepted deviation 2."
+        }
+      ]
+    },
+    {
+      "name": "about",
+      "old": "/about",
+      "new": "/about",
+      "label": "/about",
+      "figma": "figma-src/t5-figma-about.jpg",
+      "figmaNode": "About Us 550:772",
+      "regions": [
+        {
+          "title": "Forest photo behind the whole page",
+          "old": {
+            "sel": ".about-page"
+          },
+          "new": {
+            "sel": ".forest-backdrop"
+          },
+          "figma": {
+            "rect": [
+              0,
+              0,
+              1440,
+              5119
+            ]
+          },
+          "oldText": "`.about-page` background: about-background.jpg (a copy of hero.jpg), flat `rgba(22,36,25,.56)` wash plus a fade to `rgba(45,59,33,.7)` at 74%.",
+          "newText": "shared `<ForestBackdrop shade={0.62} />` over the whole page: overlay `rgba(0,0,0,.62)` → `rgba(32,46,19,.62)`.",
+          "figmaText": "frame fill: same photo over the whole frame, with `rgba(18,21,15,.37)` plus a fade from `rgba(123,161,90,0)` to `rgba(32,46,19,.7)` at 74%. The R0 plan recorded a flat `rgba(23,32,14,.62)`: open finding, see note."
+        }
+      ],
+      "notes": [
+        "Finding: the live Figma About fill is not the flat .62 that the plan's node map and deviation 1 assume. To resolve in T8 (fix or record)."
+      ]
+    },
+    {
+      "name": "species",
+      "old": "/species",
+      "new": "/species",
+      "label": "/species",
+      "figma": "figma-src/t5-figma-species.jpg",
+      "figmaNode": "Species and Plants 550:773",
+      "regions": [
+        {
+          "title": "Forest photo behind the top 2250 px",
+          "old": {
+            "sel": ".species-page"
+          },
+          "new": {
+            "sel": ".forest-backdrop"
+          },
+          "figma": {
+            "rect": [
+              0,
+              0,
+              1440,
+              2250
+            ]
+          },
+          "oldText": "`.species-page` background: inquiries-background.jpg (a different photo) with a .49 green wash, over the whole page.",
+          "newText": "shared `<ForestBackdrop shade={0.69} height={2250} />`: hero.jpg, overlay `rgba(0,0,0,.69)` → `rgba(32,46,19,.69)`.",
+          "figmaText": "\"picture bg\" `553:1291`: same photo, 2250 px, the same .69 gradient. Matches."
+        },
+        {
+          "title": "Bottom edge of the photo",
+          "new": {
+            "sel": ".forest-backdrop",
+            "y0": -240
+          },
+          "figma": {
+            "rect": [
+              0,
+              2010,
+              1440,
+              240
+            ]
+          },
+          "newText": "240 px fade into `--green-deep`, behind the bottom of the cards area and the top of the footer's mountain band.",
+          "figmaText": "hard edge, hidden behind the footer (Figma's page is shorter, so the footer starts higher). Accepted deviation 2."
+        }
+      ]
+    },
+    {
+      "name": "faq",
+      "old": "/faq",
+      "new": "/faq",
+      "label": "/faq",
+      "figma": "figma-src/t5-figma-faq.jpg",
+      "figmaNode": "INQUIRIES 550:774",
+      "regions": [
+        {
+          "title": "Forest photo behind the page (3221 px, capped at the page height)",
+          "old": {
+            "sel": ".inquiries-page"
+          },
+          "new": {
+            "sel": ".forest-backdrop"
+          },
+          "figma": {
+            "rect": [
+              0,
+              0,
+              1440,
+              3221
+            ]
+          },
+          "oldText": "`.inquiries-page` background: inquiries-background.jpg with a .55 wash and a fade to solid green.",
+          "newText": "shared `<ForestBackdrop shade={0.69} height={3221} />`. The page is 3219 px, so it covers all of it; the fade sits behind the footer body.",
+          "figmaText": "\"picture bg\" `553:1296`: same photo, 3221 px, the same .69 gradient. Matches. The page content differs: R5 rebuilds it."
+        }
+      ]
+    },
+    {
+      "name": "map",
+      "old": "/map",
+      "new": "/map",
+      "label": "/map (Unity)",
+      "figma": "figma-src/t5-figma-map.jpg",
+      "figmaNode": "Explore the Map 550:771",
+      "regions": [
+        {
+          "title": "Forest photo behind the top 2487 px",
+          "old": {
+            "sel": ".map-stage"
+          },
+          "new": {
+            "sel": ".forest-backdrop"
+          },
+          "figma": {
+            "rect": [
+              0,
+              0,
+              1440,
+              2487
+            ]
+          },
+          "oldText": "`.map-stage` background: forest-bg.webp with three overlays, only behind the 1789 px stage.",
+          "newText": "shared `<ForestBackdrop shade={0.77} height={2487} />`: overlay `rgba(0,0,0,.77)` → `rgba(32,46,19,.77)`, continuing behind the footer band.",
+          "figmaText": "\"picture bg\" `553:1284`: same photo, 2487 px, .77. Its gradient ends in near-black `rgba(1,1,0,.77)`, not green: the bottom of the photo is a little greener here than in Figma. Covered by deviation 1 (one formula for all pages); to record in T8."
+        },
+        {
+          "title": "Bottom edge of the photo",
+          "new": {
+            "sel": ".forest-backdrop",
+            "y0": -240
+          },
+          "figma": {
+            "rect": [
+              0,
+              2247,
+              1440,
+              240
+            ]
+          },
+          "newText": "240 px fade into `--green-deep`; it ends behind the footer body, so only its top shows through the band.",
+          "figmaText": "hard edge, hidden behind the footer body. Accepted deviation 2."
+        }
+      ]
+    },
+    {
+      "name": "map2",
+      "old": "/map2",
+      "new": "/map2",
+      "label": "/map2 (Explore Map)",
+      "figma": "figma-src/t5-figma-map.jpg",
+      "figmaNode": "Explore the Map 550:771",
+      "regions": [
+        {
+          "title": "Forest photo behind the page (2487 px)",
+          "old": {
+            "sel": ".map2-stage"
+          },
+          "new": {
+            "sel": ".forest-backdrop"
+          },
+          "figma": {
+            "rect": [
+              0,
+              0,
+              1440,
+              2487
+            ]
+          },
+          "oldText": "`.map2-stage` background: forest-bg.webp with three overlays, only behind the stage.",
+          "newText": "shared `<ForestBackdrop shade={0.77} height={2487} />`. The page is 2559 px, so the photo reaches the footer body.",
+          "figmaText": "same Map frame as /map (Figma has no separate /map2 frame; R1 replaces both). Gradient ends near-black, as on /map."
+        },
+        {
+          "title": "Bottom edge of the photo",
+          "new": {
+            "sel": ".forest-backdrop",
+            "y0": -240
+          },
+          "figma": {
+            "rect": [
+              0,
+              2247,
+              1440,
+              240
+            ]
+          },
+          "newText": "240 px fade into `--green-deep`; it ends behind the footer body, so only its top shows through the band.",
+          "figmaText": "hard edge, hidden behind the footer body. Accepted deviation 2."
+        }
+      ]
+    }
+  ]
+}

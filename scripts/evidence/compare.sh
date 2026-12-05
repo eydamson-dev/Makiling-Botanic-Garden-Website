@@ -5,6 +5,9 @@
 #   DATABASE_URL=... scripts/evidence/compare.sh <old-ref> <new-ref> docs/evidence/r0/t4 t4 \
 #     home=/ about=/about faq=/inquiries,/faq
 #
+# With FIGMA_CONFIG=<task-dir>/<task>-figma.json it also writes the Old | New | Figma
+# images with the task's changes boxed (figma-compare.mjs), from the same two servers.
+#
 # Both builds read the same DATABASE_URL, so the only differences are the code's. Use a
 # throwaway database (migrated and seeded), not one with real data. The servers listen on
 # 127.0.0.1:3011 (old) and :3012 (new), an offset that keeps :3000 free for `npm run dev`.
@@ -49,3 +52,7 @@ export CHROMIUM
 
 node "$ROOT/scripts/evidence/compare.mjs" --old http://127.0.0.1:3011 --new http://127.0.0.1:3012 \
   --out "$OUT" --prefix "$PREFIX" "$@"
+if [ -n "${FIGMA_CONFIG:-}" ]; then
+  node "$ROOT/scripts/evidence/figma-compare.mjs" --old http://127.0.0.1:3011 --new http://127.0.0.1:3012 \
+    --config "$FIGMA_CONFIG" --out "$OUT"
+fi

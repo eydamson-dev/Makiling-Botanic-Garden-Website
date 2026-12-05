@@ -31,7 +31,9 @@ Each task's commit updates its row here and the **Status** line under its headin
 ✅ done · 🟡 in progress · ⬜ not started. Each task also leaves old-vs-new evidence in
 its own folder, `docs/evidence/r0/t<k>/` (`AGENTS.md` → *Git workflow*): `t1/t1-assets-compare.md`;
 `t2/t2-<page>-compare.jpg` for the six pages; `t3/t3-faq-compare.jpg` and `t3/t3-routes-compare.md`
-(backfilled 2026-12-05 with `scripts/evidence/compare.sh`). The pre-R0 shots are in
+(backfilled 2026-12-05 with `scripts/evidence/compare.sh`). From T5 on, a task that changes a page
+also gets `t<k>-<page>-figma.jpg` (Old | New | Figma, changes boxed; `AGENTS.md` → *Git workflow*).
+T1–T4 are not backfilled (owner, 2026-12-06). The pre-R0 shots are in
 `docs/evidence/r0/baseline/`. **Model** is the recommended Claude model and
 effort level (`/model`, `/effort`) for the build session. Haiku 5.5: mechanical, fully
 specified work. Sonnet 5.5: multi-file edits with routine verification. Opus 5.5:
@@ -508,8 +510,15 @@ Unity iframe is the topmost element at its centre. On `/map2` the station card (
 1440, fixed bottom sheet at 390) and the z-100 fixed profile overlay are topmost, both at the
 corner and at the centre. At 390 the opened mobile menu sits above the backdrop. The grunt grep
 finds only `app/ForestBackdrop.jsx` (`hero.jpg`). `npm run build` passes. Comparisons:
-`docs/evidence/r0/t5/t5-*-compare.jpg` (`6a1812d` → `e6ca27e`). No change was needed beyond
-the plan.
+`docs/evidence/r0/t5/t5-*-compare.jpg` (`6a1812d` → `e6ca27e`), and `t5-*-figma.jpg` (Old | New |
+Figma with the backdrop and its fade boxed; config `t5-figma.json`, frame renders in `figma-src/`).
+No change was needed beyond the plan.
+**Figma findings for T8** (from the Figma comparison; the node map above predates them):
+(a) About's live frame fill is `rgba(18,21,15,.37)` plus a fade from `rgba(123,161,90,0)` to
+`rgba(32,46,19,.7)` at 74%, not the flat `rgba(23,32,14,.62)` this plan recorded, so T5's About
+shade (.62 gradient) differs: fix or record. (b) The Map frame's overlay ends in
+`rgba(1,1,0,.77)`, not green; T5 uses the shared green end on `/map` and `/map2`: record under
+deviation 1.
 
 **Grunt:** after the edits, grep `app/` for `hero.jpg`, `about-background.jpg`,
 `inquiries-background.jpg`, `forest-bg.webp` and `landing-hero__photo` and report the hits
@@ -714,10 +723,13 @@ Files: `AGENTS.md`, `README.md`, `docs/REDESIGN_PLAN.md`, `docs/evidence/r0/t8/*
    this plan's node map, each citing this file. Set the R0 row to *In PR #n* with the PR link.
 5. Run the figma-fidelity audit (T7) for the nav, footer and backdrop on `/about`, `/species`,
    `/faq` and `/` against the node map. Fix every `MISMATCH`/`PARTIAL` or record it under
-   *Accepted deviations* with its reason.
+   *Accepted deviations* with its reason. Include T5's two Figma findings (About fill, Map
+   overlay end colour; see T5 status).
 6. Milestone evidence, all in `docs/evidence/r0/t8/`: `scripts/evidence/compare.sh bc2c569 HEAD
    docs/evidence/r0/t8 t8 home=/ about=/about species=/species faq=/inquiries,/faq map=/map
-   map2=/map2` → `t8-<page>-compare.jpg` (whole R0, old vs new at 1440). "After" screenshots at
+   map2=/map2` → `t8-<page>-compare.jpg` (whole R0, old vs new at 1440); with
+   `FIGMA_CONFIG=docs/evidence/r0/t8/t8-figma.json` (nav, footer and backdrop boxed) it also
+   writes `t8-<page>-figma.jpg`. "After" screenshots at
    390: `t8-after-<page>-390.png` for the same six pages; `t8-nav-states.png` (a link hovered and
    the active link); `t8-book-now-hover.png`; `t8-footer-1440.png` (the `/about` footer).
 7. `npm run build` passes.
