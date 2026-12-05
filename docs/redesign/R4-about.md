@@ -1,6 +1,6 @@
 # R4 — About (detailed plan)
 
-Status: **approved by the owner** (2026-12-06).
+Status: **approved by the owner** (2026-12-06). **Built:** T1–T6 done; in [PR #24](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/24) into `feat/redesign` (2026-12-06).
 
 ## Header
 
@@ -75,7 +75,7 @@ fidelity judgment).
 | T3 "MBG throughout the years" timeline | Sonnet · medium | ✅ Done | `32fa496` | Six-card timeline with archive-photo placeholders; hero, intro, timeline, title image and card x PASS at 1440; photo slot tested; no overflow at 1440/1080/390 |
 | T4 "MBG in numbers" + "…Why we exist?" | Sonnet · medium | ✅ Done | `9c92db5` | Four stat cards and the restyled, transparent "Why we exist?"; every section above the team PASSes at 1440; no overflow at 1440/1080/390; old mission-title.svg removed |
 | T5 Team photo + org chart; remove partners, team cards, garden row | Sonnet · medium | ✅ Done | `f931fa8` | Group photo and org chart (opens full size in a new tab); partners, team cards and garden row removed; every measure row PASS, page 5118 (Figma 5119); page.jsx equals Appendix A. **For T6:** against the Figma export, stat cards sit ≈30px and mission items ≈16px high (timeline cards ≈11px) although section boxes PASS |
-| T6 Docs, audit, evidence, PR | Opus · high | ⬜ Not started | | |
+| T6 Docs, audit, evidence, PR | Opus · high | ✅ Done | `927433f` | Audit: 4 MISMATCH + 3 PARTIAL, all fixed in `927433f` (title layout boxes, Inter/Flora `normal` line-heights, mission-number stroke); no new deviation. Every measure row PASS (numbers heading expectation corrected to y 1735), page 5118; no overflow at 1440/1080/390; [PR #24](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/24) |
 
 ## Decisions
 
@@ -284,7 +284,7 @@ const EXPECT = [
   [".about-team", 0, 2567, 1440, 1917, 16],
   [".about-hero .about-heading-img", 64, 295, 856, 95, 8],
   [".about-timeline .about-heading-img", 289, 1296, 863, 71, 12],
-  [".about-numbers .about-heading-img", 80, 1720, 573, 89, 8],
+  [".about-numbers .about-heading-img", 80, 1735, 573, 89, 8],
   [".about-mission .about-heading-img", 853, 2222, 505, 68, 12],
   [".about-intro__media img", 64, 727, 644, 380, 16],
   [".timeline-card", 56, null, null, null, 8],
@@ -1675,7 +1675,21 @@ Commit: `feat(about): team group photo and org chart; drop partners, team cards 
 **Model:** Opus 5.5, high effort to run the audit and fix or triage its findings; grunt runs the
 evidence, the build and the upload.
 
-**Status: ⬜ Not started.**
+**Status: ✅ Done** (fix `927433f`; evidence in `docs/evidence/r4/t6/`; [PR #24](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/24), the draft PR opened with the plan, updated instead of a new one).
+
+**Audit result (2026-12-06):** 6 MATCH, 6 ACCEPTED (deviations 1–6, D13), 4 MISMATCH and 3
+PARTIAL, all fixed in `927433f`:
+
+- In Figma's auto layout a curved title (TEXT_PATH) takes up more height than its SVG export
+  (timeline ≈96 vs 71, numbers ≈119 vs 89, mission group 94.26 vs 68), so the content below sat
+  high (timeline cards ≈12px, stat cards ≈30px, mission items ≈15px). At ≥1081 the title images
+  get padding to that box (`14px 0 11px`, `15px 0`, `13px 0`) and the numbers bottom padding
+  becomes 91px so the section stays 429. Checked on Figma | live crops: cards within ≈2px,
+  mission items within ≈3px.
+- Mission numbers get Figma's 1px black stroke (`-webkit-text-stroke: 2px` under the fill).
+- Timeline body, stat label and mission number use `line-height: normal` (Figma auto).
+- The measure script's numbers heading expectation was the planner's estimate (y 1720); with
+  the title box fixed it lands at 1735, where Figma's text is, so the expected value is now 1735.
 
 Files: `docs/REDESIGN_PLAN.md`, this file, new `docs/evidence/r4/t6/t6-figma.json`,
 `t6-about-figma.jpg`, `t6-org-chart-tab.png`; plus `app/about/page.jsx` / `app/pages.css` only

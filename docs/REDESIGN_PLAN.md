@@ -39,7 +39,7 @@ real map is the 3D model supplied in `resources/map.glb`.
 | Holiday poster | **Fixed image in code** on the FAQ page. |
 | Inquiries | **The form, `POST /api/inquiries` and the admin inbox are removed; the table is dropped without export.** |
 | Nav | Fifth link is **"FAQ's" → `/faq`**. `/inquiries` and `/dos-and-donts` 308-redirect to `/faq`. |
-| Heading font | **ITC Flora (Flora Std Bold / Medium)**, self-hosted from the supplied woff2 files. Replaces the Inter fallback. **Not licensed for web use; kept for now** (owner, 2026-12-05). Defined once (`next/font/local` + one CSS variable) so it can be swapped in one change. |
+| Heading font | **ITC Flora (Flora Std Bold / Medium)**, self-hosted from the supplied woff2 files. Replaces the Inter fallback. **Not licensed for web use; kept for now** (owner, 2026-12-05). Defined once (`next/font/local` + one CSS variable) so it can be swapped in one change. The four About curved headings are Figma SVG exports with the glyphs outlined (R4 D5); a swap re-exports `public/images/about/titles/*.svg`. |
 | Place and plant content | **Managed by MBG in the admin** (owner, 2026-12-05): place names and numbers (legend vs Species-area naming), plant ↔ place assignments and each place's featured plant. The seed is only a starting point. |
 | `.blend` files | Samples for now; real plant/house models come later. Ship them as **GLB**, never `.blend`. |
 | Build order | **Foundation → About → FAQ → Landing → Species → 3D map** (owner, 2026-12-05; was Foundation → 3D map → Species → Landing → About → FAQ). Website pages first, the map last. |
@@ -166,7 +166,7 @@ Status key: *Not started* · *In progress* · *In PR #n* · *Merged* (into `feat
 |---|-----------|--------|---------------|--------|----|
 | P | Planning (this file, workflow) | `feat/redesign-foundation` | this file | Merged | [#19](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/19) |
 | R0 | Foundation | `feat/foundation-redesign` | [R0-foundation.md](redesign/R0-foundation.md) | Merged `62e6944` | [#23](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/23) |
-| R4 | About | `feat/about-redesign` | [R4-about.md](redesign/R4-about.md) | In progress | |
+| R4 | About | `feat/about-redesign` | [R4-about.md](redesign/R4-about.md) | In PR #24 | [#24](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/24) |
 | R5 | FAQ | `feat/faq-redesign` | | Not started | |
 | R3 | Landing | `feat/landing-redesign` | | Not started | |
 | R2 | Species & Plants | `feat/species-redesign` | | Not started | |
@@ -222,10 +222,10 @@ resolved or recorded below, screenshots embedded in the PR, and this checklist u
 
 ### R4 — About
 
-- [ ] Curved hero title + intro with 2 photos
-- [ ] "MBG throughout the years" timeline (6 entries)
-- [ ] "MBG in numbers" (4 stats) + "…why we exist?" (3 items)
-- [ ] Team group photo + org chart image; partners section, team cards and "Our garden" row removed
+- [x] Curved hero title + intro with 2 photos
+- [x] "MBG throughout the years" timeline (6 entries)
+- [x] "MBG in numbers" (4 stats) + "…why we exist?" (3 items)
+- [x] Team group photo + org chart image; partners section, team cards and "Our garden" row removed
 
 ### R5 — FAQ
 
@@ -238,7 +238,7 @@ resolved or recorded below, screenshots embedded in the PR, and this checklist u
 - [ ] `main` merged into `feat/redesign`, full build + smoke test of every page
 - [ ] Final PR `feat/redesign` → `main` merged with a merge commit; production checked
 - [ ] Old plans marked historical (`REBRAND_PLAN.md`, `MAP2_PLAN.md`); vault updated
-- [ ] ITC Flora license decision revisited (license or swap)
+- [ ] ITC Flora license decision revisited (license or swap; a swap re-exports the About title SVGs, R4 D5)
 
 ### Accepted deviations
 
@@ -267,6 +267,21 @@ details it.
    sits about 6px higher in the 372px body. It comes from the logo frame and text spacing,
    which match Figma one by one.
 
+**R4** ([R4-about.md](redesign/R4-about.md), *Figma node map* → *Intended deviations*):
+
+1. **Curved headings are SVG images** (hero, timeline, numbers, why) with the heading text as
+   `alt` (R4 D5): not selectable; a font swap must re-export them.
+2. **Placeholder dash pattern:** CSS `1.5px dashed` instead of Figma's 6/4 dash.
+3. **Stat copy** without the duplicated "was declared" (R4 D8).
+4. **The org chart is a link** to the full-size image in a new tab, with a zoom-in cursor and a
+   cream focus ring (R4 D4).
+5. **Responsive layout** below 1440 (R4 D11, D12): Figma has only 1440 frames.
+6. **Image alt texts and the page description** are new copy (Figma has none).
+
+R4 D15 replaces R0 D7 (backdrop photo) on About, Species, FAQ, `/map` and `/map2`: they use
+Figma's full-size fill `public/images/forest-full.webp` through `ForestBackdrop src`; Landing
+keeps `hero.jpg`.
+
 ## Legend places (from Figma, spelling to confirm with MBG)
 
 1–10: Entrance / Ticket booth, MBG Offices, Toyota Environment Education Theater, Water
@@ -282,7 +297,7 @@ Mount Makiling, Mini falls, Natural pool, Boardwalk, MBG Cafe and Souvenir Shop.
   **Mt. Makiling Trail** and the **Toyota Palm Forest** / **Philippinensis Row** spellings,
   marker numbering, plant ↔ place assignments and featured plants. The seed follows the Figma
   legend; MBG corrects it in `/admin/map`.
-- Timeline archive photos, team group photo and org chart originals; Do/Don't text; FAQ answers.
+- Timeline archive photos (six placeholders on `/about`); originals of the team photo and org chart (Figma copies ship since R4); org chart typos to confirm ("GENETAL ADMINISTRATIVE", "BOTANIC GARDESNS"); Do/Don't text; FAQ answers.
 - Real plant and house models (the current `.blend` files are samples).
 
 ## Risks
