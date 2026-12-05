@@ -71,7 +71,7 @@ fidelity judgment).
 | Task | Model | Status | Code commit | Outcome |
 |------|-------|--------|-------------|---------|
 | T1 Baseline shots + new image assets | Haiku · low | ✅ Done | `2ace211` | Four title SVGs, `team-group.jpg` and `org-chart.webp` added (no layout change); baseline shots at 1440 and 390 in `docs/evidence/r4/baseline/` |
-| T2 Hero title + intro | Opus · high | ✅ Done | `4b689e7`, `8e51f75` | Curved SVG hero title and intro (white title, .78 fade, red-berry photo 1); full-size Figma backdrop (D15); hero, intro, title image and photos PASS at 1440 (photos y 713 vs 727); no overflow at 1440/1080/390 |
+| T2 Hero title + intro | Opus · high | ✅ Done | `4b689e7`, `8e51f75`, `35a983a` | Curved SVG hero title and intro (white title, .78 fade, red-berry photo 1); full-size Figma backdrop on About, Species, FAQ and both maps (D15); hero, intro, title image and photos PASS at 1440 (photos y 713 vs 727); no overflow at 1440/1080/390 |
 | T3 "MBG throughout the years" timeline | Sonnet · medium | ⬜ Not started | | |
 | T4 "MBG in numbers" + "…Why we exist?" | Sonnet · medium | ⬜ Not started | | |
 | T5 Team photo + org chart; remove partners, team cards, garden row | Sonnet · medium | ⬜ Not started | | |
@@ -95,7 +95,7 @@ fidelity judgment).
 | D12 | Breakpoints: **≤1080** timeline 3 columns, stats 2 columns, mission 3 columns with 40px gaps, team photo keeps the 1286:480 ratio, team gaps 48. **≤760** timeline 2 columns, stats 1 column, mission 1 column, team photo 4:3, hero top padding 48 | Readable 12–15px card text at every width | Planner (accepted deviation 5) |
 | D13 | Title image offsets measured on the Figma render, because the SVG export boxes are larger than the text-path node boxes (vault trap: "Figma SVG exports are larger than the node's layout box"): hero `padding-top: 177px` (no vertical centring); mission title `margin-right: 18px`. With these, every heading image lands within 8px of Figma (see the expected boxes in *Test environment*) | Centring the 95px export the way Figma centres the 47.6px node puts the hero title 20px too high | Planner (measured 2026-12-06) |
 | D14 | The two section gutters that differ from About's 64px (timeline 56, numbers 80) use `.about-page .about-timeline .shell` / `.about-page .about-numbers .shell` | `.about-page .shell` (pages.css:2243) has the same specificity as `.about-timeline .shell` and comes later in the file, so it would win | Planner |
-| D15 | The About backdrop uses **Figma's full-size fill** (`77b8203e…`, 3024×4032) as `public/images/about/backdrop.webp` (q72, ≈1.4 MB) through a new `src` prop on `ForestBackdrop` (default `/images/hero.jpg`, so other pages are unchanged). The shared `hero.jpg` is the same photo at 1440×1920; covering the 1440×5119 About page stretches it ≈2.7× and the canopy looks soft and dark next to Figma (≈1.27× from the full-size fill). Overlays are unchanged (they already match the `550:772` fills) | Owner asked after T2 ("Fix the backdrop now"); scoped to About, the most stretched page | Owner, 2026-12-06; measured hero brightness 0.218 vs Figma 0.232 |
+| D15 | Pages whose backdrop is taller than the photo use **Figma's full-size fill** (`77b8203e…`, 3024×4032) as `public/images/forest-full.webp` (q72, ≈1.4 MB) through a new `src` prop on `ForestBackdrop` (default `/images/hero.jpg`): **About, Species, FAQ, `/map`, `/map2`**. `hero.jpg` is the same photo at 1440×1920; `cover` stretches it 1.17× (Species), 1.3× (maps), 1.68× (FAQ) and ≈2.7× (About, 5119px), and the canopy goes soft and dark next to Figma. **Landing keeps `hero.jpg`**: its 1508px box shows the photo at 1:1, so the full-size file gains nothing (100% crops: `docs/evidence/r4/t2/t2-backdrop-crops.jpg`). Overlays unchanged (they match the frame fills) | Owner after T2: "Fix the backdrop now", then "if this will make the page more accurate with the figma … do so" (other pages). Touches R0-owned pages; only the photo source changes | Owner, 2026-12-06; About hero brightness 0.218 vs Figma 0.232 |
 
 Departures from `docs/REDESIGN_PLAN.md`: none from its Decisions table. D5 adds a note to the
 *Heading font* decision and to the Ship checklist (T6 step 4).
@@ -106,7 +106,7 @@ In scope: the four R4 checklist items (see Traceability) plus D7–D15.
 
 **Excluded:**
 
-- Nav, footer and backdrop (R0; unchanged, including `.forest-backdrop--about` at `app/globals.css:170`–`177`), except the About photo source (D15: a `src` prop on `ForestBackdrop`).
+- Nav, footer and backdrop (R0; unchanged, including `.forest-backdrop--about` at `app/globals.css:170`–`177`), except the photo source (D15: a `src` prop on `ForestBackdrop`, used by About, Species, FAQ and both maps).
 - `app/CurvedTitle.jsx` (R5 becomes its first user).
 - Admin editing of About content (REDESIGN_PLAN: built into code).
 - Real archive photos and MBG's original team/org-chart files (open items for MBG).
@@ -188,7 +188,7 @@ for `getSiteSettings()` → `booking_url`, which Book Now uses).
   | `public/images/about/titles/why.svg` | node `337:176` | 505×68, ≈9 KB |
   | `public/images/about/team-group.jpg` | fill `0368f8561207f6eb7bd143a1d0342ff8bcfdf5b1` | 1440×1080, ≈600 KB |
   | `public/images/about/org-chart.webp` | fill `7ef07470d9e8bebf2184c0cd0408232a88c51da5` | 1800×1012, ≈201 KB |
-  | `public/images/about/backdrop.webp` (T2 follow-up, D15) | fill `77b8203ef6766d950b4875251cf2b862f9d10c25` | 3024×4032, ≈1.4 MB |
+  | `public/images/forest-full.webp` (T2 follow-ups, D15) | fill `77b8203ef6766d950b4875251cf2b862f9d10c25` | 3024×4032, ≈1.4 MB |
   | `public/images/about/intro-1.jpg` (replaced) | fill `7cce302c68d38eb18445bdae416987d503b5e937` | 2000×1333, ≈332 KB |
 - **Services:** none.
 
@@ -198,7 +198,8 @@ New: the six asset files above; `docs/evidence/r4/baseline/*`; `docs/evidence/r4
 (including `t2/figma-src/r4-figma-about.jpg` and `t2/t2-figma.json` … `t6/t6-figma.json`).
 
 Changed: `app/about/page.jsx`, `app/pages.css`, `public/images/about/intro-1.jpg`,
-`docs/REDESIGN_PLAN.md`, this file.
+`docs/REDESIGN_PLAN.md`, this file; for D15 also `app/ForestBackdrop.jsx`, `app/species/page.jsx`,
+`app/faq/page.jsx`, `app/map/page.jsx`, `app/map2/page.jsx`.
 
 Deleted (T4, T5): `public/images/about/mission-title.svg`, `partner-0.svg`, `partner-1.png`,
 `partner-2.png`, `team-1.png`, `team-2.png`, `team-3.png`, `team-4.png`, `garden-1.png`,
@@ -405,7 +406,7 @@ Commit: `chore(about): RESULT About assets (curved titles, team photo, org chart
 **Model:** Opus 5.5, high effort. Sets the heading-image pattern and the desktop min-height block;
 visual match against the frame.
 
-**Status: ✅ Done** (code commit `4b689e7`, backdrop follow-up `8e51f75` (D15); evidence in `docs/evidence/r4/t2/`, made against `8e51f75`). **Old ref for T3:** `8e51f75`.
+**Status: ✅ Done** (code commit `4b689e7`; backdrop follow-ups `8e51f75` (About) and `35a983a` (Species, FAQ, maps; file moved to `public/images/forest-full.webp`), D15. Evidence in `docs/evidence/r4/t2/`: `t2-about-figma.jpg` (`2ace211`→`8e51f75`); `t2-species-figma.jpg`, `t2-faq-figma.jpg`, `t2-map2-figma.jpg`, `t2-map-compare.jpg` (`8e51f75`→`35a983a`, config `t2-backdrop-figma.json`); `t2-backdrop-crops.jpg`). **Old ref for T3:** `35a983a`.
 
 Files: `app/about/page.jsx`, `app/pages.css`, `public/images/about/intro-1.jpg` (replaced), new
 `docs/evidence/r4/t2/figma-src/r4-figma-about.jpg`, `docs/evidence/r4/t2/t2-figma.json`,
@@ -1893,7 +1894,7 @@ export default async function AboutPage() {
 
   return (
     <div className="page about-page page--forest">
-      <ForestBackdrop variant="about" src="/images/about/backdrop.webp" />
+      <ForestBackdrop variant="about" src="/images/forest-full.webp" />
       <SiteNav active="/about" bookingUrl={settings.booking_url} />
 
       <section className="about-hero" aria-labelledby="about-title">
