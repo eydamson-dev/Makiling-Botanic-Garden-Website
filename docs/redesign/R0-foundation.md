@@ -28,7 +28,10 @@ Status: **approved by the owner** (2026-12-05).
 ## Progress
 
 Each task's commit updates its row here and the **Status** line under its heading.
-✅ done · 🟡 in progress · ⬜ not started. **Model** is the recommended Claude model and
+✅ done · 🟡 in progress · ⬜ not started. Each task also leaves old-vs-new evidence in
+`docs/evidence/r0/` (`AGENTS.md` → *Git workflow*): T1 `t1-assets-compare.md`; T2
+`t2-<page>-compare.jpg` for the six pages; T3 `t3-faq-compare.jpg` and `t3-routes-compare.md`
+(backfilled 2026-12-05 with `scripts/evidence/compare.sh`). **Model** is the recommended Claude model and
 effort level (`/model`, `/effort`) for the build session. Haiku 5.5: mechanical, fully
 specified work. Sonnet 5.5: multi-file edits with routine verification. Opus 5.5:
 layout/stacking judgment and visual fidelity against Figma. Effort low: run the steps as
@@ -149,7 +152,7 @@ New: `app/fonts/FloraStd-Bold.woff2`, `app/fonts/FloraStd-Medium.woff2`, `app/fa
 `public/images/decor/footer-mountain.svg`, `assets/source/map.glb`,
 `assets/source/jadevine-house.blend`, `assets/source/donaluz-sample-plant.blend`,
 `assets/source/sample-plants-multiple.blend`, `.claude/agents/figma-fidelity.md`,
-`docs/evidence/r0/*.png`.
+`docs/evidence/r0/*` (`.png`, `.jpg` comparisons, `.md` command output).
 
 Changed: `.gitattributes`, `.dockerignore`, `app/layout.jsx`, `app/globals.css`,
 `app/pages.css`, `app/SiteNav.jsx`, `app/SiteFooter.jsx`, `app/page.jsx`,
@@ -469,6 +472,7 @@ Test plan:
 - 1080 and 390 wide: the footer stacks (brand, then columns side by side at ≤1080, stacked at
   ≤760), text is left-aligned, nothing overflows horizontally.
 - Keyboard: Tab reaches every footer link and shows the focus ring.
+- **Evidence (old vs new):** `scripts/evidence/compare.sh <commit before T4> <T4 commit> docs/evidence/r0 t4 home=/ about=/about species=/species faq=/faq map=/map map2=/map2` → `docs/evidence/r0/t4-*-compare.jpg`.
 
 Commit: `feat(footer): RESULT footer with mountain band; drop per-page bands`
 
@@ -558,6 +562,7 @@ Test plan:
   `pointer-events: none`).
 - 390 wide: the mobile nav menu opens above the backdrop; no horizontal scroll.
 - Network: `hero.jpg` is requested once per page; `/` preloads it (`priority`).
+- **Evidence (old vs new):** `scripts/evidence/compare.sh <commit before T5> <T5 commit> docs/evidence/r0 t5 home=/ about=/about species=/species faq=/faq map=/map map2=/map2` → `docs/evidence/r0/t5-*-compare.jpg`.
 
 Commit: `feat(layout): shared ForestBackdrop on every public page`
 
@@ -622,6 +627,8 @@ Test plan:
 - Accessibility tree (DevTools): the h1 is named "Want to know about MBG?" once; the SVG is hidden.
 - `npm run build` passes with `CurvedTitle.jsx` unused. Delete the scratch page **before**
   the build.
+- **Evidence:** no page changes, so there is no old state; the `curved-title-1440/390.png`
+  shots above are the task's evidence.
 
 Commit: `feat(ui): CurvedTitle component (SVG textPath) for curved headings`
 
@@ -647,6 +654,8 @@ Files: `.opencode/agents/figma-fidelity.md`; new `.claude/agents/figma-fidelity.
 Test plan: `/agents` (or the Agent tool's type list) shows `figma-fidelity` in the next session.
 In this session, run it through the Agent tool by name if it is listed. If it is not, give a
 `general-purpose` agent the file's body as its prompt.
+**Evidence (old vs new):** `docs/evidence/r0/t7-agent-compare.md`, the "Sources of truth"
+section before and after (`git diff`), since nothing changes on screen.
 
 Commit: `chore(agents): figma-fidelity auditor for Claude Code; RESULT as source of truth [skip deploy]`
 
@@ -660,7 +669,7 @@ Commit: `chore(agents): figma-fidelity auditor for Claude Code; RESULT as source
 **Grunt:** take the screenshots (per the vault note `Tools/Instructions/Browser-Automation`),
 run `npm run build` and report its tail. Also prepare the release-asset upload command.
 
-Files: `AGENTS.md`, `README.md`, `docs/REDESIGN_PLAN.md`, `docs/evidence/r0/*.png`.
+Files: `AGENTS.md`, `README.md`, `docs/REDESIGN_PLAN.md`, `docs/evidence/r0/*`.
 
 1. **Before T1's first code change**, take "before" screenshots at 1440 of `/`, `/about`,
    `/species`, `/inquiries`, `/map`, `/map2` into `docs/evidence/r0/before-*.png`. These
@@ -677,13 +686,15 @@ Files: `AGENTS.md`, `README.md`, `docs/REDESIGN_PLAN.md`, `docs/evidence/r0/*.pn
 5. Run the figma-fidelity audit (T7) for the nav, footer and backdrop on `/about`, `/species`,
    `/faq` and `/` against the node map. Fix every `MISMATCH`/`PARTIAL` or record it under
    *Accepted deviations* with its reason.
-6. "After" screenshots into `docs/evidence/r0/`: `after-<page>-1440.png` and `after-<page>-390.png`
-   for `<page>` ∈ `home`, `about`, `species`, `faq`, `map`, `map2`; `nav-states.png` (a link
+6. Milestone comparison: `scripts/evidence/compare.sh bc2c569 HEAD docs/evidence/r0 r0
+   home=/ about=/about species=/species faq=/inquiries,/faq map=/map map2=/map2` →
+   `r0-<page>-compare.jpg` (whole R0, old vs new at 1440). "After" screenshots at 390:
+   `after-<page>-390.png` for the same six pages; `nav-states.png` (a link
    hovered and the active link); `book-now-hover.png`; `footer-1440.png` (the `/about` footer).
 7. `npm run build` passes.
 8. Push `feat/foundation-redesign`. Open the PR into **`feat/redesign`** with description,
    test steps, test evidence, and screenshots embedded inline via
-   `gh release create pr-<n>-evidence docs/evidence/r0/*.png --prerelease --target feat/foundation-redesign`
+   `gh release create pr-<n>-evidence docs/evidence/r0/*.{png,jpg} --prerelease --target feat/foundation-redesign`
    and the `releases/download/...` URLs. No AI attribution line. Do not merge.
 
 Test plan: open the PR page and check that every screenshot renders inline, that the

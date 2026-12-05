@@ -137,9 +137,11 @@ Each milestone (R0–R5, and the final ship) runs in its **own AI session**:
    changes, step-by-step tasks, test plan, open questions. Link it in the Progress table.
 4. **Approval:** the owner reviews the plan in the session. **No code before the plan is
    approved.** Approved changes to scope go into the plan file and this file's checklist.
-5. **Build** the milestone; keep its checklist ticked as tasks land.
+5. **Build** the milestone; keep its checklist ticked as tasks land. Each task ends with its
+   old-vs-new evidence in `docs/evidence/r<n>/` (`scripts/evidence/compare.sh`; rules in
+   `AGENTS.md` → *Git workflow*), and the plan's test plans name the pages to compare.
 6. **PR** into `feat/redesign` with test steps, test evidence (build, figma-fidelity audit,
-   inline screenshots) and the row set to *In PR #n*. Not a draft once the work is done.
+   inline screenshots, including the per-task comparisons) and the row set to *In PR #n*. Not a draft once the work is done.
 7. **Merge:** the owner verifies and asks for the merge; it is **squash-merged into
    `feat/redesign`**, never into `main`. Delete the milestone branch.
 8. **End:** update the vault Handoff with the PR link and the next milestone.

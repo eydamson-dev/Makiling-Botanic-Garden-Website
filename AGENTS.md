@@ -219,11 +219,21 @@ with file:line references.
   - a short description of what changed and why,
   - **test steps** the user can follow to verify manually,
   - **test evidence** — automated checks run plus screenshots/notes. Embed the screenshots
-    **inline in the PR body** (not just linked). Put the source files in `docs/evidence/`; the
+    **inline in the PR body** (not just linked). Put the source files in
+    `docs/evidence/<milestone>/` (e.g. `docs/evidence/r0/`); the
     repo is **private**, so GitHub does **not** render committed/raw image URLs in a PR. Publish
     them as release assets and embed those URLs, e.g.
-    `gh release create pr-<n>-evidence docs/evidence/*.png --prerelease --target <branch>`, then
-    reference the `releases/download/...` URLs in the PR body.
+    `gh release create pr-<n>-evidence docs/evidence/<milestone>/*.{png,jpg} --prerelease --target <branch>`,
+    then reference the `releases/download/...` URLs in the PR body.
+- **Evidence layout:** one folder per milestone or feature under `docs/evidence/`; never loose
+  files in `docs/evidence/` itself. Evidence from before this layout (2026-12-05) is in
+  `docs/evidence/archive/`.
+- **Old vs new, per task:** every task that changes a page gets a side-by-side comparison at
+  1440 wide, made by `scripts/evidence/compare.sh <old-ref> <new-ref> <out-dir> <prefix>
+  <name>=<route>[,<new-route>] …` (old ref = the commit before the task, new ref = the task's
+  commit; needs a throwaway seeded `DATABASE_URL`; serves on `:3011`/`:3012`). It writes
+  `<prefix>-<name>-compare.jpg`, e.g. `t4-about-compare.jpg`. A task with nothing to show on
+  screen records its before/after command output in `<prefix>-<topic>-compare.md` instead.
 - **Do not merge.** The PR is the hand-off for the user's manual verification.
 - **Exception — the RESULT redesign (`docs/REDESIGN_PLAN.md`):** milestones branch from the
   integration branch **`feat/redesign`** and their PRs target it, not `main`, so production
