@@ -59,7 +59,7 @@ export default async function AboutPage() {
 
   return (
     <div className="page about-page page--forest">
-      <ForestBackdrop variant="about" />
+      <ForestBackdrop variant="about" src="/images/about/backdrop.webp" />
       <SiteNav active="/about" bookingUrl={settings.booking_url} />
 
       <section className="about-hero" aria-labelledby="about-title">
