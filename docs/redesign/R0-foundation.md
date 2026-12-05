@@ -44,7 +44,7 @@ written; medium: routine checks; high: reason about side effects before editing.
 | T2 ITC Flora via `next/font/local` | Sonnet · medium | ✅ Done | `bd14f9b` | Flora loads and renders; no overflow at 1440/1080/390 |
 | T3 `/faq` route, nav link, redirects | Sonnet · medium | ✅ Done | `e32194b` | Redirects, nav, form and Book Now checks pass |
 | T4 New footer | Opus · high | ✅ Done | `8ddd1d4`, `dbd3e5f` | Footer matches `662:6865` (290 + 372 px at 1440); stacks at 1080/390; Landing composition unchanged |
-| T5 Forest backdrop | Opus · high | ⬜ Not started | — | — |
+| T5 Forest backdrop | Opus · high | ✅ Done | `e6ca27e` | One backdrop on all six pages; heights and shades as in the table; overlays, iframe and mobile menu still on top |
 | T6 `CurvedTitle` | Sonnet · medium | ⬜ Not started | — | — |
 | T7 figma-fidelity agent | Haiku · low | ⬜ Not started | — | — |
 | T8 Docs, audit, evidence, PR | Opus · high | 🟡 In progress | (step 1 with T2) | Step 1 done: `before-*.png` (6 pages, 1440) |
@@ -497,7 +497,19 @@ Commit: `feat(footer): RESULT footer with mountain band; drop per-page bands`
 
 **Model:** Opus 5.5, high effort. Stacking contexts (`isolation`, `z-index: -1`) against the Landing absolute nav, `/map2` fixed overlays and the mobile menu; easy to break subtly.
 
-**Status: ⬜ Not started.**
+**Status: ✅ Done** (`e6ca27e`).
+Verified on a production build (`next start -p 3001`) against a throwaway seeded Postgres (:5433),
+with Playwright at 1440, 1080 and 390. On every page the backdrop has the table's shade, and
+its height is the table's value capped at the page height (About covers the whole page). The
+pages' computed `background-image` is `none` (no light `.page` gradient). There is no
+horizontal scroll at any width. `hero.jpg` is requested once per page, and only `/` preloads it.
+The Landing hero at 1440 matches the pre-R0 baseline in position and legibility. On `/map` the
+Unity iframe is the topmost element at its centre. On `/map2` the station card (absolute at
+1440, fixed bottom sheet at 390) and the z-100 fixed profile overlay are topmost, both at the
+corner and at the centre. At 390 the opened mobile menu sits above the backdrop. The grunt grep
+finds only `app/ForestBackdrop.jsx` (`hero.jpg`). `npm run build` passes. Comparisons:
+`docs/evidence/r0/t5/t5-*-compare.jpg` (`6a1812d` → `e6ca27e`). No change was needed beyond
+the plan.
 
 **Grunt:** after the edits, grep `app/` for `hero.jpg`, `about-background.jpg`,
 `inquiries-background.jpg`, `forest-bg.webp` and `landing-hero__photo` and report the hits
