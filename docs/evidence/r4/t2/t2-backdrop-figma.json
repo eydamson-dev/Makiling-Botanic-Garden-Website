@@ -1,0 +1,50 @@
+{
+  "task": "t2",
+  "title": "Full-size forest photo (R4 D15) on Species, FAQ and both maps",
+  "oldRef": "8e51f75",
+  "newRef": "35a983a",
+  "pages": [
+    {
+      "name": "species", "old": "/species", "new": "/species", "label": "/species",
+      "figma": "figma-src/r4-figma-species.jpg", "figmaNode": "Species and Plants 550:773",
+      "regions": [
+        {
+          "title": "Forest photo (top 2250 px)",
+          "old": { "sel": ".forest-backdrop" }, "new": { "sel": ".forest-backdrop" },
+          "figma": { "rect": [0, 0, 1440, 2250] },
+          "oldText": "hero.jpg (1440x1920) stretched 1.17x.",
+          "newText": "forest-full.webp (Figma's 3024x4032 fill), scaled down; overlays unchanged.",
+          "figmaText": "Fill 77b8203e (3024x4032), cover, .69 shade."
+        }
+      ]
+    },
+    {
+      "name": "faq", "old": "/faq", "new": "/faq", "label": "/faq",
+      "figma": "figma-src/r4-figma-faq.jpg", "figmaNode": "INQUIRIES 550:774",
+      "regions": [
+        {
+          "title": "Forest photo (3221 px, capped at the page height)",
+          "old": { "sel": ".forest-backdrop" }, "new": { "sel": ".forest-backdrop" },
+          "figma": { "rect": [0, 0, 1440, 3221] },
+          "oldText": "hero.jpg (1440x1920) stretched 1.68x: soft canopy.",
+          "newText": "forest-full.webp (Figma's 3024x4032 fill), scaled down; overlays unchanged.",
+          "figmaText": "Fill 77b8203e (3024x4032), cover, .69 shade."
+        }
+      ]
+    },
+    {
+      "name": "map2", "old": "/map2", "new": "/map2", "label": "/map2",
+      "figma": "figma-src/r4-figma-map.jpg", "figmaNode": "Explore the Map 550:771",
+      "regions": [
+        {
+          "title": "Forest photo (top 2487 px)",
+          "old": { "sel": ".forest-backdrop" }, "new": { "sel": ".forest-backdrop" },
+          "figma": { "rect": [0, 0, 1440, 2487] },
+          "oldText": "hero.jpg (1440x1920) stretched 1.3x.",
+          "newText": "forest-full.webp (Figma's 3024x4032 fill), scaled down; overlays unchanged.",
+          "figmaText": "Fill 77b8203e (3024x4032), cover, .77 shade."
+        }
+      ]
+    }
+  ]
+}

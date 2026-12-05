@@ -1,0 +1,41 @@
+{
+  "task": "t5",
+  "title": "About team photo and org chart",
+  "oldRef": "9c92db5",
+  "newRef": "f931fa8",
+  "pages": [
+    {
+      "name": "about",
+      "old": "/about",
+      "new": "/about",
+      "label": "/about",
+      "figma": "../t2/figma-src/r4-figma-about.jpg",
+      "figmaNode": "About Us 550:772",
+      "regions": [
+        {
+          "title": "Team photo + org chart",
+          "old": { "sel": ".about-team" },
+          "new": { "sel": ".about-team" },
+          "figma": { "rect": [0, 2567, 1440, 1917] },
+          "oldText": "Four stand-in team cards.",
+          "newText": "Group photo 1286x480 and the org chart (link to full size).",
+          "figmaText": "300:184: two Flora 40 headers, photo 519:971, chart 530:434."
+        },
+        {
+          "title": "Removed: partners",
+          "old": { "sel": ".about-partners" },
+          "oldText": "Three partner logos.",
+          "newText": "Removed (not in RESULT).",
+          "figmaText": "Not in the frame."
+        },
+        {
+          "title": "Removed: Our garden",
+          "old": { "sel": ".about-garden" },
+          "oldText": "Three garden photos.",
+          "newText": "Removed (not in RESULT).",
+          "figmaText": "Not in the frame."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "task": "t4",
+  "title": "About numbers and why we exist",
+  "oldRef": "32fa496",
+  "newRef": "9c92db5",
+  "pages": [
+    {
+      "name": "about",
+      "old": "/about",
+      "new": "/about",
+      "label": "/about",
+      "figma": "../t2/figma-src/r4-figma-about.jpg",
+      "figmaNode": "About Us 550:772",
+      "regions": [
+        {
+          "title": "MBG in numbers (new section)",
+          "new": { "sel": ".about-numbers" },
+          "figma": { "rect": [0, 1715, 1440, 429] },
+          "oldText": "No numbers section.",
+          "newText": "Curved title (SVG export) and four #F7F7A8 stat cards; 2013 copy without the repeated phrase.",
+          "figmaText": "520:980: four yellow cards, values Inter Semi Bold 44 #2C5A36."
+        },
+        {
+          "title": "Why we exist?",
+          "old": { "sel": ".about-mission" },
+          "new": { "sel": ".about-mission" },
+          "figma": { "rect": [0, 2144, 1440, 423] },
+          "oldText": "Solid green band, old title SVG at the left, numbers and titles in Inter.",
+          "newText": "Transparent, title SVG right-aligned, 304/351/304 columns, numbers and titles in Flora.",
+          "figmaText": "300:152: no fill, right-aligned title, Flora 36/32 numbers and titles."
+        }
+      ]
+    }
+  ]
+}

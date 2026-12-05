@@ -22,7 +22,7 @@ export default async function SpeciesPage() {
 
   return (
     <div className="page species-page page--forest">
-      <ForestBackdrop shade={0.69} height={2250} />
+      <ForestBackdrop shade={0.69} height={2250} src="/images/forest-full.webp" />
       <SiteNav active="/species" bookingUrl={settings.booking_url} />
 
       <PageHeader
