@@ -406,16 +406,6 @@
   color: var(--white);
 }
 
-.mountain-band {
-  overflow: hidden;
-  line-height: 0;
-}
-
-.mountain-band img {
-  width: 100%;
-  height: auto;
-}
-
 .help-strip {
   display: flex;
   flex-direction: column;

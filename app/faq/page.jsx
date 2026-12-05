@@ -154,12 +154,7 @@ export default async function FaqPage() {
         </div>
       </section>
 
-      <div className="mountain-band" aria-hidden="true">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/decor/mountain-band-inquiries.svg" alt="" />
-      </div>
-
-      <SiteFooter bookingUrl={settings.booking_url} />
+      <SiteFooter />
     </div>
   );
 }

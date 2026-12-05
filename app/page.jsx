@@ -176,7 +176,7 @@ export default async function Home() {
           />
         </div>
 
-        <SiteFooter bookingUrl={settings.booking_url} />
+        <SiteFooter band={false} />
       </div>
     </div>
   );

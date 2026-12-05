@@ -43,14 +43,9 @@ export default async function MapPage() {
             <img src="/images/map/zoom-in.svg" alt="" />
           </span>
         </div>
-
-        <div className="map-mountain" aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/map/mountain-footer.svg" alt="" />
-        </div>
       </section>
 
-      <SiteFooter bookingUrl={settings.booking_url} />
+      <SiteFooter />
     </div>
   );
 }

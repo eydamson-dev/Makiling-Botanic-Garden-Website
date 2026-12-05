@@ -31,12 +31,7 @@ export default async function SpeciesPage() {
 
       <SpeciesExplorer species={species} categories={SPECIES_CATEGORIES} />
 
-      <div className="mountain-band" aria-hidden="true">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/decor/mountain-band.svg" alt="" />
-      </div>
-
-      <SiteFooter bookingUrl={settings.booking_url} />
+      <SiteFooter />
     </div>
   );
 }

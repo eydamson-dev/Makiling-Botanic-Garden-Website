@@ -35,14 +35,9 @@ export default async function Map2Page() {
 
           <Map2Client data={data} />
         </section>
-
-        <div className="map2-mountain" aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/map/mountain-footer.svg" alt="" />
-        </div>
       </main>
 
-      <SiteFooter bookingUrl={settings.booking_url} />
+      <SiteFooter />
     </div>
   );
 }

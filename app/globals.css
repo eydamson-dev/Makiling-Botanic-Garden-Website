@@ -843,83 +843,111 @@ img {
   text-align: center;
 }
 
-/* Footer (rebrand: multi-column) */
+/* Footer (RESULT: New Footer 662:6401 + mountain band 662:6866) */
 .footer {
   position: relative;
   margin-top: -1px;
   background: var(--ink);
   color: var(--sage);
-  padding-block: 84px 32px;
 }
 
-.footer__inner,
-.footer__bottom {
-  padding-inline: 64px;
+.footer--band {
+  background: transparent;
 }
 
-.footer__logo {
-  width: 143px;
-  height: 152px;
-  margin-bottom: 18px;
-  object-fit: contain;
+/* The wave's bottom corners curve in by a few px; the --ink strip behind the
+   band's bottom 15% (below the wave's lowest dip, 76%) closes them against the
+   body. The wave fill (#202E13 + 20% black) equals --ink. */
+.footer__band {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: -1px;
+  background: linear-gradient(180deg, transparent 85%, var(--ink) 85%);
 }
 
-.footer__grid {
+.footer__body {
   display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 372px;
+  padding: 47px 64px 32px;
+  background: var(--ink);
+}
+
+.footer__row {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 48px;
+  gap: 133px;
+  width: 100%;
+  max-width: 1308px;
+  min-height: 247px;
+  margin-inline: auto;
+  padding-inline: 27px;
 }
 
 .footer__brand {
-  width: 506px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 460px;
   max-width: 100%;
-  flex-shrink: 0;
 }
 
-.footer__links {
+.footer__logo {
+  width: 141px;
+  height: 150px;
+  margin: 10px;
+  object-fit: contain;
+}
+
+.footer__brand-text {
   display: flex;
-  gap: 72px;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
 }
 
 .footer__brand-title {
-  margin: 0 0 37px;
+  margin: 0;
   color: var(--paper);
   font-size: 22px;
-  line-height: 1;
+  line-height: 1.2;
 }
 
-.footer__tagline {
-  margin: 0 0 37px;
+.footer__copy {
+  margin: 0;
   color: var(--sage);
   font-size: 14px;
   line-height: 20px;
 }
 
-.footer__subscribe {
+.footer__links {
   display: flex;
-  width: 100%;
-  overflow: hidden;
-  border-radius: 2px;
-  background: var(--paper);
+  align-self: flex-end;
+  justify-content: flex-end;
+  padding-top: 10px;
 }
 
-.footer__subscribe input {
-  flex: 1;
-  min-width: 0;
-  padding: 14px 16px;
-  border: 0;
-  background: transparent;
-  color: var(--green-deep);
-  font: inherit;
-  font-size: 13px;
+.footer__col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  text-align: right;
 }
 
-.footer__subscribe input::placeholder {
-  color: #6b6f62;
+.footer__col--explore {
+  width: 195px;
+}
+
+.footer__col--contact {
+  width: 368px;
 }
 
 .footer__col-title {
-  margin: 0 0 12px;
+  margin: 0;
   color: var(--sage);
   font-size: 13px;
   font-weight: 600;
@@ -927,45 +955,33 @@ img {
   text-transform: uppercase;
 }
 
-/* The design's first column title is sentence case. */
-.footer__col:first-child .footer__col-title {
-  text-transform: none;
-}
-
-.footer__col-links {
+.footer__col-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
+  align-items: flex-end;
   gap: 12px;
+  color: var(--sand);
   font-size: 14px;
   font-weight: 300;
 }
 
-.footer__col-links a {
+.footer__col-list a {
   color: var(--sand);
+  transition: color 0.15s ease;
 }
 
-.footer__col-links a:hover,
-.footer__col-links a:focus-visible {
+.footer__col-list a:hover,
+.footer__col-list a:focus-visible {
   color: var(--paper);
   font-weight: 400;
-  text-decoration: none;
 }
 
-.footer__bottom {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 10px;
-  color: var(--sage);
-  font-size: 12px;
-}
-
-.footer__bottom p {
-  margin: 0;
+.footer__col-list a:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 2px;
 }
 
 /* Interactive map page — Figma frame "Explore the Map" (#300:659).
@@ -1015,10 +1031,6 @@ img {
 }
 
 .map-zoom {
-  display: none;
-}
-
-.map-mountain {
   display: none;
 }
 
@@ -1104,22 +1116,6 @@ img {
     width: 87.69px;
     height: 87.69px;
   }
-
-  .map-mountain {
-    display: block;
-    position: absolute;
-    left: -38px;
-    bottom: 0;
-    width: 1495px;
-    height: auto;
-    pointer-events: none;
-  }
-
-  .map-mountain img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
 }
 
 /* Responsive */
@@ -1177,17 +1173,31 @@ img {
     height: auto;
   }
 
-  .footer__grid {
+  .footer__row {
     flex-direction: column;
-    gap: 32px;
+    align-items: flex-start;
+    gap: 40px;
+    padding-inline: 0;
   }
 
-  .footer__brand {
-    width: 100%;
-  }
-
+  /* Inset like the brand block (Figma's 10px frame padding) so the stacked
+     columns share its left edge. */
   .footer__links {
+    align-self: stretch;
+    justify-content: flex-start;
     gap: 48px;
+    padding-inline: 10px;
+  }
+
+  .footer__col,
+  .footer__col-list {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .footer__col--explore,
+  .footer__col--contact {
+    width: auto;
   }
 }
 
@@ -1237,30 +1247,14 @@ img {
     font-size: 34px;
   }
 
-  .footer__grid {
-    gap: 32px;
+  .footer__body {
+    padding: 40px 20px 32px;
   }
 
   .footer__links {
-    flex-wrap: wrap;
+    flex-direction: column;
     gap: 32px;
   }
-
-  .footer__inner,
-  .footer__bottom {
-    padding-inline: 20px;
-  }
-
-  .footer__bottom {
-    margin-top: 32px;
-  }
-}
-
-/* About / Species / Inquiries use the darker footer fill from their frames. */
-.about-page .footer,
-.species-page .footer,
-.inquiries-page .footer {
-  background: #1a250f;
 }
 
 /* Map2 — PixiJS station map + Three.js species viewer (/map2 preview).
@@ -1894,16 +1888,6 @@ img {
   font-size: 20px;
   line-height: 1;
   cursor: pointer;
-}
-
-.map2-mountain {
-  margin: 0;
-  line-height: 0;
-}
-
-.map2-mountain img {
-  display: block;
-  width: 100%;
 }
 
 @media (max-width: 1250px) {
