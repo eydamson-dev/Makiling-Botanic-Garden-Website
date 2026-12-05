@@ -70,7 +70,7 @@ fidelity judgment).
 
 | Task | Model | Status | Code commit | Outcome |
 |------|-------|--------|-------------|---------|
-| T1 Baseline shots + new image assets | Haiku · low | ⬜ Not started | | |
+| T1 Baseline shots + new image assets | Haiku · low | ✅ Done | `2ace211` | Four title SVGs, `team-group.jpg` and `org-chart.webp` added (no layout change); baseline shots at 1440 and 390 in `docs/evidence/r4/baseline/` |
 | T2 Hero title + intro | Opus · high | ⬜ Not started | | |
 | T3 "MBG throughout the years" timeline | Sonnet · medium | ⬜ Not started | | |
 | T4 "MBG in numbers" + "…Why we exist?" | Sonnet · medium | ⬜ Not started | | |
@@ -348,7 +348,7 @@ at 1440, 1080 and 390.
 
 **Model:** Haiku 5.5, low effort (grunt). Exports, encodes and fixed checks.
 
-**Status: ⬜ Not started.**
+**Status: ✅ Done** (code commit `2ace211`; evidence in `docs/evidence/r4/t1/`).
 
 Files: new `docs/evidence/r4/baseline/before-about-1440.png`, `before-about-390.png`,
 `public/images/about/titles/hero.svg`, `timeline.svg`, `numbers.svg`, `why.svg`,
