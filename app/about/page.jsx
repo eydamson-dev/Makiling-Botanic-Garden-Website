@@ -31,6 +31,54 @@ const MISSION = [
   },
 ];
 
+// "MBG throughout the years" (Figma 633:3433). `photo` stays null until MBG sends the
+// archive photos (docs/redesign/R4-about.md D2); then set photo to
+// "/images/about/timeline/<year>.jpg" and photoAlt to a description of the photo.
+const TIMELINE = [
+  {
+    year: "1910",
+    title: "Forest reserve established",
+    body: "Makiling Forest Reserve is set aside.",
+    photo: null,
+    photoAlt: "",
+  },
+  {
+    year: "1920",
+    title: "National Botanic Gardens",
+    body: "Declared a field laboratory for the Forestry School.",
+    photo: null,
+    photoAlt: "",
+  },
+  {
+    year: "1960",
+    title: "Transfer to UP",
+    body: "Administration moves to the University of the Philippines.",
+    photo: null,
+    photoAlt: "",
+  },
+  {
+    year: "1963",
+    title: "RA 3523",
+    body: "Public education on forestry becomes the reserve's purpose.",
+    photo: null,
+    photoAlt: "",
+  },
+  {
+    year: "1987",
+    title: "Brief NAPOCOR period",
+    body: "Jurisdiction shifts, then returns to UPLB-CFNR.",
+    photo: null,
+    photoAlt: "",
+  },
+  {
+    year: "2013",
+    title: "ASEAN Heritage Park",
+    body: "Named the 33rd ASEAN Heritage Park.",
+    photo: null,
+    photoAlt: "",
+  },
+];
+
 const TEAM = [
   {
     name: "Ms. Maria Clara Dela Cruz",
@@ -114,6 +162,46 @@ export default async function AboutPage() {
               sizes="(max-width: 1080px) 100vw, 50vw"
             />
           </div>
+        </div>
+      </section>
+
+      <section className="about-timeline" aria-labelledby="timeline-title">
+        <div className="shell">
+          <h2 className="about-timeline__title" id="timeline-title">
+            {/* Figma 646:5507 exported as SVG (outlined ITC Flora + texture), R4 D5. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className="about-heading-img"
+              src="/images/about/titles/timeline.svg"
+              alt="MBG throughout the years"
+              width={863}
+              height={71}
+            />
+          </h2>
+          <ol className="about-timeline__list">
+            {TIMELINE.map((entry) => (
+              <li className="timeline-card" key={entry.year}>
+                <p className="timeline-card__year">{entry.year}</p>
+                <span className="timeline-card__rule" aria-hidden="true" />
+                <h3 className="timeline-card__title">{entry.title}</h3>
+                <p className="timeline-card__body">{entry.body}</p>
+                {entry.photo ? (
+                  <Image
+                    className="timeline-card__photo"
+                    src={entry.photo}
+                    alt={entry.photoAlt}
+                    width={400}
+                    height={180}
+                    sizes="(max-width: 760px) 50vw, 220px"
+                  />
+                ) : (
+                  <div className="timeline-card__placeholder" aria-hidden="true">
+                    [Archive photo]
+                  </div>
+                )}
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
