@@ -166,7 +166,7 @@ Status key: *Not started* · *In progress* · *In PR #n* · *Merged* (into `feat
 |---|-----------|--------|---------------|--------|----|
 | P | Planning (this file, workflow) | `feat/redesign-foundation` | this file | Merged | [#19](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/19) |
 | R0 | Foundation | `feat/foundation-redesign` | [R0-foundation.md](redesign/R0-foundation.md) | Merged `62e6944` | [#23](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/23) |
-| R4 | About | `feat/about-redesign` | | Not started | |
+| R4 | About | `feat/about-redesign` | [R4-about.md](redesign/R4-about.md) | In progress | |
 | R5 | FAQ | `feat/faq-redesign` | | Not started | |
 | R3 | Landing | `feat/landing-redesign` | | Not started | |
 | R2 | Species & Plants | `feat/species-redesign` | | Not started | |
@@ -225,7 +225,7 @@ resolved or recorded below, screenshots embedded in the PR, and this checklist u
 - [ ] Curved hero title + intro with 2 photos
 - [ ] "MBG throughout the years" timeline (6 entries)
 - [ ] "MBG in numbers" (4 stats) + "…why we exist?" (3 items)
-- [ ] Team group photo + org chart image; partners section and team cards removed
+- [ ] Team group photo + org chart image; partners section, team cards and "Our garden" row removed
 
 ### R5 — FAQ
 
