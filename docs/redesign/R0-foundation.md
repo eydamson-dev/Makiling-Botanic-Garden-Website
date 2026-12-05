@@ -43,7 +43,7 @@ written; medium: routine checks; high: reason about side effects before editing.
 | T1 Source assets → `assets/source/` (LFS) | Haiku · low | ✅ Done | `d3147e6` | 4 files in LFS; all checks pass |
 | T2 ITC Flora via `next/font/local` | Sonnet · medium | ✅ Done | `bd14f9b` | Flora loads and renders; no overflow at 1440/1080/390 |
 | T3 `/faq` route, nav link, redirects | Sonnet · medium | ✅ Done | `e32194b` | Redirects, nav, form and Book Now checks pass |
-| T4 New footer | Opus · high | ⬜ Not started | — | — |
+| T4 New footer | Opus · high | ✅ Done | `8ddd1d4`, `dbd3e5f` | Footer matches `662:6865` (290 + 372 px at 1440); stacks at 1080/390; Landing composition unchanged |
 | T5 Forest backdrop | Opus · high | ⬜ Not started | — | — |
 | T6 `CurvedTitle` | Sonnet · medium | ⬜ Not started | — | — |
 | T7 figma-fidelity agent | Haiku · low | ⬜ Not started | — | — |
@@ -325,7 +325,23 @@ Commit: `feat(nav): FAQ’s link to /faq; redirect /inquiries and /dos-and-donts
 
 **Model:** Opus 5.5, high effort. New component and CSS matched to Figma, responsive stacking, and the fragile `.landing .footer` composition compared against the before shot.
 
-**Status: ⬜ Not started.**
+**Status: ✅ Done** (`8ddd1d4`, plus the follow-up `dbd3e5f`).
+Verified on a production build against a throwaway seeded Postgres (:5433), checked against a
+render of Figma `662:6865`. At 1440 the footer is band 290 + body 372 px, the same as the frame.
+`.footer__body` gets `min-height: 372px` with its content centred, as in the component (the
+plan's CSS alone gave 339). Copy, colours and type match the node map; links go
+`#BBBB78` → `#F2EEDD` (400) on hover; Facebook and the address have no hover; `tel:`/`mailto:` hrefs;
+the focus ring is cream. At 1080 the columns sit side by side under the brand and at 390 they
+stack; nothing overflows. The stacked columns get the brand block's 10px inset so their left
+edges line up. `/` keeps its height (5393) and its absolute footer box. Comparisons:
+`docs/evidence/r0/t4/t4-*-compare.jpg` (`4411f88` → `dbd3e5f`).
+Beyond the plan: (1) the exported wave's bottom corners curve inward by a few px (the export
+is 1442 wide, so it is scaled down at 1440), so `.footer__band` paints `--ink` behind its bottom
+15% (below the wave's lowest dip at 76%) to close the seam with the body. The wave's fill
+already equals `--ink`. (2) `dbd3e5f`: `/map`'s `.map-stage` at ≥1200 had a fixed 2244px height
+built around the old absolute 455px band. Without that band it left an empty stretch under the
+map, so the stage is now 1789px and the footer starts where the old band did. The figma-fidelity
+audit runs in T8 (the auditor is only repointed at RESULT in T7).
 
 **Grunt:** export the band SVG with the Figma MCP (`download_figma_images`, fileKey
 `rMr6PAgg6ZPWsDdQwbPGgk`, nodeId `662:6866`, fileName `footer-mountain.svg`, localPath
