@@ -39,7 +39,8 @@ real map is the 3D model supplied in `resources/map.glb`.
 | Holiday poster | **Fixed image in code** on the FAQ page. |
 | Inquiries | **The form, `POST /api/inquiries` and the admin inbox are removed; the table is dropped without export.** |
 | Nav | Fifth link is **"FAQ's" → `/faq`**. `/inquiries` and `/dos-and-donts` 308-redirect to `/faq`. |
-| Heading font | **ITC Flora (Flora Std Bold / Medium)**, self-hosted from the supplied woff2 files. Replaces the Inter fallback. |
+| Heading font | **ITC Flora (Flora Std Bold / Medium)**, self-hosted from the supplied woff2 files. Replaces the Inter fallback. **Not licensed for web use; kept for now** (owner, 2026-12-05). Defined once (`next/font/local` + one CSS variable) so it can be swapped in one change. |
+| Place and plant content | **Managed by MBG in the admin** (owner, 2026-12-05): place names and numbers (legend vs Species-area naming), plant ↔ place assignments and each place's featured plant. The seed is only a starting point. |
 | `.blend` files | Samples for now; real plant/house models come later. Ship them as **GLB**, never `.blend`. |
 | Build order | Foundation → 3D map → Species → Landing → About → FAQ. |
 
@@ -189,7 +190,8 @@ resolved or recorded below, screenshots embedded in the PR, and this checklist u
 - [ ] Stops list (places whose featured plant has a model) behaves like the legend
 - [ ] Info window: featured plant preview, "Place · Stop N", View in 3D → full viewer; no-plant fallback
 - [ ] Phone layout (stacked; tap = hover) and no-WebGL poster fallback
-- [ ] Admin: place number field + top-down placement picker
+- [ ] Admin: place name + number editable, top-down placement picker
+- [ ] Admin: assign plants to a place and pick its featured plant (`is_featured`); one featured plant per place
 - [ ] Unity build, `MapEmbed.jsx`, nginx `/build/`, Dockerfile LFS check, PixiJS removed; `/map2` → `/map`
 - [ ] `AGENTS.md` Unity/Map2 sections rewritten
 
@@ -226,6 +228,7 @@ resolved or recorded below, screenshots embedded in the PR, and this checklist u
 - [ ] `main` merged into `feat/redesign`, full build + smoke test of every page
 - [ ] Final PR `feat/redesign` → `main` merged with a merge commit; production checked
 - [ ] Old plans marked historical (`REBRAND_PLAN.md`, `MAP2_PLAN.md`); vault updated
+- [ ] ITC Flora license decision revisited (license or swap)
 
 ## Legend places (from Figma, spelling to confirm with MBG)
 
@@ -238,12 +241,10 @@ Mount Makiling, Mini falls, Natural pool, Boardwalk, MBG Cafe and Souvenir Shop.
 
 ## Open items (content from MBG, not blockers)
 
-- The Species sidebar lists **National Corner** and **Mt. Makiling Trail**, which are not legend
-  places, and spells **Toyota Palm Forest** / **Philippinensis Row** differently from the legend.
-  Areas follow the legend until MBG confirms.
-- Marker numbers in the Figma art don't follow legend order; numbering will follow the legend
-  unless MBG says otherwise.
-- Which plants belong to which place, and each place's featured plant.
+- Resolved in the admin, not in code: the Species sidebar's **National Corner** /
+  **Mt. Makiling Trail** and the **Toyota Palm Forest** / **Philippinensis Row** spellings,
+  marker numbering, plant ↔ place assignments and featured plants. The seed follows the Figma
+  legend; MBG corrects it in `/admin/map`.
 - Timeline archive photos, team group photo and org chart originals; Do/Don't text; FAQ answers.
 - Real plant and house models (the current `.blend` files are samples).
 
@@ -251,7 +252,8 @@ Mount Makiling, Mini falls, Natural pool, Boardwalk, MBG Cafe and Souvenir Shop.
 
 - **3D map performance on phones** (300k triangles). Mitigate with decimation, Draco, capped
   texture size, `dpr` cap, lazy loading behind the poster, and a no-WebGL poster fallback.
-- **Font license:** the woff2 files are publicly downloadable once served; the license must
-  cover web use.
+- **Font license (accepted for now):** the site is not licensed to serve ITC Flora, and the
+  woff2 files are publicly downloadable once served. Resolve before or soon after the redesign
+  ships: buy a web license or swap to a free display face (one-line change by design).
 - **Re-placing every place** in admin after the switch to 3D coordinates; the seed provides
   starting positions.
