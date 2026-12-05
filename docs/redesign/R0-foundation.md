@@ -38,7 +38,7 @@ written; medium: routine checks; high: reason about side effects before editing.
 |------|-------|--------|--------|---------|
 | T1 Source assets → `assets/source/` (LFS) | Haiku · low | ✅ Done | `d3147e6` | 4 files in LFS; all checks pass |
 | T2 ITC Flora via `next/font/local` | Sonnet · medium | ✅ Done | `bd14f9b` | Flora loads and renders; no overflow at 1440/1080/390 |
-| T3 `/faq` route, nav link, redirects | Sonnet · medium | ⬜ Not started | — | — |
+| T3 `/faq` route, nav link, redirects | Sonnet · medium | ✅ Done | `e32194b` | Redirects, nav, form and Book Now checks pass |
 | T4 New footer | Opus · high | ⬜ Not started | — | — |
 | T5 Forest backdrop | Opus · high | ⬜ Not started | — | — |
 | T6 `CurvedTitle` | Sonnet · medium | ⬜ Not started | — | — |
@@ -265,7 +265,16 @@ Commit: `feat(fonts): self-host ITC Flora via next/font/local as the display fac
 
 **Model:** Sonnet 5.5, medium effort. Many small specified edits across seven files plus curl/form/booking checks; Haiku can do the `git mv` and greps.
 
-**Status: ⬜ Not started.**
+**Status: ✅ Done** (`e32194b`).
+Verified on a production build (`next start -p 3001`, throwaway Postgres on :5433, because :5432
+was taken by another project): `/inquiries` and `/dos-and-donts` 308 → `/faq`; `/faq` 200;
+`/admin/inquiries` 307 → admin login; "FAQ’s" active (white, 600); h1 "FAQ’s"; accordion opens; 12
+rules render; the form returns 201 and the success state; Book Now → `/faq` when `booking_url` is
+empty, external with `target="_blank"` when set; `npm run build` passes.
+Beyond the file list: `app/admin/actions.js` (four `revalidatePath("/inquiries")` → `"/faq"`) and
+the links in the old `app/SiteFooter.jsx` (T4 replaces that file) also pointed at the old path.
+The remaining `/inquiries` grep hits are the allowed ones, plus `lib/inquiries` imports and the
+background image path that T5 removes.
 
 **Grunt:** perform the `git mv`; after the edits, grep the repo (excluding `docs/`,
 `node_modules`, `.next`, `public/build`) for `"/inquiries"` and `/dos-and-donts` and report each hit.
