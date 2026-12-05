@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "figma": {
+      "command": "sh",
+      "args": [
+        "-c",
+        "FIGMA_API_KEY=$(cat ~/.config/secrets/figma-token) FRAMELINK_TELEMETRY=off exec npx -y figma-developer-mcp --stdio"
+      ]
+    }
+  }
+}
