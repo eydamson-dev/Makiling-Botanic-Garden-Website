@@ -28,20 +28,22 @@ Status: **approved by the owner** (2026-12-05).
 ## Progress
 
 Each task's commit updates its row here and the **Status** line under its heading.
-✅ done · 🟡 in progress · ⬜ not started. **Model** is the recommended Claude model for the
-build session (Haiku 5.5 = mechanical, fully specified work; Sonnet 5.5 = multi-file edits with
-routine verification; Opus 5.5 = layout/stacking judgment and visual fidelity against Figma).
+✅ done · 🟡 in progress · ⬜ not started. **Model** is the recommended Claude model and
+effort level (`/model`, `/effort`) for the build session. Haiku 5.5: mechanical, fully
+specified work. Sonnet 5.5: multi-file edits with routine verification. Opus 5.5:
+layout/stacking judgment and visual fidelity against Figma. Effort low: run the steps as
+written; medium: routine checks; high: reason about side effects before editing.
 
 | Task | Model | Status | Commit | Outcome |
 |------|-------|--------|--------|---------|
-| T1 Source assets → `assets/source/` (LFS) | Haiku | ✅ Done | `d3147e6` | 4 files in LFS; all checks pass |
-| T2 ITC Flora via `next/font/local` | Sonnet | ✅ Done | `bd14f9b` | Flora loads and renders; no overflow at 1440/1080/390 |
-| T3 `/faq` route, nav link, redirects | Sonnet | ⬜ Not started | — | — |
-| T4 New footer | Opus | ⬜ Not started | — | — |
-| T5 Forest backdrop | Opus | ⬜ Not started | — | — |
-| T6 `CurvedTitle` | Sonnet | ⬜ Not started | — | — |
-| T7 figma-fidelity agent | Haiku | ⬜ Not started | — | — |
-| T8 Docs, audit, evidence, PR | Opus | 🟡 In progress | (step 1 with T2) | Step 1 done: `before-*.png` (6 pages, 1440) |
+| T1 Source assets → `assets/source/` (LFS) | Haiku · low | ✅ Done | `d3147e6` | 4 files in LFS; all checks pass |
+| T2 ITC Flora via `next/font/local` | Sonnet · medium | ✅ Done | `bd14f9b` | Flora loads and renders; no overflow at 1440/1080/390 |
+| T3 `/faq` route, nav link, redirects | Sonnet · medium | ⬜ Not started | — | — |
+| T4 New footer | Opus · high | ⬜ Not started | — | — |
+| T5 Forest backdrop | Opus · high | ⬜ Not started | — | — |
+| T6 `CurvedTitle` | Sonnet · medium | ⬜ Not started | — | — |
+| T7 figma-fidelity agent | Haiku · low | ⬜ Not started | — | — |
+| T8 Docs, audit, evidence, PR | Opus · high | 🟡 In progress | (step 1 with T2) | Step 1 done: `before-*.png` (6 pages, 1440) |
 
 ## Decisions
 
@@ -166,7 +168,7 @@ directories, which are emptied by the moves.
 
 ### T1 — Source assets to `assets/source/` in Git LFS
 
-**Model:** Haiku 5.5 (grunt). File moves and fixed checks; nothing to decide.
+**Model:** Haiku 5.5, low effort (grunt). File moves and fixed checks; nothing to decide.
 
 **Status: ✅ Done** (`d3147e6`). All four test-plan checks passed: `filter: lfs`; `git lfs ls-files`
 lists 7 files (4 new + 3 existing); the index holds a pointer (`size 19778664` for `map.glb`);
@@ -200,7 +202,7 @@ Commit: `chore(assets): move map and plant sources to assets/source in Git LFS`
 
 ### T2 — ITC Flora through `next/font/local`
 
-**Model:** Sonnet 5.5. Small, specified edits, but the visual pass across six pages needs judgment about overflow.
+**Model:** Sonnet 5.5, medium effort. Small, specified edits, but the visual pass across six pages needs judgment about overflow.
 
 **Status: ✅ Done** (`bd14f9b`).
 Verified: `.nav__wordmark` and `h1` compute to `flora, "flora Fallback", Inter, …`; both
@@ -261,7 +263,7 @@ Commit: `feat(fonts): self-host ITC Flora via next/font/local as the display fac
 
 ### T3 — `/faq` route, nav link, redirects
 
-**Model:** Sonnet 5.5. Many small specified edits across seven files plus curl/form/booking checks; Haiku can do the `git mv` and greps.
+**Model:** Sonnet 5.5, medium effort. Many small specified edits across seven files plus curl/form/booking checks; Haiku can do the `git mv` and greps.
 
 **Status: ⬜ Not started.**
 
@@ -308,7 +310,7 @@ Commit: `feat(nav): FAQ’s link to /faq; redirect /inquiries and /dos-and-donts
 
 ### T4 — New footer
 
-**Model:** Opus 5.5. New component and CSS matched to Figma, responsive stacking, and the fragile `.landing .footer` composition compared against the before shot.
+**Model:** Opus 5.5, high effort. New component and CSS matched to Figma, responsive stacking, and the fragile `.landing .footer` composition compared against the before shot.
 
 **Status: ⬜ Not started.**
 
@@ -463,7 +465,7 @@ Commit: `feat(footer): RESULT footer with mountain band; drop per-page bands`
 
 ### T5 — Forest backdrop on all six pages
 
-**Model:** Opus 5.5. Stacking contexts (`isolation`, `z-index: -1`) against the Landing absolute nav, `/map2` fixed overlays and the mobile menu; easy to break subtly.
+**Model:** Opus 5.5, high effort. Stacking contexts (`isolation`, `z-index: -1`) against the Landing absolute nav, `/map2` fixed overlays and the mobile menu; easy to break subtly.
 
 **Status: ⬜ Not started.**
 
@@ -552,7 +554,7 @@ Commit: `feat(layout): shared ForestBackdrop on every public page`
 
 ### T6 — `CurvedTitle` component
 
-**Model:** Sonnet 5.5. The component is given verbatim; the work is the scratch page, screenshots and an a11y-tree check.
+**Model:** Sonnet 5.5, medium effort. The component is given verbatim; the work is the scratch page, screenshots and an a11y-tree check.
 
 **Status: ⬜ Not started.**
 
@@ -616,7 +618,7 @@ Commit: `feat(ui): CurvedTitle component (SVG textPath) for curved headings`
 
 ### T7 — Figma-fidelity auditor for Claude Code, pointed at the redesign
 
-**Model:** Haiku 5.5 (grunt). A file copy and two text edits.
+**Model:** Haiku 5.5, low effort (grunt). A file copy and two text edits.
 
 **Status: ⬜ Not started.**
 
@@ -641,7 +643,7 @@ Commit: `chore(agents): figma-fidelity auditor for Claude Code; RESULT as source
 
 ### T8 — Docs, audit, evidence, PR
 
-**Model:** Opus 5.5 to run the audit and fix or triage its findings; Haiku (grunt) can take the screenshots and the build. Docs edits and the PR body are Sonnet-level.
+**Model:** Opus 5.5, high effort to run the audit and fix or triage its findings; Haiku (grunt) can take the screenshots and the build. Docs edits and the PR body are Sonnet-level.
 
 **Status: 🟡 In progress.** Step 1 done: `docs/evidence/r0/before-{home,about,species,inquiries,map,map2}.png`
 (1440 wide, full page, headless Chromium), taken before T2's code change and committed with T2.
