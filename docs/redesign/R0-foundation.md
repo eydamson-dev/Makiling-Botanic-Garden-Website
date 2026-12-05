@@ -45,11 +45,11 @@ written; medium: routine checks; high: reason about side effects before editing.
 | T1 Source assets → `assets/source/` (LFS) | Haiku · low | ✅ Done | `d3147e6` | 4 files in LFS; all checks pass |
 | T2 ITC Flora via `next/font/local` | Sonnet · medium | ✅ Done | `bd14f9b` | Flora loads and renders; no overflow at 1440/1080/390 |
 | T3 `/faq` route, nav link, redirects | Sonnet · medium | ✅ Done | `e32194b` | Redirects, nav, form and Book Now checks pass |
-| T4 New footer | Opus · high | ✅ Done | `8ddd1d4`, `dbd3e5f` | Footer matches `662:6865` (290 + 372 px at 1440); stacks at 1080/390; Landing composition unchanged |
+| T4 New footer | Opus · high | ✅ Done | `8ddd1d4`, `dbd3e5f` | Footer matches `662:6865` (263 + 372 px at 1440, after T8's fix); stacks at 1080/390; Landing composition unchanged |
 | T5 Forest backdrop | Opus · high | ✅ Done | `e6ca27e` | One backdrop on all six pages; heights and shades as in the table; overlays, iframe and mobile menu still on top |
 | T6 `CurvedTitle` | Sonnet · medium | ✅ Done | `b05707c` | Both titles follow their curves at 1440/390; one accessible name each; build passes |
 | T7 figma-fidelity agent | Haiku · low | ✅ Done | `817580a`, follow-up (below) | `.claude/agents/figma-fidelity.md` added; both copies repointed at `REDESIGN_PLAN` and RESULT `546:225` (node map, citations, Flora); bodies identical |
-| T8 Docs, audit, evidence, PR | Opus · high | 🟡 In progress | (step 1 with T2) | Step 1 done: `before-*.png` (6 pages, 1440) |
+| T8 Docs, audit, evidence, PR | Opus · high | ✅ Done | `3d4418a`, docs commit | Audit: 6 findings, 5 fixed (`3d4418a`), the rest recorded; evidence in `t8/`; build passes; PR open |
 
 ## Decisions
 
@@ -99,12 +99,12 @@ File `rMr6PAgg6ZPWsDdQwbPGgk`, section `546:225` "RESULT" on canvas `267:179`.
 | Book Now | `293:24` (`293:23` default, `293:22` hover) | Default: white fill, text `rgba(32,46,19,.87)` Inter Bold 14, padding 14/28, radius 5. Hover: fill `#F091AB`, 1px `#5A0F0F` border, white text |
 | Footer block (inner pages) | `662:6865` (About), `662:6938` (Species), `662:7011` (FAQ), `506:689` (Map) | Column: mountain band `662:6866` 1440×263, then New Footer |
 | Mountain band | `662:6866` | Dark wave (`#202E13` + 20% black) with cream scribble lines; transparent above the wave |
-| New Footer (component) | `662:6401` | Fill `#1A250F`, padding 47/64/32, inner 1308 wide, row padding 0/27, gap 133 |
+| New Footer (component) | `662:6401` | Fill `#1A250F`, padding 47/64/32 (inner-page instances `662:6869`, `662:6942`, `662:7015`: **0**/64/32), inner 1308 wide, row padding 0/27, gap 133 |
 | Footer brand | `662:6308`–`662:6314` | Logo 141×150 (10px frame padding); "MBG Botanic Gardens" ITC Flora Bold 22 `#F2EEDD`; gap 6; "© 2026 MBG Botanic Gardens. All rights reserved." Inter 14/20 `#C9CDB5` |
 | Footer Explore column | `662:6317`–`662:6323` | Width 195, right-aligned, gap 12. Title "EXPLORE" Inter Semi Bold 13, +0.04em, uppercase, `#C9CDB5`. Links Home, About, Explore Map, Species & Plants: Inter Light 300 14 `#BBBB78`; hover `#F2EEDD` Regular 400 (component set `298:90`) |
 | Footer Contact column | `662:6324`–`662:6329` | Width 368, same styles. "Viber: +639399845991", "Facebook: UPLB Makiling Botanic Gardens", "Email: mcme.uplb@up.edu.ph" (link component), "Makiling Botanic Garden, UPLB, Los Baños, Laguna" (plain text) |
 | Landing footer | `506:717` / `506:767` | Same New Footer without the mountain band (D10) |
-| Forest backdrop | Landing `270:409` (h 1508, overlay `rgba(0,0,0,.52)`→`rgba(32,46,19,.52)`); About page fill (photo cover, full page, `rgba(23,32,14,.62)`); Species `553:1291` (h 2250, .69); FAQ `553:1296` (h 3221, .69); Map `553:1284` (h 2487, .77) | Same photo, imageRef `77b8203e…` = `public/images/hero.jpg` |
+| Forest backdrop | Landing `270:409` (h 1508, overlay `rgba(0,0,0,.52)`→`rgba(32,46,19,.52)`); About page fill (photo cover, full page; **corrected in T8:** `rgba(18,21,15,.37)` over a fade `rgba(123,161,90,0)` → `rgba(32,46,19,.7)` at 74%); Species `553:1291` (h 2250, .69); FAQ `553:1296` (h 3221, .69); Map `553:1284` (h 2487, .77) | Same photo, imageRef `77b8203e…` = `public/images/hero.jpg` |
 | Curved titles (reference only) | `572:918` About "WANT TO KNOW ABOUT MBG?" (TEXT_PATH, Flora Bold 64, `#E9E991`, +0.01em, uppercase); `606:1096` FAQ "Quick answers before you ask!"; `275:672` / `275:676` Landing captions (Flora Bold 48, lowercase) | Used by R3/R4/R5, not wired in R0 |
 
 **Intended deviations** (recorded as accepted deviations in `docs/REDESIGN_PLAN.md` in T8):
@@ -123,6 +123,10 @@ File `rMr6PAgg6ZPWsDdQwbPGgk`, section `546:225` "RESULT" on canvas `267:179`.
 5. **`/faq` content:** the page keeps its current Inquiries sections until R5 (D6). Only the
    nav, footer and backdrop are audited against Figma in R0.
 6. **Nav "Explore Map" → `/map2`** until R1.
+
+T8's audit added three more (Book Now border, Landing light overlay `271:430`, footer row
+height); all nine are in `docs/REDESIGN_PLAN.md` → *Accepted deviations*. Deviation 1 there
+no longer covers About, which T8 matched to its frame.
 
 ## Routes and redirects
 
@@ -329,7 +333,9 @@ Commit: `feat(nav): FAQ’s link to /faq; redirect /inquiries and /dos-and-donts
 
 **Status: ✅ Done** (`8ddd1d4`, plus the follow-up `dbd3e5f`).
 Verified on a production build against a throwaway seeded Postgres (:5433), checked against a
-render of Figma `662:6865`. At 1440 the footer is band 290 + body 372 px, the same as the frame.
+render of Figma `662:6865`. At 1440 the footer is band 290 + body 372 px. **Corrected in T8:** the frame
+is 635 (band box 263; the export's extra 27px of lines spill over the content above), and the
+inner-page body has top padding 0.
 `.footer__body` gets `min-height: 372px` with its content centred, as in the component (the
 plan's CSS alone gave 339). Copy, colours and type match the node map; links go
 `#BBBB78` → `#F2EEDD` (400) on hover; Facebook and the address have no hover; `tel:`/`mailto:` hrefs;
@@ -720,8 +726,20 @@ Commit: `chore(agents): figma-fidelity auditor for Claude Code; RESULT as source
 
 **Model:** Opus 5.5, high effort to run the audit and fix or triage its findings; Haiku (grunt) can take the screenshots and the build. Docs edits and the PR body are Sonnet-level.
 
-**Status: 🟡 In progress.** Step 1 done: `docs/evidence/r0/baseline/before-{home,about,species,inquiries,map,map2}.png`
-(1440 wide, full page, headless Chromium), taken before T2's code change and committed with T2.
+**Status: ✅ Done.** Step 1: `docs/evidence/r0/baseline/before-*.png`, committed with T2.
+Steps 2–4: AGENTS.md, README.md and `docs/REDESIGN_PLAN.md` updated (five ticks, *Footer contact*
+Decision, *Accepted deviations* 1–9). Step 5: the figma-fidelity audit (Claude Code agent from T7)
+found the About overlay, footer body padding, band height (290 in flow vs Figma's 263), Landing nav fill,
+nav spacing at 1440, footer row alignment, Book Now border and the Landing light overlay. Fixed in
+`3d4418a`: About uses its frame's overlay (`ForestBackdrop variant="about"`); the band's top 27px
+overlap the content above (`margin-top` in % so it scales) with `pointer-events: none`; inner-page
+body top padding 0 at ≥1081; footer row `flex-end` with a 651px links frame; Landing nav
+`rgba(26,37,15,.94)`; nav at ≥1440 start-aligned with 163px gaps. Measured at 1440: footer block
+634, links at x 608, brand x 103; no horizontal scroll at 1440/1080/390. The Map end colour (T5 finding b),
+Book Now border, Landing overlay `271:430` and footer row height are recorded deviations. Step 6:
+`t8/t8-*-compare.jpg` and `t8-*-figma.jpg` (`bc2c569` → `3d4418a`, config `t8-figma.json`, Figma renders
+reused from `t5/figma-src/`), `t8-after-*-390.png`, `t8-nav-states.png`, `t8-book-now-hover.png`,
+`t8-footer-1440.png`. Step 7: `npm run build` passes.
 
 **Grunt:** take the screenshots (per the vault note `Tools/Instructions/Browser-Automation`),
 run `npm run build` and report its tail. Also prepare the release-asset upload command.

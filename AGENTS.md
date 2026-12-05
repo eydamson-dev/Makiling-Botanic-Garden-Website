@@ -55,12 +55,12 @@ Route handlers, Server Actions, `proxy.js`, and request-time rendering are all a
   row unmounts first and the toast would never appear. Old `/admin/species*` and
   `/admin/map2-stations*` URLs 308-redirect to the new section.
 - **Public API:** `POST /api/inquiries` (server-validated; `lib/validation.js`). The public
-  `/`, `/about`, `/map`, `/inquiries` and `/species` pages are dynamic and
-  read their content from the database. The standalone `/dos-and-donts` page was merged into
-  `/inquiries` (M3); the old path 308-redirects there via `next.config.mjs`.
+  `/`, `/about`, `/map`, `/faq` and `/species` pages are dynamic and
+  read their content from the database. `/dos-and-donts` and `/inquiries` 308-redirect to
+  `/faq` (R0) via `next.config.mjs`.
 - **Booking (M2):** there is no in-app booking form. Every "Book Now" CTA opens an
   **admin-editable external form URL** (`booking_url`, a `site_settings` key, in a new tab)
-  and falls back to `/inquiries` when unset. See `docs/REBRAND_PLAN.md`.
+  and falls back to `/faq` when unset. See `docs/REBRAND_PLAN.md`.
 - **Uploads:** admin-only `POST /api/media` (`lib/media.js`, `savePhoto(file, folder)`) saves
   images under `public/uploads/species/` with random names (one photo per plant). The public
   `/species` page reads from `lib/species.js` (published only, display order) with shipped
@@ -210,6 +210,8 @@ with file:line references.
 - **Inquiries** submit to the backend and are handled in `/admin`. **Booking** is an external
   form link (see *Booking (M2)* above), not an in-app form. Other forms (if added) stay
   client-side UI-only until their own milestone — see `docs/ADMIN_PLAN.md`.
+- Display face: ITC Flora via `next/font/local` (`app/layout.jsx`, `--font-flora`); source
+  assets live in `assets/source/` (Git LFS).
 
 ## Git workflow (required)
 

@@ -86,10 +86,10 @@ docker compose down            # stop (add -v to also drop the DB + uploads volu
   opens (external, in a new tab).
 - `/admin/faqs` — add, edit, reorder, and delete FAQs.
 
-The public `/`, `/about`, `/map`, `/inquiries` and `/species` pages read
+The public `/`, `/about`, `/map`, `/faq` and `/species` pages read
 their content from the database, so admin edits appear without a redeploy.
-`/dos-and-donts` is gone as of M3 — the rules now live on `/inquiries`, and the old path
-308-redirects there (`next.config.mjs`).
+`/dos-and-donts` and `/inquiries` 308-redirect to `/faq` (R0, `next.config.mjs`); the
+rules and the inquiry form live there until the FAQ redesign (R5).
 
 Photos are uploaded through `POST /api/media` (admin-only) and saved under
 `public/uploads/species/` (one photo per plant). In production that directory is a Coolify

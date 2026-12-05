@@ -1,0 +1,433 @@
+{
+  "task": "t8",
+  "title": "R0 Foundation: nav, footer and forest backdrop",
+  "oldRef": "bc2c569",
+  "newRef": "3d4418a",
+  "pages": [
+    {
+      "name": "home",
+      "old": "/",
+      "new": "/",
+      "label": "/ (Landing)",
+      "figma": "../t5/figma-src/t5-figma-home.jpg",
+      "figmaNode": "Landing Page 550:770",
+      "regions": [
+        {
+          "title": "Nav bar",
+          "old": {
+            "sel": ".nav"
+          },
+          "new": {
+            "sel": ".nav"
+          },
+          "figma": {
+            "rect": [
+              0,
+              0,
+              1440,
+              118
+            ]
+          },
+          "oldText": "Inter wordmark, fifth link \"Inquiries\" → /inquiries.",
+          "newText": "Flora Bold 22 wordmark, \"FAQ’s\" → /faq; 163px gaps at 1440; Landing fill rgba(26,37,15,.94).",
+          "figmaText": "Nav 358:340 (Landing instance 593:1066). Matches; Explore Map → /map2 until R1 (deviation 6)."
+        },
+        {
+          "title": "Forest backdrop",
+          "old": {
+            "sel": ".page"
+          },
+          "new": {
+            "sel": ".forest-backdrop"
+          },
+          "figma": {
+            "rect": [
+              0,
+              0,
+              1440,
+              1508
+            ]
+          },
+          "oldText": "each page's own background photo/wash.",
+          "newText": "ForestBackdrop .52, 1508 px, 240px fade.",
+          "figmaText": "270:409, .52 gradient. Matches; fade = deviation 2."
+        },
+        {
+          "title": "Footer (no band)",
+          "old": {
+            "sel": ".footer"
+          },
+          "new": {
+            "sel": ".footer__body"
+          },
+          "figma": {
+            "rect": [
+              0,
+              5073,
+              1440,
+              480
+            ]
+          },
+          "oldText": "old footer with newsletter and Privacy/Terms.",
+          "newText": "New Footer, no band (D10); its absolute placement stays until R3.",
+          "figmaText": "506:717 New Footer without band. Matches; placement is R3's."
+        }
+      ]
+    },
+    {
+      "name": "about",
+      "old": "/about",
+      "new": "/about",
+      "label": "/about",
+      "figma": "../t5/figma-src/t5-figma-about.jpg",
+      "figmaNode": "About Us 550:772",
+      "regions": [
+        {
+          "title": "Nav bar",
+          "old": {
+            "sel": ".nav"
+          },
+          "new": {
+            "sel": ".nav"
+          },
+          "figma": {
+            "rect": [
+              0,
+              0,
+              1440,
+              118
+            ]
+          },
+          "oldText": "Inter wordmark, fifth link \"Inquiries\" → /inquiries.",
+          "newText": "Flora Bold 22 wordmark, \"FAQ’s\" → /faq; 163px gaps at 1440; fill rgba(32,46,19,.94).",
+          "figmaText": "Nav 358:340. Matches; Explore Map → /map2 until R1 (deviation 6)."
+        },
+        {
+          "title": "Forest backdrop",
+          "old": {
+            "sel": ".page"
+          },
+          "new": {
+            "sel": ".forest-backdrop"
+          },
+          "figma": {
+            "rect": [
+              0,
+              0,
+              1440,
+              5119
+            ]
+          },
+          "oldText": "each page's own background photo/wash.",
+          "newText": "ForestBackdrop variant=\"about\": .37 wash over a fade to .7 green at 74%, whole page.",
+          "figmaText": "frame fill: same photo, rgba(18,21,15,.37) over rgba(123,161,90,0)→rgba(32,46,19,.7) at 74%. Matches (fixed in T8)."
+        },
+        {
+          "title": "Footer: band + body",
+          "old": {
+            "sel": ".footer"
+          },
+          "new": {
+            "sel": ".footer",
+            "y0": 27
+          },
+          "figma": {
+            "rect": [
+              0,
+              4484,
+              1440,
+              635
+            ]
+          },
+          "oldText": "old footer (newsletter, Privacy/Terms) and a per-page mountain band.",
+          "newText": "mountain band 662:6866 (263 box, lines spill 27px up) + New Footer 372: logo, Explore, Contact (fixed copy, D4).",
+          "figmaText": "662:6865 block, 635 tall. Matches; Facebook plain text and tel:/mailto: (deviation 3)."
+        }
+      ]
+    },
+    {
+      "name": "species",
+      "old": "/species",
+      "new": "/species",
+      "label": "/species",
+      "figma": "../t5/figma-src/t5-figma-species.jpg",
+      "figmaNode": "Species and Plants 550:773",
+      "regions": [
+        {
+          "title": "Nav bar",
+          "old": {
+            "sel": ".nav"
+          },
+          "new": {
+            "sel": ".nav"
+          },
+          "figma": {
+            "rect": [
+              0,
+              0,
+              1440,
+              118
+            ]
+          },
+          "oldText": "Inter wordmark, fifth link \"Inquiries\" → /inquiries.",
+          "newText": "Flora Bold 22 wordmark, \"FAQ’s\" → /faq; 163px gaps at 1440; fill rgba(32,46,19,.94).",
+          "figmaText": "Nav 358:340. Matches; Explore Map → /map2 until R1 (deviation 6)."
+        },
+        {
+          "title": "Forest backdrop",
+          "old": {
+            "sel": ".page"
+          },
+          "new": {
+            "sel": ".forest-backdrop"
+          },
+          "figma": {
+            "rect": [
+              0,
+              0,
+              1440,
+              2250
+            ]
+          },
+          "oldText": "each page's own background photo/wash.",
+          "newText": "ForestBackdrop .69, 2250 px.",
+          "figmaText": "553:1291, .69 gradient. Matches."
+        },
+        {
+          "title": "Footer: band + body",
+          "old": {
+            "sel": ".footer"
+          },
+          "new": {
+            "sel": ".footer",
+            "y0": 27
+          },
+          "figma": {
+            "rect": [
+              0,
+              1822,
+              1440,
+              635
+            ]
+          },
+          "oldText": "old footer (newsletter, Privacy/Terms) and a per-page mountain band.",
+          "newText": "mountain band 662:6866 (263 box, lines spill 27px up) + New Footer 372: logo, Explore, Contact (fixed copy, D4).",
+          "figmaText": "662:6865 block, 635 tall. Matches; Facebook plain text and tel:/mailto: (deviation 3)."
+        }
+      ]
+    },
+    {
+      "name": "faq",
+      "old": "/inquiries",
+      "new": "/faq",
+      "label": "/inquiries → /faq",
+      "figma": "../t5/figma-src/t5-figma-faq.jpg",
+      "figmaNode": "INQUIRIES 550:774",
+      "regions": [
+        {
+          "title": "Nav bar",
+          "old": {
+            "sel": ".nav"
+          },
+          "new": {
+            "sel": ".nav"
+          },
+          "figma": {
+            "rect": [
+              0,
+              0,
+              1440,
+              118
+            ]
+          },
+          "oldText": "Inter wordmark, fifth link \"Inquiries\" → /inquiries.",
+          "newText": "Flora Bold 22 wordmark, \"FAQ’s\" → /faq; 163px gaps at 1440; fill rgba(32,46,19,.94).",
+          "figmaText": "Nav 358:340. Matches; Explore Map → /map2 until R1 (deviation 6)."
+        },
+        {
+          "title": "Forest backdrop",
+          "old": {
+            "sel": ".page"
+          },
+          "new": {
+            "sel": ".forest-backdrop"
+          },
+          "figma": {
+            "rect": [
+              0,
+              0,
+              1440,
+              3221
+            ]
+          },
+          "oldText": "each page's own background photo/wash.",
+          "newText": "ForestBackdrop .69, 3221 px (capped at the page).",
+          "figmaText": "553:1296, .69. Matches; page body is R5's (deviation 5)."
+        },
+        {
+          "title": "Footer: band + body",
+          "old": {
+            "sel": ".footer"
+          },
+          "new": {
+            "sel": ".footer",
+            "y0": 27
+          },
+          "figma": {
+            "rect": [
+              0,
+              2586,
+              1440,
+              635
+            ]
+          },
+          "oldText": "old footer (newsletter, Privacy/Terms) and a per-page mountain band.",
+          "newText": "mountain band 662:6866 (263 box, lines spill 27px up) + New Footer 372: logo, Explore, Contact (fixed copy, D4).",
+          "figmaText": "662:6865 block, 635 tall. Matches; Facebook plain text and tel:/mailto: (deviation 3)."
+        }
+      ]
+    },
+    {
+      "name": "map",
+      "old": "/map",
+      "new": "/map",
+      "label": "/map (Unity)",
+      "figma": "../t5/figma-src/t5-figma-map.jpg",
+      "figmaNode": "Explore the Map 550:771",
+      "regions": [
+        {
+          "title": "Nav bar",
+          "old": {
+            "sel": ".nav"
+          },
+          "new": {
+            "sel": ".nav"
+          },
+          "figma": {
+            "rect": [
+              0,
+              0,
+              1440,
+              118
+            ]
+          },
+          "oldText": "Inter wordmark, fifth link \"Inquiries\" → /inquiries.",
+          "newText": "Flora Bold 22 wordmark, \"FAQ’s\" → /faq; 163px gaps at 1440; fill rgba(32,46,19,.94).",
+          "figmaText": "Nav 358:340. Matches; Explore Map → /map2 until R1 (deviation 6)."
+        },
+        {
+          "title": "Forest backdrop",
+          "old": {
+            "sel": ".page"
+          },
+          "new": {
+            "sel": ".forest-backdrop"
+          },
+          "figma": {
+            "rect": [
+              0,
+              0,
+              1440,
+              2487
+            ]
+          },
+          "oldText": "each page's own background photo/wash.",
+          "newText": "ForestBackdrop .77, 2487 px, black → green.",
+          "figmaText": "553:1284 ends near-black rgba(1,1,0,.77): one formula for all pages (deviation 1)."
+        },
+        {
+          "title": "Footer: band + body",
+          "old": {
+            "sel": ".footer"
+          },
+          "new": {
+            "sel": ".footer",
+            "y0": 27
+          },
+          "figma": {
+            "rect": [
+              0,
+              2118,
+              1440,
+              635
+            ]
+          },
+          "oldText": "old footer (newsletter, Privacy/Terms) and a per-page mountain band.",
+          "newText": "mountain band 662:6866 (263 box, lines spill 27px up) + New Footer 372: logo, Explore, Contact (fixed copy, D4).",
+          "figmaText": "662:6865 block, 635 tall. Matches; Facebook plain text and tel:/mailto: (deviation 3)."
+        }
+      ]
+    },
+    {
+      "name": "map2",
+      "old": "/map2",
+      "new": "/map2",
+      "label": "/map2 (Explore Map)",
+      "figma": "../t5/figma-src/t5-figma-map.jpg",
+      "figmaNode": "Explore the Map 550:771",
+      "regions": [
+        {
+          "title": "Nav bar",
+          "old": {
+            "sel": ".nav"
+          },
+          "new": {
+            "sel": ".nav"
+          },
+          "figma": {
+            "rect": [
+              0,
+              0,
+              1440,
+              118
+            ]
+          },
+          "oldText": "Inter wordmark, fifth link \"Inquiries\" → /inquiries.",
+          "newText": "Flora Bold 22 wordmark, \"FAQ’s\" → /faq; 163px gaps at 1440; fill rgba(32,46,19,.94).",
+          "figmaText": "Nav 358:340. Matches; Explore Map → /map2 until R1 (deviation 6)."
+        },
+        {
+          "title": "Forest backdrop",
+          "old": {
+            "sel": ".page"
+          },
+          "new": {
+            "sel": ".forest-backdrop"
+          },
+          "figma": {
+            "rect": [
+              0,
+              0,
+              1440,
+              2487
+            ]
+          },
+          "oldText": "each page's own background photo/wash.",
+          "newText": "ForestBackdrop .77, 2487 px.",
+          "figmaText": "same Map frame; R1 replaces both maps (deviation 1)."
+        },
+        {
+          "title": "Footer: band + body",
+          "old": {
+            "sel": ".footer"
+          },
+          "new": {
+            "sel": ".footer",
+            "y0": 27
+          },
+          "figma": {
+            "rect": [
+              0,
+              2118,
+              1440,
+              635
+            ]
+          },
+          "oldText": "old footer (newsletter, Privacy/Terms) and a per-page mountain band.",
+          "newText": "mountain band 662:6866 (263 box, lines spill 27px up) + New Footer 372: logo, Explore, Contact (fixed copy, D4).",
+          "figmaText": "662:6865 block, 635 tall. Matches; Facebook plain text and tel:/mailto: (deviation 3)."
+        }
+      ]
+    }
+  ]
+}
