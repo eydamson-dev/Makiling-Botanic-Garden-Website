@@ -42,7 +42,10 @@ real map is the 3D model supplied in `resources/map.glb`.
 | Heading font | **ITC Flora (Flora Std Bold / Medium)**, self-hosted from the supplied woff2 files. Replaces the Inter fallback. **Not licensed for web use; kept for now** (owner, 2026-12-05). Defined once (`next/font/local` + one CSS variable) so it can be swapped in one change. |
 | Place and plant content | **Managed by MBG in the admin** (owner, 2026-12-05): place names and numbers (legend vs Species-area naming), plant ↔ place assignments and each place's featured plant. The seed is only a starting point. |
 | `.blend` files | Samples for now; real plant/house models come later. Ship them as **GLB**, never `.blend`. |
-| Build order | Foundation → 3D map → Species → Landing → About → FAQ. |
+| Build order | **Foundation → About → FAQ → Landing → Species → 3D map** (owner, 2026-12-05; was Foundation → 3D map → Species → Landing → About → FAQ). Website pages first, the map last. |
+| Landing map (interim) | Until R1, the Landing "find your way…" section shows the **Figma map picture** (Landing instance `I550:770;530:409`, image fill `08730534…`, with its drop shadow) and links where "Explore Map" points (`/map2` until R1). R1 swaps in the top-down render (owner, 2026-12-05). |
+| Species areas (interim) | Until R1, the "Browse by area" sidebar lists the existing `map2_stations` with published plants (the same table becomes the places table). R1's reseed to 30 places changes the list without code changes; MBG re-assigns plants in the admin. |
+| Production deploys | **Nothing goes to production until `feat/redesign` is complete** and shipped via `main`. On the owner's request, a feature branch may be deployed to production for MBG to preview; production is then redeployed from `main` (owner, 2026-12-05). A branch with a migration (R1 `0008`, R5's `inquiries` drop) changes the production database permanently: preview it only after a `pg_dump` backup that is restored afterwards, or on a separate preview app with its own database. |
 
 ## What changes, page by page
 
@@ -141,8 +144,10 @@ Each milestone (R0–R5, and the final ship) runs in its **own AI session**:
    `feat/redesign`**, never into `main`. Delete the milestone branch.
 8. **End:** update the vault Handoff with the PR link and the next milestone.
 
-Dependencies: R0 comes first. R2 needs R1 (areas are map places from migration `0008`).
-R3, R4 and R5 need only R0 and may run in any order. Ship needs all of them.
+Dependencies: R0 comes first. R4 and R5 need only R0. R3 needs R0 (it uses the interim Figma
+map picture). R2 needs R0 and reads areas from the existing `map2_stations`. R1 comes last and
+finishes R2 and R3 (30 places, the top-down render). Ship needs all of them. Build order: R0 →
+R4 → R5 → R3 → R2 → R1 → Ship.
 
 ## Progress
 
@@ -156,13 +161,13 @@ Status key: *Not started* · *In progress* · *In PR #n* · *Merged* (into `feat
 
 | # | Milestone | Branch | Detailed plan | Status | PR |
 |---|-----------|--------|---------------|--------|----|
-| P | Planning (this file, workflow) | `feat/redesign-foundation` | this file | In PR #19 | [#19](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/19) |
-| R0 | Foundation | `feat/foundation-redesign` | | Not started | |
-| R1 | 3D map | `feat/map-3d` | | Not started | |
-| R2 | Species & Plants | `feat/species-redesign` | | Not started | |
-| R3 | Landing | `feat/landing-redesign` | | Not started | |
+| P | Planning (this file, workflow) | `feat/redesign-foundation` | this file | Merged | [#19](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/19) |
+| R0 | Foundation | `feat/foundation-redesign` | [R0-foundation.md](redesign/R0-foundation.md) | In progress | |
 | R4 | About | `feat/about-redesign` | | Not started | |
 | R5 | FAQ | `feat/faq-redesign` | | Not started | |
+| R3 | Landing | `feat/landing-redesign` | | Not started | |
+| R2 | Species & Plants | `feat/species-redesign` | | Not started | |
+| R1 | 3D map | `feat/map-3d` | | Not started | |
 | — | Ship: `feat/redesign` → `main` | `feat/redesign` | | Not started | |
 
 Every milestone PR also needs: `npm run build` passing, a figma-fidelity audit with findings
@@ -194,11 +199,13 @@ resolved or recorded below, screenshots embedded in the PR, and this checklist u
 - [ ] Admin: assign plants to a place and pick its featured plant (`is_featured`); one featured plant per place
 - [ ] Unity build, `MapEmbed.jsx`, nginx `/build/`, Dockerfile LFS check, PixiJS removed; `/map2` → `/map`
 - [ ] `AGENTS.md` Unity/Map2 sections rewritten
+- [ ] Landing map picture replaced by the top-down render, linking to `/map`
+- [ ] Species "Browse by area" re-checked against the 30 places (counts, empty places hidden)
 
 ### R2 — Species & Plants
 
 - [ ] Full-width search
-- [ ] "Browse by area" sidebar (All, 3D Plant Models, places with published plants + counts)
+- [ ] "Browse by area" sidebar (All, 3D Plant Models, places with published plants + counts); places = existing `map2_stations` until R1
 - [ ] Results line + sort dropdown
 - [ ] New cards (photo, status pill, name, scientific name, area, "View Description →")
 - [ ] "View Description" opens the plant profile pop-up
@@ -206,7 +213,7 @@ resolved or recorded below, screenshots embedded in the PR, and this checklist u
 ### R3 — Landing
 
 - [ ] Hero
-- [ ] "find your way…" section with the top-down map render linking to `/map`
+- [ ] "find your way…" section with the interim Figma map picture (`I550:770;530:409`) linking to the Explore Map target (`/map2` until R1)
 - [ ] "Get to know our featured plants" photo band
 - [ ] "Simple steps to plan your visit" (4 steps) + visitor group photo
 
