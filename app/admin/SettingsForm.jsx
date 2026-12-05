@@ -25,7 +25,7 @@ export default function SettingsForm({ settings }) {
     <form className="admin-panel" action={formAction}>
       <h2 className="admin-subtitle">Contact &amp; hours</h2>
       <p className="admin-hint">
-        Contact &amp; hours appear on the public Inquiries page. The booking form URL
+        Contact &amp; hours appear on the public FAQ page. The booking form URL
         powers every &ldquo;Book Now&rdquo; link and opens in a new tab. Changes appear
         immediately.
       </p>

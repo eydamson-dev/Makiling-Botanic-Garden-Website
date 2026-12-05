@@ -55,12 +55,12 @@ Route handlers, Server Actions, `proxy.js`, and request-time rendering are all a
   row unmounts first and the toast would never appear. Old `/admin/species*` and
   `/admin/map2-stations*` URLs 308-redirect to the new section.
 - **Public API:** `POST /api/inquiries` (server-validated; `lib/validation.js`). The public
-  `/`, `/about`, `/map`, `/inquiries` and `/species` pages are dynamic and
-  read their content from the database. The standalone `/dos-and-donts` page was merged into
-  `/inquiries` (M3); the old path 308-redirects there via `next.config.mjs`.
+  `/`, `/about`, `/map`, `/faq` and `/species` pages are dynamic and
+  read their content from the database. `/dos-and-donts` and `/inquiries` 308-redirect to
+  `/faq` (R0) via `next.config.mjs`.
 - **Booking (M2):** there is no in-app booking form. Every "Book Now" CTA opens an
   **admin-editable external form URL** (`booking_url`, a `site_settings` key, in a new tab)
-  and falls back to `/inquiries` when unset. See `docs/REBRAND_PLAN.md`.
+  and falls back to `/faq` when unset. See `docs/REBRAND_PLAN.md`.
 - **Uploads:** admin-only `POST /api/media` (`lib/media.js`, `savePhoto(file, folder)`) saves
   images under `public/uploads/species/` with random names (one photo per plant). The public
   `/species` page reads from `lib/species.js` (published only, display order) with shipped
@@ -210,6 +210,8 @@ with file:line references.
 - **Inquiries** submit to the backend and are handled in `/admin`. **Booking** is an external
   form link (see *Booking (M2)* above), not an in-app form. Other forms (if added) stay
   client-side UI-only until their own milestone — see `docs/ADMIN_PLAN.md`.
+- Display face: ITC Flora via `next/font/local` (`app/layout.jsx`, `--font-flora`); source
+  assets live in `assets/source/` (Git LFS).
 
 ## Git workflow (required)
 
@@ -219,11 +221,38 @@ with file:line references.
   - a short description of what changed and why,
   - **test steps** the user can follow to verify manually,
   - **test evidence** — automated checks run plus screenshots/notes. Embed the screenshots
-    **inline in the PR body** (not just linked). Put the source files in `docs/evidence/`; the
+    **inline in the PR body** (not just linked). Put the source files in
+    `docs/evidence/<milestone>/<task>/` (e.g. `docs/evidence/r0/t4/`); the
     repo is **private**, so GitHub does **not** render committed/raw image URLs in a PR. Publish
     them as release assets and embed those URLs, e.g.
-    `gh release create pr-<n>-evidence docs/evidence/*.png --prerelease --target <branch>`, then
-    reference the `releases/download/...` URLs in the PR body.
+    `gh release create pr-<n>-evidence docs/evidence/<milestone>/*/*.{png,jpg} --prerelease --target <branch>`,
+    then reference the `releases/download/...` URLs in the PR body.
+- **Evidence layout:** one folder per milestone or feature under `docs/evidence/`, and inside it
+  one folder per task (`r0/t1/`, `r0/t2/` …); never loose files in `docs/evidence/` or the
+  milestone folder. Evidence for the whole milestone (final comparisons, extra breakpoints,
+  states) goes in the folder of the task that produces it (the docs/PR task). A shot of the
+  starting point taken before any code change goes in `<milestone>/baseline/`. Every file name
+  starts with its task (`t4-about-compare.jpg`), because release assets have no folders and
+  names must stay unique. Evidence from before this layout (2026-12-05) is in
+  `docs/evidence/archive/`.
+- **Old vs new, per task:** every task that changes a page gets an old-vs-new image at 1440
+  wide, made by `scripts/evidence/compare.sh <old-ref> <new-ref> <task-dir> <task>
+  <name>=<route>[,<new-route>] …` (old ref = the commit before the task, new ref = the task's
+  commit; needs a throwaway seeded `DATABASE_URL`; serves on `:3011`/`:3012`).
+  - **Page with a Figma design (from R0 T5 on):** one three-panel **Old | New | Figma** image
+    with the task's changes in numbered boxes, everything else lightly dimmed (still readable,
+    so side effects show), and a legend (what was there, what was built, what Figma has, and
+    any deviation). Export the page frames at 1× with the Figma MCP into
+    `<task-dir>/figma-src/` (JPEG), describe the regions and legend in
+    `<task-dir>/<task>-figma.json`, and run `compare.sh` with `FIGMA_CONFIG=<that file>`. It
+    writes `<task>-<name>-figma.jpg`; the format is in `scripts/evidence/figma-compare.mjs`,
+    and `r0/t5/` is the example. These pages get **no** separate two-panel image (decided
+    2026-12-06: it duplicated the Old and New panels).
+  - **Page without a Figma frame** (e.g. the Unity `/map`, or a breakpoint Figma doesn't
+    draw): the two-panel image `<task-dir>/<task>-<name>-compare.jpg`, e.g.
+    `r0/t4/t4-about-compare.jpg`. `compare.sh` makes it for every page not in `FIGMA_CONFIG`.
+  - **Nothing to show on screen:** record the before/after command output in
+    `<task>-<topic>-compare.md` instead.
 - **Do not merge.** The PR is the hand-off for the user's manual verification.
 - **Exception — the RESULT redesign (`docs/REDESIGN_PLAN.md`):** milestones branch from the
   integration branch **`feat/redesign`** and their PRs target it, not `main`, so production

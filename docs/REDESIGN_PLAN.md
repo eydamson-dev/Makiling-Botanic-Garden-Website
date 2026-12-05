@@ -45,6 +45,7 @@ real map is the 3D model supplied in `resources/map.glb`.
 | Build order | **Foundation → About → FAQ → Landing → Species → 3D map** (owner, 2026-12-05; was Foundation → 3D map → Species → Landing → About → FAQ). Website pages first, the map last. |
 | Landing map (interim) | Until R1, the Landing "find your way…" section shows the **Figma map picture** (Landing instance `I550:770;530:409`, image fill `08730534…`, with its drop shadow) and links where "Explore Map" points (`/map2` until R1). R1 swaps in the top-down render (owner, 2026-12-05). |
 | Species areas (interim) | Until R1, the "Browse by area" sidebar lists the existing `map2_stations` with published plants (the same table becomes the places table). R1's reseed to 30 places changes the list without code changes; MBG re-assigns plants in the admin. |
+| Footer contact | **Fixed copy in code** from Figma (Viber, Facebook, Email, address); not admin-editable (owner, 2026-12-05). |
 | Production deploys | **Nothing goes to production until `feat/redesign` is complete** and shipped via `main`. On the owner's request, a feature branch may be deployed to production for MBG to preview; production is then redeployed from `main` (owner, 2026-12-05). A branch with a migration (R1 `0008`, R5's `inquiries` drop) changes the production database permanently: preview it only after a `pg_dump` backup that is restored afterwards, or on a separate preview app with its own database. |
 
 ## What changes, page by page
@@ -137,9 +138,11 @@ Each milestone (R0–R5, and the final ship) runs in its **own AI session**:
    changes, step-by-step tasks, test plan, open questions. Link it in the Progress table.
 4. **Approval:** the owner reviews the plan in the session. **No code before the plan is
    approved.** Approved changes to scope go into the plan file and this file's checklist.
-5. **Build** the milestone; keep its checklist ticked as tasks land.
+5. **Build** the milestone; keep its checklist ticked as tasks land. Each task ends with its
+   old-vs-new evidence in its own folder, `docs/evidence/r<n>/t<k>/` (`scripts/evidence/compare.sh`; rules in
+   `AGENTS.md` → *Git workflow*), and the plan's test plans name the pages to compare.
 6. **PR** into `feat/redesign` with test steps, test evidence (build, figma-fidelity audit,
-   inline screenshots) and the row set to *In PR #n*. Not a draft once the work is done.
+   inline screenshots, including the per-task comparisons) and the row set to *In PR #n*. Not a draft once the work is done.
 7. **Merge:** the owner verifies and asks for the merge; it is **squash-merged into
    `feat/redesign`**, never into `main`. Delete the milestone branch.
 8. **End:** update the vault Handoff with the PR link and the next milestone.
@@ -162,7 +165,7 @@ Status key: *Not started* · *In progress* · *In PR #n* · *Merged* (into `feat
 | # | Milestone | Branch | Detailed plan | Status | PR |
 |---|-----------|--------|---------------|--------|----|
 | P | Planning (this file, workflow) | `feat/redesign-foundation` | this file | Merged | [#19](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/19) |
-| R0 | Foundation | `feat/foundation-redesign` | [R0-foundation.md](redesign/R0-foundation.md) | In progress | |
+| R0 | Foundation | `feat/foundation-redesign` | [R0-foundation.md](redesign/R0-foundation.md) | In PR #23 | [#23](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/23) |
 | R4 | About | `feat/about-redesign` | | Not started | |
 | R5 | FAQ | `feat/faq-redesign` | | Not started | |
 | R3 | Landing | `feat/landing-redesign` | | Not started | |
@@ -180,11 +183,11 @@ resolved or recorded below, screenshots embedded in the PR, and this checklist u
 
 ### R0 — Foundation
 
-- [ ] Source assets moved to `assets/source/` and tracked in Git LFS (`map.glb`, `.blend` files)
-- [ ] ITC Flora (Flora Std Bold / Medium) in `app/fonts/` via `next/font/local`, woff2 only
-- [ ] Nav: "FAQ's" → `/faq`; `/inquiries` and `/dos-and-donts` 308-redirect to `/faq`
-- [ ] New footer (logo, Explore + Contact columns, wavy cream lines; newsletter + Privacy/Terms removed)
-- [ ] Shared forest backdrop and curved-title (`TEXT_PATH`) component
+- [x] Source assets moved to `assets/source/` and tracked in Git LFS (`map.glb`, `.blend` files)
+- [x] ITC Flora (Flora Std Bold / Medium) in `app/fonts/` via `next/font/local`, woff2 only
+- [x] Nav: "FAQ's" → `/faq`; `/inquiries` and `/dos-and-donts` 308-redirect to `/faq`
+- [x] New footer (logo, Explore + Contact columns, wavy cream lines; newsletter + Privacy/Terms removed)
+- [x] Shared forest backdrop and curved-title (`TEXT_PATH`) component
 
 ### R1 — 3D map
 
@@ -236,6 +239,33 @@ resolved or recorded below, screenshots embedded in the PR, and this checklist u
 - [ ] Final PR `feat/redesign` → `main` merged with a merge commit; production checked
 - [ ] Old plans marked historical (`REBRAND_PLAN.md`, `MAP2_PLAN.md`); vault updated
 - [ ] ITC Flora license decision revisited (license or swap)
+
+### Accepted deviations
+
+Recorded by each milestone's figma-fidelity audit. Each one cites the milestone plan that
+details it.
+
+**R0** ([R0-foundation.md](redesign/R0-foundation.md), *Figma node map* → *Intended deviations*):
+
+1. **Backdrop overlay:** one formula, `rgba(0,0,0,s)` → `rgba(32,46,19,s)`, for Landing, Species, FAQ
+   and both maps. The Map frame (`553:1284`) ends in near-black `rgba(1,1,0,.77)` and adds a faint
+   `rgba(45,59,33,.16→.43)` rect (`300:681`); both maps use the green end and no rect until R1
+   replaces them. About uses its own frame overlay (`forest-backdrop--about`), which matches Figma.
+2. **Backdrop bottom edge:** a 240px fade into `--green-deep` instead of a hard edge, because
+   the current page content does not cover the edge everywhere.
+3. **Contact links:** Viber is `tel:`, Email is `mailto:`, and Facebook is plain text until MBG
+   sends the page URL.
+4. **Responsive nav and footer:** Figma has only 1440 frames. The nav keeps its ≤1080 menu and
+   uses `space-between` below 1440. The footer stacks at ≤1080 and ≤760.
+5. **`/faq` content:** the page keeps the old Inquiries sections until R5 (interim; R0 D6).
+6. **Nav "Explore Map" → `/map2`** until R1.
+7. **Book Now border:** the default state has a 1px transparent border (2px larger than Figma)
+   so that the hover border does not shift the layout.
+8. **Landing light overlay** `271:430` (`rgba(32,46,19,.01→.11)`): not built in R0. It is
+   nearly invisible and belongs to the Landing hero (R3).
+9. **Footer row height:** the brand block is 260 tall (Figma row 247), so the footer content
+   sits about 6px higher in the 372px body. It comes from the logo frame and text spacing,
+   which match Figma one by one.
 
 ## Legend places (from Figma, spelling to confirm with MBG)
 

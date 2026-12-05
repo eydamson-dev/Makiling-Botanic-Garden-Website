@@ -1,4 +1,5 @@
 import FaqAccordion from "../FaqAccordion";
+import ForestBackdrop from "../ForestBackdrop";
 import InquiryForm from "../InquiryForm";
 import PageHeader from "../PageHeader";
 import SiteFooter from "../SiteFooter";
@@ -8,9 +9,9 @@ import { getFaqs, getSiteSettings } from "../../lib/content";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Inquiries — Makiling Botanic Gardens",
+  title: "FAQ’s — Makiling Botanic Gardens",
   description:
-    "Questions about visiting or bookings at the Makiling Botanic Garden? Send the MBG team a message.",
+    "Quick answers about visiting Makiling Botanic Gardens, the garden's do's and don'ts, and how to reach the MBG team.",
 };
 
 const DOS = [
@@ -31,7 +32,7 @@ const DONTS = [
   "Touch labeled specimens or signage",
 ];
 
-export default async function InquiriesPage() {
+export default async function FaqPage() {
   const [faqs, settings] = await Promise.all([getFaqs(), getSiteSettings()]);
 
   const contact = [
@@ -43,12 +44,13 @@ export default async function InquiriesPage() {
   ];
 
   return (
-    <div className="page inquiries-page">
-      <SiteNav active="/inquiries" bookingUrl={settings.booking_url} />
+    <div className="page inquiries-page page--forest">
+      <ForestBackdrop shade={0.69} height={3221} />
+      <SiteNav active="/faq" bookingUrl={settings.booking_url} />
 
       <PageHeader
         eyebrow="we would love to hear from you"
-        title="Inquiries"
+        title="FAQ’s"
         lede="Questions about visiting or bookings? Send us a message and the MBG team will get back to you."
       />
 
@@ -154,12 +156,7 @@ export default async function InquiriesPage() {
         </div>
       </section>
 
-      <div className="mountain-band" aria-hidden="true">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/decor/mountain-band-inquiries.svg" alt="" />
-      </div>
-
-      <SiteFooter bookingUrl={settings.booking_url} />
+      <SiteFooter />
     </div>
   );
 }

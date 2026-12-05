@@ -15,3 +15,4 @@ docker-compose*.yml
 compose.yaml
 Dockerfile
 .dockerignore
+assets/

@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import ForestBackdrop from "./ForestBackdrop";
 import SiteFooter from "./SiteFooter";
 import SiteNav from "./SiteNav";
 import { getSiteSettings } from "../lib/content";
@@ -35,19 +36,12 @@ export default async function Home() {
   const settings = await getSiteSettings();
 
   return (
-    <div className="page landing-page">
+    <div className="page landing-page page--forest">
+      <ForestBackdrop shade={0.52} height={1508} priority />
       <SiteNav active="/" bookingUrl={settings.booking_url} />
 
       <div className="landing">
         <section className="landing-hero" aria-labelledby="hero-title">
-          <Image
-            className="landing-hero__photo"
-            src="/images/hero.jpg"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-          />
           <div className="landing-hero__content">
             <h1 className="landing-hero__title" id="hero-title">
               <span>Wander through</span>
@@ -176,7 +170,7 @@ export default async function Home() {
           />
         </div>
 
-        <SiteFooter bookingUrl={settings.booking_url} />
+        <SiteFooter band={false} />
       </div>
     </div>
   );

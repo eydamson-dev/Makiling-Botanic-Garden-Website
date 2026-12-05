@@ -220,15 +220,9 @@
 }
 
 /* --- Species cards (UPDATED HI-FRAME) --- */
+/* The forest photo is the shared ForestBackdrop (app/ForestBackdrop.jsx). */
 .species-page {
   background-color: var(--green-deep);
-  background-image:
-    linear-gradient(rgba(31, 58, 36, 0.49), rgba(31, 58, 36, 0.49)),
-    linear-gradient(180deg, rgba(31, 58, 36, 0.09) 0%, rgba(233, 233, 145, 0.2) 100%),
-    url("/images/inquiries/inquiries-background.jpg");
-  background-position: center top;
-  background-size: cover;
-  background-repeat: no-repeat;
 }
 
 .species-page .page-header {
@@ -406,16 +400,6 @@
   color: var(--white);
 }
 
-.mountain-band {
-  overflow: hidden;
-  line-height: 0;
-}
-
-.mountain-band img {
-  width: 100%;
-  height: auto;
-}
-
 .help-strip {
   display: flex;
   flex-direction: column;
@@ -451,16 +435,8 @@
 
 /* --- About page (UPDATED HI-FRAME) --- */
 .about-page {
-  /* The UPDATED HI-FRAME uses one botanical image behind the complete page,
-     with a dark olive wash and the long green fade from the Figma frame. */
+  /* The forest photo is the shared ForestBackdrop (app/ForestBackdrop.jsx). */
   background-color: var(--green-deep);
-  background-image:
-    linear-gradient(180deg, rgba(123, 161, 90, 0) 0%, rgba(45, 59, 33, 0.7) 74%),
-    linear-gradient(rgba(22, 36, 25, 0.56), rgba(22, 36, 25, 0.56)),
-    url("/images/about/about-background.jpg");
-  background-position: center top;
-  background-size: cover;
-  background-repeat: no-repeat;
   color: var(--paper);
 }
 
@@ -1097,14 +1073,8 @@
 
 /* --- Inquiries page (UPDATED HI-FRAME) --- */
 .inquiries-page {
+  /* The forest photo is the shared ForestBackdrop (app/ForestBackdrop.jsx). */
   background-color: var(--green-deep);
-  background-image:
-    linear-gradient(rgba(31, 58, 36, 0.55), rgba(31, 58, 36, 0.55)),
-    linear-gradient(180deg, rgba(139, 119, 119, 0) 0%, rgba(31, 58, 36, 1) 100%),
-    url("/images/inquiries/inquiries-background.jpg");
-  background-position: center top;
-  background-size: cover;
-  background-repeat: no-repeat;
   color: var(--paper);
 }
 

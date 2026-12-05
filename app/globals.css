@@ -28,10 +28,10 @@
   --radius-card: 16px;
   --radius-pill: 30px;
 
-  /* Display face: the design uses ITC Flora Bold (commercial); the Figma
-     renders fall back to Inter Bold, so Inter is the closest free match. */
-  --font-display: var(--font-inter), "Inter", system-ui, sans-serif;
-  --font-script: var(--font-inter), "Inter", system-ui, sans-serif;
+  /* Display face: ITC Flora (app/layout.jsx, --font-flora). Inter covers any
+     glyph Flora lacks. */
+  --font-display: var(--font-flora), var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-script: var(--font-flora), var(--font-inter), "Inter", system-ui, sans-serif;
 }
 
 * {
@@ -86,6 +86,40 @@ img {
   padding-inline: var(--pad-x);
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Heading on an SVG path (app/CurvedTitle.jsx). */
+.curved-title {
+  margin: 0;
+  color: var(--cream);
+  line-height: 0;
+}
+
+.curved-title__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.curved-title__text {
+  fill: currentColor;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
 /* Every Figma page frame is 1440 wide, so the whole page — nav, sections and
  * footer — is one centred canvas. Wider viewports letterbox evenly instead of
  * letting individual sections escape to full-bleed. */
@@ -96,6 +130,50 @@ img {
   margin-inline: auto;
   overflow: hidden;
   background: linear-gradient(180deg, var(--page-top) 0%, var(--page-bottom) 100%);
+}
+
+/* Shared forest backdrop (app/ForestBackdrop.jsx). The page is its own stacking
+   context, so the backdrop's z-index -1 sits above the page fill and below content. */
+.page--forest {
+  isolation: isolate;
+  background: var(--green-deep);
+}
+
+.forest-backdrop {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: var(--forest-height, 100%);
+  max-height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.forest-backdrop__photo {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.forest-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, transparent calc(100% - 240px), var(--green-deep) 100%),
+    linear-gradient(
+      180deg,
+      rgb(0 0 0 / var(--forest-shade)) 0%,
+      rgb(32 46 19 / var(--forest-shade)) 100%
+    );
+}
+
+/* About (Figma 550:772 frame fill): a flat .37 dark wash over a fade that reaches
+   .7 green at 74%, instead of the shared shade gradient. */
+.forest-backdrop--about::after {
+  background:
+    linear-gradient(180deg, transparent calc(100% - 240px), var(--green-deep) 100%),
+    linear-gradient(rgb(18 21 15 / 0.37), rgb(18 21 15 / 0.37)),
+    linear-gradient(180deg, rgb(123 161 90 / 0) 0%, rgb(32 46 19 / 0.7) 74%);
 }
 
 /* Buttons — UPDATED HI-FRAME: 5px radius, compact, pink on hover. */
@@ -321,6 +399,20 @@ img {
   transform: translateY(-7px) rotate(-45deg);
 }
 
+/* Figma nav at 1440: start-aligned, 163px between brand, links and Book Now, with a
+   271px wordmark box. Narrower widths keep space-between. */
+@media (min-width: 1440px) {
+  .nav__inner {
+    justify-content: flex-start;
+    gap: 163px;
+  }
+
+  .nav__wordmark {
+    display: inline-block;
+    width: 271px;
+  }
+}
+
 @media (max-width: 1080px) {
   .nav__inner {
     gap: 12px;
@@ -401,7 +493,7 @@ img {
   max-width: 1440px;
   margin-inline: auto;
   overflow: hidden;
-  background: var(--green-deep);
+  background: transparent;
 }
 
 .landing-hero {
@@ -409,28 +501,8 @@ img {
   min-height: 100svh;
   padding: 150px 20px 80px;
   overflow: hidden;
-  background: var(--green-deep);
+  background: transparent;
   color: var(--cream);
-}
-
-.landing-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  width: 100%;
-  background-image:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(32, 46, 19, 0.55) 100%),
-    linear-gradient(180deg, rgba(32, 46, 19, 0.05) 22%, rgba(32, 46, 19, 0.53) 100%);
-  background-size: cover;
-  background-position: center;
-}
-
-/* `fill` sizes the image to the hero box; object-fit does the cropping. */
-.landing-hero__photo {
-  z-index: 0;
-  object-fit: cover;
-  object-position: center;
 }
 
 .landing-hero__content {
@@ -628,6 +700,7 @@ img {
     position: absolute;
     inset: 0 0 auto 0;
     z-index: 20;
+    background: rgba(26, 37, 15, 0.94);
   }
 
   .landing {
@@ -843,83 +916,136 @@ img {
   text-align: center;
 }
 
-/* Footer (rebrand: multi-column) */
+/* Footer (RESULT: New Footer 662:6401 + mountain band 662:6866) */
 .footer {
   position: relative;
   margin-top: -1px;
   background: var(--ink);
   color: var(--sage);
-  padding-block: 84px 32px;
 }
 
-.footer__inner,
-.footer__bottom {
-  padding-inline: 64px;
+.footer--band {
+  background: transparent;
 }
 
-.footer__logo {
-  width: 143px;
-  height: 152px;
-  margin-bottom: 18px;
-  object-fit: contain;
+/* The wave's bottom corners curve in by a few px; the --ink strip behind the
+   band's bottom 15% (below the wave's lowest dip, 76%) closes them against the
+   body. The wave fill (#202E13 + 20% black) equals --ink. */
+.footer__band {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: -1px;
+  background: linear-gradient(180deg, transparent 85%, var(--ink) 85%);
 }
 
-.footer__grid {
+/* Figma's band box is 263 tall; the export's top 27px (scribble lines) spill over the
+   content above, as in the frame, so the footer block is 263 + 372. */
+.footer--band .footer__band {
+  position: relative;
+  margin-top: calc(-27 / 1442 * 100%);
+  pointer-events: none;
+}
+
+.footer__body {
   display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 372px;
+  padding: 47px 64px 32px;
+  background: var(--ink);
+}
+
+.footer__row {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 48px;
+  gap: 133px;
+  width: 100%;
+  max-width: 1308px;
+  min-height: 247px;
+  margin-inline: auto;
+  padding-inline: 27px;
 }
 
 .footer__brand {
-  width: 506px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 460px;
   max-width: 100%;
-  flex-shrink: 0;
 }
 
-.footer__links {
+.footer__logo {
+  width: 141px;
+  height: 150px;
+  margin: 10px;
+  object-fit: contain;
+}
+
+.footer__brand-text {
   display: flex;
-  gap: 72px;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
 }
 
 .footer__brand-title {
-  margin: 0 0 37px;
+  margin: 0;
   color: var(--paper);
   font-size: 22px;
-  line-height: 1;
+  line-height: 1.2;
 }
 
-.footer__tagline {
-  margin: 0 0 37px;
+.footer__copy {
+  margin: 0;
   color: var(--sage);
   font-size: 14px;
   line-height: 20px;
 }
 
-.footer__subscribe {
+.footer__links {
   display: flex;
-  width: 100%;
-  overflow: hidden;
-  border-radius: 2px;
-  background: var(--paper);
+  align-self: flex-end;
+  justify-content: flex-end;
+  padding-top: 10px;
 }
 
-.footer__subscribe input {
-  flex: 1;
-  min-width: 0;
-  padding: 14px 16px;
-  border: 0;
-  background: transparent;
-  color: var(--green-deep);
-  font: inherit;
-  font-size: 13px;
+/* The inner-page footer instances (662:6869 …) override the top padding to 0 (the row
+   is centred in the 372px body). Stacked layouts (≤1080) keep their padding. */
+@media (min-width: 1081px) {
+  .footer--band .footer__body {
+    padding-top: 0;
+  }
+
+  /* Row content is end-aligned, with the link columns in a 651px frame. */
+  .footer__row {
+    justify-content: flex-end;
+  }
+
+  .footer__links {
+    width: 651px;
+  }
 }
 
-.footer__subscribe input::placeholder {
-  color: #6b6f62;
+.footer__col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  text-align: right;
+}
+
+.footer__col--explore {
+  width: 195px;
+}
+
+.footer__col--contact {
+  width: 368px;
 }
 
 .footer__col-title {
-  margin: 0 0 12px;
+  margin: 0;
   color: var(--sage);
   font-size: 13px;
   font-weight: 600;
@@ -927,45 +1053,33 @@ img {
   text-transform: uppercase;
 }
 
-/* The design's first column title is sentence case. */
-.footer__col:first-child .footer__col-title {
-  text-transform: none;
-}
-
-.footer__col-links {
+.footer__col-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
+  align-items: flex-end;
   gap: 12px;
+  color: var(--sand);
   font-size: 14px;
   font-weight: 300;
 }
 
-.footer__col-links a {
+.footer__col-list a {
   color: var(--sand);
+  transition: color 0.15s ease;
 }
 
-.footer__col-links a:hover,
-.footer__col-links a:focus-visible {
+.footer__col-list a:hover,
+.footer__col-list a:focus-visible {
   color: var(--paper);
   font-weight: 400;
-  text-decoration: none;
 }
 
-.footer__bottom {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 10px;
-  color: var(--sage);
-  font-size: 12px;
-}
-
-.footer__bottom p {
-  margin: 0;
+.footer__col-list a:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 2px;
 }
 
 /* Interactive map page — Figma frame "Explore the Map" (#300:659).
@@ -978,14 +1092,6 @@ img {
 .map-stage {
   position: relative;
   padding: 150px 24px 0;
-  background-image:
-    linear-gradient(180deg, rgba(131, 131, 81, 0) 0%, rgba(32, 46, 19, 0) 29%, #202e13 100%),
-    linear-gradient(180deg, rgba(45, 59, 33, 0.16) 0%, rgba(45, 59, 33, 0.43) 100%),
-    linear-gradient(180deg, rgba(32, 46, 19, 0.51), rgba(32, 46, 19, 0.51)),
-    url("/images/map/forest-bg.webp");
-  background-size: cover;
-  background-position: center top;
-  background-repeat: no-repeat;
 }
 
 .map-stage__title {
@@ -1018,10 +1124,6 @@ img {
   display: none;
 }
 
-.map-mountain {
-  display: none;
-}
-
 .map-embed {
   width: 100%;
   height: 100%;
@@ -1045,8 +1147,10 @@ img {
 }
 
 @media (min-width: 1200px) {
+  /* Ends where the old absolute 455px mountain band began; the footer's own
+     band now follows the stage (R0 T4). */
   .map-stage {
-    height: 2244px;
+    height: 1789px;
     padding: 0;
   }
 
@@ -1103,22 +1207,6 @@ img {
     display: block;
     width: 87.69px;
     height: 87.69px;
-  }
-
-  .map-mountain {
-    display: block;
-    position: absolute;
-    left: -38px;
-    bottom: 0;
-    width: 1495px;
-    height: auto;
-    pointer-events: none;
-  }
-
-  .map-mountain img {
-    display: block;
-    width: 100%;
-    height: auto;
   }
 }
 
@@ -1177,17 +1265,31 @@ img {
     height: auto;
   }
 
-  .footer__grid {
+  .footer__row {
     flex-direction: column;
-    gap: 32px;
+    align-items: flex-start;
+    gap: 40px;
+    padding-inline: 0;
   }
 
-  .footer__brand {
-    width: 100%;
-  }
-
+  /* Inset like the brand block (Figma's 10px frame padding) so the stacked
+     columns share its left edge. */
   .footer__links {
+    align-self: stretch;
+    justify-content: flex-start;
     gap: 48px;
+    padding-inline: 10px;
+  }
+
+  .footer__col,
+  .footer__col-list {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .footer__col--explore,
+  .footer__col--contact {
+    width: auto;
   }
 }
 
@@ -1237,30 +1339,14 @@ img {
     font-size: 34px;
   }
 
-  .footer__grid {
-    gap: 32px;
+  .footer__body {
+    padding: 40px 20px 32px;
   }
 
   .footer__links {
-    flex-wrap: wrap;
+    flex-direction: column;
     gap: 32px;
   }
-
-  .footer__inner,
-  .footer__bottom {
-    padding-inline: 20px;
-  }
-
-  .footer__bottom {
-    margin-top: 32px;
-  }
-}
-
-/* About / Species / Inquiries use the darker footer fill from their frames. */
-.about-page .footer,
-.species-page .footer,
-.inquiries-page .footer {
-  background: #1a250f;
 }
 
 /* Map2 — PixiJS station map + Three.js species viewer (/map2 preview).
@@ -1274,14 +1360,6 @@ img {
 .map2-stage {
   position: relative;
   padding: 150px 24px 120px;
-  background-image:
-    linear-gradient(180deg, rgba(131, 131, 81, 0) 0%, rgba(32, 46, 19, 0) 29%, #202e13 100%),
-    linear-gradient(180deg, rgba(45, 59, 33, 0.16) 0%, rgba(45, 59, 33, 0.43) 100%),
-    linear-gradient(180deg, rgba(32, 46, 19, 0.51), rgba(32, 46, 19, 0.51)),
-    url("/images/map/forest-bg.webp");
-  background-size: cover;
-  background-position: center top;
-  background-repeat: no-repeat;
 }
 
 .map2-head {
@@ -1894,16 +1972,6 @@ img {
   font-size: 20px;
   line-height: 1;
   cursor: pointer;
-}
-
-.map2-mountain {
-  margin: 0;
-  line-height: 0;
-}
-
-.map2-mountain img {
-  display: block;
-  width: 100%;
 }
 
 @media (max-width: 1250px) {

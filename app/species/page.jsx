@@ -1,3 +1,4 @@
+import ForestBackdrop from "../ForestBackdrop";
 import PageHeader from "../PageHeader";
 import SiteFooter from "../SiteFooter";
 import SiteNav from "../SiteNav";
@@ -20,7 +21,8 @@ export default async function SpeciesPage() {
   ]);
 
   return (
-    <div className="page species-page">
+    <div className="page species-page page--forest">
+      <ForestBackdrop shade={0.69} height={2250} />
       <SiteNav active="/species" bookingUrl={settings.booking_url} />
 
       <PageHeader
@@ -31,12 +33,7 @@ export default async function SpeciesPage() {
 
       <SpeciesExplorer species={species} categories={SPECIES_CATEGORIES} />
 
-      <div className="mountain-band" aria-hidden="true">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/decor/mountain-band.svg" alt="" />
-      </div>
-
-      <SiteFooter bookingUrl={settings.booking_url} />
+      <SiteFooter />
     </div>
   );
 }

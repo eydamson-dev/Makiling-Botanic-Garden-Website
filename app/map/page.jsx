@@ -1,3 +1,4 @@
+import ForestBackdrop from "../ForestBackdrop";
 import MapEmbed from "../MapEmbed";
 import SiteFooter from "../SiteFooter";
 import SiteNav from "../SiteNav";
@@ -15,7 +16,8 @@ export default async function MapPage() {
   const settings = await getSiteSettings();
 
   return (
-    <div className="page map-page">
+    <div className="page map-page page--forest">
+      <ForestBackdrop shade={0.77} height={2487} />
       <SiteNav active="/map" bookingUrl={settings.booking_url} />
 
       <section className="map-stage" aria-labelledby="map-title">
@@ -43,14 +45,9 @@ export default async function MapPage() {
             <img src="/images/map/zoom-in.svg" alt="" />
           </span>
         </div>
-
-        <div className="map-mountain" aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/map/mountain-footer.svg" alt="" />
-        </div>
       </section>
 
-      <SiteFooter bookingUrl={settings.booking_url} />
+      <SiteFooter />
     </div>
   );
 }

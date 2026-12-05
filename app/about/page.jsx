@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import ForestBackdrop from "../ForestBackdrop";
 import SiteFooter from "../SiteFooter";
 import SiteNav from "../SiteNav";
 import { getSiteSettings } from "../../lib/content";
@@ -57,7 +58,8 @@ export default async function AboutPage() {
   const settings = await getSiteSettings();
 
   return (
-    <div className="page about-page">
+    <div className="page about-page page--forest">
+      <ForestBackdrop variant="about" />
       <SiteNav active="/about" bookingUrl={settings.booking_url} />
 
       <section className="about-hero" aria-labelledby="about-title">
@@ -223,12 +225,7 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <div className="mountain-band" aria-hidden="true">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/decor/mountain-band.svg" alt="" />
-      </div>
-
-      <SiteFooter bookingUrl={settings.booking_url} />
+      <SiteFooter />
     </div>
   );
 }
