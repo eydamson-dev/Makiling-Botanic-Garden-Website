@@ -74,7 +74,7 @@ fidelity judgment).
 | T2 Hero title + intro | Opus · high | ✅ Done | `4b689e7`, `8e51f75`, `35a983a` | Curved SVG hero title and intro (white title, .78 fade, red-berry photo 1); full-size Figma backdrop on About, Species, FAQ and both maps (D15); hero, intro, title image and photos PASS at 1440 (photos y 713 vs 727); no overflow at 1440/1080/390 |
 | T3 "MBG throughout the years" timeline | Sonnet · medium | ✅ Done | `32fa496` | Six-card timeline with archive-photo placeholders; hero, intro, timeline, title image and card x PASS at 1440; photo slot tested; no overflow at 1440/1080/390 |
 | T4 "MBG in numbers" + "…Why we exist?" | Sonnet · medium | ✅ Done | `9c92db5` | Four stat cards and the restyled, transparent "Why we exist?"; every section above the team PASSes at 1440; no overflow at 1440/1080/390; old mission-title.svg removed |
-| T5 Team photo + org chart; remove partners, team cards, garden row | Sonnet · medium | ⬜ Not started | | |
+| T5 Team photo + org chart; remove partners, team cards, garden row | Sonnet · medium | ✅ Done | `f931fa8` | Group photo and org chart (opens full size in a new tab); partners, team cards and garden row removed; every measure row PASS, page 5118 (Figma 5119); page.jsx equals Appendix A. **For T6:** against the Figma export, stat cards sit ≈30px and mission items ≈16px high (timeline cards ≈11px) although section boxes PASS |
 | T6 Docs, audit, evidence, PR | Opus · high | ⬜ Not started | | |
 
 ## Decisions
@@ -1362,7 +1362,7 @@ Commit: `feat(about): "MBG in numbers" and restyled "Why we exist?"`
 
 **Model:** Sonnet 5.5, medium effort. Section rewrite plus dead-code and asset cleanup.
 
-**Status: ⬜ Not started.**
+**Status: ✅ Done** (`f931fa8`).
 
 Files: `app/about/page.jsx`, `app/pages.css`; deleted `public/images/about/partner-0.svg`,
 `partner-1.png`, `partner-2.png`, `team-1.png`, `team-2.png`, `team-3.png`, `team-4.png`,
