@@ -571,7 +571,7 @@
   margin: 0;
   color: var(--white);
   font-size: 12px;
-  line-height: 1.25;
+  line-height: normal;
 }
 
 .timeline-card__placeholder {
@@ -641,7 +641,7 @@
   margin: 0;
   color: var(--green-deep);
   font-size: 15px;
-  line-height: 1.25;
+  line-height: normal;
 }
 
 /* "…Why we exist?" (Figma 300:152): no fill, content right-aligned. */
@@ -683,10 +683,13 @@
 .mission-step__number {
   color: var(--sage);
   font-family: var(--font-display);
-  line-height: 1.2;
+  line-height: normal;
   font-size: 36px;
   font-weight: 700;
   letter-spacing: 0.06em;
+  /* Figma 337:180: 1px black stroke outside the glyphs (half of 2px, drawn under the fill). */
+  -webkit-text-stroke: 2px #000;
+  paint-order: stroke fill;
 }
 
 .mission-step__title {
@@ -728,8 +731,22 @@
     padding-inline: 56px;
   }
 
+  /* In Figma's auto layout a curved title (TEXT_PATH) takes up more height than
+     its SVG export: timeline ≈96, numbers ≈119, mission group 94.26. Padding
+     gives each <img> that layout box so the content below lands where Figma
+     puts it (R4 T6 audit). */
+  .about-timeline__title {
+    padding: 14px 0 11px;
+  }
+
   .about-numbers {
     min-height: 429px;
+    /* 5 + title 119 + gap 40 + card 174 + 91 = Figma's 429. */
+    padding-bottom: 91px;
+  }
+
+  .about-numbers__title {
+    padding: 15px 0;
   }
 
   /* Figma 520:980 uses an 80px gutter (R4 D14). */
@@ -742,6 +759,10 @@
     flex-direction: column;
     justify-content: center;
     min-height: 423px;
+  }
+
+  .about-mission__title {
+    padding: 13px 0;
   }
 
   /* Figma 339:243: a 1288px row, right-aligned, columns 304 / 351 / 304. */
