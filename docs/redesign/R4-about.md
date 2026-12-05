@@ -71,7 +71,7 @@ fidelity judgment).
 | Task | Model | Status | Code commit | Outcome |
 |------|-------|--------|-------------|---------|
 | T1 Baseline shots + new image assets | Haiku · low | ✅ Done | `2ace211` | Four title SVGs, `team-group.jpg` and `org-chart.webp` added (no layout change); baseline shots at 1440 and 390 in `docs/evidence/r4/baseline/` |
-| T2 Hero title + intro | Opus · high | ⬜ Not started | | |
+| T2 Hero title + intro | Opus · high | ✅ Done | `4b689e7` | Curved SVG hero title and intro (white title, .78 fade, red-berry photo 1); hero, intro, title image and photos PASS at 1440 (photos y 713 vs 727); no overflow at 1440/1080/390 |
 | T3 "MBG throughout the years" timeline | Sonnet · medium | ⬜ Not started | | |
 | T4 "MBG in numbers" + "…Why we exist?" | Sonnet · medium | ⬜ Not started | | |
 | T5 Team photo + org chart; remove partners, team cards, garden row | Sonnet · medium | ⬜ Not started | | |
@@ -403,7 +403,7 @@ Commit: `chore(about): RESULT About assets (curved titles, team photo, org chart
 **Model:** Opus 5.5, high effort. Sets the heading-image pattern and the desktop min-height block;
 visual match against the frame.
 
-**Status: ⬜ Not started.**
+**Status: ✅ Done** (code commit `4b689e7`; evidence in `docs/evidence/r4/t2/`).
 
 Files: `app/about/page.jsx`, `app/pages.css`, `public/images/about/intro-1.jpg` (replaced), new
 `docs/evidence/r4/t2/figma-src/r4-figma-about.jpg`, `docs/evidence/r4/t2/t2-figma.json`,

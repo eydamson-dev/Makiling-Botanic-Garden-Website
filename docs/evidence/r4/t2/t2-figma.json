@@ -1,0 +1,36 @@
+{
+  "task": "t2",
+  "title": "About hero title and intro",
+  "oldRef": "2ace211",
+  "newRef": "4b689e7",
+  "pages": [
+    {
+      "name": "about",
+      "old": "/about",
+      "new": "/about",
+      "label": "/about",
+      "figma": "figma-src/r4-figma-about.jpg",
+      "figmaNode": "About Us 550:772",
+      "regions": [
+        {
+          "title": "Hero title",
+          "old": { "sel": ".about-hero" },
+          "new": { "sel": ".about-hero" },
+          "figma": { "rect": [0, 118, 1440, 279] },
+          "oldText": "\"ABOUT US\" in Flora 128, bottom-aligned, dark top gradient.",
+          "newText": "Figma SVG export of \"Want to know about MBG?\" (curved, textured), 177px top padding.",
+          "figmaText": "TEXT_PATH 572:918, Flora Bold 64, #E9E991, texture effect."
+        },
+        {
+          "title": "Intro",
+          "old": { "sel": ".about-intro" },
+          "new": { "sel": ".about-intro" },
+          "figma": { "rect": [0, 397, 1440, 806] },
+          "oldText": "Cream title, 774px tall, fade to solid green; photo 1 = gardeners.",
+          "newText": "White title, 806px min-height, fade to rgba(32,46,19,.78); photo 1 = red berries (Figma fill).",
+          "figmaText": "300:139: white Inter Bold 40/46 title, fade to .78 at 60%, photos 380 tall, radius 10."
+        }
+      ]
+    }
+  ]
+}
