@@ -48,7 +48,7 @@ written; medium: routine checks; high: reason about side effects before editing.
 | T4 New footer | Opus · high | ✅ Done | `8ddd1d4`, `dbd3e5f` | Footer matches `662:6865` (290 + 372 px at 1440); stacks at 1080/390; Landing composition unchanged |
 | T5 Forest backdrop | Opus · high | ✅ Done | `e6ca27e` | One backdrop on all six pages; heights and shades as in the table; overlays, iframe and mobile menu still on top |
 | T6 `CurvedTitle` | Sonnet · medium | ✅ Done | `b05707c` | Both titles follow their curves at 1440/390; one accessible name each; build passes |
-| T7 figma-fidelity agent | Haiku · low | ✅ Done | `817580a` | `.claude/agents/figma-fidelity.md` added; `.opencode` copy repointed at `REDESIGN_PLAN` and `546:225`; bodies identical |
+| T7 figma-fidelity agent | Haiku · low | ✅ Done | `817580a`, follow-up (below) | `.claude/agents/figma-fidelity.md` added; both copies repointed at `REDESIGN_PLAN` and RESULT `546:225` (node map, citations, Flora); bodies identical |
 | T8 Docs, audit, evidence, PR | Opus · high | 🟡 In progress | (step 1 with T2) | Step 1 done: `before-*.png` (6 pages, 1440) |
 
 ## Decisions
@@ -685,10 +685,15 @@ Commit: `feat(ui): CurvedTitle component (SVG textPath) for curved headings`
 **Status: ✅ Done** (`817580a`). The two text edits are applied to `.opencode/agents/figma-fidelity.md`
 and the copy is at `.claude/agents/figma-fidelity.md` with the Claude Code frontmatter
 (`name`, `description`, `tools`); the bodies match. Evidence: `docs/evidence/r0/t7/t7-agent-compare.md`.
-**Not covered by the two edits (left for a follow-up, see the T7 report):** the auditor's page →
-node map table (still REBRAND node IDs, `:33`–`:41`), its `ACCEPTED` line that cites
-`REBRAND_PLAN` (`:85`), and the "Fleur De Leah" typeface line (`:104`, now ITC Flora since T2).
-Until those are updated, T8 step 5 would audit against the old node IDs.
+**Beyond the plan (owner-approved follow-up, same day):** the two edits left the auditor
+pointing at the old design in four places, so T8 step 5 would have audited against REBRAND
+frames. These were fixed: the `description` ("UPDATED HIFRAME" → RESULT `546:225`); the page → node
+map, now the RESULT instances `550:770`–`550:774` from `docs/REDESIGN_PLAN.md`, the nav, and the
+footer nodes from this plan's node map, with routes `/faq` and `/map2`, plus a note to audit only
+the parts a milestone has built; the `ACCEPTED` rule, which now cites `REDESIGN_PLAN` and the
+milestone plans' intended deviations; and the typeface rule, which is now ITC Flora instead of
+the old "Fleur De Leah" stand-in. The `.claude` copy was regenerated (bodies identical); the
+diff is in the evidence file.
 
 **Grunt:** copy the file and apply the two text edits below; report the diff.
 
