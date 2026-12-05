@@ -440,36 +440,29 @@
   color: var(--paper);
 }
 
+/* Figma 300:135: 131px top padding plus the centring of the 47.6px text-path box.
+   The SVG export is 95px tall, so the offset is fixed (R4 D13), not centred. */
 .about-hero {
-  display: flex;
-  align-items: flex-end;
-  min-height: 347px;
-  padding-block: 64px;
-  background-image: linear-gradient(
-    180deg,
-    rgba(31, 58, 36, 0.82) 0%,
-    rgba(31, 58, 36, 0) 40%
-  );
+  padding-top: 177px;
 }
 
 .about-hero__title {
   margin: 0;
-  color: var(--cream);
-  font-family: var(--font-display);
-  font-size: clamp(64px, 9vw, 128px);
-  font-weight: 700;
-  line-height: 60px;
-  text-transform: uppercase;
-  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* Curved headings are Figma SVG exports inside the heading element (R4 D5). */
+.about-heading-img {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 
 .about-intro {
-  height: 774px;
   padding: 96px 0;
   background: linear-gradient(
     180deg,
     rgba(103, 148, 61, 0) 0%,
-    var(--green-deep) 60%
+    rgba(32, 46, 19, 0.78) 60%
   );
 }
 
@@ -482,7 +475,7 @@
 
 .about-intro__title {
   margin: 0;
-  color: var(--cream);
+  color: var(--white);
   font-size: clamp(28px, 3vw, 40px);
   font-weight: 700;
   line-height: 1.15;
@@ -584,6 +577,18 @@
   color: var(--sage);
   font-size: 14px;
   line-height: 20px;
+}
+
+/* Figma frame heights (550:772) at desktop only; below 1081 sections size to
+   their content (R4 D11). */
+@media (min-width: 1081px) {
+  .about-hero {
+    min-height: 279px;
+  }
+
+  .about-intro {
+    min-height: 806px;
+  }
 }
 
 .about-partners {
@@ -1399,7 +1404,6 @@
     gap: 32px;
   }
 
-  .about-intro,
   .about-mission,
   .about-partners,
   .about-team {
@@ -1452,8 +1456,8 @@
     grid-template-columns: 1fr;
   }
 
-  .about-hero__title {
-    line-height: 0.9;
+  .about-hero {
+    padding-top: 48px;
   }
 
   .about-intro__media,

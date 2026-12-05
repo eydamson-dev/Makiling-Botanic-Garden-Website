@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "All About MBG — Makiling Botanic Gardens",
   description:
-    "The story, the mission, the people, and the partners behind the Makiling Botanic Garden.",
+    "The story of Makiling Botanic Gardens: its history, its numbers, why it exists and the team behind it.",
 };
 
 const MISSION = [
@@ -65,7 +65,15 @@ export default async function AboutPage() {
       <section className="about-hero" aria-labelledby="about-title">
         <div className="shell">
           <h1 className="about-hero__title" id="about-title">
-            About us
+            {/* Figma 572:918 exported as SVG (outlined ITC Flora + texture), R4 D5. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className="about-heading-img"
+              src="/images/about/titles/hero.svg"
+              alt="Want to know about MBG?"
+              width={856}
+              height={95}
+            />
           </h1>
         </div>
       </section>
@@ -92,7 +100,7 @@ export default async function AboutPage() {
           <div className="about-intro__media">
             <Image
               src="/images/about/intro-1.jpg"
-              alt="Gardeners tending the MBG collection"
+              alt="Red berries on a shrub in the MBG collection"
               width={2000}
               height={1333}
               sizes="(max-width: 1080px) 100vw, 50vw"
@@ -100,7 +108,7 @@ export default async function AboutPage() {
             />
             <Image
               src="/images/about/intro-2.jpg"
-              alt="A path through the Makiling Botanic Gardens"
+              alt="White flower clusters among dark leaves at MBG"
               width={2000}
               height={1333}
               sizes="(max-width: 1080px) 100vw, 50vw"
