@@ -165,7 +165,7 @@ Status key: *Not started* · *In progress* · *In PR #n* · *Merged* (into `feat
 | # | Milestone | Branch | Detailed plan | Status | PR |
 |---|-----------|--------|---------------|--------|----|
 | P | Planning (this file, workflow) | `feat/redesign-foundation` | this file | Merged | [#19](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/19) |
-| R0 | Foundation | `feat/foundation-redesign` | [R0-foundation.md](redesign/R0-foundation.md) | In progress | |
+| R0 | Foundation | `feat/foundation-redesign` | [R0-foundation.md](redesign/R0-foundation.md) | In PR #23 | [#23](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/23) |
 | R4 | About | `feat/about-redesign` | | Not started | |
 | R5 | FAQ | `feat/faq-redesign` | | Not started | |
 | R3 | Landing | `feat/landing-redesign` | | Not started | |

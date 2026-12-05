@@ -49,7 +49,7 @@ written; medium: routine checks; high: reason about side effects before editing.
 | T5 Forest backdrop | Opus · high | ✅ Done | `e6ca27e` | One backdrop on all six pages; heights and shades as in the table; overlays, iframe and mobile menu still on top |
 | T6 `CurvedTitle` | Sonnet · medium | ✅ Done | `b05707c` | Both titles follow their curves at 1440/390; one accessible name each; build passes |
 | T7 figma-fidelity agent | Haiku · low | ✅ Done | `817580a`, follow-up (below) | `.claude/agents/figma-fidelity.md` added; both copies repointed at `REDESIGN_PLAN` and RESULT `546:225` (node map, citations, Flora); bodies identical |
-| T8 Docs, audit, evidence, PR | Opus · high | ✅ Done | `3d4418a`, docs commit | Audit: 6 findings, 5 fixed (`3d4418a`), the rest recorded; evidence in `t8/`; build passes; PR open |
+| T8 Docs, audit, evidence, PR | Opus · high | ✅ Done | `3d4418a`, docs commits | Audit: 6 findings, 5 fixed (`3d4418a`), the rest recorded; evidence in `t8/`; build passes; [PR #23](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/23) |
 
 ## Decisions
 
