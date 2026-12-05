@@ -116,9 +116,32 @@ Update `AGENTS.md` (Unity sections) and the vault notes.
 
 All work goes through the integration branch **`feat/redesign`** (created from `main` on
 2026-12-05). Each milestone branches from the latest `feat/redesign` and its PR targets
-`feat/redesign`. Milestone PRs are squash-merged on the owner's say-so. When every milestone is
-in, one PR `feat/redesign` → `main` ships the redesign in a single deploy, merged with a merge
-commit. Fixes that land on `main` meanwhile are merged into `feat/redesign`.
+`feat/redesign`. When every milestone is in, one PR `feat/redesign` → `main` ships the redesign
+in a single deploy, merged with a **merge commit**. Fixes that land on `main` meanwhile are
+merged into `feat/redesign` (no rebase).
+
+## Workflow — one session per milestone
+
+Each milestone (R1–R5, and the final ship) runs in its **own AI session**:
+
+1. **Start:** read this file (Decisions, the milestone's checklist under *Progress*), the vault
+   project note's Traps and Handoff, and any earlier milestone plans the work depends on.
+   `git fetch --prune`; if the previous milestone's PR is merged, set its row to *Merged*.
+2. **Branch** from the latest `origin/feat/redesign` (the branch named in the Progress table).
+3. **Detailed plan:** inspect the milestone's Figma nodes and the code it touches, then write
+   `docs/redesign/R<n>-<name>.md`: scope, Figma node map, files to change, data/migration
+   changes, step-by-step tasks, test plan, open questions. Link it in the Progress table.
+4. **Approval:** the owner reviews the plan in the session. **No code before the plan is
+   approved.** Approved changes to scope go into the plan file and this file's checklist.
+5. **Build** the milestone; keep its checklist ticked as tasks land.
+6. **PR** into `feat/redesign` with test steps, test evidence (build, figma-fidelity audit,
+   inline screenshots) and the row set to *In PR #n*. Not a draft once the work is done.
+7. **Merge:** the owner verifies and asks for the merge; it is **squash-merged into
+   `feat/redesign`**, never into `main`. Delete the milestone branch.
+8. **End:** update the vault Handoff with the PR link and the next milestone.
+
+Dependencies: R0 comes first. R2 needs R1 (areas are map places from migration `0008`).
+R3, R4 and R5 need only R0 and may run in any order. Ship needs all of them.
 
 ## Progress
 
@@ -130,15 +153,15 @@ PR sets every row to *Live*. `docs/HANDOFF.md` only points here.
 Status key: *Not started* · *In progress* · *In PR #n* · *Merged* (into `feat/redesign`) ·
 *Live* (on `main`).
 
-| # | Milestone | Branch | Status | PR |
-|---|-----------|--------|--------|----|
-| R0 | Foundation | `feat/redesign-foundation` | In progress | [#19](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/19) (draft) |
-| R1 | 3D map | `feat/map-3d` | Not started | |
-| R2 | Species & Plants | `feat/species-redesign` | Not started | |
-| R3 | Landing | `feat/landing-redesign` | Not started | |
-| R4 | About | `feat/about-redesign` | Not started | |
-| R5 | FAQ | `feat/faq-redesign` | Not started | |
-| — | Ship: `feat/redesign` → `main` | `feat/redesign` | Not started | |
+| # | Milestone | Branch | Detailed plan | Status | PR |
+|---|-----------|--------|---------------|--------|----|
+| R0 | Foundation | `feat/redesign-foundation` | this file (R0 checklist) | In progress | [#19](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/19) (draft) |
+| R1 | 3D map | `feat/map-3d` | | Not started | |
+| R2 | Species & Plants | `feat/species-redesign` | | Not started | |
+| R3 | Landing | `feat/landing-redesign` | | Not started | |
+| R4 | About | `feat/about-redesign` | | Not started | |
+| R5 | FAQ | `feat/faq-redesign` | | Not started | |
+| — | Ship: `feat/redesign` → `main` | `feat/redesign` | | Not started | |
 
 Every milestone PR also needs: `npm run build` passing, a figma-fidelity audit with findings
 resolved or recorded below, screenshots embedded in the PR, and this checklist updated.
