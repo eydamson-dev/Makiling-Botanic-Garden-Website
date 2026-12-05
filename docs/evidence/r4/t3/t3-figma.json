@@ -1,0 +1,26 @@
+{
+  "task": "t3",
+  "title": "About timeline",
+  "oldRef": "35a983a",
+  "newRef": "32fa496",
+  "pages": [
+    {
+      "name": "about",
+      "old": "/about",
+      "new": "/about",
+      "label": "/about",
+      "figma": "../t2/figma-src/r4-figma-about.jpg",
+      "figmaNode": "About Us 550:772",
+      "regions": [
+        {
+          "title": "Timeline (new section)",
+          "new": { "sel": ".about-timeline" },
+          "figma": { "rect": [0, 1203, 1440, 512] },
+          "oldText": "No timeline.",
+          "newText": "Curved title (SVG export) and six cards 1910–2013 with archive-photo placeholders.",
+          "figmaText": "633:3433: six #202E13 cards, yellow years and titles, dashed [Archive photo] boxes."
+        }
+      ]
+    }
+  ]
+}
