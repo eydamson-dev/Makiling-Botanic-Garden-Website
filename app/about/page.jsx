@@ -79,6 +79,24 @@ const TIMELINE = [
   },
 ];
 
+// "MBG in numbers" (Figma 520:984). The 2013 text drops Figma's repeated
+// "was declared" (docs/redesign/R4-about.md D8).
+const NUMBERS = [
+  {
+    value: "300 ha",
+    label: "Total area of Makiling Botanic Gardens on Mount Makiling's northeastern slope.",
+  },
+  { value: "1963", label: "The year when MBG was established." },
+  {
+    value: "2013",
+    label: "As part of MFFR, MBG was declared an ASEAN Heritage Park on October 3, 2013.",
+  },
+  {
+    value: "65 km",
+    label: "The rough distance from Manila to MBG at Los Baños, Laguna.",
+  },
+];
+
 const TEAM = [
   {
     name: "Ms. Maria Clara Dela Cruz",
@@ -205,16 +223,42 @@ export default async function AboutPage() {
         </div>
       </section>
 
+      <section className="about-numbers" aria-labelledby="numbers-title">
+        <div className="shell">
+          <h2 className="about-numbers__title" id="numbers-title">
+            {/* Figma 646:5510 exported as SVG (outlined ITC Flora + texture), R4 D5. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className="about-heading-img"
+              src="/images/about/titles/numbers.svg"
+              alt="MBG in numbers"
+              width={573}
+              height={89}
+            />
+          </h2>
+          <ul className="about-numbers__list">
+            {NUMBERS.map((stat) => (
+              <li className="stat-card" key={stat.value}>
+                <p className="stat-card__value">{stat.value}</p>
+                <p className="stat-card__label">{stat.label}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section className="about-mission" aria-labelledby="mission-title">
         <div className="shell">
-          <h2
-            className="about-mission__title"
-            id="mission-title"
-            aria-label="Why we exist?"
-          >
-            {/* Exact Figma vector of the curved heading (frame 300:152). */}
+          <h2 className="about-mission__title" id="mission-title">
+            {/* Figma 337:176 exported as SVG (outlined ITC Flora + texture), R4 D5. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/about/mission-title.svg" alt="" aria-hidden="true" />
+            <img
+              className="about-heading-img"
+              src="/images/about/titles/why.svg"
+              alt="Why we exist?"
+              width={505}
+              height={68}
+            />
           </h2>
           <ol className="about-mission__grid">
             {MISSION.map((item) => (

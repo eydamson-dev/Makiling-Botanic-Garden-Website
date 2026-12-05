@@ -594,42 +594,79 @@
   border-radius: 4px;
 }
 
+/* "MBG in numbers" (Figma 520:980). */
+.about-numbers {
+  padding: 5px 0 100px;
+}
+
+.about-numbers .shell {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.about-numbers__title {
+  margin: 0;
+}
+
+.about-numbers__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 28px 24px;
+  background: #f7f7a8;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.stat-card__value {
+  margin: 0;
+  color: #2c5a36;
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.stat-card__label {
+  margin: 0;
+  color: var(--green-deep);
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+/* "…Why we exist?" (Figma 300:152): no fill, content right-aligned. */
 .about-mission {
-  height: 423px;
   padding: 10px 0 42px;
-  background: var(--green-deep);
 }
 
 .about-mission .shell {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  height: 100%;
+  align-items: flex-end;
+  gap: 16px;
 }
 
+/* The text inside the SVG export ends 14px before the image edge; 18px puts it
+   at Figma's x 1344 (R4 D13). */
 .about-mission__title {
-  margin: 0 0 16px;
-  color: var(--paper);
-  font-family: var(--font-display);
-  font-size: clamp(40px, 4.6vw, 60px);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-/* The frame sets this heading on a curved path; the SVG is the exact Figma
-   vector export (626px wide in the 1440 frame). */
-.about-mission__title img {
-  display: block;
-  width: 626px;
-  max-width: 100%;
-  height: auto;
+  margin: 0 18px 0 0;
 }
 
 .about-mission__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 125px;
+  gap: 40px;
+  width: 100%;
   margin: 0;
   padding: 0 13px;
   list-style: none;
@@ -645,6 +682,8 @@
 
 .mission-step__number {
   color: var(--sage);
+  font-family: var(--font-display);
+  line-height: 1.2;
   font-size: 36px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -653,6 +692,7 @@
 .mission-step__title {
   margin: 0;
   color: var(--paper);
+  font-family: var(--font-display);
   font-size: 32px;
   font-weight: 700;
 }
@@ -686,6 +726,30 @@
      in this file, so this selector needs the extra class (R4 D14). */
   .about-page .about-timeline .shell {
     padding-inline: 56px;
+  }
+
+  .about-numbers {
+    min-height: 429px;
+  }
+
+  /* Figma 520:980 uses an 80px gutter (R4 D14). */
+  .about-page .about-numbers .shell {
+    padding-inline: 80px;
+  }
+
+  .about-mission {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 423px;
+  }
+
+  /* Figma 339:243: a 1288px row, right-aligned, columns 304 / 351 / 304. */
+  .about-mission__grid {
+    grid-template-columns: 304px 351px 304px;
+    gap: 125px;
+    width: 1288px;
+    max-width: 100%;
   }
 }
 
@@ -1506,13 +1570,12 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .about-mission,
-  .about-partners,
-  .about-team {
-    height: auto;
+  .about-numbers__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .about-mission .shell {
+  .about-partners,
+  .about-team {
     height: auto;
   }
 
@@ -1560,6 +1623,10 @@
 
   .about-timeline__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-numbers__list {
+    grid-template-columns: 1fr;
   }
 
   .about-hero {
