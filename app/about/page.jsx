@@ -97,29 +97,6 @@ const NUMBERS = [
   },
 ];
 
-const TEAM = [
-  {
-    name: "Ms. Maria Clara Dela Cruz",
-    role: "Garden Manager",
-    photo: "/images/about/team-1.png",
-  },
-  {
-    name: "Ms. Juliana Montes",
-    role: "Head Botanist",
-    photo: "/images/about/team-2.png",
-  },
-  {
-    name: "Sir Juan Dela Cruz",
-    role: "Education Officer",
-    photo: "/images/about/team-3.png",
-  },
-  {
-    name: "Sir Nathan Gonzales",
-    role: "Visitor Services",
-    photo: "/images/about/team-4.png",
-  },
-];
-
 export default async function AboutPage() {
   const settings = await getSiteSettings();
 
@@ -272,96 +249,41 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="about-partners" aria-labelledby="partners-title">
-        <div className="shell">
-          <h2 className="about-partners__title" id="partners-title">
-            Partner institutions
-          </h2>
-          <div className="about-partners__row">
-            <div className="about-partner">
-              <Image
-                src="/images/about/partner-0.svg"
-                alt="Partner institution logo"
-                width={108}
-                height={108}
-              />
-            </div>
-            <div className="about-partner">
-              <Image
-                src="/images/about/partner-1.png"
-                alt="Partner institution logo"
-                width={3002}
-                height={859}
-                sizes="(max-width: 760px) 100vw, 421px"
-              />
-            </div>
-            <div className="about-partner">
-              <Image
-                src="/images/about/partner-2.png"
-                alt="Partner institution logo"
-                width={793}
-                height={1080}
-                sizes="160px"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section className="about-team" aria-labelledby="team-title">
         <div className="shell">
           <div className="about-team__header">
             <h2 className="about-team__title" id="team-title">
-              Meet the MBG management
+              Meet the MBG management team
             </h2>
           </div>
-          <ul className="about-team__grid">
-            {TEAM.map((member) => (
-              <li className="team-card" key={member.name}>
-                <Image
-                  className="team-card__photo"
-                  src={member.photo}
-                  alt=""
-                  width={100}
-                  height={100}
-                  sizes="(max-width: 760px) 100vw, 25vw"
-                />
-                <h3 className="team-card__name">{member.name}</h3>
-                <p className="team-card__role">{member.role}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="about-garden" aria-labelledby="garden-title">
-        <div className="shell">
-          <h2 className="about-garden__title" id="garden-title">
-            Our garden
-          </h2>
-          <div className="about-garden__row">
-            <Image
-              src="/images/about/garden-1.png"
-              alt="A shaded walkway in the garden"
-              width={853}
-              height={1280}
-              sizes="(max-width: 760px) 100vw, 33vw"
-            />
-            <Image
-              src="/images/about/garden-2.png"
-              alt="Orchids growing at MBG"
-              width={853}
-              height={1280}
-              sizes="(max-width: 760px) 100vw, 33vw"
-            />
-            <Image
-              src="/images/about/garden-3.png"
-              alt="The garden canopy"
-              width={961}
-              height={1280}
-              sizes="(max-width: 760px) 100vw, 33vw"
-            />
+          <Image
+            className="about-team__photo"
+            src="/images/about/team-group.jpg"
+            alt="The MBG management team in matching purple shirts on the garden lawn"
+            width={1440}
+            height={1080}
+            sizes="(max-width: 1440px) 100vw, 1286px"
+          />
+          <div className="about-team__header">
+            <h2 className="about-team__title" id="chart-title">
+              Hierarchy of Makiling Association
+            </h2>
           </div>
+          {/* Opens the full-size chart in a new tab (docs/redesign/R4-about.md D4). */}
+          <a
+            className="about-team__chart"
+            href="/images/about/org-chart.webp"
+            target="_blank"
+            rel="noopener"
+          >
+            <Image
+              src="/images/about/org-chart.webp"
+              alt="Organization chart of the Makiling Botanic Gardens and Makiling Forest Reserve offices (opens full size in a new tab)"
+              width={1800}
+              height={1012}
+              sizes="(max-width: 1440px) 100vw, 1286px"
+            />
+          </a>
         </div>
       </section>
 
