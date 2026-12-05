@@ -256,7 +256,7 @@ Requested by the user after verifying M2 ("show a notification when we are savin
   matching the species deletes. Rule: *an action that deletes the row rendering its own toast
   must report via a URL notice.*
 - Verified in the browser (dev server) across every surface, including an error toast and the
-  flash-notice URL stripping; `npm run build` green. Evidence: `docs/evidence/admin-toast-*.jpeg`.
+  flash-notice URL stripping; `npm run build` green. Evidence: `docs/evidence/archive/admin-toast-*.jpeg`.
 
 ### Verification / workflow
 
