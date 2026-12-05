@@ -25,6 +25,22 @@ Status: **approved by the owner** (2026-12-05).
 - **Read first (build session):** `AGENTS.md`, the vault project note's Traps and Handoff,
   `docs/REDESIGN_PLAN.md` (Decisions, R0 checklist, Risks) and this file.
 
+## Progress
+
+Each task's commit updates its row here and the **Status** line under its heading.
+✅ done · 🟡 in progress · ⬜ not started.
+
+| Task | Status | Commit | Outcome |
+|------|--------|--------|---------|
+| T1 Source assets → `assets/source/` (LFS) | ✅ Done | `d3147e6` | 4 files in LFS; all checks pass |
+| T2 ITC Flora via `next/font/local` | ✅ Done | `feat(fonts): self-host ITC Flora…` | Flora loads and renders; no overflow at 1440/1080/390 |
+| T3 `/faq` route, nav link, redirects | ⬜ Not started | — | — |
+| T4 New footer | ⬜ Not started | — | — |
+| T5 Forest backdrop | ⬜ Not started | — | — |
+| T6 `CurvedTitle` | ⬜ Not started | — | — |
+| T7 figma-fidelity agent | ⬜ Not started | — | — |
+| T8 Docs, audit, evidence, PR | 🟡 In progress | (step 1 with T2) | Step 1 done: `before-*.png` (6 pages, 1440) |
+
 ## Decisions
 
 | # | Decision | Reason | Source |
@@ -148,6 +164,11 @@ directories, which are emptied by the moves.
 
 ### T1 — Source assets to `assets/source/` in Git LFS
 
+**Status: ✅ Done** (`d3147e6`). All four test-plan checks passed: `filter: lfs`; `git lfs ls-files`
+lists 7 files (4 new + 3 existing); the index holds a pointer (`size 19778664` for `map.glb`);
+`resources/` is gone. Branch cut from `origin/feat/redesign` at `bc2c569` (the plan commit on top
+of `201da4a`, docs only, so the `file:line` references still hold).
+
 **Grunt:** run the moves and the `git lfs` / `git check-attr` checks below and report the output.
 
 Files: `.gitattributes`, `.dockerignore`, new `assets/source/map.glb`,
@@ -174,6 +195,17 @@ Test plan:
 Commit: `chore(assets): move map and plant sources to assets/source in Git LFS`
 
 ### T2 — ITC Flora through `next/font/local`
+
+**Status: ✅ Done** (commit `feat(fonts): self-host ITC Flora via next/font/local as the display face`).
+Verified: `.nav__wordmark` and `h1` compute to `flora, "flora Fallback", Inter, …`; both
+`FloraStd_*.woff2` load (200) from `/_next/static/media/`; `grep font-flora app` finds only the
+definition and the two `:root` lines. An automated overflow check of every Flora-set element on
+the six pages (`/inquiries` standing in for `/faq`) at 1440, 1080 and 390 found no clipping and
+no horizontal scroll (the `/map2` station labels sit beside their pins by design). At 390 the
+wordmark is hidden by the existing ≤430px rule, so it cannot wrap. Some headings stay Inter
+because their rules never used `--font-display` (e.g. About "Crafting a living museum…"); R4
+handles them. Not caused by T2: the dev overlay's "issues" are the local DB being down (`mbg-pg`
+stopped, pages fall back to defaults) and a 404 on `/` that is also in `before-home.png`.
 
 **Grunt:** move the two woff2 files and delete the rest; after the edit, grep for any remaining
 `Inter` display fallback comment and for `--font-flora` usages and report the hits.
@@ -223,6 +255,8 @@ Commit: `feat(fonts): self-host ITC Flora via next/font/local as the display fac
 
 ### T3 — `/faq` route, nav link, redirects
 
+**Status: ⬜ Not started.**
+
 **Grunt:** perform the `git mv`; after the edits, grep the repo (excluding `docs/`,
 `node_modules`, `.next`, `public/build`) for `"/inquiries"` and `/dos-and-donts` and report each hit.
 The only allowed hits are `next.config.mjs` redirect sources, `app/InquiryForm.jsx:49`
@@ -265,6 +299,8 @@ Test plan:
 Commit: `feat(nav): FAQ’s link to /faq; redirect /inquiries and /dos-and-donts`
 
 ### T4 — New footer
+
+**Status: ⬜ Not started.**
 
 **Grunt:** export the band SVG with the Figma MCP (`download_figma_images`, fileKey
 `rMr6PAgg6ZPWsDdQwbPGgk`, nodeId `662:6866`, fileName `footer-mountain.svg`, localPath
@@ -417,6 +453,8 @@ Commit: `feat(footer): RESULT footer with mountain band; drop per-page bands`
 
 ### T5 — Forest backdrop on all six pages
 
+**Status: ⬜ Not started.**
+
 **Grunt:** after the edits, grep `app/` for `hero.jpg`, `about-background.jpg`,
 `inquiries-background.jpg`, `forest-bg.webp` and `landing-hero__photo` and report the hits
 (expected: only `app/ForestBackdrop.jsx` for `hero.jpg`).
@@ -502,6 +540,8 @@ Commit: `feat(layout): shared ForestBackdrop on every public page`
 
 ### T6 — `CurvedTitle` component
 
+**Status: ⬜ Not started.**
+
 **Grunt:** create and later delete the scratch page; run `git status --short app/r0-scratch` before
 the commit and report the output (expected: nothing).
 
@@ -562,6 +602,8 @@ Commit: `feat(ui): CurvedTitle component (SVG textPath) for curved headings`
 
 ### T7 — Figma-fidelity auditor for Claude Code, pointed at the redesign
 
+**Status: ⬜ Not started.**
+
 **Grunt:** copy the file and apply the two text edits below; report the diff.
 
 Files: `.opencode/agents/figma-fidelity.md`; new `.claude/agents/figma-fidelity.md`.
@@ -582,6 +624,9 @@ In this session, run it through the Agent tool by name if it is listed. If it is
 Commit: `chore(agents): figma-fidelity auditor for Claude Code; RESULT as source of truth [skip deploy]`
 
 ### T8 — Docs, audit, evidence, PR
+
+**Status: 🟡 In progress.** Step 1 done: `docs/evidence/r0/before-{home,about,species,inquiries,map,map2}.png`
+(1440 wide, full page, headless Chromium), taken before T2's code change and committed with T2.
 
 **Grunt:** take the screenshots (per the vault note `Tools/Instructions/Browser-Automation`),
 run `npm run build` and report its tail. Also prepare the release-asset upload command.

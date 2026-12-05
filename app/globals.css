@@ -28,10 +28,10 @@
   --radius-card: 16px;
   --radius-pill: 30px;
 
-  /* Display face: the design uses ITC Flora Bold (commercial); the Figma
-     renders fall back to Inter Bold, so Inter is the closest free match. */
-  --font-display: var(--font-inter), "Inter", system-ui, sans-serif;
-  --font-script: var(--font-inter), "Inter", system-ui, sans-serif;
+  /* Display face: ITC Flora (app/layout.jsx, --font-flora). Inter covers any
+     glyph Flora lacks. */
+  --font-display: var(--font-flora), var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-script: var(--font-flora), var(--font-inter), "Inter", system-ui, sans-serif;
 }
 
 * {
