@@ -1,6 +1,6 @@
 # RESULT redesign + 3D map — plan
 
-Status: **planned (2026-12-05)**, nothing built yet. Supersedes the node map in
+Status: **in progress** — see *Progress* below. Supersedes the node map in
 `docs/REBRAND_PLAN.md` (kept as history) and the PixiJS map in `docs/MAP2_PLAN.md`.
 
 ## Source of truth
@@ -120,16 +120,84 @@ All work goes through the integration branch **`feat/redesign`** (created from `
 in, one PR `feat/redesign` → `main` ships the redesign in a single deploy, merged with a merge
 commit. Fixes that land on `main` meanwhile are merged into `feat/redesign`.
 
-## Milestones (one `feat/` branch + PR each into `feat/redesign`; every PR: build, figma-fidelity audit, screenshots)
+## Progress
 
-| # | Branch | Scope |
-|---|--------|-------|
-| R0 | `feat/redesign-foundation` | This plan; ITC Flora via `next/font/local`; nav (FAQ's → `/faq` + redirects); new footer; shared forest backdrop and curved-title component; asset folders + LFS. |
-| R1 | `feat/map-3d` | Asset pipeline; migration 0008 + 30-place seed; `/map` 3D map, legend, stops list, info window, zoom; admin place fields + top-down picker; retire Unity and PixiJS; `/map2` redirect. |
-| R2 | `feat/species-redesign` | Search, area sidebar with counts, 3D filter, sort, new cards, profile pop-up. |
-| R3 | `feat/landing-redesign` | Landing sections, top-down map render, featured-plants band, steps, group photo. |
-| R4 | `feat/about-redesign` | Hero, intro, timeline, numbers, why we exist, team photo, org chart. |
-| R5 | `feat/faq-redesign` | `/faq` page; remove the inquiry form, API, admin inbox and dashboard counts; drop the `inquiries` table. |
+**How to update:** each milestone PR ticks its own boxes and sets its row to *In PR #n* in the
+same PR, so `feat/redesign` always shows what is merged. After the owner merges, the next
+milestone's first commit sets the merged row to *Merged*. The final `feat/redesign` → `main`
+PR sets every row to *Live*. `docs/HANDOFF.md` only points here.
+
+Status key: *Not started* · *In progress* · *In PR #n* · *Merged* (into `feat/redesign`) ·
+*Live* (on `main`).
+
+| # | Milestone | Branch | Status | PR |
+|---|-----------|--------|--------|----|
+| R0 | Foundation | `feat/redesign-foundation` | In progress | [#19](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/19) (draft) |
+| R1 | 3D map | `feat/map-3d` | Not started | |
+| R2 | Species & Plants | `feat/species-redesign` | Not started | |
+| R3 | Landing | `feat/landing-redesign` | Not started | |
+| R4 | About | `feat/about-redesign` | Not started | |
+| R5 | FAQ | `feat/faq-redesign` | Not started | |
+| — | Ship: `feat/redesign` → `main` | `feat/redesign` | Not started | |
+
+Every milestone PR also needs: `npm run build` passing, a figma-fidelity audit with findings
+resolved or recorded below, screenshots embedded in the PR, and this checklist updated.
+
+### R0 — Foundation
+
+- [x] Plan agreed and written (this file); integration branch `feat/redesign` created
+- [ ] Source assets moved to `assets/source/` and tracked in Git LFS (`map.glb`, `.blend` files)
+- [ ] ITC Flora (Flora Std Bold / Medium) in `app/fonts/` via `next/font/local`, woff2 only
+- [ ] Nav: "FAQ's" → `/faq`; `/inquiries` and `/dos-and-donts` 308-redirect to `/faq`
+- [ ] New footer (logo, Explore + Contact columns, wavy cream lines; newsletter + Privacy/Terms removed)
+- [ ] Shared forest backdrop and curved-title (`TEXT_PATH`) component
+
+### R1 — 3D map
+
+- [ ] Asset pipeline in `scripts/assets/`: Draco/WebP `garden.glb` (≤ 5 MB target), top-down render
+- [ ] Migration `0008`: `map2_stations.number`; 30 legend places seeded, replacing the 5 stations
+- [ ] `/map`: top-down 3D scene, fixed camera, no drag/wheel/scroll capture, +/- zoom
+- [ ] Numbered DOM markers (only places are clickable), legend hover/tap pans the camera
+- [ ] Stops list (places whose featured plant has a model) behaves like the legend
+- [ ] Info window: featured plant preview, "Place · Stop N", View in 3D → full viewer; no-plant fallback
+- [ ] Phone layout (stacked; tap = hover) and no-WebGL poster fallback
+- [ ] Admin: place number field + top-down placement picker
+- [ ] Unity build, `MapEmbed.jsx`, nginx `/build/`, Dockerfile LFS check, PixiJS removed; `/map2` → `/map`
+- [ ] `AGENTS.md` Unity/Map2 sections rewritten
+
+### R2 — Species & Plants
+
+- [ ] Full-width search
+- [ ] "Browse by area" sidebar (All, 3D Plant Models, places with published plants + counts)
+- [ ] Results line + sort dropdown
+- [ ] New cards (photo, status pill, name, scientific name, area, "View Description →")
+- [ ] "View Description" opens the plant profile pop-up
+
+### R3 — Landing
+
+- [ ] Hero
+- [ ] "find your way…" section with the top-down map render linking to `/map`
+- [ ] "Get to know our featured plants" photo band
+- [ ] "Simple steps to plan your visit" (4 steps) + visitor group photo
+
+### R4 — About
+
+- [ ] Curved hero title + intro with 2 photos
+- [ ] "MBG throughout the years" timeline (6 entries)
+- [ ] "MBG in numbers" (4 stats) + "…why we exist?" (3 items)
+- [ ] Team group photo + org chart image; partners section and team cards removed
+
+### R5 — FAQ
+
+- [ ] `/faq` page: FAQ accordion, Do / Don't cards, Contact MBG card + holiday poster
+- [ ] Inquiry form, `POST /api/inquiries`, admin inbox and dashboard counts removed
+- [ ] Migration drops the `inquiries` table
+
+### Ship
+
+- [ ] `main` merged into `feat/redesign`, full build + smoke test of every page
+- [ ] Final PR `feat/redesign` → `main` merged with a merge commit; production checked
+- [ ] Old plans marked historical (`REBRAND_PLAN.md`, `MAP2_PLAN.md`); vault updated
 
 ## Legend places (from Figma, spelling to confirm with MBG)
 
