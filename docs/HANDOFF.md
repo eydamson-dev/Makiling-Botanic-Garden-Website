@@ -28,7 +28,7 @@
 
 ## Snapshot
 
-- **Last updated:** 2026-10-27 (species/map alignment + merged admin, PR #17 merged + deployed)
+- **Last updated:** 2026-12-05 (RESULT redesign planned; integration branch `feat/redesign`)
 - **Branch:** `main` is the deployed source of truth (PR #17 merged as `a022adf`). Pushing
   `main` deploys via `.github/workflows/deploy.yml`; `npm run deploy` remains a manual fallback.
 - **Live:** the **UPDATED HIFRAME** rebrand (M0–M5) plus the 2026-10-26 fidelity pass is live
@@ -37,9 +37,9 @@
   bookings/email surfaces (tables left dormant). Public surface: `/`, `/about`, `/map`,
   `/species`, `/inquiries`; admin: `/admin`, `/admin/inquiries`, `/admin/map` (Stations | Plants),
   `/admin/settings`, `/admin/faqs`.
-- **Current focus:** **nothing open.** Map2 v1 is merged and live; the public **Explore Map**
-  and **Directions** links target `/map2`, and `/map` still serves the unchanged Unity build
-  directly. Remaining items are content/credentials (see *Deferred / future*).
+- **Current focus:** the **RESULT redesign + 3D map**, built on the integration branch
+  `feat/redesign`. Milestone status and checklists live in **`docs/REDESIGN_PLAN.md` →
+  Progress**; do not duplicate them here.
 - **PRs:** [#2](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/2) (F0+F1)
   merged `c33be64`; [#3](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/3)
   (deploy hotfix) merged `d74f531`; [#4](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/4)

@@ -1,0 +1,257 @@
+# RESULT redesign + 3D map — plan
+
+Status: **in progress** — see *Progress* below. Supersedes the node map in
+`docs/REBRAND_PLAN.md` (kept as history) and the PixiJS map in `docs/MAP2_PLAN.md`.
+
+## Source of truth
+
+Figma file `rMr6PAgg6ZPWsDdQwbPGgk`, section **`546:225` "RESULT [don't edit here]"** on the
+`UPDATED HIFRAME` canvas (`267:179`). All five pages are 1440px wide.
+
+| Page | Instance | Main component |
+|------|----------|----------------|
+| Landing | `550:770` | `550:766` |
+| Explore the Map | `550:771` | `550:765` |
+| About Us | `550:772` | `550:767` |
+| Species and Plants | `550:773` | `550:768` |
+| Inquiries → **FAQ** | `550:774` | `550:769` |
+
+Key map nodes: legend `I550:771;611:2677`, stops list `I550:771;595:2115`, selected-stop
+window `I550:771;595:2152`, zoom pill `I550:771;599:1089`.
+
+The Figma map is a flat image with the stop pins drawn into it. It is a **reference only**. The
+real map is the 3D model supplied in `resources/map.glb`.
+
+## Decisions (2026-12-05)
+
+| Topic | Decision |
+|-------|----------|
+| Map | **Top-down 3D map** (Three.js / R3F) built from `map.glb`. Replaces the PixiJS map. |
+| Map interaction | **No drag, wheel or scroll.** Hovering a legend item pans the camera to that place and fills the lower-right info window. Only legend places are clickable on the map; scenery is not. |
+| Stops list | Kept. Lists places whose featured plant has a 3D model; behaves exactly like the legend. |
+| Info window | Shows the place's **one featured plant** (3D preview, name, "Place · Stop N", **View in 3D**). A place with no plant shows its name and description. |
+| Zoom / touch | **+/- zoom buttons kept.** On touch screens, tapping does what hover does. |
+| Map URL | New map at **`/map`**. `/map2` 308-redirects there. **The Unity build is retired.** |
+| Areas | An "area" on the Species page **is** a legend place (one list, no separate table). |
+| Plant detail | "View Description" opens the existing plant profile as a **pop-up**. No new page. |
+| Landing map | A **still top-down render** of `map.glb` that links to `/map`. |
+| About content | Timeline, numbers, team photo and org chart are **built into the code** (no admin yet). |
+| Holiday poster | **Fixed image in code** on the FAQ page. |
+| Inquiries | **The form, `POST /api/inquiries` and the admin inbox are removed; the table is dropped without export.** |
+| Nav | Fifth link is **"FAQ's" → `/faq`**. `/inquiries` and `/dos-and-donts` 308-redirect to `/faq`. |
+| Heading font | **ITC Flora (Flora Std Bold / Medium)**, self-hosted from the supplied woff2 files. Replaces the Inter fallback. |
+| `.blend` files | Samples for now; real plant/house models come later. Ship them as **GLB**, never `.blend`. |
+| Build order | Foundation → 3D map → Species → Landing → About → FAQ. |
+
+## What changes, page by page
+
+- **Shared:** new footer (logo, Explore + Contact columns, wavy cream lines; the newsletter
+  input and Privacy/Terms are dropped); ITC Flora display headings, several set on a curve
+  (Figma `TEXT_PATH`); a full-bleed forest photo with dark gradients behind every page.
+- **Explore Map:** 3D map with zoom pill on the left; right column with the stops list and the
+  selected-stop window; a 3-column, 30-place legend below the map. The station pop-up card is gone.
+- **Landing:** hero unchanged in structure; "find your way…" map render with script captions;
+  "Get to know our featured plants" photo band; "Simple steps to plan your visit" (4 steps);
+  visitor group photo.
+- **About:** curved hero title; intro with 2 photos; **new** "MBG throughout the years"
+  timeline (1910, 1920, 1960, 1963, 1987, 2013, each with an archive-photo slot); **new**
+  "MBG in numbers" (300 ha, 1963, 2013, 65 km); "…why we exist?" (3 items); team as one group
+  photo; **new** "Hierarchy of Makiling Association" org chart image. Partners section and team
+  cards are removed.
+- **Species & Plants:** full-width search; left "Browse by area" sidebar (All, 3D Plant Models,
+  one entry per area with counts); results line + sort dropdown; 3-column cards (photo, status
+  pill, name, scientific name, area, "View Description →").
+- **FAQ:** FAQ accordion first; Do / Don't cards; Contact MBG card + holiday poster. No form.
+
+## 3D map design
+
+**Assets**
+
+- Sources move to **`assets/source/`** in Git LFS: `map.glb`, the `.blend` files. Nothing in
+  `public/` is a source file.
+- An in-repo pipeline (`scripts/assets/`) using Blender headless + `gltf-transform` produces:
+  - `public/models/map/garden.glb`: Draco geometry, WebP textures ≤ 2048px, merged static
+    meshes. Raw file is 19 MB / ~307k triangles; target **≤ 5 MB** (to be measured).
+  - `public/images/map/garden-topdown.webp`: an orthographic top-down render. Used as the
+    loading/no-WebGL poster, the Landing image and the **admin placement backdrop**.
+  - Plant GLBs exported from `.blend` into `public/models/plants/`, with posters.
+- Font files move from `public/fonts/ict-flora-fonts/` to `app/fonts/` and load through
+  `next/font/local` (woff2 only; drop eot/ttf/woff).
+
+**Places (legend)**
+
+- The GLB's objects have generic names (`Tree_Crown_001`, `Hut_Walls_002`…), so places are
+  **data, not meshes**. Each place stores a number, name, description, optional photo and a
+  normalized ground position (x, z). The marker height is ray-cast onto the terrain at runtime.
+- Markers are DOM buttons projected from 3D each frame (the hotspot pattern in
+  `app/map2/ModelViewer.jsx`), so they are keyboard- and screen-reader-accessible.
+- Admin places a marker by clicking on `garden-topdown.webp` in the existing visual placement
+  picker. Because the render is orthographic, image coordinates map 1:1 to ground x/z.
+
+**Camera and interaction**
+
+- Fixed top-down camera (slight tilt if it reads better; decide on the real model). Legend or
+  stops-list hover (or tap) eases the camera to the place and selects it. +/- steps the zoom.
+  No pointer drag, no wheel zoom, no page-scroll capture.
+- The selected-stop window shows the featured plant's model (lazy R3F canvas) or its poster.
+  "View in 3D" opens the existing full plant viewer with hotspots.
+- Narrow screens stack: map, info window, stops list, legend.
+
+**Data (migration `0008`)**
+
+- Keep the `map2_stations` table (it becomes the "places" table, so no rename churn). Add
+  `number integer unique`. `map_x`/`map_y` are reinterpreted as ground x/z and **every place is
+  re-placed**. The featured plant uses the existing `map2_station_species.is_featured`.
+- Seed the 30 legend places from the Figma legend (names below), replacing the 5 seeded stations.
+- Species "area" = first linked place; "3D Plant Models" = species with `model_path`.
+- `drop table inquiries` (in the FAQ milestone).
+
+**Retired with the Unity map**
+
+`public/build/` (LFS), `app/MapEmbed.jsx`, the nginx `/build/` location, the Dockerfile LFS
+pointer check, the `.gitattributes` entries, the PixiJS dependency and `app/map2/GardenMap.jsx`.
+Update `AGENTS.md` (Unity sections) and the vault notes.
+
+## Branching
+
+All work goes through the integration branch **`feat/redesign`** (created from `main` on
+2026-12-05). Each milestone branches from the latest `feat/redesign` and its PR targets
+`feat/redesign`. When every milestone is in, one PR `feat/redesign` → `main` ships the redesign
+in a single deploy, merged with a **merge commit**. Fixes that land on `main` meanwhile are
+merged into `feat/redesign` (no rebase).
+
+## Workflow — one session per milestone
+
+Each milestone (R0–R5, and the final ship) runs in its **own AI session**:
+
+1. **Start:** read this file (Decisions, the milestone's checklist under *Progress*), the vault
+   project note's Traps and Handoff, and any earlier milestone plans the work depends on.
+   `git fetch --prune`; if the previous milestone's PR is merged, set its row to *Merged*.
+2. **Branch** from the latest `origin/feat/redesign` (the branch named in the Progress table).
+3. **Detailed plan:** inspect the milestone's Figma nodes and the code it touches, then write
+   `docs/redesign/R<n>-<name>.md`: scope, Figma node map, files to change, data/migration
+   changes, step-by-step tasks, test plan, open questions. Link it in the Progress table.
+4. **Approval:** the owner reviews the plan in the session. **No code before the plan is
+   approved.** Approved changes to scope go into the plan file and this file's checklist.
+5. **Build** the milestone; keep its checklist ticked as tasks land.
+6. **PR** into `feat/redesign` with test steps, test evidence (build, figma-fidelity audit,
+   inline screenshots) and the row set to *In PR #n*. Not a draft once the work is done.
+7. **Merge:** the owner verifies and asks for the merge; it is **squash-merged into
+   `feat/redesign`**, never into `main`. Delete the milestone branch.
+8. **End:** update the vault Handoff with the PR link and the next milestone.
+
+Dependencies: R0 comes first. R2 needs R1 (areas are map places from migration `0008`).
+R3, R4 and R5 need only R0 and may run in any order. Ship needs all of them.
+
+## Progress
+
+**How to update:** each milestone PR ticks its own boxes and sets its row to *In PR #n* in the
+same PR, so `feat/redesign` always shows what is merged. After the owner merges, the next
+milestone's first commit sets the merged row to *Merged*. The final `feat/redesign` → `main`
+PR sets every row to *Live*. `docs/HANDOFF.md` only points here.
+
+Status key: *Not started* · *In progress* · *In PR #n* · *Merged* (into `feat/redesign`) ·
+*Live* (on `main`).
+
+| # | Milestone | Branch | Detailed plan | Status | PR |
+|---|-----------|--------|---------------|--------|----|
+| P | Planning (this file, workflow) | `feat/redesign-foundation` | this file | In PR #19 | [#19](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/19) |
+| R0 | Foundation | `feat/foundation-redesign` | | Not started | |
+| R1 | 3D map | `feat/map-3d` | | Not started | |
+| R2 | Species & Plants | `feat/species-redesign` | | Not started | |
+| R3 | Landing | `feat/landing-redesign` | | Not started | |
+| R4 | About | `feat/about-redesign` | | Not started | |
+| R5 | FAQ | `feat/faq-redesign` | | Not started | |
+| — | Ship: `feat/redesign` → `main` | `feat/redesign` | | Not started | |
+
+Every milestone PR also needs: `npm run build` passing, a figma-fidelity audit with findings
+resolved or recorded below, screenshots embedded in the PR, and this checklist updated.
+
+### Planning
+
+- [x] Plan agreed and written (this file); integration branch `feat/redesign` created
+- [x] Progress checklist and per-milestone session workflow
+
+### R0 — Foundation
+
+- [ ] Source assets moved to `assets/source/` and tracked in Git LFS (`map.glb`, `.blend` files)
+- [ ] ITC Flora (Flora Std Bold / Medium) in `app/fonts/` via `next/font/local`, woff2 only
+- [ ] Nav: "FAQ's" → `/faq`; `/inquiries` and `/dos-and-donts` 308-redirect to `/faq`
+- [ ] New footer (logo, Explore + Contact columns, wavy cream lines; newsletter + Privacy/Terms removed)
+- [ ] Shared forest backdrop and curved-title (`TEXT_PATH`) component
+
+### R1 — 3D map
+
+- [ ] Asset pipeline in `scripts/assets/`: Draco/WebP `garden.glb` (≤ 5 MB target), top-down render
+- [ ] Migration `0008`: `map2_stations.number`; 30 legend places seeded, replacing the 5 stations
+- [ ] `/map`: top-down 3D scene, fixed camera, no drag/wheel/scroll capture, +/- zoom
+- [ ] Numbered DOM markers (only places are clickable), legend hover/tap pans the camera
+- [ ] Stops list (places whose featured plant has a model) behaves like the legend
+- [ ] Info window: featured plant preview, "Place · Stop N", View in 3D → full viewer; no-plant fallback
+- [ ] Phone layout (stacked; tap = hover) and no-WebGL poster fallback
+- [ ] Admin: place number field + top-down placement picker
+- [ ] Unity build, `MapEmbed.jsx`, nginx `/build/`, Dockerfile LFS check, PixiJS removed; `/map2` → `/map`
+- [ ] `AGENTS.md` Unity/Map2 sections rewritten
+
+### R2 — Species & Plants
+
+- [ ] Full-width search
+- [ ] "Browse by area" sidebar (All, 3D Plant Models, places with published plants + counts)
+- [ ] Results line + sort dropdown
+- [ ] New cards (photo, status pill, name, scientific name, area, "View Description →")
+- [ ] "View Description" opens the plant profile pop-up
+
+### R3 — Landing
+
+- [ ] Hero
+- [ ] "find your way…" section with the top-down map render linking to `/map`
+- [ ] "Get to know our featured plants" photo band
+- [ ] "Simple steps to plan your visit" (4 steps) + visitor group photo
+
+### R4 — About
+
+- [ ] Curved hero title + intro with 2 photos
+- [ ] "MBG throughout the years" timeline (6 entries)
+- [ ] "MBG in numbers" (4 stats) + "…why we exist?" (3 items)
+- [ ] Team group photo + org chart image; partners section and team cards removed
+
+### R5 — FAQ
+
+- [ ] `/faq` page: FAQ accordion, Do / Don't cards, Contact MBG card + holiday poster
+- [ ] Inquiry form, `POST /api/inquiries`, admin inbox and dashboard counts removed
+- [ ] Migration drops the `inquiries` table
+
+### Ship
+
+- [ ] `main` merged into `feat/redesign`, full build + smoke test of every page
+- [ ] Final PR `feat/redesign` → `main` merged with a merge commit; production checked
+- [ ] Old plans marked historical (`REBRAND_PLAN.md`, `MAP2_PLAN.md`); vault updated
+
+## Legend places (from Figma, spelling to confirm with MBG)
+
+1–10: Entrance / Ticket booth, MBG Offices, Toyota Environment Education Theater, Water
+Cascade / Location Map, Tree World, MBG Circle, Pavillion, Flora Filipiniana, Butterfly Garden,
+Fructus. 11–20: Flora Medica, Viewing deck, Medinilla Garden, Hardin ni Maria, Philippinesis
+Row, Zingiber Garden, Palmetum, Dipterocarp Arboretum, Bambusetum, MBG Natural Forest.
+21–30: MBG Nursery, Toyota Palm Garden, Myrtles, Ficus and Breadfruits, Molave Forest, Birds of
+Mount Makiling, Mini falls, Natural pool, Boardwalk, MBG Cafe and Souvenir Shop.
+
+## Open items (content from MBG, not blockers)
+
+- The Species sidebar lists **National Corner** and **Mt. Makiling Trail**, which are not legend
+  places, and spells **Toyota Palm Forest** / **Philippinensis Row** differently from the legend.
+  Areas follow the legend until MBG confirms.
+- Marker numbers in the Figma art don't follow legend order; numbering will follow the legend
+  unless MBG says otherwise.
+- Which plants belong to which place, and each place's featured plant.
+- Timeline archive photos, team group photo and org chart originals; Do/Don't text; FAQ answers.
+- Real plant and house models (the current `.blend` files are samples).
+
+## Risks
+
+- **3D map performance on phones** (300k triangles). Mitigate with decimation, Draco, capped
+  texture size, `dpr` cap, lazy loading behind the poster, and a no-WebGL poster fallback.
+- **Font license:** the woff2 files are publicly downloadable once served; the license must
+  cover web use.
+- **Re-placing every place** in admin after the switch to 3D coordinates; the seed provides
+  starting positions.
