@@ -122,7 +122,7 @@ merged into `feat/redesign` (no rebase).
 
 ## Workflow — one session per milestone
 
-Each milestone (R1–R5, and the final ship) runs in its **own AI session**:
+Each milestone (R0–R5, and the final ship) runs in its **own AI session**:
 
 1. **Start:** read this file (Decisions, the milestone's checklist under *Progress*), the vault
    project note's Traps and Handoff, and any earlier milestone plans the work depends on.
@@ -155,7 +155,8 @@ Status key: *Not started* · *In progress* · *In PR #n* · *Merged* (into `feat
 
 | # | Milestone | Branch | Detailed plan | Status | PR |
 |---|-----------|--------|---------------|--------|----|
-| R0 | Foundation | `feat/redesign-foundation` | this file (R0 checklist) | In progress | [#19](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/19) (draft) |
+| P | Planning (this file, workflow) | `feat/redesign-foundation` | this file | In PR #19 | [#19](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/19) |
+| R0 | Foundation | `feat/foundation-redesign` | | Not started | |
 | R1 | 3D map | `feat/map-3d` | | Not started | |
 | R2 | Species & Plants | `feat/species-redesign` | | Not started | |
 | R3 | Landing | `feat/landing-redesign` | | Not started | |
@@ -166,9 +167,13 @@ Status key: *Not started* · *In progress* · *In PR #n* · *Merged* (into `feat
 Every milestone PR also needs: `npm run build` passing, a figma-fidelity audit with findings
 resolved or recorded below, screenshots embedded in the PR, and this checklist updated.
 
-### R0 — Foundation
+### Planning
 
 - [x] Plan agreed and written (this file); integration branch `feat/redesign` created
+- [x] Progress checklist and per-milestone session workflow
+
+### R0 — Foundation
+
 - [ ] Source assets moved to `assets/source/` and tracked in Git LFS (`map.glb`, `.blend` files)
 - [ ] ITC Flora (Flora Std Bold / Medium) in `app/fonts/` via `next/font/local`, woff2 only
 - [ ] Nav: "FAQ's" → `/faq`; `/inquiries` and `/dos-and-donts` 308-redirect to `/faq`
