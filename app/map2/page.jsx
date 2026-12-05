@@ -21,7 +21,7 @@ export default async function Map2Page() {
 
   return (
     <div className="page map2-page page--forest">
-      <ForestBackdrop shade={0.77} height={2487} />
+      <ForestBackdrop shade={0.77} height={2487} src="/images/forest-full.webp" />
       <SiteNav active="/map2" bookingUrl={settings.booking_url} />
 
       <main>

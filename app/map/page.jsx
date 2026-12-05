@@ -17,7 +17,7 @@ export default async function MapPage() {
 
   return (
     <div className="page map-page page--forest">
-      <ForestBackdrop shade={0.77} height={2487} />
+      <ForestBackdrop shade={0.77} height={2487} src="/images/forest-full.webp" />
       <SiteNav active="/map" bookingUrl={settings.booking_url} />
 
       <section className="map-stage" aria-labelledby="map-title">
