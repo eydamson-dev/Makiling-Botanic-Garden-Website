@@ -47,7 +47,7 @@ written; medium: routine checks; high: reason about side effects before editing.
 | T3 `/faq` route, nav link, redirects | Sonnet · medium | ✅ Done | `e32194b` | Redirects, nav, form and Book Now checks pass |
 | T4 New footer | Opus · high | ✅ Done | `8ddd1d4`, `dbd3e5f` | Footer matches `662:6865` (290 + 372 px at 1440); stacks at 1080/390; Landing composition unchanged |
 | T5 Forest backdrop | Opus · high | ✅ Done | `e6ca27e` | One backdrop on all six pages; heights and shades as in the table; overlays, iframe and mobile menu still on top |
-| T6 `CurvedTitle` | Sonnet · medium | ⬜ Not started | — | — |
+| T6 `CurvedTitle` | Sonnet · medium | ✅ Done | `b05707c` | Both titles follow their curves at 1440/390; one accessible name each; build passes |
 | T7 figma-fidelity agent | Haiku · low | ⬜ Not started | — | — |
 | T8 Docs, audit, evidence, PR | Opus · high | 🟡 In progress | (step 1 with T2) | Step 1 done: `before-*.png` (6 pages, 1440) |
 
@@ -608,7 +608,15 @@ Commit: `feat(layout): shared ForestBackdrop on every public page`
 
 **Model:** Sonnet 5.5, medium effort. The component is given verbatim; the work is the scratch page, screenshots and an a11y-tree check.
 
-**Status: ⬜ Not started.**
+**Status: ✅ Done** (`b05707c`).
+Verified on `next dev` with the scratch page, with Playwright at 1440 and 390: both titles follow
+their paths in Flora (`--font-display`), uppercase, cream; each text is shorter than its path
+(855/882 and 975/1113 viewBox units), so no glyph is dropped; both scale to 390 with no
+horizontal scroll. The accessibility tree has one heading per title, named once. The scratch page
+was deleted before `npm run build` (pass). No change from the plan.
+**For R4/R5:** with a path starting near x=0, the rotated first glyph's box reaches a few units
+left of the viewBox (about -5), and `.page` clips overflow: keep side padding around the title.
+At 390 the titles shrink with the viewBox (the FAQ one to about 22px), so check legibility there.
 
 **Grunt:** create and later delete the scratch page; run `git status --short app/r0-scratch` before
 the commit and report the output (expected: nothing).
