@@ -119,7 +119,7 @@ the recommended Claude model and effort for the build session.
 | T1 Baseline shots + assets | Haiku · low | ✅ Done | `1814003` | Baseline shots taken; baseline numbers match *Facts* (page 5393, 1 PASS / 21 FAIL, regress 5118 / 3220 / 2848 / 2533). Assets: `hero.svg` 952×169, `landing-ground.svg` 1440×4528, `landing-map.webp` 1408×1806 (278 KB). Nothing on screen changed |
 | T2 Landing page (hero, map section, featured band, steps, photo, footer) | Opus · high | ✅ Done | `246c914` | 1440: 22/22 rows PASS, page 5553; no scroll/overflow at 1280–390 (heights = dry run); states 9/9 PASS; `/about`, `/faq`, `/species`, `/map2` 0 px differ; New matches Figma in all four regions of `t2-home-figma.jpg` |
 | T3 Remove `CurvedTitle` and unused Landing images | Sonnet · low | ✅ Done | `d319c1f` | After-grep `(no matches)`; build passes; 1440 22/22 PASS, page 5553; `/about`, `/faq`, `/species`, `/map2` 0 px differ |
-| T4 Docs, audit, evidence, PR | Opus · high | ⬜ Not started | | |
+| T4 Docs, audit, evidence, PR | Opus · high | 🟡 In progress | `638d522` | Audit 33 MATCH / 10 ACCEPTED / 1 PARTIAL (steps title size at 1200–1279) → fixed |
 
 ## Decisions
 
@@ -587,7 +587,7 @@ four zero-difference comparisons of the other pages.
 **Model:** Opus 5.5, high effort for the audit and its fixes; grunt runs the evidence, build and
 upload.
 
-**Status: ⬜ Not started.** *(Planning dry run of step 1: see the end of this task.)*
+**Status: 🟡 In progress.** Audit (step 1): 33 MATCH, 10 ACCEPTED, 1 PARTIAL, 0 MISMATCH, 0 UNKNOWN; the three dry-run findings stay fixed. PARTIAL: the steps title used `clamp(36px, 5vw, 64px)` with no fixed size at ≥1200, so it shrank to 60–63.9px at 1200–1279 (D7 says ≥1200 is the fixed composition) → fixed in `638d522` (`font-size: 64px` in the ≥1200 block; 1440 22/22 PASS, page 5553; 1200 no scroll/overflow). `t4-figma.json` points its Figma render at `../t2/figma-src/r3-figma-landing.jpg` (Appendix H's `figma-src/…` resolves against `t4/`, where no copy exists). *(Planning dry run of step 1: see the end of this task.)*
 
 **Grunt:** "R3 T4 evidence" (`compare` from `46107a1`, serve, four `measure` widths, `ls`), "R3 T4
 publish" (push, release, PR edit, ready, view), the final `git push`. **Main:** the audit and its
