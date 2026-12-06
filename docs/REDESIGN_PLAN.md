@@ -39,7 +39,7 @@ real map is the 3D model supplied in `resources/map.glb`.
 | Holiday poster | **Fixed image in code** on the FAQ page. |
 | Inquiries | **The form, `POST /api/inquiries` and the admin inbox are removed; the table is dropped without export.** |
 | Nav | Fifth link is **"FAQ's" → `/faq`**. `/inquiries` and `/dos-and-donts` 308-redirect to `/faq`. |
-| Heading font | **ITC Flora (Flora Std Bold / Medium)**, self-hosted from the supplied woff2 files. Replaces the Inter fallback. **Not licensed for web use; kept for now** (owner, 2026-12-05). Defined once (`next/font/local` + one CSS variable) so it can be swapped in one change. The four About and two FAQ curved headings are Figma SVG exports with the glyphs outlined (R4 D5, R5 D4); a swap re-exports `public/images/about/titles/*.svg` and `public/images/faq/titles/*.svg`. |
+| Heading font | **ITC Flora (Flora Std Bold / Medium)**, self-hosted from the supplied woff2 files. Replaces the Inter fallback. **Not licensed for web use; kept for now** (owner, 2026-12-05). Defined once (`next/font/local` + one CSS variable) so it can be swapped in one change. The four About and two FAQ curved headings and the Landing hero title are Figma SVG exports with the glyphs outlined (R4 D5, R5 D4, R3 D2); a swap re-exports `public/images/about/titles/*.svg`, `public/images/faq/titles/*.svg` and `public/images/home/titles/hero.svg` (the Landing captions `public/images/decor/script-*.svg` are outlined too). |
 | Place and plant content | **Managed by MBG in the admin** (owner, 2026-12-05): place names and numbers (legend vs Species-area naming), plant ↔ place assignments and each place's featured plant. The seed is only a starting point. |
 | `.blend` files | Samples for now; real plant/house models come later. Ship them as **GLB**, never `.blend`. |
 | Build order | **Foundation → About → FAQ → Landing → Species → 3D map** (owner, 2026-12-05; was Foundation → 3D map → Species → Landing → About → FAQ). Website pages first, the map last. |
@@ -168,7 +168,7 @@ Status key: *Not started* · *In progress* · *In PR #n* · *Merged* (into `feat
 | R0 | Foundation | `feat/foundation-redesign` | [R0-foundation.md](redesign/R0-foundation.md) | Merged `62e6944` | [#23](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/23) |
 | R4 | About | `feat/about-redesign` | [R4-about.md](redesign/R4-about.md) | Merged `ae5cf22` | [#24](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/24) |
 | R5 | FAQ | `feat/faq-redesign` | [R5-faq.md](redesign/R5-faq.md) | Merged `95a099f` | [#25](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/25) |
-| R3 | Landing | `feat/landing-redesign` | | Not started | |
+| R3 | Landing | `feat/landing-redesign` | [R3-landing.md](redesign/R3-landing.md) | In PR #26 | [#26](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/26) |
 | R2 | Species & Plants | `feat/species-redesign` | | Not started | |
 | R1 | 3D map | `feat/map-3d` | | Not started | |
 | — | Ship: `feat/redesign` → `main` | `feat/redesign` | | Not started | |
@@ -187,7 +187,7 @@ resolved or recorded below, screenshots embedded in the PR, and this checklist u
 - [x] ITC Flora (Flora Std Bold / Medium) in `app/fonts/` via `next/font/local`, woff2 only
 - [x] Nav: "FAQ's" → `/faq`; `/inquiries` and `/dos-and-donts` 308-redirect to `/faq`
 - [x] New footer (logo, Explore + Contact columns, wavy cream lines; newsletter + Privacy/Terms removed)
-- [x] Shared forest backdrop and curved-title (`TEXT_PATH`) component
+- [x] Shared forest backdrop and curved-title (`TEXT_PATH`) component *(the component was never used and was removed in R3, D4: curved headings ship as SVG exports)*
 
 ### R1 — 3D map
 
@@ -215,10 +215,11 @@ resolved or recorded below, screenshots embedded in the PR, and this checklist u
 
 ### R3 — Landing
 
-- [ ] Hero
-- [ ] "find your way…" section with the interim Figma map picture (`I550:770;530:409`) linking to the Explore Map target (`/map2` until R1)
-- [ ] "Get to know our featured plants" photo band
-- [ ] "Simple steps to plan your visit" (4 steps) + visitor group photo
+- [x] Hero
+- [x] "find your way…" section with the interim Figma map picture (`I550:770;530:409`) linking to the Explore Map target (`/map2` until R1)
+- [x] "Get to know our featured plants" photo band
+- [x] "Simple steps to plan your visit" (4 steps) + visitor group photo
+- [x] `CurvedTitle` component and the unused Landing images (`garden-map.jpg`, `plant-band.jpg`) removed (R3 D4, D15)
 
 ### R4 — About
 
@@ -239,7 +240,7 @@ resolved or recorded below, screenshots embedded in the PR, and this checklist u
 - [ ] `main` merged into `feat/redesign`, full build + smoke test of every page
 - [ ] Final PR `feat/redesign` → `main` merged with a merge commit; production checked
 - [ ] Old plans marked historical (`REBRAND_PLAN.md`, `MAP2_PLAN.md`); vault updated
-- [ ] ITC Flora license decision revisited (license or swap; a swap re-exports the About and FAQ title SVGs, R4 D5, R5 D4)
+- [ ] ITC Flora license decision revisited (license or swap; a swap re-exports the About, FAQ and Landing title SVGs and the Landing captions, R4 D5, R5 D4, R3 D2)
 
 ### Accepted deviations
 
@@ -263,7 +264,8 @@ details it.
 7. **Book Now border:** the default state has a 1px transparent border (2px larger than Figma)
    so that the hover border does not shift the layout.
 8. **Landing light overlay** `271:430` (`rgba(32,46,19,.01→.11)`): not built in R0. It is
-   nearly invisible and belongs to the Landing hero (R3).
+   nearly invisible and belongs to the Landing hero (R3). *Ended by R3 (D10): built as
+   `.landing-hero::before`.*
 9. **Footer row height:** the brand block is 260 tall (Figma row 247), so the footer content
    sits about 6px higher in the 372px body. It comes from the logo frame and text spacing,
    which match Figma one by one.
@@ -294,9 +296,24 @@ details it.
    the Figma copy.
 7. **Alt texts** for the title images and the poster are new copy (Figma has none).
 
+**R3** ([R3-landing.md](redesign/R3-landing.md), *Figma node map* → *Intended deviations*):
+
+1. **Hero title is an SVG image** with the heading text as `alt` (D2): not selectable; a font
+   swap must re-export it (`public/images/home/titles/hero.svg`).
+2. **Hero buttons are 47 tall and centred** (D12): Figma's are 45 (R0 deviation 7's border) and
+   its pair sits 2px right of centre.
+3. **Steps band at x 0 and visitor photo 0–1440** (D17): Figma has them at x 3 and −2.
+4. **Responsive layout** below 1440 (D7, D14): Figma has only the 1440 frame.
+5. **States Figma does not draw:** the map picture link's cream focus ring and pointer; the
+   buttons' hover and focus come from the shared `.btn` styles.
+6. **Alt texts** for the title image and the map picture are new copy (Figma has none).
+7. **The captions are decorative images** (`alt=""`, `aria-hidden`, D4): screen readers skip
+   "find your way…" and "…explore the garden zone by zone"; the map link's label "Open the
+   interactive map" carries the meaning.
+
 R4 D15 replaces R0 D7 (backdrop photo) on About, Species, FAQ, `/map` and `/map2`: they use
 Figma's full-size fill `public/images/forest-full.webp` through `ForestBackdrop src`; Landing
-keeps `hero.jpg`.
+keeps `hero.jpg`, centred like Figma's FILL (`variant="landing"`, R3 D8).
 
 ## Legend places (from Figma, spelling to confirm with MBG)
 

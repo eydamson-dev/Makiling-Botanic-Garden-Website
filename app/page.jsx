@@ -16,7 +16,7 @@ const PLAN_STEPS = [
   {
     number: "02",
     title: "Book your slot",
-    body: "Reserve a walk-in, group tour or rental.",
+    body: "Reserve a walk-in, group tour, or rental.",
   },
   {
     number: "03",
@@ -30,26 +30,37 @@ const PLAN_STEPS = [
   },
 ];
 
+// The Explore Map target until R1 moves the new map to /map (docs/REDESIGN_PLAN.md).
 const MAP_HREF = "/map2";
 
+// RESULT Landing frame 550:770 (docs/redesign/R3-landing.md).
 export default async function Home() {
   const settings = await getSiteSettings();
 
   return (
     <div className="page landing-page page--forest">
-      <ForestBackdrop shade={0.52} height={1508} priority />
+      <ForestBackdrop shade={0.52} height={1508} variant="landing" priority />
       <SiteNav active="/" bookingUrl={settings.booking_url} />
 
       <div className="landing">
         <section className="landing-hero" aria-labelledby="hero-title">
           <div className="landing-hero__content">
             <h1 className="landing-hero__title" id="hero-title">
-              <span>Wander through</span>
-              <span>Living stories at MBG</span>
+              {/* Figma 606:1137 exported as SVG (outlined ITC Flora + texture), R3 D2. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                className="landing-hero__title-img"
+                src="/images/home/titles/hero.svg"
+                alt="Explore the Makiling Botanic Gardens"
+                width={952}
+                height={169}
+              />
             </h1>
             <p className="landing-hero__lede">
-              A botanic garden at the foot of Mt. Makiling — rare orchids, native
-              trees, guided walks and spaces to gather.
+              Discover the natural wonders of Makiling Botanic Gardens, a living
+              sanctuary nestled in the slopes of Mount Makiling. Explore its rich
+              biodiversity, encounter diverse plant species, and experience the beauty
+              of the Philippine forest ecosystem.
             </p>
             <div className="landing-hero__actions">
               <a className="btn btn--paper" href={MAP_HREF}>
@@ -63,13 +74,28 @@ export default async function Home() {
         </section>
 
         <div className="landing-mid">
+          {/* Figma 272:511: the dark ground with the wavy top edge. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="landing-ground"
+            src="/images/home/landing-ground.svg"
+            alt=""
+            aria-hidden="true"
+            width={1440}
+            height={4528}
+          />
+
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             className="landing-wave landing-wave--top"
             src="/images/decor/wave-top.svg"
             alt=""
             aria-hidden="true"
+            width={1449}
+            height={407}
           />
 
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             className="landing-script landing-script--top"
             src="/images/decor/script-top.svg"
@@ -79,21 +105,23 @@ export default async function Home() {
             height={343}
           />
 
+          {/* Interim map picture (Figma I550:770;530:409, with its shadow) until R1. */}
           <a
             className="landing-map"
             href={MAP_HREF}
             aria-label="Open the interactive map"
           >
-            <Image
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
               className="landing-map__img"
-              src="/images/garden-map.jpg"
-              alt="Illustrated map of the Makiling Botanic Gardens"
-              width={1112}
-              height={792}
-              priority
+              src="/images/home/landing-map.webp"
+              alt="Map of the Makiling Botanic Gardens"
+              width={704}
+              height={903}
             />
           </a>
 
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             className="landing-script landing-script--bottom"
             src="/images/decor/script-bottom.svg"
@@ -103,11 +131,14 @@ export default async function Home() {
             height={375}
           />
 
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             className="landing-wave landing-wave--mid"
             src="/images/decor/wave-mid.svg"
             alt=""
             aria-hidden="true"
+            width={1449}
+            height={407}
           />
 
           <div className="landing-photo landing-photo--plants" aria-hidden="true">
@@ -129,17 +160,12 @@ export default async function Home() {
             <h2 className="landing-featured__title" id="featured-title">
               Get to know our featured plants
             </h2>
-            <a className="btn btn--peach" href="/species">
-              See all species
-            </a>
           </section>
 
           <section className="landing-plan" id="plan" aria-labelledby="plan-title">
-            <div className="landing-plan__head">
-              <h2 className="landing-plan__title" id="plan-title">
-                Simple steps to plan your visit
-              </h2>
-            </div>
+            <h2 className="landing-plan__title" id="plan-title">
+              Simple steps to plan your visit
+            </h2>
             <ol className="landing-plan__steps">
               {PLAN_STEPS.map((step) => (
                 <li className="landing-step" key={step.number}>
@@ -162,11 +188,14 @@ export default async function Home() {
             />
           </div>
 
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             className="landing-wave landing-wave--footer"
             src="/images/decor/wave-footer.svg"
             alt=""
             aria-hidden="true"
+            width={1874}
+            height={552}
           />
         </div>
 
