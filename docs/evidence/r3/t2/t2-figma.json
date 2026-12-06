@@ -1,0 +1,110 @@
+{
+  "task": "t2",
+  "title": "R3 Landing page",
+  "oldRef": "1814003",
+  "newRef": "246c914",
+  "pages": [
+    {
+      "name": "home",
+      "old": "/",
+      "new": "/",
+      "label": "/",
+      "figma": "figma-src/r3-figma-landing.jpg",
+      "figmaNode": "Landing 550:770",
+      "regions": [
+        {
+          "title": "Hero",
+          "old": {
+            "sel": ".landing-hero__content"
+          },
+          "new": {
+            "sel": ".landing-hero__content"
+          },
+          "figma": {
+            "rect": [
+              233,
+              367,
+              973,
+              420
+            ]
+          },
+          "oldText": "\"Wander through / Living stories at MBG\", left-aligned live Flora 64, one-line lede.",
+          "newText": "Figma SVG title (D2), Figma lede and centred 150/167 buttons; title at y 384, buttons at 736.",
+          "figmaText": "606:1137 Flora Bold 92 #E9E991 + texture; 271:418 Inter 20/26; 271:419 buttons."
+        },
+        {
+          "title": "Find your way + map",
+          "old": {
+            "sel": ".landing",
+            "y0": 676,
+            "y1": 2389
+          },
+          "new": {
+            "sel": ".landing",
+            "y0": 1025,
+            "y1": 2657
+          },
+          "figma": {
+            "rect": [
+              0,
+              1025,
+              1440,
+              1632
+            ]
+          },
+          "oldText": "Illustrated map card (garden-map.jpg) tilted -4 deg on the hero photo; no ground edge.",
+          "newText": "Dark ground with wavy edge (272:511), interim Figma map picture with shadow linking to /map2, captions and waves at their Figma pixels (D6).",
+          "figmaText": "Group 570:883: waves 275:526 / 275:670, captions 275:672 / 275:676, map I550:770;530:409."
+        },
+        {
+          "title": "Featured plants band",
+          "old": {
+            "sel": ".landing",
+            "y0": 2389,
+            "y1": 3507
+          },
+          "new": {
+            "sel": ".landing",
+            "y0": 2657,
+            "y1": 3775
+          },
+          "figma": {
+            "rect": [
+              0,
+              2657,
+              1440,
+              1118
+            ]
+          },
+          "oldText": "Plant photo band with the title and a \"See all species\" button.",
+          "newText": "Title only (D3), with Figma's text shadow; band at y 2657.",
+          "figmaText": "275:698 photo band + 275:701 title Inter Bold 40/46 #E6E6DC."
+        },
+        {
+          "title": "Plan, visitors, footer",
+          "old": {
+            "sel": ".landing",
+            "y0": 3507,
+            "y1": 5393
+          },
+          "new": {
+            "sel": ".landing",
+            "y0": 3775,
+            "y1": 5553
+          },
+          "figma": {
+            "rect": [
+              0,
+              3775,
+              1440,
+              1778
+            ]
+          },
+          "oldText": "Steps on a transparent band; footer 588 tall at y 4805 with the old footer wave.",
+          "newText": "Steps on #1A250F at y 3775 (\"group tour, or rental\"), visitor photo at 4333, footer 480 tall at 5073, Figma footer wave.",
+          "figmaText": "271:455 steps, 271:509 visitor photo, 506:717 footer, 282:725 wave."
+        }
+      ]
+    }
+  ]
+}

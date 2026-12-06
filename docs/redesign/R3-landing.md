@@ -1,6 +1,6 @@
 # R3 — Landing (detailed plan)
 
-Status: **approved by the owner** (2026-12-06). T1 done (`1814003`); next is T2.
+Status: **approved by the owner** (2026-12-06). T1 done (`1814003`), T2 done (`246c914`); next is T3.
 
 ## Header
 
@@ -117,7 +117,7 @@ the recommended Claude model and effort for the build session.
 | Task | Model | Status | Code commit | Outcome |
 |------|-------|--------|-------------|---------|
 | T1 Baseline shots + assets | Haiku · low | ✅ Done | `1814003` | Baseline shots taken; baseline numbers match *Facts* (page 5393, 1 PASS / 21 FAIL, regress 5118 / 3220 / 2848 / 2533). Assets: `hero.svg` 952×169, `landing-ground.svg` 1440×4528, `landing-map.webp` 1408×1806 (278 KB). Nothing on screen changed |
-| T2 Landing page (hero, map section, featured band, steps, photo, footer) | Opus · high | ⬜ Not started | | |
+| T2 Landing page (hero, map section, featured band, steps, photo, footer) | Opus · high | ✅ Done | `246c914` | 1440: 22/22 rows PASS, page 5553; no scroll/overflow at 1280–390 (heights = dry run); states 9/9 PASS; `/about`, `/faq`, `/species`, `/map2` 0 px differ; New matches Figma in all four regions of `t2-home-figma.jpg` |
 | T3 Remove `CurvedTitle` and unused Landing images | Sonnet · low | ⬜ Not started | | |
 | T4 Docs, audit, evidence, PR | Opus · high | ⬜ Not started | | |
 
@@ -430,7 +430,7 @@ created now but committed in T2: `docs/evidence/r3/t2/figma-src/r3-figma-landing
 
 **Model:** Opus 5.5, high effort. Whole-page rebuild checked against the frame.
 
-**Status: ⬜ Not started.**
+**Status: ✅ Done** (`246c914`): every check matched the dry run (22/22 rows, 9/9 states, other pages unchanged).
 
 **Grunt:** "R3 T2 CSS" (copy the footer wave, run the CSS script, greps), "R3 T2 check" (serve,
 seven `measure` widths, `regress` + four pixel comparisons), "R3 T2 states" (writes
