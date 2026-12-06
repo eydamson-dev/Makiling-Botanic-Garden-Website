@@ -199,6 +199,7 @@ Status key: *Not started* · *In progress* · *In PR #n* · *Merged* (into `feat
 | R3 | Landing | `feat/landing-redesign` | [R3-landing.md](redesign/R3-landing.md) | Merged `3f661bf` | [#26](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/26) |
 | R2 | Species & Plants | `feat/species-redesign` | [R2-species.md](redesign/R2-species.md) | Merged `5fe4881` | [#27](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/27) |
 | R1 | 3D map | `feat/map-3d` | [R1-map-3d.md](redesign/R1-map-3d.md) | Merged `ff078b7` | [#28](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/28) |
+| C1 | Plant content seed + production preview | `feat/content-seed` | [C1-content-seed.md](redesign/C1-content-seed.md) | In progress | |
 | — | Ship: `feat/redesign` → `main` | `feat/redesign` | | Not started | |
 
 Every milestone PR also needs: `npm run build` passing, a figma-fidelity audit with findings
@@ -271,8 +272,17 @@ resolved or recorded below, screenshots embedded in the PR, and this checklist u
 - [x] Migration drops the `inquiries` table
 - [x] Contact MBG card from site settings with the Figma defaults; Facebook linked in the card and the footer; `response_time` setting removed; `/admin/inquiries*` redirects to `/admin` (R5 D2, D3, D9, D14)
 
+### C1 — Plant content seed and production preview
+
+- [ ] One `DEFAULT_PLANTS` list; plants seeded only into an empty table; `npm run db:reset-content` (T1)
+- [ ] Profiles for the 48 placed plants, every place with one featured plant (T2, T3)
+- [ ] Wikimedia Commons photos with credits in `public/images/plants/` (T4)
+- [ ] Docs, evidence, PR (T5)
+- [ ] Production wiped, Coolify branch `feat/redesign`, deployed and seeded (T6)
+
 ### Ship
 
+- [ ] Coolify `git_branch` set back to `main` (C1 D1)
 - [ ] `main` merged into `feat/redesign`, full build + smoke test of every page
 - [ ] Final PR `feat/redesign` → `main` merged with a merge commit; production checked
 - [ ] Old plans marked historical (`REBRAND_PLAN.md`, `MAP2_PLAN.md`); vault updated
