@@ -2,15 +2,11 @@
 
 import Link from "next/link";
 import { useActionState, useState } from "react";
-import {
-  deleteMap2StationAction,
-  moveMap2StationAction,
-} from "./actions";
+import { deleteMap2StationAction } from "./actions";
 import { SaveToast } from "./AdminToast";
 
 export default function StationCard({ station, plants = [], index, count }) {
   const [confirming, setConfirming] = useState(false);
-  const [moveState, moveAction] = useActionState(moveMap2StationAction, {});
   const [deleteState, deleteAction] = useActionState(
     deleteMap2StationAction,
     {},
@@ -18,7 +14,6 @@ export default function StationCard({ station, plants = [], index, count }) {
 
   return (
     <li className="admin-card">
-      <SaveToast state={moveState} />
       <SaveToast state={deleteState} />
 
       <div className="admin-card__media">
@@ -76,30 +71,6 @@ export default function StationCard({ station, plants = [], index, count }) {
       </div>
 
       <div className="admin-card__actions">
-        <form action={moveAction} className="admin-card__move">
-          <input type="hidden" name="id" value={station.id} />
-          <button
-            className="admin-btn admin-btn--icon"
-            type="submit"
-            name="direction"
-            value="up"
-            disabled={index === 0}
-            aria-label="Move up"
-          >
-            ↑
-          </button>
-          <button
-            className="admin-btn admin-btn--icon"
-            type="submit"
-            name="direction"
-            value="down"
-            disabled={index === count - 1}
-            aria-label="Move down"
-          >
-            ↓
-          </button>
-        </form>
-
         <div className="admin-card__action-group">
           <Link
             className="admin-btn admin-btn--secondary"

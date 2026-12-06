@@ -30,10 +30,9 @@ import {
   createMap2Station,
   updateMap2Station,
   deleteMap2Station,
-  moveMap2Station,
   getMap2Station,
   setMap2StationSpecies,
-  setSpeciesStations,
+  setSpeciesPlace,
   setMap2Hotspots,
 } from "../../lib/map2";
 import { deleteUpload } from "../../lib/media";
@@ -331,7 +330,8 @@ export async function createSpeciesAction(prevState, formData) {
 
   const id = await createSpecies(parsed.data);
   await setSpeciesPhotos(id, parsed.photos);
-  await setSpeciesStations(id, parsed.stationIds);
+  // R1: a plant is at one place (T4 replaces the picker with a single select).
+  await setSpeciesPlace(id, parsed.stationIds[0] ?? null);
   await setMap2Hotspots({ speciesId: id }, hotspots.spots);
   revalidatePath("/species");
   revalidatePath("/map2");
@@ -400,7 +400,7 @@ export async function updateSpeciesAction(prevState, formData) {
     model_path: modelPath,
     model_poster_path: posterPath,
   });
-  await setSpeciesStations(id, parsed.stationIds);
+  await setSpeciesPlace(id, parsed.stationIds[0] ?? null);
   await setMap2Hotspots({ speciesId: id }, hotspots.spots);
   revalidatePath("/species");
   revalidatePath("/map2");
@@ -567,20 +567,3 @@ export async function deleteMap2StationAction(prevState, formData) {
   redirect("/admin/map/stations?notice=station-deleted");
 }
 
-export async function moveMap2StationAction(prevState, formData) {
-  await requireUser();
-
-  const id = Number(formData.get("id"));
-  const direction = String(formData.get("direction") ?? "");
-  if (!Number.isInteger(id) || id <= 0) {
-    return { ok: false, message: "That station no longer exists." };
-  }
-  if (direction !== "up" && direction !== "down") {
-    return { ok: false, message: "Unknown direction." };
-  }
-
-  await moveMap2Station(id, direction);
-  revalidatePath("/map2");
-  revalidatePath("/admin/map/stations");
-  return { ok: true, message: "Station order updated." };
-}

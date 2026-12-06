@@ -8,7 +8,7 @@ import {
 } from "../../../../../lib/species";
 import {
   getSpeciesModelHotspots,
-  getSpeciesStationIds,
+  getSpeciesPlaceId,
   listMap2StationsAdmin,
 } from "../../../../../lib/map2";
 import AdminShell from "../../../AdminShell";
@@ -35,11 +35,14 @@ export default async function EditPlantPage({ params }) {
       listMap2StationsAdmin(),
     ]);
     if (species) {
-      [hotspots, linkedStationIds, photos] = await Promise.all([
+      let placeId;
+      [hotspots, placeId, photos] = await Promise.all([
         getSpeciesModelHotspots(numericId),
-        getSpeciesStationIds(numericId),
+        getSpeciesPlaceId(numericId),
         getSpeciesPhotos(numericId),
       ]);
+      // R1: one place per plant (T4 turns the picker into a single select).
+      linkedStationIds = placeId == null ? [] : [placeId];
     }
   } catch (error) {
     console.error("getSpecies failed:", error.message);
