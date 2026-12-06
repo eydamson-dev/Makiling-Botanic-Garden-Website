@@ -76,7 +76,7 @@ docker compose down            # stop (add -v to also drop the DB + uploads volu
 - `/admin/map` — **Map & Plants**, with `Stations` and `Plants` tabs:
   - `/admin/map/stations` — add, edit, reorder, publish/hide and delete stations; drag pins on the
     map and search/assign the plants that grow there.
-  - `/admin/map/plants` — add, edit, reorder, publish/hide and delete plants; photo, 3D model,
+  - `/admin/map/plants` — add, edit, reorder, publish/hide and delete plants; photo gallery, profile fields, 3D model,
     hotspots, and the stations they grow at. Uploads land under `public/uploads/` (a volume in
     production).
   - Old `/admin/species*` and `/admin/map2-stations*` URLs redirect here.
@@ -90,7 +90,7 @@ their content from the database, so admin edits appear without a redeploy.
 the FAQ, the Do's & Don'ts and the Contact MBG card (R5).
 
 Photos are uploaded through `POST /api/media` (admin-only) and saved under
-`public/uploads/species/` (one photo per plant). In production that directory is a Coolify
+`public/uploads/species/` (up to 12 photos per plant). In production that directory is a Coolify
 volume, so uploads survive redeploys — see `AGENTS.md`.
 
 ## Deploy
