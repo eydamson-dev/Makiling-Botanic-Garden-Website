@@ -313,29 +313,10 @@
   outline-offset: 2px;
 }
 
-.species-page .species-group {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-/* Cream instead of Figma's #21211C, which is invisible on the backdrop (D4). */
-.species-page .species-group__head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 0;
-  color: #e9e991;
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 29px;
-}
-
-.species-page .species-group__head::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: #b9beb3;
+/* One sorted grid between two lines (D4, amended 2026-12-06: no letter headings). */
+.species-page .species-list {
+  padding-block: 14px;
+  border-block: 1px solid #b9beb3;
 }
 
 .species-page .species-grid {

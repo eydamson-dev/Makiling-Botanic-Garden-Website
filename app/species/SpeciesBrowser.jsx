@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import SpeciesCard from "./SpeciesCard";
 
 // /species browser (Figma 638:1493, docs/redesign/R2-species.md D10–D15): search,
-// "Browse by area" sidebar, results line + sort, cards grouped by first letter.
+// "Browse by area" sidebar, results line + sort, one sorted card grid between two lines (D4).
 
 const SORTS = [
   { value: "name-asc", label: "Name (A to Z)", line: "name (A to Z)" },
@@ -20,15 +20,15 @@ const SORTERS = {
   "sci-asc": (a, b) => compare(a.scientific, b.scientific) || compare(a.name, b.name),
 };
 
-// D13: first character of the sort field, accents stripped, upper-cased; anything
-// not A–Z (and an empty scientific name) goes to "#".
-function groupKey(text) {
+// D13: a sort field that does not start with A–Z once accents are stripped (or an
+// empty scientific name) sorts after every other plant.
+function startsWithLetter(text) {
   const first = (text || "")
     .charAt(0)
     .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .toUpperCase();
-  return /^[A-Z]$/.test(first) ? first : "#";
+  return /^[A-Z]$/.test(first);
 }
 
 function hasArea(plant, areaKey) {
@@ -103,7 +103,7 @@ export default function SpeciesBrowser({ plants, areas }) {
 
   const visible = useMemo(() => {
     const needle = trimmed.toLowerCase();
-    return filterByArea(plants, areaKey)
+    const sorted = filterByArea(plants, areaKey)
       .filter(
         (plant) =>
           !needle ||
@@ -111,19 +111,12 @@ export default function SpeciesBrowser({ plants, areas }) {
           plant.scientific.toLowerCase().includes(needle),
       )
       .sort(SORTERS[sort]);
+    const field = (plant) => (sort === "sci-asc" ? plant.scientific : plant.name);
+    return [
+      ...sorted.filter((plant) => startsWithLetter(field(plant))),
+      ...sorted.filter((plant) => !startsWithLetter(field(plant))),
+    ];
   }, [plants, areaKey, trimmed, sort]);
-
-  const groups = useMemo(() => {
-    const byKey = new Map();
-    for (const plant of visible) {
-      const key = groupKey(sort === "sci-asc" ? plant.scientific : plant.name);
-      if (!byKey.has(key)) byKey.set(key, []);
-      byKey.get(key).push(plant);
-    }
-    const list = [...byKey].map(([key, items]) => ({ key, items }));
-    // "#" is always last (D13).
-    return [...list.filter((g) => g.key !== "#"), ...list.filter((g) => g.key === "#")];
-  }, [visible, sort]);
 
   const areaLabel =
     areaKey === "all" ? "All" : areaKey === "3d" ? "3D plant models" : selectedArea?.title || "";
@@ -206,31 +199,23 @@ export default function SpeciesBrowser({ plants, areas }) {
             </label>
           </div>
 
-          {groups.length ? (
-            groups.map(({ key, items }) => {
-              const id = `group-${key === "#" ? "hash" : key}`;
-              return (
-                <section key={key} className="species-group" aria-labelledby={id}>
-                  <h2 className="species-group__head" id={id}>
-                    <span className="species-group__letter">{key}</span>
-                  </h2>
-                  <ul className="species-grid">
-                    {items.map((plant) => (
-                      <li key={plant.id}>
-                        <SpeciesCard
-                          plant={plant}
-                          area={selectedArea ? selectedArea.title : plant.areas[0]?.title || ""}
-                          onOpen={() => openPlant(plant.id)}
-                        />
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              );
-            })
-          ) : (
-            <p className="species-empty">No plants match your search. Try another name or area.</p>
-          )}
+          <div className="species-list">
+            {visible.length ? (
+              <ul className="species-grid">
+                {visible.map((plant) => (
+                  <li key={plant.id}>
+                    <SpeciesCard
+                      plant={plant}
+                      area={selectedArea ? selectedArea.title : plant.areas[0]?.title || ""}
+                      onOpen={() => openPlant(plant.id)}
+                    />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="species-empty">No plants match your search. Try another name or area.</p>
+            )}
+          </div>
         </div>
       </div>
     </section>
