@@ -33,7 +33,7 @@ real map is the 3D model supplied in `resources/map.glb`.
 | Zoom / touch | **+/- zoom buttons kept.** On touch screens, tapping does what hover does. |
 | Map URL | New map at **`/map`**. `/map2` 308-redirects there. **The Unity build is retired.** |
 | Areas | An "area" on the Species page **is** a legend place (one list, no separate table). |
-| Plant detail | "View Description" opens the existing plant profile as a **pop-up**. No new page. |
+| Plant detail | "View Description" opens the **PlantDetails pop-up** (Figma `648:6114`: 3D model / Photos tabs, facts, sections, previous/next) with a **photo gallery** per plant (R2 D5, D9). No new page. |
 | Landing map | A **still top-down render** of `map.glb` that links to `/map`. |
 | About content | Timeline, numbers, team photo and org chart are **built into the code** (no admin yet). |
 | Holiday poster | **Fixed image in code** on the FAQ page. |
@@ -46,7 +46,7 @@ real map is the 3D model supplied in `resources/map.glb`.
 | Landing map (interim) | Until R1, the Landing "find your way…" section shows the **Figma map picture** (Landing instance `I550:770;530:409`, image fill `08730534…`, with its drop shadow) and links where "Explore Map" points (`/map2` until R1). R1 swaps in the top-down render (owner, 2026-12-05). |
 | Species areas (interim) | Until R1, the "Browse by area" sidebar lists the existing `map2_stations` with published plants (the same table becomes the places table). R1's reseed to 30 places changes the list without code changes; MBG re-assigns plants in the admin. |
 | Footer contact | **Fixed copy in code** from Figma (Viber, Facebook, Email, address); not admin-editable (owner, 2026-12-05). |
-| Production deploys | **Nothing goes to production until `feat/redesign` is complete** and shipped via `main`. On the owner's request, a feature branch may be deployed to production for MBG to preview; production is then redeployed from `main` (owner, 2026-12-05). A branch with a migration (R1 `0009`, R5's `0008` `inquiries` drop; R5 D13) changes the production database permanently: preview it only after a `pg_dump` backup that is restored afterwards, or on a separate preview app with its own database. |
+| Production deploys | **Nothing goes to production until `feat/redesign` is complete** and shipped via `main`. On the owner's request, a feature branch may be deployed to production for MBG to preview; production is then redeployed from `main` (owner, 2026-12-05). A branch with a migration (R2 `0009`, R1 `0010`, R5's `0008` `inquiries` drop; R5 D13, R2 D6) changes the production database permanently: preview it only after a `pg_dump` backup that is restored afterwards, or on a separate preview app with its own database. |
 
 ## What changes, page by page
 
@@ -102,13 +102,13 @@ real map is the 3D model supplied in `resources/map.glb`.
   "View in 3D" opens the existing full plant viewer with hotspots.
 - Narrow screens stack: map, info window, stops list, legend.
 
-**Data (migration `0009`; R5 took `0008`, R5 D13)**
+**Data (migration `0010`; R5 took `0008`, R2 `0009`)**
 
 - Keep the `map2_stations` table (it becomes the "places" table, so no rename churn). Add
   `number integer unique`. `map_x`/`map_y` are reinterpreted as ground x/z and **every place is
   re-placed**. The featured plant uses the existing `map2_station_species.is_featured`.
 - Seed the 30 legend places from the Figma legend (names below), replacing the 5 seeded stations.
-- Species "area" = first linked place; "3D Plant Models" = species with `model_path`.
+- Species "area" = first linked place; "3D Plant Models" = species with `model_path`; every published plant is listed, linked or not (R2 D2, D10).
 - `drop table inquiries`: R5's migration `0008_faq_redesign`.
 
 **Retired with the Unity map**
@@ -125,24 +125,42 @@ All work goes through the integration branch **`feat/redesign`** (created from `
 in a single deploy, merged with a **merge commit**. Fixes that land on `main` meanwhile are
 merged into `feat/redesign` (no rebase).
 
-## Workflow — one session per milestone
+## Workflow — one planning session, then one session per task
 
-Each milestone (R0–R5, and the final ship) runs in its **own AI session**:
+Each milestone (R0–R5, and the final ship) is **planned in one AI session** and **built in one new
+session per task** (owner, 2026-12-06: keeps each session's context small to save usage and tokens):
 
-1. **Start:** read this file (Decisions, the milestone's checklist under *Progress*), the vault
-   project note's Traps and Handoff, and any earlier milestone plans the work depends on.
-   `git fetch --prune`; if the previous milestone's PR is merged, set its row to *Merged*.
+1. **Start (planning session):** read this file (Decisions, the milestone's checklist under
+   *Progress*), the vault project note's Traps and Handoff, and any earlier milestone plans the work
+   depends on. `git fetch --prune`; if the previous milestone's PR is merged, set its row to *Merged*.
 2. **Branch** from the latest `origin/feat/redesign` (the branch named in the Progress table).
 3. **Detailed plan:** inspect the milestone's Figma nodes and the code it touches, then write
    `docs/redesign/R<n>-<name>.md`: scope, Figma node map, files to change, data/migration
-   changes, step-by-step tasks, test plan, open questions. Link it in the Progress table.
+   changes, step-by-step tasks, test plan, open questions. Link it in the Progress table. Built for
+   per-task sessions:
+   - every task has a **Model** line (the main session's model and effort) and a **Read:** line
+     (the plan sections, appendices and outside docs that task's session needs);
+   - models: **Opus · high** for tasks that write new components, data layers or admin flows;
+     **Sonnet** for setup, docs and the PR task; **Haiku** as the main session only when every main
+     step is mechanical; grunt (Haiku) supports every task;
+   - the plan's *Progress* table has a `[ ]`/`[x]` **Done** column, the model per task and a
+     copy-paste **start prompt** per task;
+   - a test script written from a spec is written in the task that builds what it tests.
 4. **Approval:** the owner reviews the plan in the session. **No code before the plan is
    approved.** Approved changes to scope go into the plan file and this file's checklist.
-5. **Build** the milestone; keep its checklist ticked as tasks land. Each task ends with its
-   old-vs-new evidence in its own folder, `docs/evidence/r<n>/t<k>/` (`scripts/evidence/compare.sh`; rules in
-   `AGENTS.md` → *Git workflow*), and the plan's test plans name the pages to compare.
-6. **PR** into `feat/redesign` with test steps, test evidence (build, figma-fidelity audit,
-   inline screenshots, including the per-task comparisons) and the row set to *In PR #n*. Not a draft once the work is done.
+5. **Build, one new session per task:** open a session on the model the task's Progress row
+   gives and paste its start prompt. Choose the model when the session opens and keep it (switching
+   mid-session discards the prompt cache). The session reads `AGENTS.md`, the vault Traps and
+   Handoff, the plan's rules, *Quick reference* and *Progress*, and only its task's **Read:** line,
+   never the whole plan. Grunt takes **batches** of mechanical steps and commands with long output;
+   a single quick command (`mkdir`, `git status`, one `grep`) runs inline in the main session. The
+   task ends with its done commit (Progress row `[x]`, this file's checklist ticked as items land),
+   and the session updates the vault Handoff's next step and stops. Each task ends with its
+   old-vs-new evidence in its own folder, `docs/evidence/r<n>/t<k>/` (`scripts/evidence/compare.sh`;
+   rules in `AGENTS.md` → *Git workflow*), and the plan's test plans name the pages to compare.
+6. **PR** (the last task's session) into `feat/redesign` with test steps, test evidence (build,
+   figma-fidelity audit, inline screenshots, including the per-task comparisons) and the row set to
+   *In PR #n*. Not a draft once the work is done.
 7. **Merge:** the owner verifies and asks for the merge; it is **squash-merged into
    `feat/redesign`**, never into `main`. Delete the milestone branch.
 8. **End:** update the vault Handoff with the PR link and the next milestone.
@@ -169,7 +187,7 @@ Status key: *Not started* · *In progress* · *In PR #n* · *Merged* (into `feat
 | R4 | About | `feat/about-redesign` | [R4-about.md](redesign/R4-about.md) | Merged `ae5cf22` | [#24](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/24) |
 | R5 | FAQ | `feat/faq-redesign` | [R5-faq.md](redesign/R5-faq.md) | Merged `95a099f` | [#25](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/25) |
 | R3 | Landing | `feat/landing-redesign` | [R3-landing.md](redesign/R3-landing.md) | Merged `3f661bf` | [#26](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/26) |
-| R2 | Species & Plants | `feat/species-redesign` | | Not started | |
+| R2 | Species & Plants | `feat/species-redesign` | [R2-species.md](redesign/R2-species.md) | In PR #27 | [#27](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/27) |
 | R1 | 3D map | `feat/map-3d` | | Not started | |
 | — | Ship: `feat/redesign` → `main` | `feat/redesign` | | Not started | |
 
@@ -192,7 +210,7 @@ resolved or recorded below, screenshots embedded in the PR, and this checklist u
 ### R1 — 3D map
 
 - [ ] Asset pipeline in `scripts/assets/`: Draco/WebP `garden.glb` (≤ 5 MB target), top-down render
-- [ ] Migration `0009`: `map2_stations.number`; 30 legend places seeded, replacing the 5 stations
+- [ ] Migration `0010`: `map2_stations.number`; 30 legend places seeded, replacing the 5 stations
 - [ ] `/map`: top-down 3D scene, fixed camera, no drag/wheel/scroll capture, +/- zoom
 - [ ] Numbered DOM markers (only places are clickable), legend hover/tap pans the camera
 - [ ] Stops list (places whose featured plant has a model) behaves like the legend
@@ -207,11 +225,15 @@ resolved or recorded below, screenshots embedded in the PR, and this checklist u
 
 ### R2 — Species & Plants
 
-- [ ] Full-width search
-- [ ] "Browse by area" sidebar (All, 3D Plant Models, places with published plants + counts); places = existing `map2_stations` until R1
-- [ ] Results line + sort dropdown
-- [ ] New cards (photo, status pill, name, scientific name, area, "View Description →")
-- [ ] "View Description" opens the plant profile pop-up
+- [x] Full-width search
+- [x] "Browse by area" sidebar (All, 3D Plant Models, places with published plants + counts); places = existing `map2_stations` until R1
+- [x] Results line + sort dropdown
+- [x] New cards (photo, status pill, name, scientific name, area, "View Description →")
+- [x] "View Description" opens the plant profile pop-up
+- [x] Migration `0009_species_profile`: family, origin, uses, trivia, references; `species_photos` gallery (R2 D6, D9)
+- [x] Admin: profile fields and photo gallery editor (up to 12, cover first) (R2 D6, D9)
+- [x] PlantDetails pop-up: tabs, gallery, facts, sections, previous/next (Figma `648:6114`, R2 D5, D16–D20)
+- [x] `SpeciesExplorer`, `PageHeader` and the old species CSS removed (R2 D24)
 
 ### R3 — Landing
 
@@ -311,6 +333,33 @@ details it.
    "find your way…" and "…explore the garden zone by zone"; the map link's label "Open the
    interactive map" carries the meaning.
 
+**R2** ([R2-species.md](redesign/R2-species.md), *Figma node map* → *Intended deviations*):
+
+1. **Header title is an SVG image** with the heading as `alt` (D21): not selectable; a font swap
+   re-exports `public/images/species/titles/species.svg`.
+2. **No letter headings:** one sorted grid between two 1px `#B9BEB3` lines, the cards 28px higher
+   than in Figma's first group (Figma: letter groups whose `#21211C` letters are invisible on the
+   backdrop) (D4, amended 2026-12-06).
+3. **"All"** instead of "All (Sort by name)"; the sort dropdown has three options (D4, D11).
+4. **Every card shows**: Figma clips the results to two rows in a prototype scroll frame (D4).
+5. **Responsive layout** below 1440 for the page and the pop-up (D22): Figma has only 1440 frames.
+6. **States and controls Figma does not draw:** hover/focus of area items, cards, sort, search and
+   pop-up buttons; disabled Previous/Next; gallery ‹ › and counter (D19); empty-results message
+   (D14); "No photo yet" placeholder copy (D15).
+7. **Contrast and backdrop:** "Found at:" label `#8A9186`; pop-up backdrop `rgba(13,20,9,.78)`
+   blurred (D23).
+8. **Content from the admin:** places, counts, pills, facts and sections come from the database; a
+   missing value hides its element (D10, D16); "Found at" has no stop number until R1 (D7).
+9. **Alt texts and the page description** are new copy (Figma has none).
+10. **Backdrop covers the whole page** and the page fill is flat `--green-deep` (D27): Figma's
+    backdrop is 2250 tall over a light frame fill, which reaches the footer band only with its 6
+    sample cards. The photo is scaled up more on long pages, as on About.
+11. **Placeholder dash pattern:** CSS `1.5px dashed` instead of Figma's 6/4 dash on the card
+    photo and pop-up gallery placeholders (as R4 deviation 2; R2 audit).
+12. **Pop-up stroke radius:** one 1.5px `#2B2F2A` border at radius 20; Figma puts the stroke on an
+    inner frame (`638:2753`) at radius 16 inside the radius-20 fill. An extra wrapper for a 4px
+    corner difference is not worth it (R2 audit).
+
 R4 D15 replaces R0 D7 (backdrop photo) on About, Species, FAQ, `/map` and `/map2`: they use
 Figma's full-size fill `public/images/forest-full.webp` through `ForestBackdrop src`; Landing
 keeps `hero.jpg`, centred like Figma's FILL (`variant="landing"`, R3 D8).
@@ -332,6 +381,8 @@ Mount Makiling, Mini falls, Natural pool, Boardwalk, MBG Cafe and Souvenir Shop.
   legend; MBG corrects it in `/admin/map`.
 - Timeline archive photos (six placeholders on `/about`); originals of the team photo and org chart (Figma copies ship since R4); org chart typos to confirm ("GENETAL ADMINISTRATIVE", "BOTANIC GARDESNS"); Do/Don't text; FAQ answers; the next FAQ holiday poster (the current one covers December–January 1).
 - Real plant and house models (the current `.blend` files are samples).
+- Plant profile content (family, origin, uses, trivia, references, photos) per plant, in the admin.
+- **Deferred (owner, 2026-12-06):** leftover upload files: deleting a plant keeps its 3D model and poster uploads, and photos uploaded on a never-saved form stay on disk (R2 *Open questions*). Decide whether to drop `/map2` completely after R1 (R2 D8).
 
 ## Risks
 

@@ -40,7 +40,7 @@ The milestone plans in `docs/redesign/` list finer nodes (e.g. the forest backdr
 say which parts of each page a milestone has built; audit only those parts unless asked
 otherwise. Until R1 the maps keep their pre-redesign content; only their nav, footer and backdrop
 follow RESULT. The Landing body follows RESULT since R3, except its map picture, which stays the
-interim Figma picture until R1.
+interim Figma picture until R1. The Species page and its plant pop-up (`648:6114`) follow RESULT since R2.
 
 Not audited: `/rentals`, `/getting-here`, `/nearby`, `/book` (external form link instead),
 and the redirects `/inquiries` and `/dos-and-donts` (both 308 to `/faq`).

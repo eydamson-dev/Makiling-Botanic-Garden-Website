@@ -63,8 +63,9 @@ Route handlers, Server Actions, `proxy.js`, and request-time rendering are all a
   **admin-editable external form URL** (`booking_url`, a `site_settings` key, in a new tab)
   and falls back to `/faq` when unset. See `docs/REBRAND_PLAN.md`.
 - **Uploads:** admin-only `POST /api/media` (`lib/media.js`, `savePhoto(file, folder)`) saves
-  images under `public/uploads/species/` with random names (one photo per plant). The public
-  `/species` page reads from `lib/species.js` (published only, display order) with shipped
+  images under `public/uploads/species/` with random names (a gallery of up to 12 photos per plant in `species_photos`, migration `0009`; the first is the cover). The public
+  `/species` page reads `getSpeciesPage()` in `lib/species.js` (every published plant; areas
+  are published `map2_stations`; the plant pop-up is `app/species/PlantDetails.jsx`) with shipped
   fallbacks. In production `public/uploads/` is a **Coolify volume**
   (5 GB) so files survive redeploys; nginx serves `/uploads/` from disk
   (`location ^~ /uploads/`). Keep that block in sync if the path changes.
@@ -93,6 +94,8 @@ See `docs/MAP2_PLAN.md` for the plan and history.
   the profile. The profile (`SpeciesProfile.jsx` → `ModelViewer.jsx`, Figma `329:1431`) is
   dynamically imported (Three.js + R3F) only when requested. Hotspots are DOM buttons projected
   from model space each frame.
+- **Species pop-up:** `/species` opens `app/species/PlantDetails.jsx` (RESULT `648:6114`),
+  which lazy-loads `ModelViewer` for plants with a model. `/map2` keeps `SpeciesProfile.jsx`.
 - **3D assets:** `public/models/map2/*.glb` (Draco-compressed, WebP textures, ≤15 MB),
   `*-poster.webp` fallbacks, and the Draco decoder in `public/draco/`. Export script lives
   outside the repo (Blender headless); models are normalized to 1 unit with their base at y=0.
@@ -259,9 +262,11 @@ with file:line references.
   integration branch **`feat/redesign`** and their PRs target it, not `main`, so production
   (push-to-deploy on `main`) never shows a half-finished redesign. Keep `feat/redesign` current
   by merging `main` into it (no rebase). It reaches `main` in one final PR, merged with a
-  **merge commit** so the milestone history survives. **Each milestone is its own session: read
-  `docs/REDESIGN_PLAN.md` → *Workflow* first, write the milestone's detailed plan in
-  `docs/redesign/`, and get the owner's approval before writing code.**
+  **merge commit** so the milestone history survives. **Each milestone is planned in one session and built in
+  one new session per task: read `docs/REDESIGN_PLAN.md` → *Workflow* first. The planning session
+  writes the milestone's detailed plan in `docs/redesign/` and gets the owner's approval before
+  any code; each task session uses the model and start prompt from the plan's *Progress* table and
+  reads only its task's Read: line.**
 - After the user verifies, they will tell you to **merge and commit** to `main`, and
   **optionally push to production**. Only then merge/commit/deploy.
 - Never force-push or rewrite history. Never commit secrets (`git` ignores `.env*`; ship

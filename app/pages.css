@@ -77,47 +77,6 @@
   gap: 24px;
 }
 
-/* --- Page header (UPDATED HI-FRAME: photo band with green overlay) --- */
-.page-header {
-  background-color: var(--green-deep);
-  background-image: var(--page-header-image, none),
-    linear-gradient(180deg, rgba(31, 58, 36, 0.9) 0%, var(--green-deep) 100%);
-  background-size: cover;
-  background-position: center;
-  color: var(--paper);
-}
-
-.page-header__inner {
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  padding-block: 87px 48px;
-}
-
-.page-header__eyebrow {
-  margin: 0;
-  color: var(--pink);
-  font-size: 16px;
-  font-style: italic;
-}
-
-.page-header__title {
-  margin: 0;
-  color: var(--cream);
-  font-family: var(--font-display);
-  font-size: 64px;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.page-header__lede {
-  max-width: 760px;
-  margin: 0;
-  color: var(--paper);
-  font-size: 18px;
-  line-height: 1.5;
-}
-
 /* --- Section headings --- */
 .section-head {
   display: flex;
@@ -139,298 +98,893 @@
   letter-spacing: 0.02em;
 }
 
-/* --- Chips + search --- */
-.chip-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-}
-
-.chip {
-  padding: 9px 18px;
-  border: 1px solid var(--green-deep);
-  border-radius: 20px;
-  background: var(--white);
-  color: var(--green-deep);
-  font: inherit;
-  font-size: 14px;
-  font-weight: 400;
-  cursor: pointer;
-}
-
-.chip[aria-pressed="true"] {
-  background: var(--green-deep);
-  border-color: var(--green-deep);
-  color: var(--white);
-  font-weight: 600;
-}
-
-.search {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  padding: 14px 24px;
-  border: 1.5px solid #d9ddd3;
-  border-radius: var(--radius-pill);
-  background: var(--white);
-}
-
-.search input {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  font: inherit;
-  font-size: 16px;
-  color: #5b5b52;
-}
-
-.search input::placeholder {
-  color: #5b5b52;
-}
-
-.empty-state {
-  margin: 0;
-  padding: 40px 0;
-  text-align: center;
-  font-size: 16px;
-}
-
-/* --- Media placeholders (real photography not attached yet) --- */
-.media-ph {
-  border-radius: 12px;
-  background: linear-gradient(135deg, #d1d1cc 0%, #e5f0e5 100%);
-  border: 1px solid rgba(33, 33, 28, 0.08);
-}
-
-.map-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 280px;
-  padding: 24px;
-  border-radius: 20px;
-  background: #3d6b47;
-  color: rgba(255, 255, 255, 0.88);
-  font-size: 15px;
-  text-align: center;
-}
-
-/* --- Species cards (UPDATED HI-FRAME) --- */
-/* The forest photo is the shared ForestBackdrop (app/ForestBackdrop.jsx). */
+/* --- Species page (RESULT 550:773) — docs/redesign/R2-species.md --- */
+/* Flat --green-deep like the other forest pages, not Figma's frame fill (a gradient to
+   rgba(233,233,145,.2)), which only shows under the footer in Figma (R2 D27). */
 .species-page {
   background-color: var(--green-deep);
 }
 
-.species-page .page-header {
-  background: transparent;
+.species-page .species-head {
+  position: relative;
+  z-index: 1;
+  height: 240px;
+  padding: 83px 80px 0;
 }
 
-.info-card {
+/* flow-root: the image's 12px top margin stays inside the 104px h1 (no collapse). */
+.species-page .species-head__title {
+  display: flow-root;
+  margin: 0;
+  height: 104px;
+  line-height: 0;
+}
+
+.species-page .species-head__title-img {
+  display: block;
+  width: 1098px;
+  max-width: 100%;
+  height: auto;
+  margin: 12px 0 0 1px;
+}
+
+.species-page .species-head__lede {
+  margin: 16px 0 0;
+  max-width: 1018px;
+  color: #fff;
+  font-size: 18px;
+  line-height: 22px;
+}
+
+.species-page .species-browse {
   position: relative;
+  z-index: 1;
+  padding: 21px 0 56px;
+  margin-bottom: 154px;
+}
+
+/* Figma's search frame is fixed 128 tall: 28 + 48 + 52; the layout below starts at y 507. */
+.species-page .species-search {
+  padding: 28px 56px 52px;
+}
+
+.species-page .species-search input {
+  width: 100%;
+  height: 48px;
+  padding: 0 20px;
+  border: 1.5px solid #21211c;
+  border-radius: 24px;
+  background: #e9e991;
+  color: #2d3b21;
+  font: inherit;
+  font-size: 14px;
+}
+
+.species-page .species-search input::placeholder {
+  color: #2d3b21;
+  opacity: 1;
+}
+
+.species-page .species-search input:focus-visible {
+  outline: 2px solid #f2eedd;
+  outline-offset: 2px;
+}
+
+.species-page .species-browse__layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  padding: 12px 56px 0;
+}
+
+.species-page .species-areas {
+  flex: 0 0 280px;
+  padding: 16px 12px;
+  border: 1px solid #b9beb3;
+  border-radius: 10px;
+  background: linear-gradient(0deg, #435e27 0%, #1a250f 100%);
+}
+
+.species-page .species-areas__title {
+  margin: 0 0 9px;
+  color: #e9e991;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 19px;
+}
+
+.species-page .species-areas__list {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  gap: 2px;
+  margin: 0;
   padding: 0;
-  background: linear-gradient(0deg, #628b38 0%, #1a250f 30%);
-  border: 1.5px solid var(--stone);
-  border-radius: 20px;
-  color: var(--cream);
+  list-style: none;
 }
 
-.info-card__visual {
+.species-page .species-area {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: #e9e991;
+  font: inherit;
+  font-size: 14px;
+  line-height: 17px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.species-page .species-area:hover {
+  background: rgba(45, 59, 33, 0.6);
+}
+
+.species-page .species-area:focus-visible {
+  outline: 2px solid #e9e991;
+  outline-offset: -2px;
+}
+
+.species-page .species-area[aria-pressed="true"] {
+  background: #2d3b21;
+  color: #fff;
+  font-weight: 600;
+}
+
+.species-page .species-area__label {
+  flex: 1;
+}
+
+.species-page .species-area__count {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.species-page .species-area[aria-pressed="true"] .species-area__count {
+  color: #d3d7cf;
+}
+
+.species-page .species-areas__divider {
+  height: 1px;
+  background: #d3d7cf;
+}
+
+.species-page .species-results {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.species-page .species-results__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.species-page .species-results__line {
+  margin: 0;
+  color: #e1e4de;
+  font-size: 14px;
+  line-height: 17px;
+}
+
+.species-page .species-sort {
   position: relative;
-  overflow: hidden;
-  min-height: 404px;
-  background: linear-gradient(160deg, var(--green-mid), var(--green-deep));
 }
 
-.info-card__visual::after {
-  content: "";
+.species-page .species-sort::after {
+  content: "▾";
   position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(102, 102, 102, 0.2) 0%,
-    rgba(26, 37, 15, 0.2) 100%
-  );
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #e9e991;
+  font-size: 13px;
+  font-weight: 600;
   pointer-events: none;
 }
 
-.info-card__media {
-  width: 100%;
-  height: 404px;
-  border: 0;
-  border-radius: 0;
-  object-fit: cover;
-  background: linear-gradient(160deg, var(--green-mid), var(--green-deep));
+.species-page .species-sort select {
+  appearance: none;
+  padding: 8px 30px 8px 14px;
+  border: 1px solid #e9e991;
+  border-radius: 6px;
+  background: transparent;
+  color: #e9e991;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  cursor: pointer;
 }
 
-/* A DB row can outlive its uploaded file (e.g. before the volume is mounted).
-   Hide the broken <img> and let the visual's gradient stand in. */
-.info-card__media--missing {
-  visibility: hidden;
+.species-page .species-sort option {
+  color: #21211c;
 }
 
-.info-card__body {
+.species-page .species-sort select:focus-visible {
+  outline: 2px solid #f2eedd;
+  outline-offset: 2px;
+}
+
+/* One sorted grid between two lines (D4, amended 2026-12-06: no letter headings). */
+.species-page .species-list {
+  padding-block: 14px;
+  border-block: 1px solid #b9beb3;
+}
+
+.species-page .species-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 10px;
+  row-gap: 73px;
+  margin: 0;
+  padding: 10px;
+  list-style: none;
+}
+
+.species-page .species-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 4px 24px 24px;
+  gap: 17px;
+  min-height: 426px;
+  padding: 14px;
+  border: 1px solid #b9beb3;
+  border-radius: 10px;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.37), rgba(0, 0, 0, 0.37)),
+    linear-gradient(0deg, #435e27 0%, #1a250f 30%);
 }
 
-.info-card__tag {
+.species-page .species-card:hover {
+  border-color: #e9e991;
+}
+
+.species-page .species-card:has(.species-card__open:focus-visible) {
+  outline: 2px solid #e9e991;
+  outline-offset: 2px;
+}
+
+.species-page .species-card__photo {
+  display: block;
+  width: 100%;
+  height: 220px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.species-page .species-card__photo--empty {
+  display: grid;
+  place-items: center;
+  background: #e1e4de;
+  border: 1.5px dashed #8a9186;
+  color: #4a5048;
+  font-size: 13px;
+}
+
+.species-page .species-card__status {
   align-self: flex-start;
-  padding: 4px 10px;
+  padding: 3px 10px;
+  border: 1px solid #8a9186;
   border-radius: 12px;
-  background: #e5f0e5;
-  color: #2c5a36;
-  font-size: 6px;
+  background: #e1e4de;
+  color: #4a5048;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  line-height: 13px;
 }
 
-.info-card__title {
-  margin: 0;
-  color: var(--cream);
-  font-family: var(--font-display);
-  font-size: 48px;
-  font-weight: 700;
-  line-height: 1.05;
-}
-
-/* The design keeps these in the card but fully transparent, so the card
-   surface stays 612px tall; they remain in the DOM for screen readers. */
-.info-card__scientific,
-.info-card__desc {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  color: var(--sage);
-  font-size: 15px;
-  line-height: 1.5;
-  opacity: 0;
-}
-
-.info-card__scientific {
-  font-style: italic;
-}
-
-.info-card__actions {
+.species-page .species-card__text {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.species-page .species-card__name {
+  margin: 0;
+  color: #e9e991;
+  font-family: var(--font-flora);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 29px;
+}
+
+.species-page .species-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.species-page .species-card__sci {
+  margin: 0;
+  color: #c9cdb5;
+  font-size: 13px;
+  line-height: 16px;
+}
+
+.species-page .species-card__area {
+  margin: 0;
+  color: #c9cdb5;
+  font-size: 12px;
+  line-height: 15px;
+}
+
+.species-page .species-card__actions {
+  display: flex;
   justify-content: flex-end;
-  gap: 6px 20px;
-  align-self: stretch;
-  margin-top: auto;
-  padding-top: 4px;
 }
 
-.info-card__action {
-  color: var(--white);
-  font-size: 15px;
+.species-page .species-card__open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #bbbb78;
+  font: inherit;
+  font-size: 13px;
   font-weight: 600;
-  text-decoration: none;
+  line-height: 16px;
+  cursor: pointer;
 }
 
-.info-card__action:hover,
-.info-card__action:focus-visible {
-  color: var(--cream);
+/* The button covers the whole card: one tab stop, the whole card clickable (D15). */
+.species-page .species-card__open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+}
+
+.species-page .species-card__open:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-/* --- Species page --- */
-.species__inner {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
+.species-page .species-card__open:focus-visible {
+  outline: none;
 }
 
-.species__controls {
-  display: flex;
-  flex-direction: column;
-  gap: 53px;
-}
-
-.species__grid {
-  column-gap: 34px;
-  row-gap: 91px;
-}
-
-/* Figma's card surface is 612px tall; uploaded photos and the hidden meta
-   lines must not change that height. */
-.species__grid .info-card {
-  min-height: 612px;
-}
-
-.species__grid .info-card__body {
-  flex: 1 1 auto;
-  padding: 18px 24px 24px;
-}
-
-/* Frame: the "Load more" row sits 91px below the last card row. */
-.species__inner > .center-row {
-  margin-top: 59px;
-}
-
-.btn--load-more {
-  padding: 14px 28px;
-  border: 1.5px solid #2c5a36;
-  border-radius: var(--radius-pill);
-  background: var(--paper);
-  color: #2c5a36;
+.species-page .species-empty {
+  margin: 0;
+  padding: 40px 0;
+  color: #e1e4de;
   font-size: 16px;
-  font-weight: 600;
-}
-
-.btn--load-more:hover,
-.btn--load-more:focus-visible {
-  background: var(--pink);
-  border-color: var(--pink);
-  color: var(--white);
-}
-
-.help-strip {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
   text-align: center;
 }
 
-.help-strip__title {
+@media (max-width: 1199px) {
+  .species-page .species-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 32px;
+  }
+}
+
+@media (max-width: 1080px) {
+  .species-page .species-head {
+    height: auto;
+    padding: 72px 40px 24px;
+  }
+
+  .species-page .species-search {
+    padding: 16px 40px 12px;
+  }
+
+  .species-page .species-browse__layout {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 40px 0;
+  }
+
+  .species-page .species-areas {
+    flex: none;
+  }
+
+  .species-page .species-areas__list {
+    flex-direction: row;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .species-page .species-area {
+    white-space: nowrap;
+    width: auto;
+    border: 1px solid rgba(233, 233, 145, 0.4);
+  }
+
+  .species-page .species-areas__divider {
+    width: 1px;
+    height: auto;
+    align-self: stretch;
+  }
+
+  .species-page .species-browse {
+    margin-bottom: 80px;
+  }
+}
+
+@media (max-width: 760px) {
+  .species-page .species-head {
+    padding: 48px 20px 20px;
+  }
+
+  .species-page .species-search,
+  .species-page .species-browse__layout {
+    padding-inline: 20px;
+  }
+
+  .species-page .species-grid {
+    grid-template-columns: 1fr;
+    padding: 0;
+  }
+
+  .species-page .species-results__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* --- Species: plant pop-up (Figma 648:6114) — docs/redesign/R2-species.md D16–D23 --- */
+.plant-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(13, 20, 9, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+.plant-modal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: min(1001px, 100%);
+  height: 774px;
+  max-height: calc(100vh - 32px);
+  padding: 50px;
+  overflow: auto;
+  border: 1.5px solid #2b2f2a;
+  border-radius: 20px;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)),
+    linear-gradient(0deg, #435e27 0%, #1a250f 40%);
+  color: #c9cdb5;
+}
+
+.plant-modal__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 20px 28px 12px;
+}
+
+.plant-modal__pill {
+  padding: 4px 12px;
+  border: 1px solid;
+  border-radius: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 15px;
+}
+
+.plant-modal__pill--area {
+  background: #fff;
+  border-color: #2b2f2a;
+  color: #2b2f2a;
+}
+
+.plant-modal__pill--status {
+  background: #f7f7a8;
+  border-color: #8a9186;
+  color: #4a5048;
+}
+
+.plant-modal__pill--model {
+  background: #eee5ff;
+  border-color: #f091ab;
+  color: #410918;
+}
+
+.plant-modal__body {
+  display: flex;
+  gap: 32px;
+  padding: 8px 28px 24px;
+}
+
+.plant-modal__media {
+  flex: 0 0 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.plant-modal__tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.plant-modal__tab {
+  padding: 8px 14px;
+  border: 1px solid #2b2f2a;
+  border-radius: 20px;
+  background: #fff;
+  color: #2b2f2a;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  cursor: pointer;
+}
+
+.plant-modal__tab[aria-pressed="true"] {
+  background: #2b2f2a;
+  color: #fff;
+}
+
+.plant-modal__tab:focus-visible {
+  outline: 2px solid #e9e991;
+  outline-offset: 2px;
+}
+
+.plant-modal__viewer {
+  height: 401px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Two classes beat the one-class .map2-viewer__stage rules of globals.css. */
+.plant-modal__viewer .map2-viewer__stage {
+  min-height: 0;
+  height: 401px;
+  border-radius: 8px;
+}
+
+/* The 380px viewer is too narrow for the bottom hint beside "Reset view": the hint
+   sits at the top centre instead (owner, 2026-12-06, R2 T5). */
+.plant-modal__viewer .map2-viewer__hint {
+  top: 8px;
+  bottom: auto;
+}
+
+.plant-gallery {
+  position: relative;
+  height: 401px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #e1e4de;
+}
+
+.plant-gallery--tall {
+  height: 447px;
+}
+
+.plant-gallery img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.plant-gallery__empty {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border: 1.5px dashed #8a9186;
+  border-radius: 8px;
+  color: #4a5048;
+  font-size: 13px;
+}
+
+.plant-gallery__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(32, 46, 19, 0.8);
+  color: #f2eedd;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.plant-gallery__nav--prev {
+  left: 10px;
+}
+
+.plant-gallery__nav--next {
+  right: 10px;
+}
+
+.plant-gallery__nav:focus-visible {
+  outline: 2px solid #e9e991;
+}
+
+.plant-gallery__count {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
   margin: 0;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: rgba(32, 46, 19, 0.8);
+  color: #f2eedd;
+  font-size: 12px;
+}
+
+.plant-modal__details {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.plant-modal__name {
+  margin: 0;
+  color: #e9e991;
+  font-family: var(--font-flora);
   font-size: 32px;
+  font-weight: 700;
+  line-height: 39px;
+}
+
+.plant-modal__name:focus {
+  outline: none;
+}
+
+.plant-modal__sci {
+  margin: 0;
+  font-size: 15px;
+  line-height: 18px;
+}
+
+.plant-modal__facts {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+}
+
+.plant-modal__fact {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 1px solid #d3d7cf;
+  border-radius: 6px;
+  background: #f4f5f2;
+}
+
+.plant-modal__fact dt {
+  color: #5a6058;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 12px;
+}
+
+.plant-modal__fact dd {
+  margin: 0;
+  color: #202e13;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.plant-modal__scroll {
+  height: 250px;
+  padding-right: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: #b9beb3 transparent;
+}
+
+/* Figma 638:2821: a 6px #B9BEB3 thumb, radius 3 (Chromium/WebKit; Firefox uses thin). */
+.plant-modal__scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.plant-modal__scroll::-webkit-scrollbar-thumb {
+  background: #b9beb3;
+  border-radius: 3px;
+}
+
+.plant-modal__section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.plant-modal__section h3 {
+  margin: 0;
+  color: #e9e991;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 19px;
+}
+
+.plant-modal__section p,
+.plant-modal__section li {
+  margin: 0;
+  font-size: 13px;
+  line-height: 16px;
+}
+
+.plant-modal__section ul {
+  margin: 0;
+  padding-left: 0;
+  list-style-position: inside;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Figma 638:2820: references are plain lines, no bullets (D17). */
+.plant-modal__section ul.plant-modal__refs {
+  list-style: none;
+}
+
+.plant-modal__section a {
+  color: #e9e991;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.plant-modal__found {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #b9beb3;
+  border-radius: 6px;
+}
+
+.plant-modal__found-label {
+  color: #8a9186;
+  font-size: 12px;
+}
+
+.plant-modal__found-value {
+  color: #e9e991;
+  font-size: 13px;
   font-weight: 600;
 }
 
-.help-strip__body {
-  margin: 8px auto 0;
-  max-width: 560px;
-  font-size: 17px;
-  line-height: 1.5;
+.plant-modal__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding: 16px 28px;
+  border-top: 1px solid #d3d7cf;
 }
 
-.species-page .section--tint {
-  background: rgba(32, 46, 19, 0.55);
+.plant-modal__steps {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-.species-page .help-strip__title {
-  color: var(--cream);
+.plant-modal__btn {
+  padding: 14px 20px;
+  border: 1.5px solid #2b2f2a;
+  border-radius: 6px;
+  background: #fff;
+  color: #2b2f2a;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 17px;
+  cursor: pointer;
 }
 
-.species-page .help-strip__body {
-  color: var(--sage);
+.plant-modal__btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.plant-modal__btn:hover:not(:disabled) {
+  background: #f2eedd;
+}
+
+.plant-modal__btn:focus-visible {
+  outline: 2px solid #e9e991;
+  outline-offset: 2px;
+}
+
+.plant-modal__back {
+  background: #f091ab;
+}
+
+.plant-modal__back:hover {
+  background: #f4a9bd;
+}
+
+.plant-modal__count {
+  font-size: 13px;
+}
+
+@media (max-width: 1080px) {
+  .plant-modal {
+    height: auto;
+    padding: 24px;
+    gap: 16px;
+  }
+
+  .plant-modal__tags {
+    padding: 0;
+  }
+
+  .plant-modal__body {
+    flex-direction: column;
+    padding: 0;
+  }
+
+  .plant-modal__media {
+    flex: none;
+  }
+
+  .plant-gallery,
+  .plant-gallery--tall,
+  .plant-modal__viewer,
+  .plant-modal__viewer .map2-viewer__stage {
+    height: 320px;
+  }
+
+  .plant-modal__scroll {
+    height: auto;
+    overflow: visible;
+  }
+
+  .plant-modal__actions {
+    padding: 16px 0 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .plant-modal-backdrop {
+    padding: 0;
+  }
+
+  .plant-modal {
+    max-height: 100vh;
+    height: 100vh;
+    border-radius: 0;
+  }
+
+  .plant-modal__actions {
+    flex-wrap: wrap;
+  }
+
+  .plant-modal__steps {
+    flex-basis: 100%;
+    justify-content: space-between;
+  }
+
+  .plant-modal__back {
+    flex-basis: 100%;
+  }
+
+  .plant-modal__facts {
+    flex-direction: column;
+  }
 }
 
 /* --- About page (UPDATED HI-FRAME) --- */
@@ -1347,18 +1901,13 @@
     padding-block: 44px;
   }
 
-  .page-header__title {
-    font-size: 36px;
-  }
-
   .grid--2,
   .grid--3,
   .grid--4 {
     grid-template-columns: 1fr;
   }
 
-  .section-head__title,
-  .help-strip__title {
+  .section-head__title {
     font-size: 28px;
   }
 
@@ -1885,14 +2434,6 @@
   background: #fdecec;
 }
 
-/* --- Species page: uploaded photos ------------------------------------- */
-
-.info-card__media--photo {
-  display: block;
-  width: 100%;
-  object-fit: cover;
-}
-
 /* --- Admin: species form ----------------------------------------------- */
 
 .admin-badge--tag {
@@ -1947,6 +2488,47 @@
 
 .admin-photo__actions .admin-field__input {
   flex: 1 1 240px;
+}
+
+.admin-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-photos__item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid #d9ddd3;
+  border-radius: 10px;
+}
+
+.admin-photos__thumb {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.admin-photos__cover {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #1f3a24;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-photos__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .admin-form-actions {

@@ -287,4 +287,34 @@ export const migrations = [
         where key = 'office_hours' and value = 'Tue – Sun, 8:00 AM – 5:00 PM · Closed Mondays'`,
     ],
   },
+  {
+    id: "0009_species_profile",
+    statements: [
+      // R2 (docs/redesign/R2-species.md): the plant pop-up (Figma 648:6114) shows family,
+      // origin, uses, trivia and references; uses and plant_references hold one item per line.
+      `alter table species add column if not exists family text`,
+      `alter table species add column if not exists origin text`,
+      `alter table species add column if not exists uses text`,
+      `alter table species add column if not exists trivia text`,
+      `alter table species add column if not exists plant_references text`,
+      // Photo gallery (R2 D9): ordered photos per plant; the first is the cover.
+      `create table if not exists species_photos (
+        id serial primary key,
+        species_id integer not null references species(id) on delete cascade,
+        path text not null,
+        alt text,
+        position integer not null default 0,
+        created_at timestamptz not null default now()
+      )`,
+      `create index if not exists species_photos_species_idx
+        on species_photos (species_id, position, id)`,
+      // Existing single photos become each plant's first gallery photo. photo_path and
+      // photo_alt stay (unused by the app) so older code still works on this database.
+      `insert into species_photos (species_id, path, alt, position)
+        select sp.id, sp.photo_path, sp.photo_alt, 0
+        from species sp
+        where sp.photo_path is not null
+          and not exists (select 1 from species_photos p where p.species_id = sp.id)`,
+    ],
+  },
 ];

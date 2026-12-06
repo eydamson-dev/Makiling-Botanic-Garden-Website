@@ -1,0 +1,38 @@
+{
+  "task": "t4-footer",
+  "title": "R2 Species footer band (T4 follow-up)",
+  "oldRef": "02f6317",
+  "newRef": "139163f",
+  "pages": [
+    {
+      "name": "species",
+      "old": "/species",
+      "new": "/species",
+      "label": "/species",
+      "figma": "figma-src/r2-figma-species.jpg",
+      "figmaNode": "Species and Plants 550:773",
+      "regions": [
+        {
+          "title": "Footer band",
+          "old": {
+            "sel": ".footer__band"
+          },
+          "new": {
+            "sel": ".footer__band"
+          },
+          "figma": {
+            "rect": [
+              0,
+              1795,
+              1440,
+              290
+            ]
+          },
+          "oldText": "Backdrop stopped at 2250px, so on the full list the band sat on the photo's 240px fade and the frame fill's light bottom: a light green strip.",
+          "newText": "Backdrop covers the whole page and the page fill is flat --green-deep (D27): the band sits on the forest photo, as on the other pages.",
+          "figmaText": "662:6866 band over backdrop 553:1291 (2250 tall); with 6 sample cards the photo reaches the band."
+        }
+      ]
+    }
+  ]
+}
