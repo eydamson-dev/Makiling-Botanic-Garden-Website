@@ -1,6 +1,6 @@
 # R2 — Species & Plants (detailed plan)
 
-Status: **in PR [#27](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/27)** (approved by the owner 2026-12-06; built T1–T6).
+Status: **merged** into `feat/redesign` as `5fe4881` ([PR #27](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/27), 2026-12-06). T1–T6 done.
 
 ## Header
 
