@@ -865,6 +865,7 @@ img {
 
   .landing-plan__title {
     max-width: none;
+    font-size: 64px;
     line-height: 46px;
   }
 
