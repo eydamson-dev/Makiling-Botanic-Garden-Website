@@ -40,6 +40,9 @@ const nextConfig = {
         destination: "/admin/map/stations/:path*",
         permanent: true,
       },
+      // R5 (docs/redesign/R5-faq.md): the inquiries inbox was removed.
+      { source: "/admin/inquiries", destination: "/admin", permanent: true },
+      { source: "/admin/inquiries/:path*", destination: "/admin", permanent: true },
     ];
   },
 
