@@ -267,4 +267,24 @@ export const migrations = [
       `delete from map2_hotspots where station_id is not null`,
     ],
   },
+  {
+    id: "0008_faq_redesign",
+    statements: [
+      // R5 (docs/redesign/R5-faq.md): the inquiry form, its API and the admin inbox are
+      // gone; the table is dropped without export (REDESIGN_PLAN *Inquiries*).
+      `drop table if exists inquiries`,
+      // "Response time" only described replies to inquiries.
+      `delete from site_settings where key = 'response_time'`,
+      // Contact values still at their old shipped placeholders take the Figma values
+      // (R5 D2); a value MBG has edited is left alone.
+      `update site_settings set value = 'https://web.facebook.com/makilingbotanicgardens', updated_at = now()
+        where key = 'contact_facebook' and value = '[Official MBG page]'`,
+      `update site_settings set value = 'mcme.uplb@up.edu.ph', updated_at = now()
+        where key = 'contact_email' and value = '[official email address]'`,
+      `update site_settings set value = '09399845991- Viber calls only', updated_at = now()
+        where key = 'contact_phone' and value = '[contact number]'`,
+      `update site_settings set value = 'Tue – Sun, 8:00 AM – 5:00 PM · Including Holidays', updated_at = now()
+        where key = 'office_hours' and value = 'Tue – Sun, 8:00 AM – 5:00 PM · Closed Mondays'`,
+    ],
+  },
 ];
