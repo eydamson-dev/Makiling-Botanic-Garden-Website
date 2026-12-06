@@ -135,7 +135,7 @@ task. Evidence goes in `docs/evidence/r2/t<k>/`; the pre-R2 shots in `docs/evide
 | [x] | T2 Migration `0009_species_profile` + data layer | Opus 5.5 · high | `35dd722` | `0009_species_profile` applied once (second `db-up` skips it); fixture Jade Vine 3 / Rafflesia 1 photos; `getSpeciesPage()` checked on `r2-pg` (9 plants, places 1/2/1/1/1 in station order) and on defaults (4 plants, 4 places); old `/species` 2848px, no horizontal scroll; `regress` four `diff 0` |
 | [x] | T3 Admin: new fields + photo gallery editor | Opus 5.5 · high | `d1acb3f` | Admin flow 9/9 ✅ (reorder keeps fixture paths, uploads on disk, removed/deleted files gone, 12-photo cap, 121-char family rejected); `next start` serves new uploads 404 (expected, nginx serves `/uploads/` in prod); fixture restored (Jade Vine 3 / Rafflesia 1); build OK; old `/species` 2848px, no horizontal scroll; `regress` four `diff 0` |
 | [x] | T4 `/species` page (header, search, sidebar, sort, list, cards) | Opus 5.5 · high | `ebc262a`, `7de0d0c`, `139163f` | 1440 `rows: 15 PASS` after adding `display: flow-root` to `.species-head__title` (the image's 12px margin collapsed through the h1: title/lede 12px low); `footer gap` 127, accepted by the owner (the band's ≈−27px margin collapses with the 154px margin; the band's layout box sits at 154 as in Figma; the plan's note missed it); no horizontal scroll/overflow 1440…390; `states` 14/14 PASS, 16 SKIP; `regress` four `diff 0`; ≤760 is 1 card column per D22 (step 10's "2 columns at 760" contradicts D22/CSS spec); dead `page-header`/chip/search/empty-state/media-ph/map-placeholder/help-strip CSS removed. **Follow-up `7de0d0c` (owner, 2026-12-06):** letter headings dropped (D4 amended): one sorted grid between two 1px lines (also around the empty message); `measure` rows and `states` rows 03/07/08/09 updated (Appendices F, G); 1440 page 4988 → 2895px; re-run: 15 PASS, 14/14 PASS + 16 SKIP, four `diff 0`, compare regenerated **Follow-up `139163f` (owner, 2026-12-06):** with the full list the footer band fell below the 2250px backdrop, onto its 240px fade and the frame fill's light bottom (a light green strip); the backdrop now covers the whole page and the page fill is flat `--green-deep` (D27). Band checked on the photo at 1440/1080/390; Old \| New \| Figma in `t4-footer-species-figma.jpg` (`30fed67`) |
-| [ ] | T5 PlantDetails pop-up (tabs, gallery, prev/next) | Opus 5.5 · high | | |
+| [x] | T5 PlantDetails pop-up (tabs, gallery, prev/next) | Opus 5.5 · high | `b259bbc` | `states` 30/30 PASS on the first run (no script fixes; row 17: 0 of 24 first-load scripts contain `webgl2`, 1 after the 3D tab); pop-up box 1001×774 at 220,63 (1440), 1001×868 scrolling (1080), full screen (390); compares line up with Figma; `regress` four `diff 0`; build OK. The pop-up renders through a portal into `<body>` (`.species-browse` is a z-index 1 stacking context, so a backdrop inside it would sit under the nav, z-index 20). **Owner, 2026-12-06:** in the 380px viewer, `ModelViewer`'s bottom hint overlapped "Reset view" → the hint moves to the top centre inside `.plant-modal__viewer` only (`/map2` unchanged). Grunt hit its usage limit after the first check run; the main session re-ran serve/states/shots/regress after the CSS change |
 | [ ] | T6 Docs, audit, evidence, PR | Sonnet 5.5 · high | | |
 
 **Start prompts.** Open a new session on the task's model, at the effort level given, and paste
@@ -882,7 +882,7 @@ buttons, sort, first card button with a visible focus ring.
 
 **Commit:** `feat(species): Species page to the RESULT design`
 
-### ◻ T5 — PlantDetails pop-up
+### ✅ T5 — PlantDetails pop-up
 
 **Model:** Opus 5.5, high (main session); grunt (Haiku) for the batched checks.
 
@@ -985,9 +985,9 @@ stays inside; backdrop click closes; `/species?plant=<Jade Vine id>` opens on lo
 not loaded before a 3D tab is shown (no script contains `webgl2` until then; Appendix G row 17).
 
 **Done when:**
-- [ ] `t5-states.md`: `30/30 PASS`.
-- [ ] `states.mjs` has all 30 rows and `modal.mjs` exists (step 4a).
-- [ ] Compares checked (step 6); `regress` prints four `diff … 0`; build passes.
+- [x] `t5-states.md`: `30/30 PASS`.
+- [x] `states.mjs` has all 30 rows and `modal.mjs` exists (step 4a).
+- [x] Compares checked (step 6); `regress` prints four `diff … 0`; build passes.
 
 **Evidence:** `t5-modal-3d-compare.jpg`, `t5-modal-plain-compare.jpg` (New | Figma: the pop-up is
 new, there is no old state), `t5-modal-photos-1440.png`, `t5-modal-1080.png`, `t5-modal-390.png`,
@@ -1399,7 +1399,7 @@ two paths with `stroke="#E9E991" stroke-width="1.2" stroke-linejoin="round"`:
 | `.plant-modal__media` | `flex: 0 0 380px; display: flex; flex-direction: column; gap: 12px` |
 | `.plant-modal__tabs` | `display: flex; gap: 8px` |
 | `.plant-modal__tab` | `padding: 8px 14px; border: 1px solid #2b2f2a; border-radius: 20px; background: #fff; color: #2b2f2a; font: inherit; font-size: 13px; font-weight: 600; line-height: 16px; cursor: pointer`; `[aria-pressed="true"] { background: #2b2f2a; color: #fff }`; `:focus-visible { outline: 2px solid #e9e991; outline-offset: 2px }` |
-| `.plant-modal__viewer` | `height: 401px; border-radius: 8px; overflow: hidden`; `.plant-modal__viewer .map2-viewer__stage { min-height: 0; height: 401px; border-radius: 8px }` (two classes beat the one-class `.map2-viewer__stage` rules of `globals.css` at every breakpoint) |
+| `.plant-modal__viewer` | `height: 401px; border-radius: 8px; overflow: hidden`; `.plant-modal__viewer .map2-viewer__stage { min-height: 0; height: 401px; border-radius: 8px }` (two classes beat the one-class `.map2-viewer__stage` rules of `globals.css` at every breakpoint); `.plant-modal__viewer .map2-viewer__hint { top: 8px; bottom: auto }` (owner, 2026-12-06, T5: at 380px the bottom hint overlapped "Reset view") |
 | `.plant-gallery` | `position: relative; height: 401px; border-radius: 8px; overflow: hidden; background: #e1e4de`; `--tall { height: 447px }` |
 | `.plant-gallery img` | `display: block; width: 100%; height: 100%; object-fit: cover` |
 | `.plant-gallery__empty` | `display: grid; place-items: center; height: 100%; border: 1.5px dashed #8a9186; border-radius: 8px; color: #4a5048; font-size: 13px` |
