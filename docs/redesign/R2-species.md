@@ -129,7 +129,7 @@ task. Evidence goes in `docs/evidence/r2/t<k>/`; the pre-R2 shots in `docs/evide
 
 | Done | Task | Model (main session) | Code commit | Outcome |
 |------|------|----------------------|-------------|---------|
-| [ ] | T1 Test setup, baseline shots, title asset | Sonnet 5.5 · medium | | |
+| [x] | T1 Test setup, baseline shots, title asset | Sonnet 5.5 · medium | `f31366b` | `r2-pg` up and seeded (9 plants/5 stations); baselines: 1440→2848px, 1080→3603px, 390→5191px, no horizontal scroll at any width; `regress` baseline clean (home's `landing-wave` overflow is pre-existing, unrelated to R2); `species.svg` 1098×79 with one `feTurbulence`; three Figma JPEGs at spec sizes (1440×2457, 1001×774×2) |
 | [ ] | T2 Migration `0009_species_profile` + data layer | Opus 5.5 · high | | |
 | [ ] | T3 Admin: new fields + photo gallery editor | Opus 5.5 · high | | |
 | [ ] | T4 `/species` page (header, search, sidebar, sort, groups, cards) | Opus 5.5 · high | | |
@@ -487,9 +487,9 @@ that `git status` stays clean in T2–T5).
 sizes.
 
 **Done when:**
-- [ ] `species.svg` is 1098×79 with one `feTurbulence`; three Figma JPEGs at the sizes above.
-- [ ] Four baseline shots exist; `regress` prints four heights with no horizontal scroll.
-- [ ] The four verbatim helpers exist in `node_modules/.cache/r2/`; `r2.sh` with no command
+- [x] `species.svg` is 1098×79 with one `feTurbulence`; three Figma JPEGs at the sizes above.
+- [x] Four baseline shots exist; `regress` prints four heights with no horizontal scroll.
+- [x] The four verbatim helpers exist in `node_modules/.cache/r2/`; `r2.sh` with no command
   prints its usage and exits 2.
 
 **Evidence:** `t1-assets-compare.md` (nothing changes on screen) and the baseline shots.
