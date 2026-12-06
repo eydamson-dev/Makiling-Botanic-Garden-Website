@@ -98,28 +98,6 @@ img {
   border: 0;
 }
 
-/* Heading on an SVG path (app/CurvedTitle.jsx). */
-.curved-title {
-  margin: 0;
-  color: var(--cream);
-  line-height: 0;
-}
-
-.curved-title__svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.curved-title__text {
-  fill: currentColor;
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
-}
-
 /* Every Figma page frame is 1440 wide, so the whole page — nav, sections and
  * footer — is one centred canvas. Wider viewports letterbox evenly instead of
  * letting individual sections escape to full-bleed. */
