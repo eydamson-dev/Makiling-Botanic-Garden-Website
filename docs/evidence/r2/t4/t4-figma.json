@@ -2,7 +2,7 @@
   "task": "t4",
   "title": "R2 Species page",
   "oldRef": "d1acb3f",
-  "newRef": "ebc262a",
+  "newRef": "7de0d0c",
   "pages": [
     {
       "name": "species",
@@ -48,12 +48,12 @@
           "figmaText": "638:1576 results line, 638:1577 sort."
         },
         {
-          "title": "Letter groups and cards",
+          "title": "Card list",
           "old": { "sel": ".species__grid" },
-          "new": { "sel": ".species-group" },
+          "new": { "sel": ".species-list" },
           "figma": { "rect": [368, 576, 1016, 945] },
           "oldText": "612px photo cards with map links.",
-          "newText": "Cream letter headings (D4) and 325x426 cards: photo, status pill, name, scientific name, area, View Description.",
+          "newText": "One sorted grid between two lines, no letter headings (D4 amended); 325x426 cards: photo, status pill, name, scientific name, area, View Description.",
           "figmaText": "638:1579 group, card 645:2948; Figma's letters are #21211C (invisible)."
         }
       ]

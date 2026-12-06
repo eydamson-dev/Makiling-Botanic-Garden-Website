@@ -11,7 +11,8 @@ Status: **approved by the owner (2026-12-06)**. Build starts with T1.
   2. full-width yellow search pill;
   3. "Browse by area" sidebar: All, 3D Plant Models, then one entry per place with published
      plants and its count (places = the existing `map2_stations` until R1);
-  4. results line + sort dropdown (3 sorts), cards grouped under first-letter headings;
+  4. results line + sort dropdown (3 sorts), one sorted card grid between two lines (D4, amended
+     2026-12-06: no letter headings);
   5. new cards (photo, status pill, name, scientific name, area, "View Description →");
   6. **PlantDetails pop-up**: tags, media (3D model / Photos tabs, or photos only), name,
      scientific name, Family / Origin / Status facts, About / Uses / Did you know? / References,
@@ -133,7 +134,7 @@ task. Evidence goes in `docs/evidence/r2/t<k>/`; the pre-R2 shots in `docs/evide
 | [x] | T1 Test setup, baseline shots, title asset | Sonnet 5.5 · medium | `f31366b` | `r2-pg` up and seeded (9 plants/5 stations); baselines: 1440→2848px, 1080→3603px, 390→5191px, no horizontal scroll at any width; `regress` baseline clean (home's `landing-wave` overflow is pre-existing, unrelated to R2); `species.svg` 1098×79 with one `feTurbulence`; three Figma JPEGs at spec sizes (1440×2457, 1001×774×2) |
 | [x] | T2 Migration `0009_species_profile` + data layer | Opus 5.5 · high | `35dd722` | `0009_species_profile` applied once (second `db-up` skips it); fixture Jade Vine 3 / Rafflesia 1 photos; `getSpeciesPage()` checked on `r2-pg` (9 plants, places 1/2/1/1/1 in station order) and on defaults (4 plants, 4 places); old `/species` 2848px, no horizontal scroll; `regress` four `diff 0` |
 | [x] | T3 Admin: new fields + photo gallery editor | Opus 5.5 · high | `d1acb3f` | Admin flow 9/9 ✅ (reorder keeps fixture paths, uploads on disk, removed/deleted files gone, 12-photo cap, 121-char family rejected); `next start` serves new uploads 404 (expected, nginx serves `/uploads/` in prod); fixture restored (Jade Vine 3 / Rafflesia 1); build OK; old `/species` 2848px, no horizontal scroll; `regress` four `diff 0` |
-| [x] | T4 `/species` page (header, search, sidebar, sort, groups, cards) | Opus 5.5 · high | `ebc262a` | 1440 `rows: 15 PASS` after adding `display: flow-root` to `.species-head__title` (the image's 12px margin collapsed through the h1: title/lede 12px low); `footer gap` 127, accepted by the owner (the band's ≈−27px margin collapses with the 154px margin; the band's layout box sits at 154 as in Figma; the plan's note missed it); no horizontal scroll/overflow 1440…390; `states` 14/14 PASS, 16 SKIP; `regress` four `diff 0`; ≤760 is 1 card column per D22 (step 10's "2 columns at 760" contradicts D22/CSS spec); dead `page-header`/chip/search/empty-state/media-ph/map-placeholder/help-strip CSS removed |
+| [x] | T4 `/species` page (header, search, sidebar, sort, list, cards) | Opus 5.5 · high | `ebc262a`, `7de0d0c` | 1440 `rows: 15 PASS` after adding `display: flow-root` to `.species-head__title` (the image's 12px margin collapsed through the h1: title/lede 12px low); `footer gap` 127, accepted by the owner (the band's ≈−27px margin collapses with the 154px margin; the band's layout box sits at 154 as in Figma; the plan's note missed it); no horizontal scroll/overflow 1440…390; `states` 14/14 PASS, 16 SKIP; `regress` four `diff 0`; ≤760 is 1 card column per D22 (step 10's "2 columns at 760" contradicts D22/CSS spec); dead `page-header`/chip/search/empty-state/media-ph/map-placeholder/help-strip CSS removed. **Follow-up `7de0d0c` (owner, 2026-12-06):** letter headings dropped (D4 amended): one sorted grid between two 1px lines (also around the empty message); `measure` rows and `states` rows 03/07/08/09 updated (Appendices F, G); 1440 page 4988 → 2895px; re-run: 15 PASS, 14/14 PASS + 16 SKIP, four `diff 0`, compare regenerated |
 | [ ] | T5 PlantDetails pop-up (tabs, gallery, prev/next) | Opus 5.5 · high | | |
 | [ ] | T6 Docs, audit, evidence, PR | Sonnet 5.5 · high | | |
 
@@ -178,7 +179,7 @@ Do R2 T6 from docs/redesign/R2-species.md. Follow "How to follow this plan", rea
 | D1 | Milestone to plan: **R2 Species & Plants** | Next in the build order R0 → R4 → R5 → R3 → R2 → R1 | Owner, 2026-12-06 (`/plan-milestone R2`) |
 | D2 | `/species` lists **every published plant**, linked to a place or not. A plant with no published place has no area line and appears only under All / 3D Plant Models. The admin hint "Only plants linked to a station appear on the public Species page" (`app/admin/map/plants/page.jsx:56`–`59`, `SpeciesForm.jsx:185`) is reworded (Appendix C) | Cards no longer link to the map; MBG can publish before placing | Owner, 2026-12-06 (question "which plants should the new page list?"; answer *All published*, the recommended option) |
 | D3 | The **category chips are dropped** from the public page. `species.categories` stays in the database and the admin form, unused publicly | Figma has no chips | Owner, 2026-12-06 (question "What happens to the chips?"; answer *Drop chips*, recommended) |
-| D4 | **Sort dropdown with three options**: "Name (A to Z)" (default), "Name (Z to A)", "Scientific name (A to Z)". Cards are **grouped under first-letter headings** of the sort field; headings are **cream `#E9E991`** instead of Figma's `#21211C`, which is invisible on the dark backdrop. No "Load more": every match shows | Figma draws one option and invisible headings | Owner, 2026-12-06 (answer *3 sorts, letter groups*, recommended) |
+| D4 | **Sort dropdown with three options**: "Name (A to Z)" (default), "Name (Z to A)", "Scientific name (A to Z)". Cards form **one sorted grid with no letter headings**, between a 1px `#B9BEB3` line above (under the results line) and one below the last row; the lines also frame the empty-results message. No "Load more": every match shows. *Amended 2026-12-06 after T4:* the plan first grouped cards under cream first-letter headings (Figma draws groups with invisible `#21211C` letters); with 1–2 plants per letter each group started a new row, so the 1440 page was ≈4,990px tall with mostly one card per row | Figma draws one option; groups wasted the grid with few plants | Owner, 2026-12-06 (answer *3 sorts, letter groups*, recommended; amended to *flat list, lines only at the start and end*, row gap 73/32 kept, lines around the empty message) |
 | D5 | "View Description" opens the **new PlantDetails pop-up** (`648:6114`), not the existing `/map2` profile. Two variants: a plant **with** a model shows the "3D model" / "Photos" tabs (3D model selected first); a plant **without** a model shows the photos only (no tabs, no "3D model" pill) | The owner pointed to the Figma modal | Owner, 2026-12-06 (answer to the no-model question: "have you seen the pop up modal?" with link to `673:7085`) |
 | D6 | Migration **`0009_species_profile`** adds `species.family`, `origin`, `uses`, `trivia`, `plant_references` (text, nullable; `uses` and `plant_references` one item per line). The admin form gets the five fields. **R1's migration becomes `0010`** | The pop-up needs them; R2 is built before R1 | Owner, 2026-12-06 (question "New fields"; answer *Add columns + admin*, recommended) |
 | D7 | "Found at:" shows **the area name only** (no "· Stop N") until R1 adds `map2_stations.number`; plain text, no link. Hidden when the plant has no place | Stop numbers arrive with R1 | Owner, 2026-12-06 (answer *Area only until R1*, recommended) |
@@ -187,8 +188,8 @@ Do R2 T6 from docs/redesign/R2-species.md. Follow "How to follow this plan", rea
 | D10 | **Area of a plant** = its first published place, ordering its `map2_station_species` links by `is_featured desc, position asc` (the link's own `position`, not the station's; today's order, `lib/species.js:61`). A **place filter** lists every plant linked to that place; while it is active, cards and the pop-up show **that** place as the area. **Sidebar places** = published `map2_stations` with ≥1 published plant, in station `position, id` order; count = published plants linked. **3D Plant Models** = published plants with `model_path` | REDESIGN_PLAN *Areas* and *Data*; showing the filtered place avoids a card that seems not to match the filter | Planner |
 | D11 | Sidebar first entry reads **"All"**, not "All (Sort by name)" | Sorting now lives in the dropdown (D4) | Planner (accepted deviation 3) |
 | D12 | **URL state:** on load, `?area=<station id>` or `?area=3d` selects that sidebar entry when it is listed (else All), and `?plant=<id>` opens that plant's pop-up when the plant is in the visible list. Selecting an area writes `?area=` (All removes it); opening/closing the pop-up adds/removes `?plant=`. All writes use `history.replaceState` (the Back button leaves the page, it does not step through filters). Search and sort are not in the URL | Shareable plant links; R1 can link a legend place to `/species?area=<id>` | Planner |
-| D13 | **Search** matches the trimmed, case-insensitive query as a substring of the common or scientific name. **Sorting** uses `localeCompare(a, b, "en", { sensitivity: "base" })`; ties break by common name. **Group key** = the first character of the sort field, accents stripped (NFD), upper-cased; anything not A–Z, and an empty scientific name, goes to group **"#"**, always last | Deterministic order and headings | Planner |
-| D14 | **Results line:** `Showing {N} plant{s} · {area}, sorted by {sort}` + ` · matching “{query}”` when the query is not empty. `{area}`: "All", "3D plant models" or the place title; `{sort}`: "name (A to Z)", "name (Z to A)", "scientific name (A to Z)". It is an `aria-live="polite"` region. No match: the groups are replaced by "No plants match your search. Try another name or area." | Figma `638:1576` gives the pattern | Planner |
+| D13 | **Search** matches the trimmed, case-insensitive query as a substring of the common or scientific name. **Sorting** uses `localeCompare(a, b, "en", { sensitivity: "base" })`; ties break by common name. **Last in the sort:** a plant whose sort field does not start with A–Z once accents are stripped (NFD), or that has no scientific name in the scientific sort, comes after every other plant (it was group "#" before D4 was amended) | Deterministic order | Planner |
+| D14 | **Results line:** `Showing {N} plant{s} · {area}, sorted by {sort}` + ` · matching “{query}”` when the query is not empty. `{area}`: "All", "3D plant models" or the place title; `{sort}`: "name (A to Z)", "name (Z to A)", "scientific name (A to Z)". It is an `aria-live="polite"` region. No match: the grid is replaced by "No plants match your search. Try another name or area." | Figma `638:1576` gives the pattern | Planner |
 | D15 | **Cards:** the whole card is clickable through one `<button>` ("View Description →") whose `::after` covers the card (one tab stop). The status pill shows `status_tag` and is hidden when empty; no 3D badge on cards (RESULT card `645:2948` has none). No photo: the dashed placeholder with "No photo yet" (Figma "[Plant photo]") | Figma lede "Tap cards to read the plant's profile" | Planner |
 | D16 | **Pop-up facts:** FAMILY = `family`, ORIGIN = `origin`, STATUS = `conservation_status`. Pills: area (white), status = `status_tag` (yellow), "3D model" (lilac, only with a model). A fact, section or pill with no value is **not rendered**; the facts row is omitted when all three are empty. Bloom season (shown on `/map2`) is not in the pop-up (Figma has no slot). "About the plant" = `description` | Figma `648:6113` | Planner |
 | D17 | **References:** each line of `plant_references` is one item; a line that is a bare `http(s)://` URL renders as a link (`target="_blank" rel="noopener noreferrer"`, text = the URL); any other line is plain text. **Uses:** each non-empty line is one bullet | Simple to enter in a textarea; no markup parser | Planner |
@@ -249,7 +250,7 @@ instance is `673:7085`.
 | Results | `638:1574` | x 368, 1016 wide, gap 24 |
 | Results line | `638:1576` | Inter 14 `#E1E4DE`, copy D14 |
 | Sort | `638:1577` | right-aligned, padding 8/14, border 1 `#E9E991`, radius 6; "Name (A to Z)  ▾" Inter Semi Bold 13 `#E9E991` |
-| Letter group | `638:1579`, `638:1587` | gap 14. Heading row `638:1580`: gap 12, letter Inter Bold 24 (`#21211C` in Figma → `#E9E991`, D4), rule 1px `#B9BEB3` filling the row |
+| Letter group | `638:1579`, `638:1587` | gap 14. Heading row `638:1580`: gap 12, letter Inter Bold 24 `#21211C`, rule 1px `#B9BEB3` filling the row. **Not built** (D4 amended): one grid between two 1px `#B9BEB3` lines |
 | Card grid | `645:3424` | padding 10, gap 10 → 3 cards of 325; row gap 73 (card bottoms 436 → next top 509 in `645:3431`). Figma clips the group to 2 rows (`overflowScroll` prototype frame); the build shows every card (accepted deviation 4) |
 | Card | `645:2948` (via `646:4651`) | 325×426 (`min-height`), padding 14, gap 17, radius 10, border 1 `#B9BEB3`, fill `rgba(0,0,0,.37)` + `linear-gradient(0deg, #435E27 0%, #1A250F 30%)`. Photo `638:2720`: 220 tall, radius 6, placeholder `#E1E4DE` with 1.5px dashed `#8A9186`, text Inter 13 `#4A5048`. Status pill `638:2723`: padding 3/10, radius 12, fill `#E1E4DE`, border 1 `#8A9186`, Inter Semi Bold 11 `#4A5048`. Text group gap 16: name `638:2730` ITC Flora Bold 24 `#E9E991`; then gap 10: scientific `638:2731` Inter 13 `#C9CDB5`, area `638:2732` Inter 12 `#C9CDB5`, action row right-aligned `638:2733` "View Description  →" Inter Semi Bold 13 `#BBBB78` |
 | Footer | `662:6938` (mountain `662:6939` + New Footer `662:6942`) | y 1822 = 154 below the section's end (1668). R0 `SiteFooter` with band |
@@ -271,7 +272,9 @@ instance is `673:7085`.
 
 1. **Header title is an SVG image** with the heading as `alt` (D21): not selectable; a font swap
    re-exports `public/images/species/titles/species.svg`.
-2. **Letter headings are cream `#E9E991`** (Figma `#21211C`, invisible on the backdrop) (D4).
+2. **No letter headings:** one sorted grid between two 1px `#B9BEB3` lines, the cards 28px higher
+   than in Figma's first group (Figma: letter groups whose `#21211C` letters are invisible on the
+   backdrop) (D4, amended 2026-12-06).
 3. **"All"** instead of "All (Sort by name)"; the sort dropdown has three options (D4, D11).
 4. **Every card shows**: Figma clips the results to two rows in a prototype scroll frame (D4).
 5. **Responsive layout** below 1440 for the page and the pop-up (D22): Figma has only 1440 frames.
@@ -421,8 +424,9 @@ is started with `--rm`), run `db-up` and, from T2 on, `fixture` again.
 
 **Expected numbers** (seeded + fixture, used by `states`): All **9**; 3D Plant Models **4**;
 places in station order, with counts: Philippine Plants Row (1), Tree World (**2**), Bambusetum
-(1), Molave Forest (1), Forest Pavilion (1). Name A–Z groups: J, K, N, P, R, V, W (7). Scientific
-A–Z groups: M, N, P, R, S, V, W, # (Philippine Tree Fern has no scientific name).
+(1), Molave Forest (1), Forest Pavilion (1). Name A–Z order: the table below (# column). Name Z–A:
+Waling-Waling Orchid first, Jade Vine last. Scientific A–Z: Red Jade Vine (*Mucuna*) first,
+Philippine Tree Fern (no scientific name) last.
 
 **The nine plants** (from `db/content-defaults.mjs` through `scripts/seed.mjs`, plus the fixture;
 checked 2026-12-06). # = position in Name A–Z. Ids are on a fresh `r2-pg` (insert order); scripts
@@ -788,7 +792,7 @@ commits.
 3. **`app/species/SpeciesBrowser.jsx`** (`"use client"`), props `{ plants, areas }`. State:
    `query`, `areaKey` (`"all"`, `"3d"` or a station id as string), `sort` (`"name-asc"`,
    `"name-desc"`, `"sci-asc"`), `openId` (plant id or `null`). Derive the visible list (filter by
-   area, D10; search, D13; sort, D13), the groups (D13) and the results line (D14). Markup:
+   area, D10; search, D13; sort, D13) and the results line (D14). Markup:
    `<section className="species-browse" aria-label="Species and plants">` >
    `<div className="species-search">` with `<label className="visually-hidden" htmlFor="species-q">Search plants</label>`
    + `<input id="species-q" type="search" placeholder="Search by common or scientific name">`;
@@ -802,11 +806,10 @@ commits.
    its `count`) and `<div className="species-results">` > `.species-results__head`
    (`<p className="species-results__line" aria-live="polite">` + `<label className="species-sort">`
    with `<span className="visually-hidden">Sort by</span>` and a `<select>` of the three options,
-   labels Appendix C) > one `<section className="species-group" aria-labelledby="group-<key>">`
-   per group (`<h2 className="species-group__head" id="group-<key>"><span className="species-group__letter">{key}</span></h2>` — the rule is the heading's `::after` — and
-   `<ul className="species-grid">` of `<li>` + `SpeciesCard`), or `<p className="species-empty">`.
+   labels Appendix C) > `<div className="species-list">` (the two lines, D4 amended) holding
+   `<ul className="species-grid">` of `<li>` + `SpeciesCard`, or `<p className="species-empty">`.
    Each card gets `area` = the selected place's title while a place filter is active (D10), else
-   `plant.areas[0]?.title || ""`. Group key `<key>` in ids: the letter, or `hash` for "#".
+   `plant.areas[0]?.title || ""`.
    URL (D12): read `?area=` and `?plant=` once in a mount effect (`new URLSearchParams(window.location.search)`);
    write with `window.history.replaceState(null, "", url)`, where `url` is a `new URL(window.location.href)`
    with `searchParams` set or deleted. Plant and station ids are compared as strings (`String(id)`).
@@ -861,7 +864,7 @@ commits.
 covered (Appendix G, T4 rows): counts (9 / 4 / 1,2,1,1,1); area filter + results line; search
 "vine" → **3** (Jade Vine and Red Jade Vine by common name, Kabatete by its scientific name
 "Woody vine"; status tags are not searched); search "zzz" → empty message; sort Z–A first card Waling-Waling Orchid; scientific sort
-last group "#"; `?area=<Tree World id>` preselects it; keyboard: Tab reaches search, sidebar
+last card Philippine Tree Fern; `?area=<Tree World id>` preselects it; keyboard: Tab reaches search, sidebar
 buttons, sort, first card button with a visible focus ring.
 
 **Done when:**
@@ -1013,7 +1016,7 @@ and `gh pr` command, `stop`/`db-down`, the vault.
    > file `rMr6PAgg6ZPWsDdQwbPGgk`. Nav and footer are R0: check only the footer's position. The
    > milestone plan `docs/redesign/R2-species.md` is the spec: its node map, *Intended deviations*
    > 1–9 and Decisions D2–D26 are accepted, not mismatches. Report MATCH / MISMATCH / PARTIAL /
-   > ACCEPTED in one table per section (header, search, sidebar, results head, groups and cards,
+   > ACCEPTED in one table per section (header, search, sidebar, results head, list and cards,
    > pop-up 3D variant, pop-up photos variant, footer position), one row per item, with file:line.
 2. **(main)** Each `MISMATCH`/`PARTIAL`: fix (then grunt `bash node_modules/.cache/r2/r2.sh serve`,
    `… measure 1440 -`, `… states`: all `PASS`) and commit `fix(species): <what> (R2 audit)`; or,
@@ -1104,16 +1107,16 @@ shows every image inline.
 
 1. Every task's test plan, in order, on the production build (`r2.sh serve`) against `r2-pg`
    with the fixture.
-2. `/species` at 1440: every Appendix F row `PASS`, footer 154 below the browse section.
+2. `/species` at 1440: every Appendix F row `PASS`; the footer band's layout box 154 below the browse
+   section (`footer gap` measures 127: the band's ≈−27px margin collapses, accepted by the owner in T4).
 3. `/species` at 1280, 1200, 1199, 1080, 760, 390: no horizontal scroll or overflow; layout per D22.
 4. Behaviour (`states`, Appendix G): counts, area filter, search, empty state, three sorts and
-   their groups, results line, URL `?area=`/`?plant=`, pop-up open/close/focus/trap, prev/next and
+   their order, results line, URL `?area=`/`?plant=`, pop-up open/close/focus/trap, prev/next and
    ends, tabs, gallery, hidden empty fields, reference links, lazy Three.js.
 5. Admin (T3 flow): new fields saved and validated; gallery upload (multiple), reorder, remove
    (file deleted), 12-photo limit, cover on the admin list; plant delete removes its photo files.
 6. Migration: `0009` applies once; existing photos appear as the first gallery photo.
-7. Accessibility: `h1` "Every plant has a name and story!"; `h2` "Browse by area" and one per
-   letter group; `h3` per card; every control reachable by Tab with a visible focus ring; the
+7. Accessibility: `h1` "Every plant has a name and story!"; `h2` "Browse by area"; `h3` per card; every control reachable by Tab with a visible focus ring; the
    pop-up is a labelled modal dialog; images have alts.
 8. Regression: `/`, `/about`, `/faq`, `/map2` at 1440 pixel-identical to the baseline after each
    task; `/map2`'s own profile still opens (manual: `http://127.0.0.1:3001/map2?species=2`,
@@ -1153,7 +1156,7 @@ shows every image inline.
 |---|---|---|
 | Full-width search | T4 | `t4-species-figma.jpg` region 2; measure row `.species-search input` PASS; `states` search rows; audit search table |
 | "Browse by area" sidebar (All, 3D Plant Models, places with published plants + counts); places = existing `map2_stations` until R1 | T2 (data), T4 | Region 3; rows sidebar/items PASS; `states` counts 9/4/1,2,1,1,1 and filter rows; audit sidebar table |
-| Results line + sort dropdown | T4 | Region 4; rows results line/sort PASS; `states` sort/group/results-line rows |
+| Results line + sort dropdown | T4 | Region 4; rows results line/sort PASS; `states` sort/results-line rows |
 | New cards (photo, status pill, name, scientific name, area, "View Description →") | T4 | Region 5; rows card PASS; audit cards table; 1080/760/390 shots |
 | "View Description" opens the plant profile pop-up | T5 | `t5-modal-3d-compare.jpg`, `t5-modal-plain-compare.jpg`; `states` pop-up rows; audit pop-up tables |
 | *(added at approval)* Migration `0009_species_profile`: family, origin, uses, trivia, references; `species_photos` gallery (R2 D6, D9) | T2 | `t2-data-compare.md`; build pass |
@@ -1362,8 +1365,7 @@ two paths with `stroke="#E9E991" stroke-width="1.2" stroke-linejoin="round"`:
 | `.species-results__line` | `margin: 0; color: #e1e4de; font-size: 14px; line-height: 17px` |
 | `.species-sort` | `position: relative`; `::after { content: "▾"; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: #e9e991; font-size: 10px; pointer-events: none }` |
 | `.species-sort select` | `appearance: none; padding: 8px 30px 8px 14px; border: 1px solid #e9e991; border-radius: 6px; background: transparent; color: #e9e991; font: inherit; font-size: 13px; font-weight: 600; line-height: 16px; cursor: pointer`; `option { color: #21211c }`; `:focus-visible { outline: 2px solid #f2eedd; outline-offset: 2px }` |
-| `.species-group` | `display: flex; flex-direction: column; gap: 14px` |
-| `.species-group__head` | `display: flex; align-items: center; gap: 12px; margin: 0; color: #e9e991; font-size: 24px; font-weight: 700; line-height: 29px`; `::after { content: ""; flex: 1; height: 1px; background: #b9beb3 }` |
+| `.species-list` | `padding-block: 14px; border-block: 1px solid #b9beb3` (D4 amended 2026-12-06; replaced `.species-group` and `.species-group__head`) |
 | `.species-grid` | `display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 10px; row-gap: 73px; margin: 0; padding: 10px; list-style: none` |
 | `.species-card` | `position: relative; display: flex; flex-direction: column; gap: 17px; min-height: 426px; padding: 14px; border: 1px solid #b9beb3; border-radius: 10px; background: linear-gradient(rgba(0,0,0,.37), rgba(0,0,0,.37)), linear-gradient(0deg, #435e27 0%, #1a250f 30%)`; `:hover { border-color: #e9e991 }`; `:has(.species-card__open:focus-visible) { outline: 2px solid #e9e991; outline-offset: 2px }` |
 | `.species-card__photo` | `display: block; width: 100%; height: 220px; border-radius: 6px; object-fit: cover` |
@@ -1550,7 +1552,11 @@ Adapted from `docs/redesign/R3-landing.md` Appendix D. Rows are page px at 1440 
 database plus the fixture. The `.species-area` row: x 56 + border 1 + padding 12 = 69 and width
 280 − 2 − 24 = 254 against Figma's 68 and 256 (strokes inside): within the 2px tolerance; y 519 + 1
 + 16 + title 19 + margin 9 = 564. `footer gap` is the footer's top minus the browse section's
-bottom: margin 154 collapsed with the footer's `margin-top: -1px` gives 153, inside 154 ± 2.
+bottom. The plan expected margin 154 collapsed with the footer's `margin-top: -1px` (153), but the
+footer band's `margin-top` (≈−27px, export overflow) collapses too, so it measures **127**: the
+band's layout box still sits 154 below, as in Figma. The owner accepted 127 in T4; the check line
+stays as written and prints `FAIL` for it. List rows (D4 amended): results head 33 + gap 24 → list
+y 576; + line 1 + padding 14 → grid 591; + grid padding 10 → card 601.
 Elements inside the horizontally scrolling sidebar list (≤1080) are not overflow.
 
 ```js
@@ -1576,11 +1582,11 @@ const EXPECT = [
   [".species-area", 68, 564, 256, 37, 2],
   [".species-results", 368, 519, 1016, null, 1],
   [".species-sort select", null, 519, null, 33, 2],
-  [".species-group__head", 368, 576, 1016, 29, 2],
-  [".species-grid", 368, 619, 1016, null, 2],
-  [".species-card", 378, 629, 325, 426, 2],
-  [".species-group:nth-of-type(4) .species-grid > li:nth-child(2) .species-card", 713, null, 325, null, 2],
-  [".species-card__photo", 393, 644, 295, 220, 2],
+  [".species-list", 368, 576, 1016, null, 2],
+  [".species-grid", 368, 591, 1016, null, 2],
+  [".species-card", 378, 601, 325, 426, 2],
+  [".species-grid > li:nth-child(2) .species-card", 713, 601, 325, 426, 2],
+  [".species-card__photo", 393, 616, 295, 220, 2],
 ];
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
@@ -1673,15 +1679,16 @@ Scroll with `behavior: "instant"` before pointer actions (vault trap). Focus-rin
 
 1. All count `9`; 3D Plant Models count `4`; place counts in order `1, 2, 1, 1, 1`.
 2. Results line `Showing 9 plants · All, sorted by name (A to Z)`.
-3. Group letters `J K N P R V W`; first card name `Jade Vine`.
+3. Cards in Name A–Z order (the nine names, *Test environment*); no `.species-group` or
+   `.species-group__head`; `.species-list` top and bottom borders `1px solid rgb(185, 190, 179)`.
 4. Click Tree World → 2 cards (Jade Vine, Philippine Tree Fern); both card areas `Tree World`;
    URL has `area=<id>` (keep this id as `treeWorldId` for row 10); line `Showing 2 plants · Tree
    World, sorted by name (A to Z)`.
 5. Click 3D Plant Models → 4 cards; URL `area=3d`; click All → URL has no `area`.
 6. Type `vine` → 3 cards; line ends ` · matching “vine”`.
-7. Type `zzz` → `.species-empty` text exact; clear the search.
-8. Sort Z–A → first card `Waling-Waling Orchid`, first group `W`.
-9. Sort scientific → groups `M N P R S V W #`; last group's card `Philippine Tree Fern`; reset sort.
+7. Type `zzz` → `.species-list > .species-empty` text exact; clear the search.
+8. Sort Z–A → first card `Waling-Waling Orchid`, last card `Jade Vine`.
+9. Sort scientific → first card `Red Jade Vine`, last card `Philippine Tree Fern`; reset sort.
 10. Load `/species?area=<treeWorldId>` → the Tree World button has `aria-pressed="true"` and the
     results line names Tree World.
 11. Keyboard (from a fresh load of `/species`): focus the search input, Tab → the All button is
@@ -1793,12 +1800,12 @@ hashes (T4 step 11). A region is drawn only on the panels that define it: region
           "figmaText": "638:1576 results line, 638:1577 sort."
         },
         {
-          "title": "Letter groups and cards",
+          "title": "Card list",
           "old": { "sel": ".species__grid" },
-          "new": { "sel": ".species-group" },
+          "new": { "sel": ".species-list" },
           "figma": { "rect": [368, 576, 1016, 945] },
           "oldText": "612px photo cards with map links.",
-          "newText": "Cream letter headings (D4) and 325x426 cards: photo, status pill, name, scientific name, area, View Description.",
+          "newText": "One sorted grid between two lines, no letter headings (D4 amended); 325x426 cards: photo, status pill, name, scientific name, area, View Description.",
           "figmaText": "638:1579 group, card 645:2948; Figma's letters are #21211C (invisible)."
         }
       ]
