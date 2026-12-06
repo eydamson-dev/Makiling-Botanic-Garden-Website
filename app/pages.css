@@ -530,6 +530,446 @@
   }
 }
 
+/* --- Species: plant pop-up (Figma 648:6114) — docs/redesign/R2-species.md D16–D23 --- */
+.plant-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(13, 20, 9, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+.plant-modal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: min(1001px, 100%);
+  height: 774px;
+  max-height: calc(100vh - 32px);
+  padding: 50px;
+  overflow: auto;
+  border: 1.5px solid #2b2f2a;
+  border-radius: 20px;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)),
+    linear-gradient(0deg, #435e27 0%, #1a250f 40%);
+  color: #c9cdb5;
+}
+
+.plant-modal__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 20px 28px 12px;
+}
+
+.plant-modal__pill {
+  padding: 4px 12px;
+  border: 1px solid;
+  border-radius: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 15px;
+}
+
+.plant-modal__pill--area {
+  background: #fff;
+  border-color: #2b2f2a;
+  color: #2b2f2a;
+}
+
+.plant-modal__pill--status {
+  background: #f7f7a8;
+  border-color: #8a9186;
+  color: #4a5048;
+}
+
+.plant-modal__pill--model {
+  background: #eee5ff;
+  border-color: #f091ab;
+  color: #410918;
+}
+
+.plant-modal__body {
+  display: flex;
+  gap: 32px;
+  padding: 8px 28px 24px;
+}
+
+.plant-modal__media {
+  flex: 0 0 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.plant-modal__tabs {
+  display: flex;
+  gap: 8px;
+}
+
+.plant-modal__tab {
+  padding: 8px 14px;
+  border: 1px solid #2b2f2a;
+  border-radius: 20px;
+  background: #fff;
+  color: #2b2f2a;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  cursor: pointer;
+}
+
+.plant-modal__tab[aria-pressed="true"] {
+  background: #2b2f2a;
+  color: #fff;
+}
+
+.plant-modal__tab:focus-visible {
+  outline: 2px solid #e9e991;
+  outline-offset: 2px;
+}
+
+.plant-modal__viewer {
+  height: 401px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Two classes beat the one-class .map2-viewer__stage rules of globals.css. */
+.plant-modal__viewer .map2-viewer__stage {
+  min-height: 0;
+  height: 401px;
+  border-radius: 8px;
+}
+
+/* The 380px viewer is too narrow for the bottom hint beside "Reset view": the hint
+   sits at the top centre instead (owner, 2026-12-06, R2 T5). */
+.plant-modal__viewer .map2-viewer__hint {
+  top: 8px;
+  bottom: auto;
+}
+
+.plant-gallery {
+  position: relative;
+  height: 401px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #e1e4de;
+}
+
+.plant-gallery--tall {
+  height: 447px;
+}
+
+.plant-gallery img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.plant-gallery__empty {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border: 1.5px dashed #8a9186;
+  border-radius: 8px;
+  color: #4a5048;
+  font-size: 13px;
+}
+
+.plant-gallery__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(32, 46, 19, 0.8);
+  color: #f2eedd;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.plant-gallery__nav--prev {
+  left: 10px;
+}
+
+.plant-gallery__nav--next {
+  right: 10px;
+}
+
+.plant-gallery__nav:focus-visible {
+  outline: 2px solid #e9e991;
+}
+
+.plant-gallery__count {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  margin: 0;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: rgba(32, 46, 19, 0.8);
+  color: #f2eedd;
+  font-size: 12px;
+}
+
+.plant-modal__details {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.plant-modal__name {
+  margin: 0;
+  color: #e9e991;
+  font-family: var(--font-flora);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 39px;
+}
+
+.plant-modal__name:focus {
+  outline: none;
+}
+
+.plant-modal__sci {
+  margin: 0;
+  font-size: 15px;
+  line-height: 18px;
+}
+
+.plant-modal__facts {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+}
+
+.plant-modal__fact {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 1px solid #d3d7cf;
+  border-radius: 6px;
+  background: #f4f5f2;
+}
+
+.plant-modal__fact dt {
+  color: #5a6058;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 12px;
+}
+
+.plant-modal__fact dd {
+  margin: 0;
+  color: #202e13;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.plant-modal__scroll {
+  height: 250px;
+  padding-right: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: #b9beb3 transparent;
+}
+
+.plant-modal__section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.plant-modal__section h3 {
+  margin: 0;
+  color: #e9e991;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 19px;
+}
+
+.plant-modal__section p,
+.plant-modal__section li {
+  margin: 0;
+  font-size: 13px;
+  line-height: 16px;
+}
+
+.plant-modal__section ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.plant-modal__section a {
+  color: #e9e991;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.plant-modal__found {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #b9beb3;
+  border-radius: 6px;
+}
+
+.plant-modal__found-label {
+  color: #8a9186;
+  font-size: 12px;
+}
+
+.plant-modal__found-value {
+  color: #e9e991;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.plant-modal__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding: 16px 28px;
+  border-top: 1px solid #d3d7cf;
+}
+
+.plant-modal__steps {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.plant-modal__btn {
+  padding: 14px 20px;
+  border: 1.5px solid #2b2f2a;
+  border-radius: 6px;
+  background: #fff;
+  color: #2b2f2a;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 17px;
+  cursor: pointer;
+}
+
+.plant-modal__btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.plant-modal__btn:hover:not(:disabled) {
+  background: #f2eedd;
+}
+
+.plant-modal__btn:focus-visible {
+  outline: 2px solid #e9e991;
+  outline-offset: 2px;
+}
+
+.plant-modal__back {
+  background: #f091ab;
+}
+
+.plant-modal__back:hover {
+  background: #f4a9bd;
+}
+
+.plant-modal__count {
+  font-size: 13px;
+}
+
+@media (max-width: 1080px) {
+  .plant-modal {
+    height: auto;
+    padding: 24px;
+    gap: 16px;
+  }
+
+  .plant-modal__tags {
+    padding: 0;
+  }
+
+  .plant-modal__body {
+    flex-direction: column;
+    padding: 0;
+  }
+
+  .plant-modal__media {
+    flex: none;
+  }
+
+  .plant-gallery,
+  .plant-gallery--tall,
+  .plant-modal__viewer,
+  .plant-modal__viewer .map2-viewer__stage {
+    height: 320px;
+  }
+
+  .plant-modal__scroll {
+    height: auto;
+    overflow: visible;
+  }
+
+  .plant-modal__actions {
+    padding: 16px 0 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .plant-modal-backdrop {
+    padding: 0;
+  }
+
+  .plant-modal {
+    max-height: 100vh;
+    height: 100vh;
+    border-radius: 0;
+  }
+
+  .plant-modal__actions {
+    flex-wrap: wrap;
+  }
+
+  .plant-modal__steps {
+    flex-basis: 100%;
+    justify-content: space-between;
+  }
+
+  .plant-modal__back {
+    flex-basis: 100%;
+  }
+
+  .plant-modal__facts {
+    flex-direction: column;
+  }
+}
+
 /* --- About page (UPDATED HI-FRAME) --- */
 .about-page {
   /* The forest photo is the shared ForestBackdrop (app/ForestBackdrop.jsx). */

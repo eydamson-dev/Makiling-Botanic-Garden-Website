@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import PlantDetails from "./PlantDetails";
 import SpeciesCard from "./SpeciesCard";
 
 // /species browser (Figma 638:1493, docs/redesign/R2-species.md D10–D15): search,
@@ -72,9 +73,10 @@ export default function SpeciesBrowser({ plants, areas }) {
   const [query, setQuery] = useState("");
   const [areaKey, setAreaKey] = useState("all");
   const [sort, setSort] = useState("name-asc");
-  // The plant whose pop-up is open (string id). T5 renders the pop-up from it.
-  // eslint-disable-next-line no-unused-vars
+  // The plant whose pop-up is open (string id), or null.
   const [openId, setOpenId] = useState(null);
+  // The Previous/Next button just pressed, so focus can move off it if it turns disabled (D18).
+  const stepRef = useRef(null);
 
   const modelCount = useMemo(() => plants.filter((plant) => plant.model).length, [plants]);
 
@@ -130,10 +132,41 @@ export default function SpeciesBrowser({ plants, areas }) {
     writeParam("area", key === "all" ? null : key);
   }
 
+  const areaOf = (plant) => (selectedArea ? selectedArea.title : plant.areas[0]?.title || "");
+
   function openPlant(id) {
     setOpenId(String(id));
     writeParam("plant", String(id));
   }
+
+  const openIndex = openId === null ? -1 : visible.findIndex((plant) => String(plant.id) === openId);
+  const openPlantData = openIndex === -1 ? null : visible[openIndex];
+
+  function stepPlant(delta) {
+    const next = visible[openIndex + delta];
+    if (!next) return;
+    stepRef.current = delta < 0 ? "prev" : "next";
+    openPlant(next.id);
+  }
+
+  function closePlant() {
+    const closedId = openId;
+    setOpenId(null);
+    writeParam("plant", null);
+    // Return focus to the card of the plant that was open (D18).
+    document.querySelector(`.species-card__open[data-plant-id="${closedId}"]`)?.focus();
+  }
+
+  // D18: when the pressed Previous/Next button turns disabled, focus the other one. This
+  // runs after PlantDetails has focused the name (child effects run first).
+  useEffect(() => {
+    const step = stepRef.current;
+    stepRef.current = null;
+    if (!step) return;
+    const [prev, next] = document.querySelectorAll(".plant-modal__steps .plant-modal__btn");
+    if (step === "next" && next?.disabled) prev?.focus();
+    if (step === "prev" && prev?.disabled) next?.focus();
+  }, [openId]);
 
   const entries = [
     { key: "all", label: "All", count: plants.length },
@@ -206,7 +239,7 @@ export default function SpeciesBrowser({ plants, areas }) {
                   <li key={plant.id}>
                     <SpeciesCard
                       plant={plant}
-                      area={selectedArea ? selectedArea.title : plant.areas[0]?.title || ""}
+                      area={areaOf(plant)}
                       onOpen={() => openPlant(plant.id)}
                     />
                   </li>
@@ -218,6 +251,18 @@ export default function SpeciesBrowser({ plants, areas }) {
           </div>
         </div>
       </div>
+
+      {openPlantData ? (
+        <PlantDetails
+          plant={openPlantData}
+          area={areaOf(openPlantData)}
+          index={openIndex}
+          total={visible.length}
+          onPrev={() => stepPlant(-1)}
+          onNext={() => stepPlant(1)}
+          onClose={closePlant}
+        />
+      ) : null}
     </section>
   );
 }
