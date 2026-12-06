@@ -154,7 +154,7 @@ task. Evidence goes in `docs/evidence/r1/t<k>/`; the pre-R1 shots in `docs/evide
 | [x] | T3 Migration `0010_places`, seed, data layer | Opus 5.5 · high | 7e8fbdb | `0010_places` applies once; 30 places, 8 links (7 seeded + the fixture's Kabatete); species `15\|10\|9`; step 8 output exact. Build needed 3 admin call sites of the removed `setSpeciesStations`/`getSpeciesStationIds`/`moveMap2Station` carried to the new API (owner-approved, T4 builds the forms). regress: home 0; about/faq sub-visible noise (max 3/255, same between two runs of one build); species changes as expected. |
 | [x] | T4 Admin: Places, numbers, picker, move, featured, Place select | Opus 5.5 · high | 286e842 | `admin-flow.mjs` 11/11 PASS (L12 SKIP: it checks `/map`'s legend, which T5 builds). Fixed a T3 bug in `lib/map2.js`: `setMap2StationSpecies` bound the ids as `text[]`, so every move failed with `integer = text` and rolled the save back (`lib/map2.js` added to *Files*). regress: every page matches the T3 baseline in at least one of two runs; the one non-zero page swaps between runs of the same build (sub-visible photo noise, max 16/255 over 93 px). |
 | [x] | T5 `/map` page, 3D scene, markers, zoom, legend, list | Opus 5.5 · high | d68d695 | `measure 1440` 13 PASS + footer PASS; `states` 14/14 PASS (rows 15–31 SKIP until T6); 1080/390 stack map → preview → list → legend with no horizontal scroll. The lights of Appendix D were left as specified: the 3D garden reads the same as `garden-topdown.webp`. Markers carry no `aria-expanded`/`aria-controls` yet — T6 adds them with the card they refer to. regress: four `diff 0` against the T4 baseline on the third run; no page differs twice in a row (the known sub-visible photo noise). |
-| [ ] | T6 Hover card, preview window, pop-up, `?place=`, Species link, phone | Opus 5.5 · high | | |
+| [x] | T6 Hover card, preview window, pop-up, `?place=`, Species link, phone | Opus 5.5 · high | 921d3f3 | `states` 31/31 PASS; `measure 1440` 13 PASS + footer PASS. Two script fixes (rule 9, no expectation changed): row 29's `locator.tap()` on marker 15 timed out because marker 14 draws on top at 390 and intercepted it (it now touches a point of marker 15 that `elementFromPoint` resolves to it), and a throwing row now prints the rows before it. Rows 15–31 open a fresh page: row 13 leaves `webgl2` stubbed out. Step 4's "preview viewer overrides" went to `pages.css` (where the `.plant-modal__viewer` overrides already live), not to the `explore-` block D.8's row marks imply. regress: every page `diff 0` in one of two runs, the non-zero page swaps between runs (the known sub-visible photo noise). |
 | [ ] | T7 Retire Unity and `/map2`; links; Landing | Sonnet 5.5 · high | | |
 | [ ] | T8 Docs, audit, evidence, PR | Sonnet 5.5 · high | | |
 
@@ -1076,7 +1076,7 @@ no-WebGL poster mode, marker accessibility); other pages unchanged.
 
 **Commit:** `feat(map): 3D garden map at /map with markers, zoom, legend and plant list`
 
-### ◻ T6 — Hover card, preview window, pop-up, `?place=`, Species link, phone
+### ✅ T6 — Hover card, preview window, pop-up, `?place=`, Species link, phone
 
 **Model:** Opus 5.5, high (main session); grunt (Haiku) for checks.
 
@@ -1154,9 +1154,9 @@ Previous/Next order over 7 map plants, Escape and focus return, `?place=25`, ign
 except the found-at line; Appendix F still passes.
 
 **Done when:**
-- [ ] `states` 31/31 PASS; `measure 1440` 13 PASS + footer PASS.
-- [ ] `regress` four `diff 0`; build passes.
-- [ ] `t6-map-figma.jpg`, `t6-species-figma.jpg`, three shots and `t6-states.md` written.
+- [x] `states` 31/31 PASS; `measure 1440` 13 PASS + footer PASS.
+- [x] `regress` four `diff 0`; build passes.
+- [x] `t6-map-figma.jpg`, `t6-species-figma.jpg`, three shots and `t6-states.md` written.
 
 **Evidence:** `t6-map-figma.jpg`, `t6-species-figma.jpg`, `t6-card-1440.jpg`,
 `t6-modal-1440.jpg`, `t6-card-390.jpg`, `t6-states.md`.

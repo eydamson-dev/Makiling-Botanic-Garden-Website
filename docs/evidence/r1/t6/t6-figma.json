@@ -1,0 +1,46 @@
+{
+  "task": "t6",
+  "title": "R1 preview window and Species places",
+  "oldRef": "d68d695",
+  "newRef": "921d3f3",
+  "pages": [
+    {
+      "name": "map",
+      "old": "/map",
+      "new": "/map",
+      "label": "/map",
+      "figma": "figma-src/r1-figma-map.jpg",
+      "figmaNode": "Explore the Map 550:765",
+      "regions": [
+        {
+          "title": "Preview window",
+          "old": { "sel": ".explore-preview" },
+          "new": { "sel": ".explore-preview" },
+          "figma": { "rect": [972, 1175, 364, 483] },
+          "oldText": "Placeholder (T5).",
+          "newText": "Philippine Tree Fern preselected (D3): 3D model, name, \"Tree World · Stop 5\", View in 3D.",
+          "figmaText": "595:2152 preview with [3D preview] placeholder; deviation 5."
+        }
+      ]
+    },
+    {
+      "name": "species",
+      "old": "/species",
+      "new": "/species",
+      "label": "/species",
+      "figma": "figma-src/r2-figma-species.jpg",
+      "figmaNode": "Species and Plants 550:773",
+      "regions": [
+        {
+          "title": "Browse by area",
+          "old": { "sel": ".species-areas" },
+          "new": { "sel": ".species-areas" },
+          "figma": { "rect": [56, 519, 280, 688] },
+          "oldText": "Places from the 30 seeded places (T3), order by number.",
+          "newText": "Same list; cards and pop-up unchanged except Found at (rows 28 of states).",
+          "figmaText": "638:1519 area filter (sample names)."
+        }
+      ]
+    }
+  ]
+}
