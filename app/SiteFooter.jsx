@@ -6,7 +6,7 @@ import Link from "next/link";
 const EXPLORE = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Explore Map", href: "/map2" },
+  { label: "Explore Map", href: "/map" },
   { label: "Species & Plants", href: "/species" },
 ];
 

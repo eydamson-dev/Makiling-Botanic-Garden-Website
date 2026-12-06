@@ -73,9 +73,8 @@ export const DEFAULT_SPECIES = [
   },
 ];
 
-// Map2 seed content (2026-10-27). Temporary but editable in /admin: five stations
-// positioned on the station map, each linked to the 3D model exported from
-// Assets/Models/3dMBG.blend. Station 5 is a pavilion landmark with its own model.
+// Plants with a 3D model: seeded (model fields only fill empty ones) and used as
+// the fallback when the database is unreachable.
 export const DEFAULT_MAP2_SPECIES = [
   {
     common_name: "Red Jade Vine",
@@ -275,64 +274,6 @@ export const DEFAULT_MAP2_SPECIES = [
     model_path: "/models/plants/sample-plant-5.glb",
     model_poster_path: "/models/plants/sample-plant-5-poster.webp",
     hotspots: [],
-  },
-];
-
-export const DEFAULT_MAP2_STATIONS = [
-  {
-    eyebrow: "STATION 1",
-    title: "Philippine Plants Row",
-    description:
-      "A walk-through collection of native Philippine species planted along the Molawin creek — flowering vines, fan palms, and understory orchids.",
-    photo_path: "/images/map2/stations/station-1.webp",
-    photo_alt: "Illustrated map detail of the Philippine Plants Row",
-    map_x: 0.2453,
-    map_y: 0.6786,
-    species: "Red Jade Vine",
-  },
-  {
-    eyebrow: "STATION 2",
-    title: "Tree World",
-    description:
-      "Giant native trees frame a quiet clearing. Look up for epiphytes and orchids perched on the branches, and down for seedlings in the leaf litter.",
-    photo_path: "/images/map2/stations/station-2.webp",
-    photo_alt: "Illustrated map detail of Tree World",
-    map_x: 0.2036,
-    map_y: 0.7742,
-    species: "Philippine Tree Fern",
-  },
-  {
-    eyebrow: "STATION 3",
-    title: "Bambusetum",
-    description:
-      "The garden's bamboo collection, planted in dense clumps that screen the trail. Vanilla orchids climb the shaded posts between the groves.",
-    photo_path: "/images/map2/stations/station-3.webp",
-    photo_alt: "Illustrated map detail of the Bambusetum",
-    map_x: 0.2565,
-    map_y: 0.3137,
-    species: "Vanilla Orchid",
-  },
-  {
-    eyebrow: "STATION 4",
-    title: "Molave Forest",
-    description:
-      "A stand of molave and other hardwoods on the upper slope. The forest floor shelters rare parasitic plants, including Rafflesia.",
-    photo_path: "/images/map2/stations/station-4.webp",
-    photo_alt: "Illustrated map detail of the Molave Forest",
-    map_x: 0.4632,
-    map_y: 0.2725,
-    species: "Rafflesia manillana",
-  },
-  {
-    eyebrow: "STATION 5",
-    title: "Forest Pavilion",
-    description:
-      "A timber pavilion at the edge of the natural forest — a shaded rest stop with a view over the creek and the canopy beyond.",
-    photo_path: "/images/map2/stations/station-5.webp",
-    photo_alt: "Illustrated map detail of the forest pavilion",
-    map_x: 0.6938,
-    map_y: 0.2387,
-    species: "Waling-Waling Orchid",
   },
 ];
 

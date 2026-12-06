@@ -30,8 +30,8 @@ const PLAN_STEPS = [
   },
 ];
 
-// The Explore Map target until R1 moves the new map to /map (docs/REDESIGN_PLAN.md).
-const MAP_HREF = "/map2";
+// The Landing map links to the 3D Explore Map (docs/redesign/R1-map-3d.md).
+const MAP_HREF = "/map";
 
 // RESULT Landing frame 550:770 (docs/redesign/R3-landing.md).
 export default async function Home() {
