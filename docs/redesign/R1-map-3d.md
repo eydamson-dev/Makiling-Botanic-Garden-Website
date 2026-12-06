@@ -1,6 +1,6 @@
 # R1 — 3D map (detailed plan)
 
-Status: **PR #28 open** ([#28](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/28)).
+Status: **merged** into `feat/redesign` as `ff078b7` ([PR #28](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/28), 2026-12-06). T1–T8 done.
 
 ## Header
 
