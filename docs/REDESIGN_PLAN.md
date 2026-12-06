@@ -39,14 +39,14 @@ real map is the 3D model supplied in `resources/map.glb`.
 | Holiday poster | **Fixed image in code** on the FAQ page. |
 | Inquiries | **The form, `POST /api/inquiries` and the admin inbox are removed; the table is dropped without export.** |
 | Nav | Fifth link is **"FAQ's" → `/faq`**. `/inquiries` and `/dos-and-donts` 308-redirect to `/faq`. |
-| Heading font | **ITC Flora (Flora Std Bold / Medium)**, self-hosted from the supplied woff2 files. Replaces the Inter fallback. **Not licensed for web use; kept for now** (owner, 2026-12-05). Defined once (`next/font/local` + one CSS variable) so it can be swapped in one change. The four About curved headings are Figma SVG exports with the glyphs outlined (R4 D5); a swap re-exports `public/images/about/titles/*.svg`. |
+| Heading font | **ITC Flora (Flora Std Bold / Medium)**, self-hosted from the supplied woff2 files. Replaces the Inter fallback. **Not licensed for web use; kept for now** (owner, 2026-12-05). Defined once (`next/font/local` + one CSS variable) so it can be swapped in one change. The four About and two FAQ curved headings are Figma SVG exports with the glyphs outlined (R4 D5, R5 D4); a swap re-exports `public/images/about/titles/*.svg` and `public/images/faq/titles/*.svg`. |
 | Place and plant content | **Managed by MBG in the admin** (owner, 2026-12-05): place names and numbers (legend vs Species-area naming), plant ↔ place assignments and each place's featured plant. The seed is only a starting point. |
 | `.blend` files | Samples for now; real plant/house models come later. Ship them as **GLB**, never `.blend`. |
 | Build order | **Foundation → About → FAQ → Landing → Species → 3D map** (owner, 2026-12-05; was Foundation → 3D map → Species → Landing → About → FAQ). Website pages first, the map last. |
 | Landing map (interim) | Until R1, the Landing "find your way…" section shows the **Figma map picture** (Landing instance `I550:770;530:409`, image fill `08730534…`, with its drop shadow) and links where "Explore Map" points (`/map2` until R1). R1 swaps in the top-down render (owner, 2026-12-05). |
 | Species areas (interim) | Until R1, the "Browse by area" sidebar lists the existing `map2_stations` with published plants (the same table becomes the places table). R1's reseed to 30 places changes the list without code changes; MBG re-assigns plants in the admin. |
 | Footer contact | **Fixed copy in code** from Figma (Viber, Facebook, Email, address); not admin-editable (owner, 2026-12-05). |
-| Production deploys | **Nothing goes to production until `feat/redesign` is complete** and shipped via `main`. On the owner's request, a feature branch may be deployed to production for MBG to preview; production is then redeployed from `main` (owner, 2026-12-05). A branch with a migration (R1 `0008`, R5's `inquiries` drop) changes the production database permanently: preview it only after a `pg_dump` backup that is restored afterwards, or on a separate preview app with its own database. |
+| Production deploys | **Nothing goes to production until `feat/redesign` is complete** and shipped via `main`. On the owner's request, a feature branch may be deployed to production for MBG to preview; production is then redeployed from `main` (owner, 2026-12-05). A branch with a migration (R1 `0009`, R5's `0008` `inquiries` drop; R5 D13) changes the production database permanently: preview it only after a `pg_dump` backup that is restored afterwards, or on a separate preview app with its own database. |
 
 ## What changes, page by page
 
@@ -102,14 +102,14 @@ real map is the 3D model supplied in `resources/map.glb`.
   "View in 3D" opens the existing full plant viewer with hotspots.
 - Narrow screens stack: map, info window, stops list, legend.
 
-**Data (migration `0008`)**
+**Data (migration `0009`; R5 took `0008`, R5 D13)**
 
 - Keep the `map2_stations` table (it becomes the "places" table, so no rename churn). Add
   `number integer unique`. `map_x`/`map_y` are reinterpreted as ground x/z and **every place is
   re-placed**. The featured plant uses the existing `map2_station_species.is_featured`.
 - Seed the 30 legend places from the Figma legend (names below), replacing the 5 seeded stations.
 - Species "area" = first linked place; "3D Plant Models" = species with `model_path`.
-- `drop table inquiries` (in the FAQ milestone).
+- `drop table inquiries`: R5's migration `0008_faq_redesign`.
 
 **Retired with the Unity map**
 
@@ -167,7 +167,7 @@ Status key: *Not started* · *In progress* · *In PR #n* · *Merged* (into `feat
 | P | Planning (this file, workflow) | `feat/redesign-foundation` | this file | Merged | [#19](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/19) |
 | R0 | Foundation | `feat/foundation-redesign` | [R0-foundation.md](redesign/R0-foundation.md) | Merged `62e6944` | [#23](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/23) |
 | R4 | About | `feat/about-redesign` | [R4-about.md](redesign/R4-about.md) | Merged `ae5cf22` | [#24](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/24) |
-| R5 | FAQ | `feat/faq-redesign` | | Not started | |
+| R5 | FAQ | `feat/faq-redesign` | [R5-faq.md](redesign/R5-faq.md) | In PR #25 | [#25](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/25) |
 | R3 | Landing | `feat/landing-redesign` | | Not started | |
 | R2 | Species & Plants | `feat/species-redesign` | | Not started | |
 | R1 | 3D map | `feat/map-3d` | | Not started | |
@@ -192,7 +192,7 @@ resolved or recorded below, screenshots embedded in the PR, and this checklist u
 ### R1 — 3D map
 
 - [ ] Asset pipeline in `scripts/assets/`: Draco/WebP `garden.glb` (≤ 5 MB target), top-down render
-- [ ] Migration `0008`: `map2_stations.number`; 30 legend places seeded, replacing the 5 stations
+- [ ] Migration `0009`: `map2_stations.number`; 30 legend places seeded, replacing the 5 stations
 - [ ] `/map`: top-down 3D scene, fixed camera, no drag/wheel/scroll capture, +/- zoom
 - [ ] Numbered DOM markers (only places are clickable), legend hover/tap pans the camera
 - [ ] Stops list (places whose featured plant has a model) behaves like the legend
@@ -229,16 +229,17 @@ resolved or recorded below, screenshots embedded in the PR, and this checklist u
 
 ### R5 — FAQ
 
-- [ ] `/faq` page: FAQ accordion, Do / Don't cards, Contact MBG card + holiday poster
-- [ ] Inquiry form, `POST /api/inquiries`, admin inbox and dashboard counts removed
-- [ ] Migration drops the `inquiries` table
+- [x] `/faq` page: FAQ accordion, Do / Don't cards, Contact MBG card + holiday poster
+- [x] Inquiry form, `POST /api/inquiries`, admin inbox and dashboard counts removed
+- [x] Migration drops the `inquiries` table
+- [x] Contact MBG card from site settings with the Figma defaults; Facebook linked in the card and the footer; `response_time` setting removed; `/admin/inquiries*` redirects to `/admin` (R5 D2, D3, D9, D14)
 
 ### Ship
 
 - [ ] `main` merged into `feat/redesign`, full build + smoke test of every page
 - [ ] Final PR `feat/redesign` → `main` merged with a merge commit; production checked
 - [ ] Old plans marked historical (`REBRAND_PLAN.md`, `MAP2_PLAN.md`); vault updated
-- [ ] ITC Flora license decision revisited (license or swap; a swap re-exports the About title SVGs, R4 D5)
+- [ ] ITC Flora license decision revisited (license or swap; a swap re-exports the About and FAQ title SVGs, R4 D5, R5 D4)
 
 ### Accepted deviations
 
@@ -254,10 +255,10 @@ details it.
 2. **Backdrop bottom edge:** a 240px fade into `--green-deep` instead of a hard edge, because
    the current page content does not cover the edge everywhere.
 3. **Contact links:** Viber is `tel:`, Email is `mailto:`, and Facebook is plain text until MBG
-   sends the page URL.
+   sends the page URL. *Closed by R5 (D3): Facebook links to the MBG page.*
 4. **Responsive nav and footer:** Figma has only 1440 frames. The nav keeps its ≤1080 menu and
    uses `space-between` below 1440. The footer stacks at ≤1080 and ≤760.
-5. **`/faq` content:** the page keeps the old Inquiries sections until R5 (interim; R0 D6).
+5. **`/faq` content:** the page keeps the old Inquiries sections until R5 (interim; R0 D6). *Ended by R5.*
 6. **Nav "Explore Map" → `/map2`** until R1.
 7. **Book Now border:** the default state has a 1px transparent border (2px larger than Figma)
    so that the hover border does not shift the layout.
@@ -278,6 +279,21 @@ details it.
 5. **Responsive layout** below 1440 (R4 D11, D12): Figma has only 1440 frames.
 6. **Image alt texts and the page description** are new copy (Figma has none).
 
+**R5** ([R5-faq.md](redesign/R5-faq.md), *Figma node map* → *Intended deviations*):
+
+1. **Curved headings are SVG images** with the heading text as `alt` (D4): not selectable; a
+   font swap must re-export them (`public/images/faq/titles/*.svg`).
+2. **Content x is 80, not 76:** the Figma FAQ, Do's & Don'ts header and contact frames sit at
+   x −4; the build uses the 80px shell gutter everywhere, as the Do / Don't cards in Figma do.
+3. **Do / Don't rule texts** are the pre-R5 rules instead of "[Insert text here]" (D6).
+4. **Links and states Figma does not draw:** the poster opens full size in a new tab (D7);
+   Facebook and email values are links with hover underline and a cream focus ring (D8); the
+   FAQ question gets a green focus ring.
+5. **Responsive layout** below 1440 (D11, D12): Figma has only 1440 frames.
+6. **Contact values come from the admin settings** (D2): a value MBG has saved can differ from
+   the Figma copy.
+7. **Alt texts** for the title images and the poster are new copy (Figma has none).
+
 R4 D15 replaces R0 D7 (backdrop photo) on About, Species, FAQ, `/map` and `/map2`: they use
 Figma's full-size fill `public/images/forest-full.webp` through `ForestBackdrop src`; Landing
 keeps `hero.jpg`.
@@ -297,7 +313,7 @@ Mount Makiling, Mini falls, Natural pool, Boardwalk, MBG Cafe and Souvenir Shop.
   **Mt. Makiling Trail** and the **Toyota Palm Forest** / **Philippinensis Row** spellings,
   marker numbering, plant ↔ place assignments and featured plants. The seed follows the Figma
   legend; MBG corrects it in `/admin/map`.
-- Timeline archive photos (six placeholders on `/about`); originals of the team photo and org chart (Figma copies ship since R4); org chart typos to confirm ("GENETAL ADMINISTRATIVE", "BOTANIC GARDESNS"); Do/Don't text; FAQ answers.
+- Timeline archive photos (six placeholders on `/about`); originals of the team photo and org chart (Figma copies ship since R4); org chart typos to confirm ("GENETAL ADMINISTRATIVE", "BOTANIC GARDESNS"); Do/Don't text; FAQ answers; the next FAQ holiday poster (the current one covers December–January 1).
 - Real plant and house models (the current `.blend` files are samples).
 
 ## Risks

@@ -1,0 +1,98 @@
+{
+  "task": "t2",
+  "title": "R5 FAQ page",
+  "oldRef": "96318be",
+  "newRef": "6376497",
+  "pages": [
+    {
+      "name": "faq",
+      "old": "/faq",
+      "new": "/faq",
+      "label": "/faq",
+      "figma": "figma-src/r5-figma-faq.jpg",
+      "figmaNode": "FAQ 550:774",
+      "regions": [
+        {
+          "title": "Header",
+          "old": {
+            "sel": ".page-header"
+          },
+          "new": {
+            "sel": ".faq-head"
+          },
+          "figma": {
+            "rect": [
+              0,
+              118,
+              1440,
+              320
+            ]
+          },
+          "oldText": "\"FAQ’s\" h1 with an eyebrow and a short lede.",
+          "newText": "Figma SVG title (D4) and Figma subtitle (D5); 112px top padding.",
+          "figmaText": "355:799 + 606:1096 TEXT_PATH, Flora Bold 64, #E9E991, texture."
+        },
+        {
+          "title": "FAQ accordion",
+          "old": {
+            "sel": ".inquiries-faq"
+          },
+          "new": {
+            "sel": ".faq-list"
+          },
+          "figma": {
+            "rect": [
+              0,
+              437,
+              1440,
+              598
+            ]
+          },
+          "oldText": "Eyebrow + \"Quick answers before you ask\" heading above cream cards.",
+          "newText": "Cards only (the title is above): 99 open / 71 closed, gap 14.",
+          "figmaText": "355:772: five #E9E991 cards, radius 16, padding 22/28."
+        },
+        {
+          "title": "Do's & Don'ts",
+          "old": {
+            "sel": ".inquiries-rules"
+          },
+          "new": {
+            "sel": ".faq-rules"
+          },
+          "figma": {
+            "rect": [
+              0,
+              1042,
+              1440,
+              771
+            ]
+          },
+          "oldText": "Eyebrow + Flora heading, 112px gap before the cards.",
+          "newText": "SVG title, subtitle, cards 624x412 at y 1361 (pre-R5 rule texts, D6).",
+          "figmaText": "355:705 + 355:709: cream Do / peach Don't cards, 6 rules each."
+        },
+        {
+          "title": "Contact + poster",
+          "old": {
+            "sel": ".inquiries-form-section"
+          },
+          "new": {
+            "sel": ".faq-contact"
+          },
+          "figma": {
+            "rect": [
+              0,
+              1893,
+              1440,
+              458
+            ]
+          },
+          "oldText": "Inquiry form, contact card and response-time card.",
+          "newText": "Contact MBG from site settings (old placeholders until T5: plain text); holiday poster 663x373 opening full size.",
+          "figmaText": "358:237: Contact MBG card + holiday poster (529:362), band rgba(32,46,19,.46)."
+        }
+      ]
+    }
+  ]
+}

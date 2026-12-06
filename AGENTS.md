@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # Makiling Botanic Garden — Website
 
-Server-rendered Next.js 16 (App Router) site with a **Postgres-backed admin** (inquiries),
+Server-rendered Next.js 16 (App Router) site with a **Postgres-backed admin** (plants, map, FAQs, contact settings),
 plus the embedded Unity WebGL garden map. `README.md` has run/build notes;
 `docs/HANDOFF.md` tracks live progress; `docs/ADMIN_PLAN.md` is the admin/back-end plan;
 `docs/MAP2_PLAN.md` is the planned PixiJS `/map2` map + Three.js species viewer;
@@ -43,8 +43,7 @@ Route handlers, Server Actions, `proxy.js`, and request-time rendering are all a
 - **Auth:** cookie sessions stored in `sessions`, verified against `users` (`lib/auth.js`).
   `/admin` is gated optimistically by `proxy.js` (Next 16 replaced `middleware` with `proxy`)
   and securely by `requireUser()` next to each page's data.
-- **Admin UI:** `/admin` (dashboard), `/admin/inquiries` (inbox with filter/search/paging),
-  `/admin/inquiries/[id]` (detail, status `new→read→replied→closed`, internal note, reply),
+- **Admin UI:** `/admin` (dashboard with plant counts),
   `/admin/map` — the merged **Map & Plants** section with `Stations` and `Plants` tabs:
   `/admin/map/stations` (+ `/new`, `/[id]`) and `/admin/map/plants` (+ `/new`, `/[id]`) — and
   `/admin/settings` (contact/hours + the **booking form URL** that drives every "Book Now" CTA)
@@ -53,8 +52,10 @@ Route handlers, Server Actions, `proxy.js`, and request-time rendering are all a
   `?notice=` code passed by redirecting actions); per-field validation errors stay inline.
   **An action that deletes the row rendering its own toast must report via a redirect** — the
   row unmounts first and the toast would never appear. Old `/admin/species*` and
-  `/admin/map2-stations*` URLs 308-redirect to the new section.
-- **Public API:** `POST /api/inquiries` (server-validated; `lib/validation.js`). The public
+  `/admin/map2-stations*` URLs 308-redirect to the new section. `/admin/inquiries*`
+  308-redirects to `/admin` (the inquiry inbox was removed in R5).
+- **Public pages:** there is no public write API (R5 removed the inquiry form,
+  `POST /api/inquiries` and, in migration `0008_faq_redesign`, the `inquiries` table). The public
   `/`, `/about`, `/map`, `/faq` and `/species` pages are dynamic and
   read their content from the database. `/dos-and-donts` and `/inquiries` 308-redirect to
   `/faq` (R0) via `next.config.mjs`.
@@ -207,7 +208,7 @@ with file:line references.
   (`npm run dev` / `npm start`) and Postgres on **`:5432`**. Don't silently invent ports; if a
   port is genuinely occupied, say so explicitly and use a documented offset.
 - The nav links all resolve now; do not add inert links or new pages unprompted.
-- **Inquiries** submit to the backend and are handled in `/admin`. **Booking** is an external
+- There is **no contact form**: `/faq` lists MBG's contact details (`site_settings`). **Booking** is an external
   form link (see *Booking (M2)* above), not an in-app form. Other forms (if added) stay
   client-side UI-only until their own milestone — see `docs/ADMIN_PLAN.md`.
 - Display face: ITC Flora via `next/font/local` (`app/layout.jsx`, `--font-flora`); source

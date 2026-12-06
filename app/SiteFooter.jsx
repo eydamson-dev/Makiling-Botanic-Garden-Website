@@ -12,8 +12,12 @@ const EXPLORE = [
 
 const CONTACT = [
   { label: "Viber: +639399845991", href: "tel:+639399845991" },
-  // No page URL in the design yet (open item for MBG), so plain text.
-  { label: "Facebook: UPLB Makiling Botanic Gardens" },
+  // URL from the RESULT FAQ contact card (Figma 358:274), R5 D3.
+  {
+    label: "Facebook: UPLB Makiling Botanic Gardens",
+    href: "https://web.facebook.com/makilingbotanicgardens",
+    external: true,
+  },
   { label: "Email: mcme.uplb@up.edu.ph", href: "mailto:mcme.uplb@up.edu.ph" },
   { label: "Makiling Botanic Garden, UPLB, Los Baños, Laguna" },
 ];
@@ -65,7 +69,16 @@ export default function SiteFooter({ band = true }) {
               <ul className="footer__col-list">
                 {CONTACT.map((c) => (
                   <li key={c.label}>
-                    {c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}
+                    {c.href ? (
+                      <a
+                        href={c.href}
+                        {...(c.external ? { target: "_blank", rel: "noreferrer" } : {})}
+                      >
+                        {c.label}
+                      </a>
+                    ) : (
+                      <span>{c.label}</span>
+                    )}
                   </li>
                 ))}
               </ul>

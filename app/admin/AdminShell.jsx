@@ -4,7 +4,6 @@ import AdminToastProvider from "./AdminToast";
 
 const NAV = [
   { key: "dashboard", label: "Dashboard", href: "/admin" },
-  { key: "inquiries", label: "Inquiries", href: "/admin/inquiries" },
   { key: "map", label: "Map & Plants", href: "/admin/map" },
   { key: "settings", label: "Contact & hours", href: "/admin/settings" },
   { key: "faqs", label: "FAQs", href: "/admin/faqs" },

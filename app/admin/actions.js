@@ -8,7 +8,6 @@ import {
   destroySession,
   requireUser,
 } from "../../lib/auth";
-import { STATUSES, updateInquiry } from "../../lib/inquiries";
 import {
   SETTING_KEYS,
   updateSettings,
@@ -58,34 +57,12 @@ export async function loginAction(prevState, formData) {
   }
 
   await createSession(user.id);
-  redirect("/admin/inquiries");
+  redirect("/admin");
 }
 
 export async function logoutAction() {
   await destroySession();
   redirect("/admin/login");
-}
-
-export async function updateInquiryAction(prevState, formData) {
-  await requireUser();
-
-  const id = Number(formData.get("id"));
-  const status = String(formData.get("status") || "");
-  const note = String(formData.get("note") || "").trim();
-
-  if (!Number.isInteger(id) || id <= 0) {
-    return { ok: false, message: "That inquiry no longer exists." };
-  }
-  if (!STATUSES.includes(status)) {
-    return { ok: false, message: "Pick a valid status." };
-  }
-
-  await updateInquiry(id, { status, note: note || null });
-
-  revalidatePath(`/admin/inquiries/${id}`);
-  revalidatePath("/admin/inquiries");
-  revalidatePath("/admin");
-  return { ok: true, message: "Inquiry updated." };
 }
 
 const MAX_SETTING_LENGTH = 300;
