@@ -119,7 +119,7 @@ the recommended Claude model and effort for the build session.
 | T3 Contact defaults, settings form, footer Facebook link | Sonnet · medium | ✅ Done | 77600dc | No `response_time` left; Facebook link `target=_blank` in footer on FAQ and /about; `mbg_fresh` has the six expected rows; settings save toast OK |
 | T4 Remove the inquiry form, API, inbox and dashboard counts | Sonnet · medium | ✅ Done | 9c8f101 | Routes and admin output match the plan (inbox 308 → /admin, API 404, sign-in lands on /admin); greps clean; /faq 17/17 PASS |
 | T5 Migration `0008_faq_redesign` | Sonnet · low | ✅ Done | d27e37a | Inquiries table dropped, placeholders swapped, edited phone kept, re-run skips; measure 17 PASS at 1440 |
-| T6 Docs, audit, evidence, PR | Opus · high | ⬜ Not started | | |
+| T6 Docs, audit, evidence, PR | Opus · high | ✅ Done | 7fcdd5d | Audit clean (0 MISMATCH/PARTIAL); docs, accepted deviations and evidence committed; PR #25 ready |
 
 ## Decisions
 
@@ -915,7 +915,7 @@ table is dropped when `feat/redesign` reaches `main`, or on a preview deploy onl
 **Model:** Opus 5.5, high effort for the audit and its fixes; grunt runs the evidence, build and
 upload.
 
-**Status: ⬜ Not started.**
+**Status: ✅ Done (PR #25).** figma-fidelity audit: 0 MISMATCH, 0 PARTIAL, ~55 MATCH, 16 ACCEPTED (deviations 1–7, D2–D16), 1 UNKNOWN (baked-in title SVG styling, not inspectable by the auditor). No fix commits needed. Docs updated; 1440 17 PASS, no overflow at 1440/1280.
 
 **Files:** `AGENTS.md`, `README.md`, `.claude/agents/figma-fidelity.md`,
 `.opencode/agents/figma-fidelity.md`, `docs/REDESIGN_PLAN.md`, this file; evidence
