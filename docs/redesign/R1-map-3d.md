@@ -151,7 +151,7 @@ task. Evidence goes in `docs/evidence/r1/t<k>/`; the pre-R1 shots in `docs/evide
 |------|------|----------------------|-------------|---------|
 | [x] | T1 Test setup, baselines, Figma refs, title asset | Sonnet 5.5 · medium | ad628fa | `webgl2: yes`; r1-pg up; baselines and `explore.svg` (662×92) done; evidence scripts take `CHROMIUM_ARGS`. |
 | [x] | T2 Asset pipeline: garden GLB, top-down render, Landing picture, plant models | Sonnet 5.5 · high | 0fea463 | `r1.sh assets` clean; `garden.glb` 2.84 MB (230,155 tris, Draco + WebP); renders and nine posters pass the visual gate; regress: only home changes (about/species 1-run noise, never twice in a row). |
-| [ ] | T3 Migration `0010_places`, seed, data layer | Opus 5.5 · high | | |
+| [x] | T3 Migration `0010_places`, seed, data layer | Opus 5.5 · high | 7e8fbdb | `0010_places` applies once; 30 places, 8 links (7 seeded + the fixture's Kabatete); species `15\|10\|9`; step 8 output exact. Build needed 3 admin call sites of the removed `setSpeciesStations`/`getSpeciesStationIds`/`moveMap2Station` carried to the new API (owner-approved, T4 builds the forms). regress: home 0; about/faq sub-visible noise (max 3/255, same between two runs of one build); species changes as expected. |
 | [ ] | T4 Admin: Places, numbers, picker, move, featured, Place select | Opus 5.5 · high | | |
 | [ ] | T5 `/map` page, 3D scene, markers, zoom, legend, list | Opus 5.5 · high | | |
 | [ ] | T6 Hover card, preview window, pop-up, `?place=`, Species link, phone | Opus 5.5 · high | | |
@@ -688,7 +688,7 @@ Draco + WebP only; the render and posters pass step 3; Landing shows the new pic
 
 **Commit:** `feat(map): Blender asset pipeline, garden model, top-down render, sample plant models`
 
-### ◻ T3 — Migration `0010_places`, seed, data layer
+### ✅ T3 — Migration `0010_places`, seed, data layer
 
 **Model:** Opus 5.5, high (main session); grunt (Haiku) for the checks.
 
@@ -820,10 +820,13 @@ Tree Fern under "Tree World", Medinilla under "Medinilla Garden"); `/map2` still
 loads (the forms change in T4).
 
 **Done when:**
-- [ ] `_migrations` lists `0010_places`; second `db-up` applies nothing; 30 places, 7 links;
+- [x] `_migrations` lists `0010_places`; second `db-up` applies nothing; 30 places, 7 links;
       species `15|10|9` (step 7).
-- [ ] Step 8 output matches; build passes; `regress` home/about/faq `diff 0` vs `after-t2`.
-- [ ] `t3-data-compare.md` written.
+- [x] Step 8 output matches; build passes; `regress` home `diff 0` vs `after-t2`; about and faq
+      differ only by sub-visible render noise (max 3/255 and 1/255, nothing above an 8% threshold,
+      and two runs of the same build differ by the same amount) — evidence in
+      `t3-data-compare.md`.
+- [x] `t3-data-compare.md` written.
 
 **Evidence:** `t3-data-compare.md`; the Species sidebar change shows in T6's Species compare.
 
