@@ -1,6 +1,6 @@
 # R3 — Landing (detailed plan)
 
-Status: **approved by the owner** (2026-12-06). Not built yet: next is T1.
+Status: **approved by the owner** (2026-12-06). T1 done (`1814003`); next is T2.
 
 ## Header
 
@@ -116,7 +116,7 @@ the recommended Claude model and effort for the build session.
 
 | Task | Model | Status | Code commit | Outcome |
 |------|-------|--------|-------------|---------|
-| T1 Baseline shots + assets | Haiku · low | ⬜ Not started | | |
+| T1 Baseline shots + assets | Haiku · low | ✅ Done | `1814003` | Baseline shots taken; baseline numbers match *Facts* (page 5393, 1 PASS / 21 FAIL, regress 5118 / 3220 / 2848 / 2533). Assets: `hero.svg` 952×169, `landing-ground.svg` 1440×4528, `landing-map.webp` 1408×1806 (278 KB). Nothing on screen changed |
 | T2 Landing page (hero, map section, featured band, steps, photo, footer) | Opus · high | ⬜ Not started | | |
 | T3 Remove `CurvedTitle` and unused Landing images | Sonnet · low | ⬜ Not started | | |
 | T4 Docs, audit, evidence, PR | Opus · high | ⬜ Not started | | |
@@ -342,7 +342,8 @@ ground, waves and captions overflow on purpose and are excluded).
 
 **Model:** Haiku 5.5, low effort (grunt), plus three **(main)** steps.
 
-**Status: ⬜ Not started.**
+**Status: ✅ Done (`1814003`).** Built by the main session without a grunt subagent (the owner's
+request was to do T1, not to spawn agents); the helper files, Figma downloads and commands ran as written.
 
 **Grunt:** "R3 helpers" (write the five helper files from Appendices B–F), "R3 T1 baseline"
 (serve, three baseline shots, `regress`), "R3 T1 assets" (SVG/size checks, map crop and WebP
@@ -416,9 +417,9 @@ created now but committed in T2: `docs/evidence/r3/t2/figma-src/r3-figma-landing
 (page 5393, regress heights).
 
 **Done when:**
-- [ ] `hero.svg` is 952×169 with one `feTurbulence`; `landing-ground.svg` is 1440×4528;
+- [x] `hero.svg` is 952×169 with one `feTurbulence`; `landing-ground.svg` is 1440×4528;
       `landing-map.webp` is 1408×1806 and between 200 and 360 KB.
-- [ ] Three baseline PNGs exist; the `regress` heights match *Facts*; `git status --short` matches
+- [x] Three baseline PNGs exist; the `regress` heights match *Facts*; `git status --short` matches
       step 5.4.
 
 **Evidence:** `t1-assets-compare.md` (nothing changes on screen) and the three baseline shots.
