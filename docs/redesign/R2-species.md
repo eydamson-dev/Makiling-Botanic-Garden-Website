@@ -29,7 +29,12 @@ Status: **approved by the owner (2026-12-06)**. Build starts with T1.
   at that commit (2026-12-06, four inventories).
 - **Read first (build session):** `AGENTS.md`, the vault project note's Traps and Handoff,
   `docs/REDESIGN_PLAN.md` (Decisions, R2 checklist, Risks, Accepted deviations), this file, and
-  Appendices D–F of `docs/redesign/R3-landing.md` (the helper scripts this plan adapts).
+  `docs/redesign/R3-landing.md` Appendix E (the `states.mjs` skeleton Appendix G reuses). Next 16
+  docs (AGENTS.md requires them before code): `node_modules/next/dist/docs/01-app/02-guides/lazy-loading.md`
+  (`next/dynamic`; `ssr: false` works **only inside a Client Component**, so `PlantDetails` must be
+  `"use client"`) and `node_modules/next/dist/docs/01-app/01-getting-started/04-linking-and-navigating.md`
+  § *Native History API* (`window.history.replaceState` works with the App Router and does not
+  reload the page).
 
 ## How to follow this plan (build session rules)
 
@@ -42,25 +47,45 @@ Status: **approved by the owner (2026-12-06)**. Build starts with T1.
    the fixture SQL (Appendix B) are verbatim.
 3. **Copy is exact** (Appendix C). Straight apostrophes (`'`) everywhere except the curly quotes
    the results line puts around a search term (`“…”`).
-4. **Who does what.** Grunt (`.claude/agents/grunt.md`, Haiku) runs the mechanical steps: greps,
-   `r2.sh` commands (build, serve, measure, states, regress, compare, admin shots), image
-   conversions, `git status`/`git log` checks, the release upload. Each task's **Grunt** line names
-   its prompts; start each prompt with: *"R2 Species build (docs/redesign/R2-species.md). The app
-   under test runs on 127.0.0.1:3001 and the test database `r2-pg` on 127.0.0.1:5433, on purpose;
-   the main session started the database. Run only what this prompt says, one command at a time,
-   and return outputs unedited."* Grunt has no Figma MCP tools and its rules forbid Docker,
-   `db:migrate` and `db:seed`: those steps are **(main)**. The main session writes all code, the
-   evidence JSON and `.md` files other than command output, and judges screenshots and the audit.
-5. **Every test command goes through `node_modules/.cache/r2/r2.sh`** (Appendix E), which sets
+4. **Who does what.** Grunt (`~/.claude/agents/grunt.md`, Haiku) runs the mechanical steps:
+   greps, the `r2.sh` commands marked *grunt* in the Quick reference (serve, stop, measure, states,
+   regress, modal, admin), `mkdir`, `magick`/`identify`, read-only `git status`/`git log`, and
+   writing the **verbatim** helper files. Grunt's own rules forbid committing, pushing or any other
+   git state change, Docker, migrations and seeding, so these are always **(main)**: `git add`,
+   `git commit`, `git push`, `gh release`, `gh pr`, `r2.sh compare` (it creates git worktrees),
+   `r2.sh db-up`/`fixture`/`db-down`, and `docker exec`. The main session also writes all code
+   (including `states.mjs` and `modal.mjs`, which are specs, not verbatim files), the evidence JSON
+   and the `.md` files other than command output, and judges screenshots and the audit. Each task's
+   **Grunt** line names its prompts; start each prompt with: *"R2 Species build
+   (docs/redesign/R2-species.md). The app under test runs on 127.0.0.1:3001 and the test database
+   `r2-pg` on 127.0.0.1:5433, on purpose; the main session started the database. Run only what this
+   prompt says, one command at a time, from the repo root, and return every output in full and
+   unedited (the 200-word report limit does not apply). Do not run git commands that change state."*
+   Give grunt every command in full in the prompt; do not ask it to "follow step N".
+5. **Line numbers are hints, quoted text is the anchor.** Every `file:line` is at `b374b2e`, and
+   earlier tasks move lines. Before each edit, find the quoted code or text; if it is not there,
+   stop and ask. A line number that disagrees with the text loses.
+6. **Every test command goes through `node_modules/.cache/r2/r2.sh`** (Appendix E), which sets
    `DATABASE_URL`, `PLAYWRIGHT_MODULE` and `CHROMIUM` itself. Without it `next build`/`next start`
-   read `.env.local` (another database; vault trap).
-6. **Never** run `npm run dev`, never use port 3000 or Postgres 5432 (another project's). Never stop
+   read `.env.local` (another database; vault trap). A helper script you write yourself runs
+   through `r2.sh run <script.mjs>` for the same reason.
+7. **Never** run `npm run dev`, never use port 3000 or Postgres 5432 (another project's). Never stop
    a server with `pkill -f` (vault trap): `r2.sh stop` kills only its own process group.
-7. **Commits:** the subjects given, Conventional Commits, **no `Co-Authored-By` or other AI
-   attribution line** (owner preference). Docs-only commits end with `[skip deploy]`. Stage only
-   the files the task lists; check `git status --short` first. Do not push before T6.
-8. **After each task:** write the code commit's short hash into the Progress row, then commit
-   `docs(redesign): R2 T<k> done [skip deploy]` with the task's evidence and this file.
+8. **Commits (main only):** Conventional Commits with the subjects given, **no `Co-Authored-By`
+   or other AI attribution line** (owner preference; this overrides any tool default). Docs-only
+   commits end with `[skip deploy]`. Run `git status --short` before each commit and stage files
+   by name (never `git add -A`). Do not push before T6. **T1–T5 each make two commits:**
+   1. the **code commit**: the subject on the task's **Commit:** line, with the task's code and
+      asset files only;
+   2. the **done commit** `docs(redesign): R2 T<k> done [skip deploy]`: the task's evidence
+      folder (`docs/evidence/r2/t<k>/`, plus `baseline/` in T1) and this file, with the Progress
+      row (code commit short hash, ✅, one-line Outcome) and the task's **Done when** boxes ticked.
+
+   T6 lists its own commits.
+9. **Test script bugs.** `states.mjs`, `modal.mjs` and `admin-flow.mjs` are written from specs, so a `FAIL` can be a
+   bug in the script. Fix the script, never the expectation, and note the fix in the task's Outcome.
+   The expectations in Appendices F and G come from the seed and the fixture and are checked
+   against them (*Test environment*).
 
 ## Quick reference
 
@@ -68,21 +93,23 @@ Status: **approved by the owner (2026-12-06)**. Build starts with T1.
 
 | Command | Who | What it does |
 |---------|-----|--------------|
-| `db-up` | **main** | Start `r2-pg` (127.0.0.1:5433), migrate, seed (admin `admin@example.test` / `r2-test-pass`) |
-| `fixture` | **main** | Apply Appendix B (test content: new fields, gallery photos, a second plant in Tree World) |
+| `db-up` | **main** | Start `r2-pg` (127.0.0.1:5433) if it is not running, migrate, seed (admin `admin@example.test` / `r2-test-pass`). Safe to re-run: that is also the "second `db:migrate`" check |
+| `fixture` | **main** | Apply Appendix B (test content: new fields, gallery photos, a second plant in Tree World). Safe to re-run; it restores the test content after the T3 admin flow |
 | `db-down` | **main** | Stop `r2-pg` (T6, last step) |
+| `compare <old> <new> <dir> <task> [<figma-json>]` | **main** | `scripts/evidence/compare.sh` for `species=/species` (builds both refs in temporary git worktrees on :3011/:3012) |
 | `serve` | grunt | Build and start `next start` on 127.0.0.1:3001; ends `serving <hash> on http://127.0.0.1:3001` |
 | `stop` | grunt | Stop the :3001 server `serve` started |
-| `measure <width> [<png>\|-]` | grunt | Layout check of `/species` (Appendix F rows) |
-| `states` | grunt | Behaviour checks of `/species` at 1440 (Appendix G); `PASS`/`FAIL` per line |
-| `modal <png> <plant> [<tab>]` | grunt | Opens the pop-up of `<plant>` (common name) at 1440, optional tab `photos`, and saves a viewport shot |
+| `measure <width> [<png>\|-]` | grunt | Layout check of `/species` (Appendix F rows; `-` = no screenshot) |
+| `states` | grunt | Behaviour checks of `/species` at 1440 (Appendix G); `PASS`/`FAIL`/`SKIP` per line |
+| `modal <png> <plant>` | grunt | Opens the pop-up of `<plant>` (common name) and saves a viewport shot; width from env `W` (default 1440), e.g. `W=390 bash node_modules/.cache/r2/r2.sh modal …` |
 | `admin <png> <path>` | grunt | Logs in as the test admin and saves a 1440 full-page shot of `<path>` |
-| `regress <prefix>` | grunt | 1440 shots of `/`, `/about`, `/faq`, `/map2` for a side-effect check |
-| `compare <old> <new> <dir> <task> [<figma-json>]` | grunt | `scripts/evidence/compare.sh` for `species=/species` |
+| `regress <prefix> [<baseline-prefix>]` | grunt | 1440 shots of `/`, `/about`, `/faq`, `/map2` to `<prefix>-<page>-1440.png`; with a baseline prefix it also prints `diff <page>: <AE>` per page (`0` = identical; ImageMagick may print `0 (0)`) |
+| `run <script.mjs> [args]` | main | `node node_modules/.cache/r2/<script.mjs> http://127.0.0.1:3001 [args]` with the test environment |
 
 **Stop and report to the owner** when: `serve` prints `STOP` or the build fails; a 1440
-`measure` row prints `FAIL` after T4; `states` prints `FAIL`; a `regress` shot differs from T1's;
-the migration fails; `git status --short` shows a file the task does not list.
+`measure` row prints `FAIL` after T4; `states` prints `FAIL` that is not a script bug (rule 9);
+a `regress` diff is not `0` twice in a row (re-run `regress` once first); the migration fails;
+`git status --short` shows a file the task does not list.
 
 ## Progress
 
@@ -110,8 +137,8 @@ shots in `docs/evidence/r2/baseline/`.
 | D6 | Migration **`0009_species_profile`** adds `species.family`, `origin`, `uses`, `trivia`, `plant_references` (text, nullable; `uses` and `plant_references` one item per line). The admin form gets the five fields. **R1's migration becomes `0010`** | The pop-up needs them; R2 is built before R1 | Owner, 2026-12-06 (question "New fields"; answer *Add columns + admin*, recommended) |
 | D7 | "Found at:" shows **the area name only** (no "· Stop N") until R1 adds `map2_stations.number`; plain text, no link. Hidden when the plant has no place | Stop numbers arrive with R1 | Owner, 2026-12-06 (answer *Area only until R1*, recommended) |
 | D8 | `/map2` and `app/map2/SpeciesProfile.jsx` are **left unchanged**. The pop-up reuses `app/map2/ModelViewer.jsx` for its 3D tab | `/map2` retires in R1. Owner adds: "if this revision succeeds we may want to drop map2 completely" (recorded under *Open questions*) | Owner, 2026-12-06 (answer: "we leave map2, but if this revision succeeds we may want to drop map2 completely") |
-| D9 | **Photo gallery:** new table `species_photos` (Appendix A), **up to 12 photos per plant**, ordered; the first is the **cover** used on the card and the admin list. Existing `species.photo_path`/`photo_alt` are copied in as each plant's first photo; the two columns **stay in the table, no longer read or written by the app**, so the pre-redesign `main` code still works against a migrated database (rollback safety); a later clean-up may drop them | Owner chose a gallery | Owner, 2026-12-06 (question "What should the Photos tab show?"; answer *Add a photo gallery*). Limit 12, cover = first, columns kept: planner |
-| D10 | **Area of a plant** = its first published place by `is_featured desc, position asc` (today's order, `lib/species.js:61`). A **place filter** lists every plant linked to that place; while it is active, cards and the pop-up show **that** place as the area. **Sidebar places** = published `map2_stations` with ≥1 published plant, in station `position, id` order; count = published plants linked. **3D Plant Models** = published plants with `model_path` | REDESIGN_PLAN *Areas* and *Data*; showing the filtered place avoids a card that seems not to match the filter | Planner |
+| D9 | **Photo gallery:** new table `species_photos` (Appendix A), **up to 12 photos per plant**, ordered; the first is the **cover** used on the card and the admin list. Existing `species.photo_path`/`photo_alt` are copied in as each plant's first photo; the two columns **stay in the table, no longer read or written by the app**, so the pre-redesign `main` code still runs against a migrated database (rollback safety). After a rollback that code shows each plant's photo as it was at migration time; gallery edits made since then are invisible to it. A later clean-up may drop the columns | Owner chose a gallery | Owner, 2026-12-06 (question "What should the Photos tab show?"; answer *Add a photo gallery*). Limit 12, cover = first, columns kept: planner |
+| D10 | **Area of a plant** = its first published place, ordering its `map2_station_species` links by `is_featured desc, position asc` (the link's own `position`, not the station's; today's order, `lib/species.js:61`). A **place filter** lists every plant linked to that place; while it is active, cards and the pop-up show **that** place as the area. **Sidebar places** = published `map2_stations` with ≥1 published plant, in station `position, id` order; count = published plants linked. **3D Plant Models** = published plants with `model_path` | REDESIGN_PLAN *Areas* and *Data*; showing the filtered place avoids a card that seems not to match the filter | Planner |
 | D11 | Sidebar first entry reads **"All"**, not "All (Sort by name)" | Sorting now lives in the dropdown (D4) | Planner (accepted deviation 3) |
 | D12 | **URL state:** on load, `?area=<station id>` or `?area=3d` selects that sidebar entry when it is listed (else All), and `?plant=<id>` opens that plant's pop-up when the plant is in the visible list. Selecting an area writes `?area=` (All removes it); opening/closing the pop-up adds/removes `?plant=`. All writes use `history.replaceState` (the Back button leaves the page, it does not step through filters). Search and sort are not in the URL | Shareable plant links; R1 can link a legend place to `/species?area=<id>` | Planner |
 | D13 | **Search** matches the trimmed, case-insensitive query as a substring of the common or scientific name. **Sorting** uses `localeCompare(a, b, "en", { sensitivity: "base" })`; ties break by common name. **Group key** = the first character of the sort field, accents stripped (NFD), upper-cased; anything not A–Z, and an empty scientific name, goes to group **"#"**, always last | Deterministic order and headings | Planner |
@@ -119,13 +146,13 @@ shots in `docs/evidence/r2/baseline/`.
 | D15 | **Cards:** the whole card is clickable through one `<button>` ("View Description →") whose `::after` covers the card (one tab stop). The status pill shows `status_tag` and is hidden when empty; no 3D badge on cards (RESULT card `645:2948` has none). No photo: the dashed placeholder with "No photo yet" (Figma "[Plant photo]") | Figma lede "Tap cards to read the plant's profile" | Planner |
 | D16 | **Pop-up facts:** FAMILY = `family`, ORIGIN = `origin`, STATUS = `conservation_status`. Pills: area (white), status = `status_tag` (yellow), "3D model" (lilac, only with a model). A fact, section or pill with no value is **not rendered**; the facts row is omitted when all three are empty. Bloom season (shown on `/map2`) is not in the pop-up (Figma has no slot). "About the plant" = `description` | Figma `648:6113` | Planner |
 | D17 | **References:** each line of `plant_references` is one item; a line that is a bare `http(s)://` URL renders as a link (`target="_blank" rel="noopener noreferrer"`, text = the URL); any other line is plain text. **Uses:** each non-empty line is one bullet | Simple to enter in a textarea; no markup parser | Planner |
-| D18 | **Pop-up behaviour:** `role="dialog"`, `aria-modal="true"`, labelled by the plant name; opening moves focus to the name heading (`tabIndex={-1}`); Tab is trapped inside; Escape, a click on the backdrop and "Back to Gallery" close it and return focus to the card's button; body scroll is locked while open. **Previous / Next** step through the current visible list (filter + search + sort), disabled at the ends (no wrap); "n of N" counts that list. When the pressed button becomes disabled, focus moves to the other one. Each step resets the tab to the plant's default and the gallery to photo 1 | Figma `648:6101`; accessible modal pattern | Planner |
-| D19 | **Gallery viewer** (Photos tab and the no-model media): one photo at a time, `object-fit: cover`, radius 8; with ≥2 photos, round ‹ › buttons (36px) at the left/right middle and a "2 / 5" counter at the bottom right. No arrow-key bindings. Alt = the photo's alt, else the plant name | Figma does not draw the gallery controls | Planner (accepted deviation 6) |
+| D18 | **Pop-up behaviour:** `role="dialog"`, `aria-modal="true"`, labelled by the plant name; opening moves focus to the name heading (`tabIndex={-1}`); Tab is trapped inside; Escape, a click on the backdrop and "Back to Gallery" close it and return focus to the button of the card of the plant open at that moment (found by its `data-plant-id`); body scroll is locked while open. **Previous / Next** step through the current visible list (filter + search + sort), disabled at the ends (no wrap); "n of N" counts that list. When the pressed button becomes disabled, focus moves to the other one. Each step resets the tab to the plant's default and the gallery to photo 1 | Figma `648:6101`; accessible modal pattern | Planner |
+| D19 | **Gallery viewer** (Photos tab and the no-model media): one photo at a time, `object-fit: cover`, radius 8; with ≥2 photos, round ‹ › buttons (36px) at the left/right middle and a "2 / 5" counter at the bottom right; the buttons wrap around (last → first). No arrow-key bindings. Alt = the photo's alt, else the plant name | Figma does not draw the gallery controls | Planner (accepted deviation 6) |
 | D20 | **Three.js loads only on demand:** `PlantDetails` imports `ModelViewer` with `next/dynamic` (`ssr: false`) and renders it only while the 3D tab of a modeled plant is shown. The `/species` first load ships no Three.js | Page weight | Planner |
 | D21 | Header title ships as the **Figma SVG export** of `I550:773;572:922` (glyphs outlined, texture filter included) inside the `h1` as `<img alt="Every plant has a name and story!">`, like About, FAQ and Landing (R4 D5, R5 D4, R3 D2): `public/images/species/titles/species.svg`, 1098×79, at x 81, y 213 (located on the frame render: 1% of pixels differ on overlay). Figma's layout box for the title is 104 tall (vault trap: TEXT_PATH height), so the `h1` is 104 tall with the image 12px from its top | Consistency; exact | Planner (measured) |
 | D22 | Layout: **≥1200** Figma's 1440 composition (gutters 56, sidebar 280, gap 32, 3 card columns of ≈325); **1081–1199** same structure, 2 card columns; **≤1080** the sidebar sits above the results at full width and its list becomes one horizontally scrolling row of pills; **≤760** 1 card column, header padding 48/20. Pop-up: ≥1081 a 1001×774 box; ≤1080 media on top (height 320), details below, the box scrolls (`max-height: calc(100vh - 32px)`); ≤760 full screen, footer buttons wrap (Previous · n of N · Next on one row, Back to Gallery full width below). **>1440** the page letterboxes (`.page { max-width: 1440px }`) | Figma has only 1440 frames | Planner (accepted deviation 5) |
 | D23 | Contrast fixes: "Found at:" label `#8A9186` instead of Figma `#5A6058` (≈2.3:1 on the card gradient, below WCAG AA). The pop-up backdrop (Figma draws none) is `rgba(13,20,9,.78)` + `blur(4px)`, as the `/map2` profile | Accessibility | Planner (accepted deviation 7) |
-| D24 | **Removed:** `app/SpeciesExplorer.jsx`, `app/PageHeader.jsx` (only `/species` imports either), `getPublicSpecies`/`toPublicSpecies` (`lib/species.js:16`–`77`), the old species CSS (`app/pages.css:222`–`434` and `:1888`–`1894`) and the shared chip/search/empty-state/media-ph rules (`pages.css:142`–`207`, only `SpeciesExplorer` uses them). `.page-header*` and `.map-placeholder` rules are deleted **only if** `git grep` finds no other user (T4 step 9 decides by the grep output) | Dead code after T4 | Planner (grep) |
+| D24 | **Removed:** `app/SpeciesExplorer.jsx`, `app/PageHeader.jsx` (only `/species` imports either), `getPublicSpecies`/`toPublicSpecies` (`lib/species.js:16`–`77`), the old species CSS (`app/pages.css:222`–`434` and `:1888`–`1894`). The shared chip/search/empty-state/media-ph/map-placeholder rules (`pages.css:142`–`220`) and the `.page-header*` rules (`pages.css:81`–`118`, `:1350`, `globals.css:68`) are deleted **only where** `git grep` finds no JS/JSX user (T4 step 8 decides from the step 7 grep output) | Dead code after T4 | Planner (grep) |
 | D25 | **Default content:** the seed and `db/content-defaults.mjs` get no values for the new fields (sections stay hidden). The no-database fallback (`DEFAULT_MAP2_SPECIES`, 4 plants, `DEFAULT_MAP2_STATIONS`) keeps working through the new data function | MBG writes real content in the admin | Planner |
 | D26 | Test data for evidence comes from a **fixture** (Appendix B), applied only to `r2-pg`: Family/Origin/Uses/trivia/References and 3 gallery photos on Jade Vine, the same fields on Rafflesia manillana, and Jade Vine linked to Tree World. Photos point at shipped images (`/images/jade-vine.jpg`, `/images/home/gate-band.jpg`, `/images/forest-full.webp`), so worktree builds in `compare.sh` show them | The seed has no photos or new fields; `public/uploads` does not exist in worktrees | Planner |
 
@@ -169,7 +196,7 @@ instance is `673:7085`.
 | Nav | `358:444` | R0, active "Species & Plants" |
 | Header | `347:720` | x 0 (Figma −1), y 118, 1440×240, padding 83/80/0. Title `572:922`: TEXT_PATH, ITC Flora Bold 64 +0.01em upper `#E9E991`; export 1098×79 at x 81, y 213 (D21); layout box 104 tall + 16 padding below. Lede `347:723` "Browse any plant of Makiling Botanic Garden. Tap cards to read the plant's profile." Inter Regular 18 `#FFFFFF`, 1018 wide, box y 321, h 22 |
 | Section | `638:1493` | y 358, 1440, padding 21/0 |
-| Search | `638:1515` → `638:1516` | frame padding 28/56/12 (input x 56, y 407, 1328×48); fill `#E9E991`, border 1.5 `#21211C`, radius 24, padding 0 20; placeholder "Search by common or scientific name" Inter 14 `#2D3B21` |
+| Search | `638:1515` → `638:1516` | frame **fixed 128 tall** (y 379–507), padding 28/56/12 (input x 56, y 407, 1328×48; 52px below the input, built as `padding-bottom: 52px`); fill `#E9E991`, border 1.5 `#21211C`, radius 24, padding 0 20; placeholder "Search by common or scientific name" Inter 14 `#2D3B21` |
 | Browse layout | `638:1518` | y 507, padding 12/56/56, gap 32 |
 | Area filter | `638:1519` | x 56, y 519, 280 wide, padding 16/12, gap 2; `linear-gradient(0deg, #435E27 0%, #1A250F 100%)`, border 1 `#B9BEB3`, radius 10. Title `638:1520` "Browse by area" Inter Semi Bold 16 `#E9E991`; spacer 6 (`638:1521`) |
 | Area item | `638:1522` (active), `638:1525` (3D), `638:1532`… | row, padding 10/12, gap 8, radius 6. Active: fill `#2D3B21`, label Inter Semi Bold 14 `#FFFFFF`, count Inter 12 `#D3D7CF`. Other: label Inter 14 `#E9E991`, count Inter 12 `#FFFFFF`. 3D item has the 16×16 cube icon `638:1526` (stroke `#E9E991` 1.2). Divider `638:1531` 1px `#D3D7CF` after the 3D item. Figma's place list (Tree World … Mt. Makiling Trail) is sample data; the build lists the database's places (D10) |
@@ -249,8 +276,9 @@ them. REDESIGN_PLAN's rule stands: `pg_dump` before any production preview.
   | `docs/evidence/r2/t4/figma-src/r2-figma-species.jpg` (evidence) | frame `550:773` at 1× | 1440×2457 |
   | `docs/evidence/r2/t5/figma-src/r2-figma-modal-3d.jpg`, `r2-figma-modal-plain.jpg` (evidence) | `648:6113`, `648:6112` at 1× | 1001×774 each |
 
-  The two icons (sidebar cube `638:1526`, 16×16; viewer cube `638:2772`, 72×72) are inline SVG in
-  JSX (Appendix D gives the paths), not files.
+  The sidebar cube (`638:1526`, 16×16) is inline SVG in JSX (Appendix D gives the paths), not a
+  file. Figma's viewer cube (`638:2772`) is a placeholder for the model and is not built: the
+  3D tab shows `ModelViewer`.
 - **Services:** none.
 - **Approval:** the gallery and the new columns follow the owner's answers of 2026-12-06 (D6, D9);
   the title SVG follows the pattern the owner chose for About (R4 D5). No third-party dependency.
@@ -261,7 +289,8 @@ them. REDESIGN_PLAN's rule stands: `pg_dump` before any production preview.
 `app/species/PlantDetails.jsx`, `app/species/PlantGallery.jsx`, `app/admin/PhotoListField.jsx`,
 `public/images/species/titles/species.svg`; evidence under `docs/evidence/r2/`.
 
-**Changed:** `db/migrations.mjs` (T2), `lib/species.js` (T2, T4), `lib/map2.js` (T2: `export` on
+**Changed:** `db/migrations.mjs` (T2), `lib/species.js` (T2 read functions, T3 write functions,
+T4 removals), `lib/map2.js` (T2: `export` on
 `toModel` `:20` and `toHotspot` `:31`), `app/admin/SpeciesForm.jsx` (T3),
 `app/admin/actions.js` (T3), `app/admin/PlantCard.jsx` (T3), `app/admin/map/plants/page.jsx` (T3,
 hint copy), `app/species/page.jsx` (T4), `app/pages.css` (T3 admin rules, T4/T5 page and pop-up
@@ -270,9 +299,10 @@ block), `AGENTS.md`, `README.md`, `docs/REDESIGN_PLAN.md`, `.claude/agents/figma
 
 **Deleted (T4):** `app/SpeciesExplorer.jsx`, `app/PageHeader.jsx`.
 
-**Local helpers** (git-ignored, under `node_modules/.cache/r2/`, never committed): `r2.sh`
-(Appendix E), `measure.mjs` (Appendix F), `states.mjs` (Appendix G), `modal.mjs` and
-`admin-shot.mjs` (T1 step 1), `fixture.sql` (Appendix B), logs, `server.pid`, regression shots,
+**Local helpers** (git-ignored, under `node_modules/.cache/r2/`, never committed): verbatim
+`r2.sh` (Appendix E), `measure.mjs` (Appendix F), `fixture.sql` (Appendix B) and `admin-shot.mjs`
+(Appendix J); from a spec, by the main session, `states.mjs` (Appendix G), `modal.mjs`
+(Appendix H) and `admin-flow.mjs` (Appendix K); test PNGs, logs, `server.pid`, regression shots,
 `pr-body.md`. Figma downloads in `node_modules/.cache/figma-r2/` (vault trap: the Figma MCP only
 writes inside the repo; the planning session already downloaded `species-frame.png`,
 `species-title.svg`, `modal-3d.png`, `modal-plain.png` there).
@@ -337,15 +367,36 @@ writes inside the repo; the planning session already downloaded `species-frame.p
 
 ## Test environment (set up once, in T1)
 
-**(main) Database.** After "R2 helpers" (T1 step 1): `bash node_modules/.cache/r2/r2.sh db-up`
+**(main) Database.** T1 step 2, after "R2 helpers": `bash node_modules/.cache/r2/r2.sh db-up`
 (expected last lines: `site settings ensured`, `seeded 5 Map2 stations`, `created admin account
 admin@example.test`). The **fixture is applied in T2 after the migration** (it writes the new
-columns). If `r2-pg` already runs (a resumed session), skip `db-up`.
+columns). `db-up` is safe to re-run (it reuses a running `r2-pg`). If the container was lost (it
+is started with `--rm`), run `db-up` and, from T2 on, `fixture` again.
 
 **Expected numbers** (seeded + fixture, used by `states`): All **9**; 3D Plant Models **4**;
-places in order Philippine Plants Row 1, Tree World **2**, Bambusetum 1, Molave Forest 1, Forest
-Pavilion 1. Name A–Z groups: J, K, N, P, R, V, W (7). Scientific A–Z groups: M, N, P, R, S, V, W, #
-(Philippine Tree Fern has no scientific name).
+places in station order, with counts: Philippine Plants Row (1), Tree World (**2**), Bambusetum
+(1), Molave Forest (1), Forest Pavilion (1). Name A–Z groups: J, K, N, P, R, V, W (7). Scientific
+A–Z groups: M, N, P, R, S, V, W, # (Philippine Tree Fern has no scientific name).
+
+**The nine plants** (from `db/content-defaults.mjs` through `scripts/seed.mjs`, plus the fixture;
+checked 2026-12-06). # = position in Name A–Z. Ids are on a fresh `r2-pg` (insert order); scripts
+read ids from the page, never hard-code them.
+
+| # | Common name | Scientific | `status_tag` | `conservation_status` | Model | Place | Photos | id |
+|---|-------------|------------|--------------|-----------------------|-------|-------|--------|----|
+| 1 | Jade Vine | Strongylodon macrobotrys | VULNERABLE | — | — | Tree World (fixture) | 3 (fixture) | 1 |
+| 2 | Kabatete | Woody vine | NATIVE | — | — | — | 0 | 3 |
+| 3 | Narra | Pterocarpus indicus | NATIVE | — | — | — | 0 | 5 |
+| 4 | Philippine Ground Orchid | Native lowland orchid | NATIVE | — | — | — | 0 | 6 |
+| 5 | Philippine Tree Fern | — (null) | NATIVE | Not assessed | yes | Tree World | 0 | 8 |
+| 6 | Rafflesia manillana | Rafflesia manillana | RARE · PARASITIC | Endangered | yes | Molave Forest | 1 (fixture) | 2 |
+| 7 | Red Jade Vine | Mucuna bennettii | NATIVE · VINE | Least concern | yes | Philippine Plants Row | 0 | 7 |
+| 8 | Vanilla Orchid | Vanilla planifolia | ORCHID · VINE | Least concern | yes | Bambusetum | 0 | 9 |
+| 9 | Waling-Waling Orchid | Vanda sanderiana | ENDANGERED | — | — | Forest Pavilion | 0 | 4 |
+
+Station ids on a fresh `r2-pg`: Philippine Plants Row 1, Tree World 2, Bambusetum 3, Molave
+Forest 4, Forest Pavilion 5. Rafflesia's `conservation_status` comes from the Map2 seed's
+`coalesce` (`scripts/seed.mjs`), as the six `DEFAULT_SPECIES` rows are inserted without one.
 
 ## Tasks
 
@@ -353,24 +404,30 @@ Pavilion 1. Name A–Z groups: J, K, N, P, R, V, W (7). Scientific A–Z groups:
 
 **Model:** Haiku 5.5, low (grunt), plus **(main)** steps.
 
-**Grunt:** "R2 helpers" (write the helper files), "R2 T1 baseline" (serve, baseline shots,
-regress, admin shot), "R2 T1 assets" (title SVG check and copy, Figma JPEGs, evidence `.md`,
-`git add`). **Main:** `db-up`, the Figma downloads, the commit.
+**Grunt:** "R2 helpers" (write the four verbatim helper files), "R2 T1 baseline" (serve,
+baseline shots, regress, admin shot), "R2 T1 assets" (title SVG check, Figma JPEGs, evidence
+`.md`). **Main:** `states.mjs` and `modal.mjs`, `db-up`, the Figma downloads, staging, both
+commits.
 
-**Files:** new `public/images/species/titles/species.svg`,
+**Files:** new `public/images/species/titles/species.svg` (code commit); done commit:
 `docs/evidence/r2/baseline/before-species-1440.png`, `before-species-1080.png`,
-`before-species-390.png`, `before-admin-plant-1440.png`, `docs/evidence/r2/t1/t1-assets-compare.md`.
-Created now, committed in T4/T5: `docs/evidence/r2/t4/figma-src/r2-figma-species.jpg`,
-`docs/evidence/r2/t5/figma-src/r2-figma-modal-3d.jpg`, `r2-figma-modal-plain.jpg`.
+`before-species-390.png`, `before-admin-plant-1440.png`, `docs/evidence/r2/t1/t1-assets-compare.md`,
+and the Figma references `docs/evidence/r2/t4/figma-src/r2-figma-species.jpg`,
+`docs/evidence/r2/t5/figma-src/r2-figma-modal-3d.jpg`, `r2-figma-modal-plain.jpg` (committed now so
+that `git status` stays clean in T2–T5).
 
 **Steps:**
 
-1. **Grunt — "R2 helpers":** create `node_modules/.cache/r2/` and write, verbatim from this file:
-   `r2.sh` (Appendix E), `measure.mjs` (Appendix F), `states.mjs` (Appendix G), `fixture.sql`
-   (Appendix B), `admin-shot.mjs` (Appendix J), and `modal.mjs` from the spec in Appendix H. Report
-   `wc -l node_modules/.cache/r2/*`, `ss -ltn 'sport = :3001'` (header only expected) and
-   `bash node_modules/.cache/r2/r2.sh` (usage, exit 2).
-2. **(main)** `bash node_modules/.cache/r2/r2.sh db-up`.
+1. **Grunt — "R2 helpers":** `mkdir -p node_modules/.cache/r2`, then write these files with the
+   exact contents of the code block in the named appendix of `docs/redesign/R2-species.md`
+   (copy the block's lines only, without the ``` fences): `node_modules/.cache/r2/r2.sh`
+   (Appendix E), `node_modules/.cache/r2/measure.mjs` (Appendix F), `node_modules/.cache/r2/fixture.sql`
+   (Appendix B), `node_modules/.cache/r2/admin-shot.mjs` (Appendix J). Then report
+   `wc -l node_modules/.cache/r2/*`, `grep -c r3 node_modules/.cache/r2/r2.sh` (expect `0`),
+   `ss -ltn 'sport = :3001'` (header line only) and `bash node_modules/.cache/r2/r2.sh; echo "exit $?"`
+   (the usage text, then `exit 2`).
+2. **(main)** Write `node_modules/.cache/r2/states.mjs` (Appendix G) and
+   `node_modules/.cache/r2/modal.mjs` (Appendix H). Then `bash node_modules/.cache/r2/r2.sh db-up`.
 3. **Grunt — "R2 T1 baseline":** report `git log --oneline -3` (HEAD = the plan commit on top of
    `b374b2e`) and `git status --short` (empty); `mkdir -p docs/evidence/r2/baseline`;
    `r2.sh serve`; `r2.sh measure 1440 docs/evidence/r2/baseline/before-species-1440.png`;
@@ -378,7 +435,8 @@ Created now, committed in T4/T5: `docs/evidence/r2/t4/figma-src/r2-figma-species
    `r2.sh measure 390 docs/evidence/r2/baseline/before-species-390.png`;
    `r2.sh admin docs/evidence/r2/baseline/before-admin-plant-1440.png /admin/map/plants/1`;
    `r2.sh regress node_modules/.cache/r2/before` (four heights, `horizontal scroll: none` each).
-   Record the printed page heights in the T1 Outcome.
+   (Write every `r2.sh` command in the prompt as `bash node_modules/.cache/r2/r2.sh …`.) The main
+   session records the printed page heights in the T1 Outcome.
 4. **(main)** Figma downloads (`download_figma_images`, fileKey `rMr6PAgg6ZPWsDdQwbPGgk`):
    localPath `public/images/species/titles`, node `{nodeId: "I550:773;572:922", fileName:
    "species.svg"}`; localPath `node_modules/.cache/figma-r2`, `pngScale: 1`, nodes
@@ -393,10 +451,11 @@ Created now, committed in T4/T5: `docs/evidence/r2/t4/figma-src/r2-figma-species
    1001x774). Write `docs/evidence/r2/t1/t1-assets-compare.md`: heading `# R2 T1 — assets`, a
    *Before* line ("`public/images/species/` does not exist at `b374b2e`"), an *After* block with
    `ls -l public/images/species/titles` and the `head -c 100` output, and "No layout change:
-   nothing references the file yet." Then `git add public/images/species docs/evidence/r2/baseline docs/evidence/r2/t1`
-   and report `git status --short`.
-6. **(main)** Look at `before-species-1440.png` (the pre-R2 page: chips, big 612px cards) and
-   commit.
+   nothing references the file yet." Report `git status --short`.
+6. **(main)** Look at `before-species-1440.png` (the pre-R2 page: chips, big 612px cards). Code
+   commit: `git add public/images/species/titles/species.svg`. Done commit:
+   `git add docs/evidence/r2/baseline docs/evidence/r2/t1 docs/evidence/r2/t4/figma-src docs/evidence/r2/t5/figma-src docs/redesign/R2-species.md`
+   (rule 8). `git status --short` is then empty.
 
 **Test plan:** step 1 usage output; step 3 server and shots; step 5 SVG size/filter and JPEG
 sizes.
@@ -404,6 +463,8 @@ sizes.
 **Done when:**
 - [ ] `species.svg` is 1098×79 with one `feTurbulence`; three Figma JPEGs at the sizes above.
 - [ ] Four baseline shots exist; `regress` prints four heights with no horizontal scroll.
+- [ ] The four verbatim helpers, `states.mjs` and `modal.mjs` exist in `node_modules/.cache/r2/`;
+  `r2.sh` with no command prints its usage and exits 2.
 
 **Evidence:** `t1-assets-compare.md` (nothing changes on screen) and the baseline shots.
 
@@ -426,7 +487,14 @@ commit.
    `},` (`:289`), before `];` (`:290`).
 2. `lib/map2.js`: add `export` to `function toModel` (`:20`) and `function toHotspot` (`:31`). No
    other change.
-3. `lib/species.js` — add (do **not** remove `getPublicSpecies` yet; T4 does):
+3. `lib/species.js` — **additive only** in T2, so the T2 commit works on its own: the admin
+   still saves its single photo through the unchanged `createSpecies`/`updateSpecies`/
+   `deleteSpecies` until T3 changes the form, the actions and those three functions together. Do
+   **not** remove `getPublicSpecies` yet (T4 does). Change `import { getSql, isDatabaseConfigured }
+   from "./db.js";` and the `../db/content-defaults.mjs` import to also bring in `toModel`,
+   `toHotspot` (from `./map2.js`) and `DEFAULT_MAP2_STATIONS`. Put the new public functions
+   directly after `getPublicSpecies` (before `// -- Admin ---…`), and the two photo functions
+   directly after `getSpecies`:
    - `splitLines(text)` (not exported): `String(text || "").split(/\r?\n/).map(s => s.trim()).filter(Boolean)`.
    - `export async function getSpeciesPage()` → `{ plants, areas, source }` with the shapes in
      Appendix D (*Data contract*). Database path, four queries in one `try`:
@@ -444,30 +512,31 @@ commit.
      `{ src: path, alt: alt || "" }`. `source: "database"`.
      Fallback (`!isDatabaseConfigured()` or the `catch`, which logs
      `getSpeciesPage failed; using defaults:` + message): plants from `DEFAULT_MAP2_SPECIES`
-     (id `default-species-<n>`), each linked to the `DEFAULT_MAP2_STATIONS` entry whose `species`
-     equals its `common_name` (id `default-station-<n>`), photos `[]`, new fields empty, model
-     from `model_path`/`model_poster_path` with scale 1, rotationY 0, cameraDistance 2.4,
-     hotspots from the default's `hotspots` with ids `hs-<plant index>-<i>`; `source: "defaults"`.
+     (plant index `i` from 0, id `default-species-<i+1>`); areas from `DEFAULT_MAP2_STATIONS`
+     (station index `j` from 0, id `default-station-<j+1>`), a plant linked to the station whose
+     `species` equals its `common_name`; `areas` keeps only stations with a linked plant, in array
+     order. Photos `[]`, new fields empty, `model = toModel(plant)` (the defaults carry
+     `model_path`/`model_poster_path`; missing scale/rotation/distance fall back to 1, 0, 2.4),
+     hotspots `(plant.hotspots || []).map((h, k) => toHotspot({ ...h, id: \`hs-${i}-${k}\` }))`;
+     `source: "defaults"`.
    - `export async function getSpeciesPhotos(speciesId)` → rows `{ id, path, alt, position }`
      ordered by `position, id`.
    - `export async function setSpeciesPhotos(speciesId, photos)` (photos = `[{ path, alt }]`):
-     in `sql.begin`: `delete from species_photos where species_id = $1`, then insert each with
-     `position` = its index.
+     `await getSql().begin(async (tx) => { … })`: `delete from species_photos where species_id =
+     ${speciesId}`, then insert each with `position` = its index and `alt` = `alt || null`.
    - `listSpeciesAdmin()` (`:81`): select `sp.*, (select p.path from species_photos p where
      p.species_id = sp.id order by p.position, p.id limit 1) as cover_path` from `species sp`,
-     same order.
-   - `createSpecies` / `updateSpecies` (`:105`, `:125`): add the five columns `family`, `origin`,
-     `uses`, `trivia`, `plant_references` to the insert/update; **remove** `photo_path` and
-     `photo_alt` from both (D9).
-   - `deleteSpecies(id)` (`:146`): first `select path from species_photos where species_id = $1`,
-     then delete the species; return the array of paths (was one `photo_path`).
+     same order (`order by sp.position asc, sp.id asc`).
 4. **(main)** `bash node_modules/.cache/r2/r2.sh db-up` (re-runs `db:migrate` on the running
-   `r2-pg`; expect `0009_species_profile` applied), then `r2.sh fixture` (expect the Appendix B
-   counts).
-5. **Grunt — "R2 T2 check":** `r2.sh serve`; `r2.sh measure 1440 -` (the old page still renders:
-   same height as T1's baseline); `r2.sh regress node_modules/.cache/r2/after-t2` and
-   `magick compare -metric AE` of each `before-<p>-1440.png` vs `after-t2-<p>-1440.png` for `home`,
-   `about`, `faq`, `map2` (expect `0`).
+   `r2-pg`; expect `0009_species_profile` applied), then `bash node_modules/.cache/r2/r2.sh fixture`
+   (expect `Jade Vine | 3` and `Rafflesia manillana | 1`). Run `db-up` once more: the migrate step
+   applies nothing new (that is the re-run check).
+5. **Grunt — "R2 T2 check":** `bash node_modules/.cache/r2/r2.sh serve`;
+   `bash node_modules/.cache/r2/r2.sh measure 1440 -` (the old page still renders: a page height
+   and no `horizontal scroll`; the `MISSING` rows are expected before T4, and the height may differ
+   from T1's because the fixture links Jade Vine, a sixth plant the old page lists);
+   `bash node_modules/.cache/r2/r2.sh regress node_modules/.cache/r2/after-t2 node_modules/.cache/r2/before`
+   (expect four `diff <page>: 0` lines).
 6. **(main)** Write `docs/evidence/r2/t2/t2-data-compare.md` (grunt's rules forbid Docker) with
    `# R2 T2 — migration 0009 and data layer`, a *Before* block (the T1 `\d species` output is not
    available; write "`species` has no family/origin/uses/trivia/plant_references; no
@@ -477,13 +546,14 @@ commit.
    and `docker exec r2-pg psql -U mbg -d mbg -c "select sp.common_name, count(p.*) from species sp left join species_photos p on p.species_id = sp.id group by 1 order by 1"`
    (run by the main session).
 
-**Test plan:** migration applies once and re-running `db:migrate` is a no-op; `/species` (old page)
-and the four other pages unchanged; `species_photos` counts: Jade Vine 3, Rafflesia manillana 1,
-others 0 (after the fixture).
+**Test plan:** migration applies once and re-running `db:migrate` is a no-op; the old `/species`
+still renders; the four other pages are unchanged; `species_photos` counts: Jade Vine 3,
+Rafflesia manillana 1, others 0 (after the fixture).
 
 **Done when:**
-- [ ] `_migrations` lists `0009_species_profile`; a second `db:migrate` prints nothing new.
-- [ ] Build passes; old `/species` renders with T1's height; four `regress` comparisons print `0`.
+- [ ] `_migrations` lists `0009_species_profile`; the second `db-up` applies nothing new.
+- [ ] Build passes; old `/species` renders without horizontal scroll; `regress` prints four `diff … 0`.
+- [ ] The admin still edits a plant as before (single photo): the T2 commit changes no write path.
 
 **Evidence:** `t2-data-compare.md` (nothing changes on screen).
 
@@ -494,9 +564,10 @@ others 0 (after the fixture).
 **Model:** Opus 5.5, high.
 
 **Grunt:** "R2 T3 check" (serve, admin shots, `regress`, `measure 1440` of `/species`). **Main:**
-the code, the manual admin flow, the side-by-side image, the commit.
+the code, the admin flow script and its run, the fixture restore, the commits.
 
-**Files:** new `app/admin/PhotoListField.jsx`; `app/admin/SpeciesForm.jsx`,
+**Files:** new `app/admin/PhotoListField.jsx`; `lib/species.js` (write functions),
+`app/admin/SpeciesForm.jsx`,
 `app/admin/actions.js`, `app/admin/PlantCard.jsx`, `app/admin/map/plants/page.jsx`,
 `app/admin/map/plants/[id]/page.jsx`, `app/pages.css` (admin rules only); evidence
 `docs/evidence/r2/t3/t3-after-admin-plant-1440.png`, `t3-admin-plant-compare.jpg`,
@@ -518,11 +589,15 @@ the code, the manual admin flow, the side-by-side image, the commit.
    another** to `POST /api/media` (body `file`), append each returned path with alt `""`, stop
    adding at 12 and show "Only 12 photos per plant; the rest were skipped."; on an error show the
    message as `span.field__error` and keep the files already added. Exposes busy state through an
-   `onBusyChange(boolean)` prop (like `ModelUpload`).
+   `onBusyChange(boolean)` prop (like `ModelUpload`). A server error arrives as prop `error`
+   (string) and shows as `span.field__error` under the list. Image `src` is the photo's `path`;
+   `alt=""` (the thumbnail is decorative, the alt input labels it).
 2. **`SpeciesForm.jsx`:** remove the photo state, `handleFile`, `clearPhoto`, the two hidden
    inputs (`:26`–`30`, `:34`–`64`, `:69`–`70`) and the Photo fieldset (`:196`–`245`); add prop
-   `photos = []` and render `<PhotoListField initial={photos} onBusyChange={setPhotosBusy} />` in
-   its place; the submit button is disabled while `photosBusy` too (`:268`). After the
+   `photos = []` and state `const [photosBusy, setPhotosBusy] = useState(false)`, and render
+   `<PhotoListField initial={photos} onBusyChange={setPhotosBusy} error={state?.errors?.photos} />`
+   in its place; the submit button's `disabled` (`:268`) becomes `pending || photosBusy ||
+   modelUploading` (the old `uploading` state goes with the photo code). After the
    conservation grid (`:163`) add: a grid with **Family** (`name="family"`, placeholder
    "e.g. Fabaceae") and **Origin** (`name="origin"`, placeholder "e.g. Philippines (endemic)");
    then textareas **Uses and importance** (`name="uses"`, rows 4, hint "One use per line; each
@@ -531,49 +606,81 @@ the code, the manual admin flow, the side-by-side image, the commit.
    address becomes a link."). Each field shows `state.errors.<name>` like the others. Rename the
    Description label to "About the plant (description)". Replace the stations hint `:185` with
    Appendix C *Admin hint (form)*.
-3. **`actions.js`:** add `MAX_FAMILY = 120`, `MAX_ORIGIN = 120`, `MAX_LIST = 1200`,
-   `MAX_TRIVIA = 600`, `MAX_PHOTOS = 12` next to `:160`–`164`. In `parseSpeciesForm`: read and trim
-   `family`, `origin`, `uses`, `trivia`, `plant_references` (errors "That family is too long.",
-   "That origin is too long.", "That list is too long.", "That text is too long.", "That list is
-   too long."); read photos as `formData.getAll("photo_path")` zipped with
-   `formData.getAll("photo_alt")`, keep only paths starting with `/uploads/species/`, trim alts to
-   200, de-duplicate by path, at most 12 (more → error `photos: "Only 12 photos per plant."`);
-   drop `photo_path`, `photo_alt`, `removePhoto` from `data`; return `photos` beside `stationIds`.
-   `createSpeciesAction`: after `createSpecies`, `await setSpeciesPhotos(id, parsed.photos)`.
-   `updateSpeciesAction`: replace the photo block `:330`–`339` with: `current =
-   await getSpeciesPhotos(id)`; delete (`deleteUpload`) every current path not in the submitted
-   list; `await setSpeciesPhotos(id, parsed.photos)`; drop `photo_path` from the `updateSpecies`
-   call (`:362`–`367`). `deleteSpeciesAction` `:385`–`386`: `const paths = await
-   deleteSpecies(id); for (const p of paths) await deleteUpload(p);`. Import `getSpeciesPhotos`,
-   `setSpeciesPhotos` from `lib/species` (`:19`–`26`).
-4. **`app/admin/map/plants/[id]/page.jsx`:** load `getSpeciesPhotos(numericId)` with the hotspots
-   (`:33`–`36`) and pass `photos={photos.map(({ path, alt }) => ({ path, alt: alt || "" }))}`.
-5. **`PlantCard.jsx:21`–`23`:** use `plant.cover_path` instead of `plant.photo_path`.
-6. **`app/admin/map/plants/page.jsx:56`–`59`:** replace the hint with Appendix C *Admin hint
-   (list)*.
-7. **`app/pages.css`** after `.admin-photo__actions .admin-field__input` (`:1948`–`1950`): add
-   `.admin-photos` (grid, `repeat(auto-fill, minmax(220px, 1fr))`, gap 16, list reset),
-   `.admin-photos__item` (flex column, gap 8, padding 12, border 1px `#d9ddd3`, radius 10),
-   `.admin-photos__thumb` (120×120, `object-fit: cover`, radius 8), `.admin-photos__cover` (badge:
-   padding 2/8, radius 10, background `#1f3a24`, color `#fff`, 12px, weight 600, align-self
-   flex-start), `.admin-photos__buttons` (flex, wrap, gap 8). Delete `.admin-photo`
-   (`:1931`–`1938`), which nothing uses after step 2.
-8. **(main) Admin flow** on :3001 (log in `admin@example.test` / `r2-test-pass`): edit Jade Vine →
-   three photos listed, Cover on the first; move the third to first → Save → toast "Species
-   saved." → reload: order kept; upload two PNGs → 5 listed → Save; remove one uploaded photo →
-   Save → its file is gone (`ls public/uploads/species/`); fill Family "Fabaceae", Uses two lines →
-   Save → values kept; a 121-character Family → inline error, nothing saved. Create a plant "R2
-   test plant" with one photo → redirect + toast; delete it → its file is gone. Record each
-   check with ✅/❌ in `t3-admin-flow.md`.
-9. **Grunt — "R2 T3 check":** `r2.sh serve`; `r2.sh admin docs/evidence/r2/t3/t3-after-admin-plant-1440.png /admin/map/plants/1`;
-   `magick docs/evidence/r2/baseline/before-admin-plant-1440.png docs/evidence/r2/t3/t3-after-admin-plant-1440.png -background '#ffffff' -gravity north +append -resize 2880x\> -quality 82 docs/evidence/r2/t3/t3-admin-plant-compare.jpg`;
-   `r2.sh measure 1440 -` (old `/species`, T1 height); `r2.sh regress node_modules/.cache/r2/after-t3`
-   + the four `magick compare` (expect `0`).
+3. **`lib/species.js` write functions** (moved here from T2 so each commit works alone):
+   - `createSpecies(data)` (`:105`) and `updateSpecies(id, data)` (`:125`): add the five columns
+     `family`, `origin`, `uses`, `trivia`, `plant_references` (values `data.<column>`) to the
+     insert/update; **remove** `photo_path` and `photo_alt` from both (D9: the columns stay in the
+     table, untouched).
+   - `deleteSpecies(id)` (`:146`): first `select path from species_photos where species_id =
+     ${id} order by position, id`, then `delete from species where id = ${id}` (the photo rows go
+     by `on delete cascade`); return the array of paths (it returned one `photo_path`). Update the
+     comment above it.
+4. **`actions.js`:** add `MAX_FAMILY = 120`, `MAX_ORIGIN = 120`, `MAX_LIST = 1200`,
+   `MAX_TRIVIA = 600`, `MAX_PHOTOS = 12` next to the other limits (`:160`–`164`).
+   - **`parseSpeciesForm(formData, keepPaths = [])`** (`:207`): read and trim `family` (max
+     `MAX_FAMILY`, error `errors.family = "That family is too long."`), `origin` (`MAX_ORIGIN`,
+     "That origin is too long."), `uses` (`MAX_LIST`, "That list is too long."), `trivia`
+     (`MAX_TRIVIA`, "That text is too long."), `plant_references` (`MAX_LIST`, "That list is too
+     long."); put each in `data` as the trimmed string or `null` when empty. **Photos:**
+     `formData.getAll("photo_path")` zipped by index with `formData.getAll("photo_alt")`; trim
+     both; keep a path only if it starts with `/uploads/species/` **or** is in `keepPaths` (the
+     plant's stored paths: the migrated and fixture photos can live elsewhere, e.g.
+     `/images/jade-vine.jpg`); cut each alt to 200 characters; drop repeated paths (first wins);
+     more than `MAX_PHOTOS` left → `errors.photos = "Only 12 photos per plant."`. Remove the old
+     single-photo code: `photoAlt` (`:212`), `removePhoto` (`:217`), `rawPhoto`/`photoPath`
+     (`:229`–`230`), the `photo_alt` length check (`:251`–`252`), and `photo_path`, `photo_alt`,
+     `removePhoto` in `data` (`:267`–`268` and the `removePhoto` key). Return `photos` (array of
+     `{ path, alt }`) beside `stationIds`.
+   - **`createSpeciesAction`** (`:281`): unchanged call `parseSpeciesForm(formData)` (no
+     `keepPaths`: a new plant's photos are all fresh uploads); after `createSpecies`, `await
+     setSpeciesPhotos(id, parsed.photos)`.
+   - **`updateSpeciesAction`** (`:306`): after the id check and **before** parsing, `const
+     currentPhotos = await getSpeciesPhotos(id);` then `parseSpeciesForm(formData,
+     currentPhotos.map((p) => p.path))`. Replace the photo block (`:330`–`339`, from `// Work out
+     the photo to keep` to the closing `}` of its `else`) with: for each `currentPhotos` path not
+     in `parsed.photos`, `await deleteUpload(path)` (it ignores non-`/uploads/` paths); then
+     `await setSpeciesPhotos(id, parsed.photos)`. In the `updateSpecies` call (`:362`–`367`) drop
+     the `photo_path: photoPath,` line.
+   - **`deleteSpeciesAction`** (`:385`–`386`): `const paths = await deleteSpecies(id); for
+     (const p of paths) await deleteUpload(p);`.
+   - Import `getSpeciesPhotos`, `setSpeciesPhotos` with the other `lib/species` imports
+     (`:19`–`26`).
+5. **`app/admin/map/plants/[id]/page.jsx`:** declare `let photos = [];` beside `let hotspots =
+   [];`, load `getSpeciesPhotos(numericId)` in the same `Promise.all` as the hotspots
+   (`:33`–`36`), and pass `photos={photos.map(({ path, alt }) => ({ path, alt: alt || "" }))}` to
+   `SpeciesForm`. Import `getSpeciesPhotos` from `lib/species` next to `getSpecies` (`:4`).
+6. **`PlantCard.jsx:21`–`23`:** use `plant.cover_path` instead of `plant.photo_path` (both places).
+7. **`app/admin/map/plants/page.jsx:56`–`59`:** replace the hint's text with Appendix C *Admin
+   hint (list)*.
+8. **`app/pages.css`** after `.admin-photo__actions .admin-field__input` (`:1948`–`1950`): add
+   `.admin-photos` (grid, `repeat(auto-fill, minmax(220px, 1fr))`, gap 16, margin 0 0 12px,
+   padding 0, `list-style: none`), `.admin-photos__item` (flex column, gap 8, padding 12, border
+   1px `#d9ddd3`, radius 10), `.admin-photos__thumb` (120×120, `object-fit: cover`, radius 8),
+   `.admin-photos__cover` (badge: padding 2/8, radius 10, background `#1f3a24`, color `#fff`,
+   12px, weight 600, align-self flex-start), `.admin-photos__buttons` (flex, wrap, gap 8). **Keep**
+   `.admin-photo` and `.admin-photo__actions`: `ModelUpload.jsx:99`/`:126` and
+   `StationForm.jsx:103`/`:107` still use them.
+9. **(main) Admin flow.** Make two test images: `magick -size 600x400 xc:'#5a7d3a'
+   node_modules/.cache/r2/test-a.png` and the same with `xc:'#a35d2a'` → `test-b.png`. Write
+   `node_modules/.cache/r2/admin-flow.mjs` from Appendix K and run `bash
+   node_modules/.cache/r2/r2.sh run admin-flow.mjs`. It prints one `✅`/`❌` line per check; copy
+   that output into `docs/evidence/r2/t3/t3-admin-flow.md` under `# R2 T3 — admin gallery flow`
+   in a `text` block. Then **restore the test content**: `bash node_modules/.cache/r2/r2.sh
+   fixture` (expect `Jade Vine | 3`, `Rafflesia manillana | 1`); the flow changed Jade Vine's
+   photos and fields, and T4–T6 expect the fixture.
+10. **Grunt — "R2 T3 check":** `bash node_modules/.cache/r2/r2.sh serve`;
+    `bash node_modules/.cache/r2/r2.sh admin docs/evidence/r2/t3/t3-after-admin-plant-1440.png /admin/map/plants/1`;
+    `magick docs/evidence/r2/baseline/before-admin-plant-1440.png docs/evidence/r2/t3/t3-after-admin-plant-1440.png -background '#ffffff' -gravity north +append -resize 2880x\> -quality 82 docs/evidence/r2/t3/t3-admin-plant-compare.jpg`;
+    `bash node_modules/.cache/r2/r2.sh measure 1440 -` (the old `/species` still renders, no
+    horizontal scroll);
+    `bash node_modules/.cache/r2/r2.sh regress node_modules/.cache/r2/after-t3 node_modules/.cache/r2/before`
+    (expect four `diff <page>: 0`).
 
-**Test plan:** step 8 flow; step 9 shots; `/species` and the other pages unchanged.
+**Test plan:** step 9 flow; step 10 shots; `/species` and the other pages unchanged.
 
 **Done when:**
-- [ ] Every line of `t3-admin-flow.md` is ✅; build passes; `regress` prints `0` four times.
+- [ ] Every line of `t3-admin-flow.md` is ✅; the fixture is restored; build passes; `regress`
+  prints four `diff … 0`.
 
 **Evidence:** `t3-admin-plant-compare.jpg` (Old | New, admin has no Figma design),
 `t3-admin-flow.md`.
@@ -585,8 +692,8 @@ the code, the manual admin flow, the side-by-side image, the commit.
 **Model:** Opus 5.5, high.
 
 **Grunt:** "R2 T4 cleanup greps", "R2 T4 check" (serve, seven `measure` widths, `states`,
-`regress`), "R2 T4 evidence" (`compare`). **Main:** the code, `t4-figma.json`, judging shots, the
-commit.
+`regress`). **Main:** the code, the CSS deletions, `t4-figma.json`, `compare`, judging shots, the
+commits.
 
 **Files:** new `app/species/SpeciesBrowser.jsx`, `app/species/SpeciesCard.jsx`;
 `app/species/page.jsx`, `lib/species.js`, `app/pages.css`; deleted `app/SpeciesExplorer.jsx`,
@@ -605,7 +712,8 @@ commit.
    `<SpeciesBrowser plants={plants} areas={areas} />`; then `<SiteFooter />`. `metadata.description`
    becomes Appendix C *Meta description*. Drop the `PageHeader`, `SpeciesExplorer` and
    `SPECIES_CATEGORIES` imports.
-2. **`app/species/SpeciesCard.jsx`** (no state; rendered by the client browser): props
+2. **`app/species/SpeciesCard.jsx`** (no state and no `"use client"`: only `SpeciesBrowser`, a
+   Client Component, imports it, so it runs on the client and may take an `onClick`): props
    `{ plant, area, onOpen }`. Markup: `<article className="species-card">` > photo
    (`plant.photos[0]` → `<img className="species-card__photo" loading="lazy" src alt>`, else
    `<div className="species-card__photo species-card__photo--empty"><span>No photo yet</span></div>`),
@@ -613,7 +721,8 @@ commit.
    > `<h3 className="species-card__name">` + `<div className="species-card__meta">` >
    `<p className="species-card__sci">` (only with `plant.scientific`) +
    `<p className="species-card__area">` (only with `area`) + `<div className="species-card__actions">`
-   > `<button type="button" className="species-card__open" aria-label={\`View description of ${plant.name}\`} onClick={onOpen}>View Description <span aria-hidden="true">→</span></button>`.
+   > `<button type="button" className="species-card__open" data-plant-id={plant.id} aria-label={\`View description of ${plant.name}\`} onClick={onOpen}>View Description <span aria-hidden="true">→</span></button>`.
+   `area` is a string (the place title to show) or `""`.
 3. **`app/species/SpeciesBrowser.jsx`** (`"use client"`), props `{ plants, areas }`. State:
    `query`, `areaKey` (`"all"`, `"3d"` or a station id as string), `sort` (`"name-asc"`,
    `"name-desc"`, `"sci-asc"`), `openId` (plant id or `null`). Derive the visible list (filter by
@@ -623,21 +732,29 @@ commit.
    + `<input id="species-q" type="search" placeholder="Search by common or scientific name">`;
    `<div className="species-browse__layout">` > `<nav className="species-areas" aria-label="Browse by area">`
    (`<h2 className="species-areas__title">Browse by area</h2>`, `<ul className="species-areas__list">`
-   with `<li><button type="button" className="species-area" aria-pressed>` label + `<span className="species-area__count">` for All (`plants.length`), 3D Plant Models
-   (icon from Appendix D + "3D Plant Models", count of plants with a model; the item is **not
-   rendered when that count is 0**), a `<li className="species-areas__divider" aria-hidden="true">`,
-   then one per `areas` entry) and `<div className="species-results">` > `.species-results__head`
+   with one `<li><button type="button" className="species-area" aria-pressed={selected}>` per
+   entry, holding (3D only: the Appendix D cube icon first) `<span className="species-area__label">`
+   + `<span className="species-area__count">`. Entries in order: All (`plants.length`), 3D Plant
+   Models (count of plants with a model; the item is **not rendered when that count is 0**), a
+   `<li className="species-areas__divider" aria-hidden="true">`, then one per `areas` entry with
+   its `count`) and `<div className="species-results">` > `.species-results__head`
    (`<p className="species-results__line" aria-live="polite">` + `<label className="species-sort">`
    with `<span className="visually-hidden">Sort by</span>` and a `<select>` of the three options,
    labels Appendix C) > one `<section className="species-group" aria-labelledby="group-<key>">`
    per group (`<h2 className="species-group__head" id="group-<key>"><span className="species-group__letter">{key}</span></h2>` — the rule is the heading's `::after` — and
    `<ul className="species-grid">` of `<li>` + `SpeciesCard`), or `<p className="species-empty">`.
-   URL (D12): read `?area=` and `?plant=` once in a mount effect (`URLSearchParams(location.search)`);
-   write with `history.replaceState(null, "", url)`. In T4 `onOpen` only sets `openId` and writes
-   `?plant=`; the pop-up arrives in T5 (until then the button changes nothing visible).
-4. **`lib/species.js`:** delete `toPublicSpecies` and `getPublicSpecies` (`:16`–`77`) and the
-   `SPECIES_CATEGORIES` re-export only if no file imports it after step 1 (the admin pages import
-   it from `lib/species` — `[id]/page.jsx:4`, `new/page.jsx:3` — so **keep** the re-export).
+   Each card gets `area` = the selected place's title while a place filter is active (D10), else
+   `plant.areas[0]?.title || ""`. Group key `<key>` in ids: the letter, or `hash` for "#".
+   URL (D12): read `?area=` and `?plant=` once in a mount effect (`new URLSearchParams(window.location.search)`);
+   write with `window.history.replaceState(null, "", url)`, where `url` is a `new URL(window.location.href)`
+   with `searchParams` set or deleted. Plant and station ids are compared as strings (`String(id)`).
+   In T4 `onOpen` only sets `openId` and writes `?plant=`; the pop-up arrives in T5 (until then
+   the button changes nothing visible).
+4. **`lib/species.js`:** delete `toPublicSpecies` and `getPublicSpecies` with their comments
+   (`:16`–`77`, from `// Public shape used by /species.` to the closing `}` of
+   `getPublicSpecies`). **Keep** `export { SPECIES_CATEGORIES };` and `normalizeCategories`: the
+   admin pages (`[id]/page.jsx:4`, `new/page.jsx:3`) and `actions.js` use them. Keep
+   `DEFAULT_MAP2_SPECIES` in the import (`getSpeciesPage` uses it).
 5. **CSS** (`app/pages.css`): replace the species block `:222`–`434` (from
    `/* --- Species cards (UPDATED HI-FRAME) --- */` up to, not including,
    `/* --- About page (UPDATED HI-FRAME) --- */`) with a block starting
@@ -646,27 +763,33 @@ commit.
 6. Delete `app/SpeciesExplorer.jsx` and `app/PageHeader.jsx` (`git rm`).
 7. **Grunt — "R2 T4 cleanup greps":** `git grep -n -E "PageHeader|page-header|SpeciesExplorer|info-card|chip-row|\"chip\"|className=\"search\"|empty-state|media-ph|map-placeholder|btn--load-more|help-strip|getPublicSpecies" -- app lib`
    and return the output.
-8. **(main)** From step 7's output: delete from `pages.css` each of these rules that the grep shows
-   **only in CSS files** (no `.jsx`/`.js` user): `.chip-row`, `.chip`, `.chip[aria-pressed]`,
-   `.search`, `.search input`, `.search input::placeholder`, `.empty-state`, `.media-ph`,
-   `.map-placeholder` (`:142`–`220`), and every `.page-header*` rule. A rule with a JS user stays.
-   Re-run the step 7 grep: only kept rules with a user may remain.
-9. **Grunt — "R2 T4 check":** `r2.sh serve`; `r2.sh measure 1440 -` (expect every Appendix F row
-   `PASS`); `r2.sh measure 1280 -`; `r2.sh measure 1200 -`; `r2.sh measure 1199 -`;
-   `r2.sh measure 1080 docs/evidence/r2/t4/t4-after-species-1080.png`;
-   `r2.sh measure 760 docs/evidence/r2/t4/t4-after-species-760.png`;
-   `r2.sh measure 390 docs/evidence/r2/t4/t4-after-species-390.png` (each: `horizontal scroll: none`,
-   `overflow past the viewport: none`); write `docs/evidence/r2/t4/t4-states.md` as
-   `# R2 T4 — /species states (1440)` + the `r2.sh states` output in a `text` block, **T4 rows
-   only** (`states.mjs` skips the pop-up rows while no `.plant-modal` appears: they print `SKIP`);
-   `r2.sh regress node_modules/.cache/r2/after-t4` + four `magick compare` (expect `0`).
+8. **(main)** From step 7's output, for each class in the pattern (`page-header…`, `chip-row`,
+   `chip`, `search`, `empty-state`, `media-ph`, `map-placeholder`, `info-card…`, `btn--load-more`,
+   `help-strip`): if no `.jsx`/`.js` line uses it, delete it from `app/pages.css` **and**
+   `app/globals.css`, including copies inside `@media` blocks (e.g. `pages.css:1350`). Delete a
+   whole rule only when every selector in it is dead; in a selector list (e.g. `globals.css:68`
+   `.page-header__title,`) remove just that selector and keep the list valid. Delete a comment
+   heading that is left with no rules under it. A class with a JS user stays. Re-run the step 7
+   grep: every remaining CSS hit must have a JS/JSX user in the same output.
+9. **Grunt — "R2 T4 check"** (every command as `bash node_modules/.cache/r2/r2.sh …`): `serve`;
+   `measure 1440 -` (expect `rows: 15 PASS, 0 FAIL or MISSING` and the `footer gap` line `PASS`);
+   `measure 1280 -`; `measure 1200 -`; `measure 1199 -`;
+   `measure 1080 docs/evidence/r2/t4/t4-after-species-1080.png`;
+   `measure 760 docs/evidence/r2/t4/t4-after-species-760.png`;
+   `measure 390 docs/evidence/r2/t4/t4-after-species-390.png` (each: `horizontal scroll: none`,
+   `overflow past the viewport: none`); `states` (expect `14/14 PASS, 16 SKIP`: the pop-up rows
+   print `SKIP` while no `.plant-modal` exists); write `docs/evidence/r2/t4/t4-states.md` as
+   `# R2 T4 — /species states (1440)` + the full `states` output in a `text` block;
+   `regress node_modules/.cache/r2/after-t4 node_modules/.cache/r2/before` (expect four `diff … 0`).
 10. **(main)** Check the 1080/760/390 shots: sidebar pills scroll horizontally at ≤1080; 2 card
-    columns at 1080, 1 at 390; no clipped text; the title image scales down.
-11. Commit the code; then **(main)** write `docs/evidence/r2/t4/t4-figma.json` from Appendix I
-    (`<T3>` = T3 code commit, `<T4>` = T4 code commit).
-12. **Grunt — "R2 T4 evidence":** `r2.sh compare <T3> <T4> docs/evidence/r2/t4 t4 docs/evidence/r2/t4/t4-figma.json`;
-    report its last 10 lines and `ls -l docs/evidence/r2/t4`.
-13. **(main)** Open `t4-species-figma.jpg`: regions line up between New and Figma.
+    columns at 1080 and 760, 1 at 390; no clipped text; the title image scales down.
+11. **(main)** Code commit (rule 8). Then write `docs/evidence/r2/t4/t4-figma.json` from
+    Appendix I (`<T3>` = T3 code commit, `<T4>` = this code commit, both short hashes).
+12. **(main)** `bash node_modules/.cache/r2/r2.sh compare <T3> <T4> docs/evidence/r2/t4 t4 docs/evidence/r2/t4/t4-figma.json`
+    (it stops the :3001 server; about 5 minutes); then `ls -l docs/evidence/r2/t4` shows
+    `t4-species-figma.jpg`.
+13. **(main)** Open `t4-species-figma.jpg`: regions line up between New and Figma. Done commit
+    (rule 8) with `docs/evidence/r2/t4/`.
 
 **Test plan:** step 9 (rows, widths, states, other pages), step 10 (shots), step 13. States
 covered (Appendix G, T4 rows): counts (9 / 4 / 1,2,1,1,1); area filter + results line; search
@@ -676,9 +799,9 @@ last group "#"; `?area=<Tree World id>` preselects it; keyboard: Tab reaches sea
 buttons, sort, first card button with a visible focus ring.
 
 **Done when:**
-- [ ] 1440: every Appendix F row `PASS`; footer gap row `PASS`.
+- [ ] 1440: `rows: 15 PASS`; `footer gap` `PASS`.
 - [ ] 1280…390: no horizontal scroll, no overflow; step 10 checks pass.
-- [ ] `t4-states.md`: every T4 row `PASS`; `regress` prints `0` four times.
+- [ ] `t4-states.md`: `14/14 PASS`, 16 `SKIP`; `regress` prints four `diff … 0`.
 - [ ] Step 8's re-grep shows no dead selector.
 
 **Evidence:** `t4-species-figma.jpg` (Old | New | Figma), the 1080/760/390 shots, `t4-states.md`.
@@ -690,7 +813,7 @@ buttons, sort, first card button with a visible focus ring.
 **Model:** Opus 5.5, high.
 
 **Grunt:** "R2 T5 check" (serve, `states` full, `modal` shots at 1440/1080/390, side-by-side
-images, `regress`). **Main:** the code, judging the shots, the commit.
+images, `regress`). **Main:** the code, judging the shots, the commits.
 
 **Files:** new `app/species/PlantDetails.jsx`, `app/species/PlantGallery.jsx`;
 `app/species/SpeciesBrowser.jsx`, `app/pages.css`; evidence
@@ -701,64 +824,86 @@ images, `regress`). **Main:** the code, judging the shots, the commit.
 
 1. **`PlantGallery.jsx`** (`"use client"`), props `{ photos, name, tall }`: D19. Root
    `div.plant-gallery` (`.plant-gallery--tall` when `tall`: 447 high, else 401). Empty →
-   `.plant-gallery__empty` with "No photo yet". Buttons `button.plant-gallery__nav--prev`
-   (`aria-label="Previous photo"`, "‹") / `--next` (`aria-label="Next photo"`, "›") and
-   `p.plant-gallery__count` ("{i} / {n}"), all only when `photos.length > 1`. Index resets to 0
-   when `photos` changes.
+   `.plant-gallery__empty` with "No photo yet". Otherwise `<img src={photo.src} alt={photo.alt ||
+   name}>` of the current photo. Buttons `button.plant-gallery__nav.plant-gallery__nav--prev`
+   (`type="button"`, `aria-label="Previous photo"`, "‹") / `button.plant-gallery__nav.plant-gallery__nav--next`
+   (`aria-label="Next photo"`, "›"), and `p.plant-gallery__count` ("{i} / {n}", i from 1), all
+   only when `photos.length > 1`; ‹ at photo 1 goes to the last, › at the last goes to photo 1
+   (the gallery wraps; Previous/Next plant do not). The parent passes `key={plant.id}` so the
+   index starts at 0 for each plant.
 2. **`PlantDetails.jsx`** (`"use client"`), props `{ plant, area, index, total, onPrev, onNext,
    onClose }`. `const ModelViewer = dynamic(() => import("../map2/ModelViewer"), { ssr: false })`.
    State `tab` (`"model"` when `plant.model`, else `"photos"`), reset on `plant.id` change. Markup
    (classes in Appendix D *CSS spec (pop-up)*): backdrop `div.plant-modal-backdrop` (closes on
    pointer-down on itself) > `div.plant-modal` `role="dialog" aria-modal="true"
-   aria-labelledby="plant-modal-title"` > `.plant-modal__tags` (pills: area, `plant.tag`,
-   "3D model" with a model; the row is omitted when all three are absent) > `.plant-modal__body` >
-   `.plant-modal__media` (with a model: `div.plant-modal__tabs` of two `button.plant-modal__tab`
-   with `aria-pressed`, labels "3D model" / "Photos"; then the 3D tab
-   `div.plant-modal__viewer` > `<ModelViewer model hotspots>`, or `<PlantGallery photos name />`;
-   without a model: `<PlantGallery photos name tall />`) + `.plant-modal__details` > `<h2
+   aria-labelledby="plant-modal-title"` > `div.plant-modal__tags` (pills, each a
+   `span.plant-modal__pill` plus a modifier: `--area` {area}, `--status` {plant.tag}, `--model`
+   "3D model" with a model; the row is omitted when all three are absent) > `div.plant-modal__body` >
+   `div.plant-modal__media` (with a model: `div.plant-modal__tabs` of two `button.plant-modal__tab`
+   (`type="button"`) with `aria-pressed`, labels "3D model" / "Photos"; then on the 3D tab
+   `div.plant-modal__viewer` > `<ModelViewer model={plant.model} hotspots={plant.hotspots} />`,
+   on the Photos tab `<PlantGallery key={plant.id} photos={plant.photos} name={plant.name} />`;
+   without a model: `<PlantGallery key={plant.id} photos={plant.photos} name={plant.name} tall />`)
+   + `div.plant-modal__details` > `<h2
    id="plant-modal-title" className="plant-modal__name" tabIndex={-1}>`, `p.plant-modal__sci`,
    `dl.plant-modal__facts` (each `div.plant-modal__fact` > `dt` + `dd`, D16),
    `div.plant-modal__scroll` (sections `section.plant-modal__section` > `h3` + `p` or
    `ul`, D16, D17), `p.plant-modal__found` (`<span className="plant-modal__found-label">Found
-   at:</span> <span className="plant-modal__found-value">{area}</span>`, only with `area`) >
-   `.plant-modal__actions` > `.plant-modal__steps` (`button` "‹ Previous" `disabled={index === 0}`,
-   `span.plant-modal__count` "{index + 1} of {total}", `button` "Next ›"
-   `disabled={index === total - 1}`) + `button.plant-modal__back` "Back to Gallery". Behaviour:
-   D18 (focus, trap, Escape, scroll lock, focus return handled by the browser component through a
-   ref to the card button it opened from).
+   at:</span> <span className="plant-modal__found-value">{area}</span>`, only with `area`); then,
+   after `.plant-modal__body` and still inside `.plant-modal`, `div.plant-modal__actions` >
+   `div.plant-modal__steps` (`button.plant-modal__btn` "‹ Previous" `disabled={index === 0}`,
+   `span.plant-modal__count` "{index + 1} of {total}", `button.plant-modal__btn` "Next ›"
+   `disabled={index === total - 1}`) + `button.plant-modal__btn.plant-modal__back` "Back to
+   Gallery" (all `type="button"`). Section order in the scroll area: About the plant
+   (`description`, a `p`), Uses and importance (`uses`, a `ul`), Did you know? (`trivia`, a `p`),
+   References (`references`, a `ul`, D17). Behaviour: D18. Focus the name heading on open and on
+   every `plant.id` change; trap Tab/Shift+Tab inside `.plant-modal` (keydown handler: from the
+   last focusable element wrap to the first and back); Escape calls `onClose`; while mounted set
+   `document.body.style.overflow = "hidden"` and restore the previous value on unmount.
 3. **`SpeciesBrowser.jsx`:** render `<PlantDetails>` when `openId` is in the visible list (index =
-   its position there; `area` per D10); `onPrev`/`onNext` move `openId` and rewrite `?plant=`;
-   `onClose` clears `openId`, removes `?plant=`, focuses the card button of the plant that was
-   open. If the visible list changes while open (not possible from inside the modal, which covers
-   the page) nothing else is needed.
+   its position there; `area` per D10, as for the cards); `onPrev`/`onNext` move `openId` and
+   rewrite `?plant=`; `onClose` clears `openId`, removes `?plant=`, then focuses
+   `document.querySelector(\`.species-card__open[data-plant-id="${closedId}"]\`)` (the plant open
+   at close). When Previous/Next becomes disabled under the focus, focus the other button (D18).
+   If the visible list changes while open (not possible from inside the modal, which covers the
+   page) nothing else is needed.
 4. **CSS** (`app/pages.css`, end of the species block from T4): Appendix D *CSS spec (pop-up)*,
    including the `ModelViewer` overrides inside `.plant-modal__viewer`
    (`.map2-viewer__stage { min-height: 0; height: 401px; border-radius: 8px }`).
-5. **Grunt — "R2 T5 check":** `r2.sh serve`; write `docs/evidence/r2/t5/t5-states.md` as
-   `# R2 T5 — /species states incl. pop-up (1440)` + full `r2.sh states` output (every row `PASS`,
-   none `SKIP`); `r2.sh modal node_modules/.cache/r2/modal-3d.png "Rafflesia manillana"`;
-   `r2.sh modal docs/evidence/r2/t5/t5-modal-photos-1440.png "Jade Vine"` (Jade Vine has no model:
-   the photos-only variant with the 3 fixture photos);
-   `r2.sh modal node_modules/.cache/r2/modal-plain.png "Narra"` (no model, no photo, no new fields);
-   then crop each pop-up box (`modal.mjs` prints its box `x,y,w,h`) and append the Figma render:
-   `magick <shot> -crop <w>x<h>+<x>+<y> +repage node_modules/.cache/figma-r2/modal-3d.png -background '#111' -gravity north +append docs/evidence/r2/t5/t5-modal-3d-compare.jpg`
-   (for Rafflesia) and the same with `modal-plain.png` for Jade Vine →
-   `t5-modal-plain-compare.jpg`; `r2.sh modal docs/evidence/r2/t5/t5-modal-1080.png "Rafflesia manillana"`
-   at 1080 and `t5-modal-390.png` at 390 (the `modal` command takes the width as env
-   `W=1080`); `r2.sh regress node_modules/.cache/r2/after-t5` + four `magick compare` (`0`).
+5. **Grunt — "R2 T5 check"** (`R` = `bash node_modules/.cache/r2/r2.sh`; write each command out
+   in full in the prompt). Which shot pairs with which Figma variant: Rafflesia manillana (has a
+   model) ↔ `648:6113` "3d plant" = `node_modules/.cache/figma-r2/modal-3d.png`; Jade Vine (no
+   model, 3 photos) ↔ `648:6112` "plants" = `node_modules/.cache/figma-r2/modal-plain.png`.
+   1. `R serve`.
+   2. `R states`; write `docs/evidence/r2/t5/t5-states.md` as
+      `# R2 T5 — /species states incl. pop-up (1440)` + the full output in a `text` block (expect
+      `30/30 PASS`, no `SKIP`).
+   3. `R modal node_modules/.cache/r2/shot-rafflesia-1440.png "Rafflesia manillana"` → note the
+      printed `modal box X,Y,W,H`.
+   4. `magick node_modules/.cache/r2/shot-rafflesia-1440.png -crop <W>x<H>+<X>+<Y> +repage node_modules/.cache/figma-r2/modal-3d.png -background '#111' -gravity north +append -quality 85 docs/evidence/r2/t5/t5-modal-3d-compare.jpg`
+      (the numbers from step 3).
+   5. `R modal docs/evidence/r2/t5/t5-modal-photos-1440.png "Jade Vine"` → note its box.
+   6. `magick docs/evidence/r2/t5/t5-modal-photos-1440.png -crop <W>x<H>+<X>+<Y> +repage node_modules/.cache/figma-r2/modal-plain.png -background '#111' -gravity north +append -quality 85 docs/evidence/r2/t5/t5-modal-plain-compare.jpg`.
+   7. `R modal node_modules/.cache/r2/shot-narra-1440.png "Narra"` (no model, no photo, no new
+      fields; for the main session to look at, not committed).
+   8. `W=1080 bash node_modules/.cache/r2/r2.sh modal docs/evidence/r2/t5/t5-modal-1080.png "Rafflesia manillana"`
+      and `W=390 bash node_modules/.cache/r2/r2.sh modal docs/evidence/r2/t5/t5-modal-390.png "Rafflesia manillana"`.
+   9. `R regress node_modules/.cache/r2/after-t5 node_modules/.cache/r2/before` (four `diff … 0`).
 6. **(main)** Check the compares: tags, tabs, media size, name, facts, sections, Found at and the
-   footer bar line up with Figma; the 1080/390 shots stack per D22 with nothing clipped.
+   footer bar line up with Figma; the Narra shot shows the dashed "No photo yet" area, no facts
+   row, only "About the plant", no "Found at"; the 1080/390 shots stack per D22 with nothing
+   clipped.
 
 **Test plan:** `states` pop-up rows (Appendix G): opens on card click with focus on the name;
 `?plant=` set; Escape closes and returns focus to the card button; Next/Previous and "n of N"; ends
 disabled; 3D tab shows `.map2-viewer`, Photos tab shows the gallery; a no-model plant has no tabs
 and no "3D model" pill; empty sections hidden for Narra; References line with a URL is a link; Tab
-stays inside; backdrop click closes; `/species?plant=<Jade Vine id>` opens on load; no `three`
-chunk requested before the 3D tab opens (network check).
+stays inside; backdrop click closes; `/species?plant=<Jade Vine id>` opens on load; Three.js is
+not loaded before a 3D tab is shown (no script contains `webgl2` until then; Appendix G row 17).
 
 **Done when:**
-- [ ] `t5-states.md`: every row `PASS`.
-- [ ] Compares checked (step 6); `regress` prints `0` four times; build passes.
+- [ ] `t5-states.md`: `30/30 PASS`.
+- [ ] Compares checked (step 6); `regress` prints four `diff … 0`; build passes.
 
 **Evidence:** `t5-modal-3d-compare.jpg`, `t5-modal-plain-compare.jpg` (New | Figma: the pop-up is
 new, there is no old state), `t5-modal-photos-1440.png`, `t5-modal-1080.png`, `t5-modal-390.png`,
@@ -768,11 +913,11 @@ new, there is no old state), `t5-modal-photos-1440.png`, `t5-modal-1080.png`, `t
 
 ### T6 — Docs, audit, evidence, PR
 
-**Model:** Opus 5.5, high (audit and fixes); grunt runs evidence, build and upload.
+**Model:** Opus 5.5, high (audit and fixes); grunt runs the checks.
 
-**Grunt:** "R2 T6 evidence" (`compare` from `b374b2e`, `measure` widths), "R2 T6 publish" (push,
-release, PR edit, ready, view). **Main:** the audit and fixes, doc edits, `t6-figma.json`, PR body,
-commits, `stop`/`db-down`, the vault.
+**Grunt:** "R2 T6 check" (serve, `measure 1440`, `states`, listing the evidence). **Main:** the
+audit and fixes, doc edits, `t6-figma.json`, `compare`, the PR body, every commit, push, release
+and `gh pr` command, `stop`/`db-down`, the vault.
 
 **Files:** `docs/REDESIGN_PLAN.md`, `AGENTS.md`, `README.md`, `.claude/agents/figma-fidelity.md`,
 `.opencode/agents/figma-fidelity.md`, this file; evidence `docs/evidence/r2/t6/t6-figma.json`,
@@ -789,11 +934,13 @@ commits, `stop`/`db-down`, the vault.
    > 1–9 and Decisions D2–D26 are accepted, not mismatches. Report MATCH / MISMATCH / PARTIAL /
    > ACCEPTED in one table per section (header, search, sidebar, results head, groups and cards,
    > pop-up 3D variant, pop-up photos variant, footer position), one row per item, with file:line.
-2. **(main)** Each `MISMATCH`/`PARTIAL`: fix (then grunt `r2.sh serve`, `measure 1440 -`,
-   `states`: all `PASS`) and commit `fix(species): <what> (R2 audit)`; or, when a fix would
-   contradict a decision here, add intended deviation 10, 11, … with its reason. Record the counts
-   and outcomes in this task's Status line.
-3. **(main)** Doc edits (below), then commit `docs(r2): Species docs, agents and accepted deviations [skip deploy]`.
+2. **(main)** Each `MISMATCH`/`PARTIAL`: fix (then grunt `bash node_modules/.cache/r2/r2.sh serve`,
+   `… measure 1440 -`, `… states`: all `PASS`) and commit `fix(species): <what> (R2 audit)`; or,
+   when a fix would contradict a decision here, add intended deviation 10, 11, … with its reason.
+   Record the counts and outcomes in the T6 Progress row's Outcome.
+3. **(main)** Doc edits (below). Commit `AGENTS.md`, `README.md` and the two agent files as
+   `docs(r2): Species docs, agents and accepted deviations [skip deploy]`; `docs/REDESIGN_PLAN.md`
+   and this file go in step 6.
    - **F.1/F.2** `.claude/agents/figma-fidelity.md` and `.opencode/agents/figma-fidelity.md`: in
      the sentence ending "…which stays the interim Figma picture until R1." (added by R3 T4.1/T4.2)
      append " The Species page and its plant pop-up (`648:6114`) follow RESULT since R2."
@@ -807,8 +954,10 @@ commits, `stop`/`db-down`, the vault.
      which lazy-loads `ModelViewer` for plants with a model. `/map2` keeps `SpeciesProfile.jsx`."
    - **R.1/R.2** `README.md:79` "photo, 3D model" → "photo gallery, profile fields, 3D model";
      `README.md:93` "(one photo per plant)" → "(up to 12 photos per plant)".
-   - **P.1–P.8** `docs/REDESIGN_PLAN.md` (line numbers at `b374b2e`; the approval commit adds lines
-     after `:214`, so lines below are higher):
+   - **P.1–P.8** `docs/REDESIGN_PLAN.md` (line numbers checked at the plan commit `a1dea79`;
+     find each by its quoted text): Plant detail `:36`, Production deploys `:49`, Data heading
+     `:105`, Species "area" `:111`, R2 Progress row `:172`, R1 "Migration `0009`" `:195`, R2
+     checklist `:210`–`218`, `R4 D15 replaces R0 D7` `:318`, *Open items* `:331`.
      - P.1 `:36` *Plant detail* row → `| Plant detail | "View Description" opens the **PlantDetails pop-up** (Figma `648:6114`: 3D model / Photos tabs, facts, sections, previous/next) with a **photo gallery** per plant (R2 D5, D9). No new page. |`
      - P.2 `:49` *Production deploys*: "(R1 `0009`, R5's `0008` `inquiries` drop; R5 D13)" →
        "(R2 `0009`, R1 `0010`, R5's `0008` `inquiries` drop; R5 D13, R2 D6)".
@@ -826,16 +975,20 @@ commits, `stop`/`db-down`, the vault.
 4. **(main)** Write `docs/evidence/r2/t6/t6-figma.json` from Appendix I with `"task": "t6"`, the
    Figma path `../t4/figma-src/r2-figma-species.jpg` (paths resolve against the config's folder:
    R3 Handoff note) and `<LAST>` = the last code commit.
-5. **Grunt — "R2 T6 evidence":** `r2.sh compare b374b2e <LAST> docs/evidence/r2/t6 t6 docs/evidence/r2/t6/t6-figma.json`
-   (last 10 lines); `r2.sh serve`; `r2.sh measure 1440 -`; `r2.sh states`; `ls -l docs/evidence/r2/*/`.
+5. **(main)** `bash node_modules/.cache/r2/r2.sh compare b374b2e <LAST> docs/evidence/r2/t6 t6 docs/evidence/r2/t6/t6-figma.json`
+   (it stops :3001). Then **grunt — "R2 T6 check"**: `bash node_modules/.cache/r2/r2.sh serve`;
+   `… measure 1440 -`; `… states`; `ls -l docs/evidence/r2/*/`.
 6. **(main)** Commit `docs/REDESIGN_PLAN.md`, this file, `docs/evidence/r2/t6/`:
    `docs(redesign): R2 docs, accepted deviations and evidence [skip deploy]`.
-7. **Grunt — "R2 T6 publish"** (main writes `node_modules/.cache/r2/pr-body.md` first; image URLs
-   `https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/releases/download/pr-<n>-evidence/<file>`):
+7. **(main) Publish.** `<n>` is **27**, the draft PR opened at approval (confirm with
+   `gh pr view feat/species-redesign --json number,isDraft,baseRefName`). Write
+   `node_modules/.cache/r2/pr-body.md` (below; image URLs
+   `https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/releases/download/pr-<n>-evidence/<file>`), then:
    `git push -u origin feat/species-redesign`;
    `gh release create pr-<n>-evidence docs/evidence/r2/*/*.png docs/evidence/r2/*/*.jpg --prerelease --target feat/species-redesign --title "PR #<n> evidence (R2)" --notes "Screenshots for PR #<n>."`;
    `gh pr edit <n> --title "feat(r2): Species page and plant pop-up to the RESULT design" --body-file node_modules/.cache/r2/pr-body.md`;
-   `gh pr ready <n>`; `gh pr view <n> --json isDraft,baseRefName,title`.
+   `gh pr ready <n>`; `gh pr view <n> --json isDraft,baseRefName,title` (expect `false`,
+   `feat/redesign`).
    PR body (shape of PR #26): `## What and why` (deliverables; D2, D4, D5, D6, D9 one line each),
    `## Test steps` (the milestone test plan as numbered steps on `npm run build && npm start` with
    a migrated database, including the admin gallery flow), `## Test evidence`
@@ -845,9 +998,10 @@ commits, `stop`/`db-down`, the vault.
    shots; the admin compare), `## Production` (migration `0009` adds columns and a table and copies
    photo rows; old code unaffected; nothing reaches production before Ship). **No AI attribution
    line.** Do not merge.
-8. **(main)** Fill in Progress rows and Status lines with the PR link; commit
-   `docs(redesign): R2 PR open [skip deploy]`; grunt `git push`.
-9. **(main)** `r2.sh stop`, `r2.sh db-down`; vault Handoff (PR link; next: R1 3D map,
+8. **(main)** Fill in the T6 Progress row and this file's Status line ("in PR #<n>") with the PR
+   link; commit `docs(redesign): R2 PR open [skip deploy]`; `git push`.
+9. **(main)** `bash node_modules/.cache/r2/r2.sh stop`, `bash node_modules/.cache/r2/r2.sh db-down`;
+   vault Handoff (PR link; next: R1 3D map,
    `/plan-milestone R1`; R1's migration is `0010`; the owner may drop `/map2` entirely after R1).
 
 **Test plan:** audit resolved; final `measure 1440` all `PASS`, `states` all `PASS`; the PR page
@@ -881,7 +1035,8 @@ shows every image inline.
    letter group; `h3` per card; every control reachable by Tab with a visible focus ring; the
    pop-up is a labelled modal dialog; images have alts.
 8. Regression: `/`, `/about`, `/faq`, `/map2` at 1440 pixel-identical to the baseline after each
-   task; `/map2`'s own profile still opens (manual: `/map2?species=<Rafflesia id>`).
+   task; `/map2`'s own profile still opens (manual: `http://127.0.0.1:3001/map2?species=2`,
+   Rafflesia manillana on a fresh `r2-pg`).
 9. **Evidence:** `npm run build` output (pass), the figma-fidelity audit with every finding fixed
    or recorded, the Old | New | Figma image and the pop-up compares plus the 1080/760/390 shots
    inline in the PR.
@@ -893,10 +1048,13 @@ shows every image inline.
 | ITC Flora unlicensed for web use | REDESIGN_PLAN Risks (accepted) | The title SVG has outlined glyphs; the Ship item's re-export list gains it (P.8 deviation 1) | T1, T6 |
 | Migration on production | REDESIGN_PLAN *Production deploys* | Additive only; old code ignores new columns and keeps `photo_path`; `pg_dump` rule unchanged | T2, PR *Production* |
 | Migration number clash with R1 | New (D6) | R2 takes `0009`; P.2/P.3/P.5 renumber R1 to `0010` in the plan | T6 |
-| Old code reading a migrated DB loses photos | New (D9) | Columns kept and copied, not moved | T2 |
-| Orphaned upload files (removed photos, deleted plants) | New (gallery) | Update deletes paths no longer listed; delete removes all; flow test checks the files | T3 step 8 |
+| Old code reading a migrated DB loses photos | New (D9) | Columns kept and copied, not moved; after a rollback old code shows the photo as of the migration (later gallery edits are invisible to it) | T2 |
+| A commit between T2 and T3 breaks the admin photo | New | T2 is additive only; the write path changes in one commit (T3) | T2, T3 |
+| Saving a plant drops its migrated or fixture photos (paths outside `/uploads/species/`) | New | `parseSpeciesForm` keeps the plant's stored paths (`keepPaths`) | T3 step 4, step 9 flow |
+| The T3 admin flow leaves changed test content behind | New | `r2.sh fixture` right after the flow | T3 step 9 |
+| Orphaned upload files (removed photos, deleted plants) | New (gallery) | Update deletes paths no longer listed; delete removes all; flow test checks the files | T3 step 9 |
 | Abandoned form leaves uploaded files | Pre-existing (single photo had it too) | Accepted; recorded under *Open questions* | — |
-| Three.js inflates `/species` | New (D20) | `next/dynamic` + render only on the 3D tab; `states` checks no `three` chunk before | T5 |
+| Three.js inflates `/species` | New (D20) | `next/dynamic` + render only on the 3D tab; `states` row 17 checks that no script contains `webgl2` before a 3D tab opens (chunk file names are hashed, so a URL check would prove nothing) | T5 |
 | `ModelViewer` sized for the `/map2` dialog (min-height 560) | Fact | Scoped overrides under `.plant-modal__viewer` | T5 step 4 |
 | Title export placed from its node box lands off | Vault trap (TEXT_PATH) | Located on the render (x 81, y 213); `h1` padded to Figma's 104 layout box; measure rows | T4 |
 | Modal focus/scroll bugs | New | D18 spec; `states` checks focus, trap, Escape, return | T5 |
@@ -904,7 +1062,7 @@ shows every image inline.
 | Area naming from sample data (National Corner, Toyota Palm Forest…) | REDESIGN_PLAN Open items | Areas come from the database; R1 reseeds 30 places; MBG edits in the admin | — |
 | Lazy images blank in full-page shots | Vault trap | `measure.mjs` forces eager loading | T4 |
 | A stray dev server or another DB answers | Vault trap | `r2.sh` only; :3001 and :5433 | Test environment |
-| `pkill -f` kills the calling shell | Vault trap | `r2.sh stop` by process group | rule 6 |
+| `pkill -f` kills the calling shell | Vault trap | `r2.sh stop` by process group | rule 7 |
 | Smooth scroll breaks pointer tests | Vault trap | `states.mjs` scrolls with `behavior: "instant"` | T4, T5 |
 | 3D map performance / re-placing places | REDESIGN_PLAN Risks | Not touched by R2 (R1) | — |
 
@@ -921,6 +1079,8 @@ shows every image inline.
 | *(added at approval)* Admin: profile fields and photo gallery editor (up to 12, cover first) (R2 D6, D9) | T3 | `t3-admin-plant-compare.jpg`, `t3-admin-flow.md` |
 | *(added at approval)* PlantDetails pop-up: tabs, gallery, facts, sections, previous/next (Figma `648:6114`, R2 D5, D16–D20) | T5 | `t5-states.md`, pop-up compares and shots |
 | *(added at approval)* `SpeciesExplorer`, `PageHeader` and the old species CSS removed (R2 D24) | T4 | step 8 re-grep; `regress` 0 px |
+
+Admin flow detail: `t3-admin-flow.md` (T3 step 9, Appendix K).
 
 ## Open questions
 
@@ -1106,7 +1266,7 @@ two paths with `stroke="#E9E991" stroke-width="1.2" stroke-linejoin="round"`:
 | `.species-head__title-img` | `display: block; width: 1098px; max-width: 100%; height: auto; margin: 12px 0 0 1px` |
 | `.species-head__lede` | `margin: 16px 0 0; max-width: 1018px; color: #fff; font-size: 18px; line-height: 22px` |
 | `.species-browse` | `position: relative; z-index: 1; padding: 21px 0 56px; margin-bottom: 154px` |
-| `.species-search` | `padding: 28px 56px 12px` |
+| `.species-search` | `padding: 28px 56px 52px` (Figma's search frame is fixed 128 tall: 28 + 48 + 52; the layout below starts at y 507) |
 | `.species-search input` | `width: 100%; height: 48px; padding: 0 20px; border: 1.5px solid #21211c; border-radius: 24px; background: #e9e991; color: #2d3b21; font: inherit; font-size: 14px`; `::placeholder { color: #2d3b21; opacity: 1 }`; `:focus-visible { outline: 2px solid #f2eedd; outline-offset: 2px }` |
 | `.species-browse__layout` | `display: flex; align-items: flex-start; gap: 32px; padding: 12px 56px 0` |
 | `.species-areas` | `flex: 0 0 280px; padding: 16px 12px; border: 1px solid #b9beb3; border-radius: 10px; background: linear-gradient(0deg, #435e27 0%, #1a250f 100%)` |
@@ -1176,109 +1336,307 @@ two paths with `stroke="#E9E991" stroke-width="1.2" stroke-linejoin="round"`:
 | `@media (max-width: 1080px)` | `.plant-modal { height: auto; padding: 24px; gap: 16px }`; `.plant-modal__tags { padding: 0 }`; `.plant-modal__body { flex-direction: column; padding: 0 }`; `.plant-modal__media { flex: none }`; `.plant-gallery, .plant-gallery--tall, .plant-modal__viewer, .plant-modal__viewer .map2-viewer__stage { height: 320px }`; `.plant-modal__scroll { height: auto; overflow: visible }`; `.plant-modal__actions { padding: 16px 0 0 }` |
 | `@media (max-width: 760px)` | `.plant-modal-backdrop { padding: 0 }`; `.plant-modal { max-height: 100vh; height: 100vh; border-radius: 0 }`; `.plant-modal__actions { flex-wrap: wrap }`; `.plant-modal__steps { flex-basis: 100%; justify-content: space-between }`; `.plant-modal__back { flex-basis: 100% }`; `.plant-modal__facts { flex-direction: column }` |
 
-## Appendix E — `node_modules/.cache/r2/r2.sh`
+## Appendix E — `node_modules/.cache/r2/r2.sh` (verbatim, T1 step 1)
 
-Copy `docs/redesign/R3-landing.md` Appendix F with these changes (grunt applies them; each is a
-whole-line replacement, and the result must contain no `r3`):
+Adapted from `docs/redesign/R3-landing.md` Appendix F (same `serve`/`stop`/`db-up` logic). It
+contains no `r3`.
 
-| Line in R3's `r3.sh` | R2 line |
-|----------------------|---------|
-| `# R3 test helper (docs/redesign/R3-landing.md, Appendix F). Not committed: it lives in` | `# R2 test helper (docs/redesign/R2-species.md, Appendix E). Not committed: it lives in` |
-| `# node_modules/.cache/r3/. Every Bash tool call …` | `# node_modules/.cache/r2/. Every Bash tool call starts a new shell, so this script sets the` |
-| `#   bash node_modules/.cache/r3/r3.sh <command> [args]` | `#   bash node_modules/.cache/r2/r2.sh <command> [args]` |
-| `#   measure <width> [<png>\|-] [<path>]   layout check (default path /); <png> = full-page shot` | `#   measure <width> [<png>\|-]  layout check of /species; <png> = full-page shot` |
-| `#   states                     hover, focus and link checks on / at 1440 (PASS/FAIL)` | `#   states                     /species behaviour checks at 1440 (PASS/FAIL/SKIP)` |
-| `#   regress <prefix>           1440 shots of /about, /faq, /species, /map2 for a side-effect check` | `#   regress <prefix>           1440 shots of /, /about, /faq, /map2; modal <png> <plant>; admin <png> <path>` |
-| `#   compare <old> <new> <task-dir> <task> [<figma-json>]   scripts/evidence/compare.sh for /` | `#   compare <old> <new> <task-dir> <task> [<figma-json>]   compare.sh for /species; db-up, fixture, db-down (main)` |
-| `#   db-up                      start r3-pg on 127.0.0.1:5433, migrate, seed` | `#   db-up                      start r2-pg on 127.0.0.1:5433, migrate, seed` |
-| `#   db-down                    stop r3-pg (it was started with --rm, so it is deleted)` | `#   db-down                    stop r2-pg (it was started with --rm, so it is deleted)` |
-| `H=node_modules/.cache/r3` | `H=node_modules/.cache/r2` |
+```bash
+#!/usr/bin/env bash
+# R2 test helper (docs/redesign/R2-species.md, Appendix E). Not committed: it lives in
+# node_modules/.cache/r2/. Every Bash tool call starts a new shell, so this script sets the
+# whole environment itself; never rely on an `export` from an earlier call.
+#
+#   bash node_modules/.cache/r2/r2.sh <command> [args]
+#
+# Anyone (grunt or main):
+#   serve                      stop :3001, npm run build, start next on 127.0.0.1:3001
+#   stop                       stop the :3001 server this script started (by its process group)
+#   measure <width> [<png>|-]  layout check of /species (Appendix F); <png> = full-page shot
+#   states                     /species behaviour checks at 1440 (PASS/FAIL/SKIP)
+#   regress <prefix> [<base>]  1440 shots of /, /about, /faq, /map2; with <base>, AE diff to it
+#   modal <png> <plant>        pop-up shot of <plant> (common name); width from env W (1440)
+#   admin <png> <path>         sign in as the test admin; 1440 full-page shot of <path>
+# Main session only (git worktrees, Docker, database writes):
+#   run <script.mjs> [args]    node node_modules/.cache/r2/<script.mjs> <base url> [args]
+#   compare <old> <new> <task-dir> <task> [<figma-json>]   compare.sh for species=/species
+#   db-up                      start r2-pg on 127.0.0.1:5433 if needed, migrate, seed
+#   fixture                    apply fixture.sql (Appendix B) to r2-pg
+#   db-down                    stop r2-pg (it was started with --rm, so it is deleted)
+set -euo pipefail
+ROOT=$(git rev-parse --show-toplevel)
+cd "$ROOT"
+H=node_modules/.cache/r2
+DB=postgres://mbg:mbgpass@127.0.0.1:5433/mbg
+BASE=http://127.0.0.1:3001
+export DATABASE_URL=$DB          # overrides .env.local (Next never replaces a set variable)
+export CHROMIUM=/usr/bin/chromium-browser
+PLAYWRIGHT_MODULE=$(dirname "$(find ~/.npm/_npx -path '*/node_modules/playwright/package.json' 2>/dev/null | head -1)")
+if [ ! -f "$PLAYWRIGHT_MODULE/package.json" ]; then
+  echo "STOP: no Playwright in ~/.npm/_npx; run 'npx -y playwright --version' once, then retry"; exit 1
+fi
+export PLAYWRIGHT_MODULE
 
-and in the `case`:
+stop_server() {
+  if [ -f "$H/server.pid" ]; then
+    kill -- "-$(cat "$H/server.pid")" 2>/dev/null || true
+    rm -f "$H/server.pid"
+    sleep 1
+  fi
+  if ss -ltn 'sport = :3001' | grep -q LISTEN; then
+    echo "STOP: something else listens on :3001; free it, then retry"; exit 1
+  fi
+}
 
-- `measure)`: `node "$H/measure.mjs" "$BASE/species" "${1:?width}" $shot`
-- `states)`: `node "$H/states.mjs" "$BASE/species"`
-- `regress)`: loop `for p in home about faq map2; do u=/$p; [ $p = home ] && u=/; node "$H/measure.mjs" "$BASE$u" 1440 "${1:?prefix}-$p-1440.png" | grep -E '^(width|horizontal|overflow|screenshot)'; done`
-- new `modal)`: `node "$H/modal.mjs" "$BASE/species" "${W:-1440}" "${1:?png}" "${2:?plant}" "${3:-}"`
-- new `admin)`: `node "$H/admin-shot.mjs" "$BASE" admin@example.test r2-test-pass "${1:?png}" "${2:?path}"`
-- `compare)`: `home=/` → `species=/species` (both lines)
-- new `fixture)`: `docker exec -i r2-pg psql -U mbg -d mbg -v ON_ERROR_STOP=1 <"$H/fixture.sql"`
-- `db-up)` / `db-down)`: every `r3-pg` → `r2-pg`; `ADMIN_PASSWORD=r3-test-pass ADMIN_NAME="R3 test"` → `ADMIN_PASSWORD=r2-test-pass ADMIN_NAME="R2 test"`
-- the usage `sed -n 2,17p` stays.
+cmd=${1:-}
+shift || true
+case "$cmd" in
+  stop)
+    stop_server
+    ;;
+  serve)
+    stop_server
+    if ! npm run build >"$H/build.log" 2>&1; then tail -40 "$H/build.log"; exit 1; fi
+    echo "--- build OK; last 15 lines of $H/build.log ---"; tail -15 "$H/build.log"; echo "---"
+    setsid npx next start -p 3001 -H 127.0.0.1 >"$H/serve.log" 2>&1 </dev/null &
+    echo $! >"$H/server.pid"
+    for _ in $(seq 60); do
+      if curl -sf -o /dev/null "$BASE/"; then echo "serving $(git rev-parse --short HEAD)$(git diff --quiet HEAD || echo ' + uncommitted changes') on $BASE"; exit 0; fi
+      sleep 1
+    done
+    echo "STOP: the server did not answer on $BASE/"; tail -20 "$H/serve.log"; exit 1
+    ;;
+  measure)
+    shot=${2:-}; [ "$shot" = "-" ] && shot=""
+    node "$H/measure.mjs" "$BASE/species" "${1:?width}" $shot
+    ;;
+  states)
+    node "$H/states.mjs" "$BASE/species"
+    ;;
+  regress)
+    prefix=${1:?prefix} base=${2:-}
+    for p in home about faq map2; do
+      u=/$p; [ "$p" = home ] && u=/
+      node "$H/measure.mjs" "$BASE$u" 1440 "$prefix-$p-1440.png" | grep -E '^(width|horizontal|overflow|screenshot)'
+      if [ -n "$base" ]; then
+        echo "diff $p: $(magick compare -metric AE "$base-$p-1440.png" "$prefix-$p-1440.png" null: 2>&1 || true)"
+      fi
+    done
+    ;;
+  modal)
+    node "$H/modal.mjs" "$BASE/species" "${W:-1440}" "${1:?png}" "${2:?plant}"
+    ;;
+  admin)
+    node "$H/admin-shot.mjs" "$BASE" admin@example.test r2-test-pass "${1:?png}" "${2:?path}"
+    ;;
+  run)
+    script=${1:?script}; shift
+    node "$H/$script" "$BASE" "$@"
+    ;;
+  compare)
+    old=${1:?old ref} new=${2:?new ref} dir=${3:?task dir} task=${4:?task}
+    stop_server
+    if [ -n "${5:-}" ]; then
+      FIGMA_CONFIG=$5 scripts/evidence/compare.sh "$old" "$new" "$dir" "$task" species=/species
+    else
+      scripts/evidence/compare.sh "$old" "$new" "$dir" "$task" species=/species
+    fi
+    ;;
+  db-up)
+    if ! docker ps --format '{{.Names}}' | grep -qx r2-pg; then
+      docker run -d --rm --name r2-pg -e POSTGRES_USER=mbg -e POSTGRES_PASSWORD=mbgpass \
+        -e POSTGRES_DB=mbg -p 127.0.0.1:5433:5432 postgres:17-alpine >/dev/null
+    fi
+    timeout 60 bash -c 'until docker exec r2-pg pg_isready -U mbg -q; do sleep 1; done'
+    npm run -s db:migrate
+    ADMIN_EMAIL=admin@example.test ADMIN_PASSWORD=r2-test-pass ADMIN_NAME="R2 test" npm run -s db:seed
+    ;;
+  fixture)
+    docker exec -i r2-pg psql -U mbg -d mbg -v ON_ERROR_STOP=1 <"$H/fixture.sql"
+    ;;
+  db-down)
+    docker stop r2-pg
+    ;;
+  *)
+    sed -n 2,21p "$0"; exit 2
+    ;;
+esac
+```
 
-## Appendix F — `measure.mjs` rows (1440, seeded + fixture)
+## Appendix F — `node_modules/.cache/r2/measure.mjs` (verbatim, T1 step 1)
 
-Copy `docs/redesign/R3-landing.md` Appendix D and change: the header comment (`R2 layout check
-for /species … Appendix F`); `EXPECT` = the table below; the page-height line prints the height
-without PASS/FAIL; the overflow filter excludes `.forest-backdrop` only; `links` lists
-`.species-browse button` texts instead of `.landing a`; after the rows print
-`footer gap <footer.top - (species-browse bottom)> PASS|FAIL (want 154±2)` (from
-`document.querySelector(".footer")` and `.species-browse` plus its `margin-bottom`, i.e. the
-footer's top minus the section's border-box bottom).
+Adapted from `docs/redesign/R3-landing.md` Appendix D. Rows are page px at 1440 on the seeded
+database plus the fixture. The `.species-area` row: x 56 + border 1 + padding 12 = 69 and width
+280 − 2 − 24 = 254 against Figma's 68 and 256 (strokes inside): within the 2px tolerance; y 519 + 1
++ 16 + title 19 + margin 9 = 564. `footer gap` is the footer's top minus the browse section's
+bottom: margin 154 collapsed with the footer's `margin-top: -1px` gives 153, inside 154 ± 2.
+Elements inside the horizontally scrolling sidebar list (≤1080) are not overflow.
 
-| Selector | x | y | w | h | tol |
-|----------|---|---|---|---|-----|
-| `.nav` | 0 | 0 | 1440 | 118 | 2 |
-| `.species-head` | 0 | 118 | 1440 | 240 | 1 |
-| `.species-head__title` | 80 | 201 | null | 104 | 1 |
-| `.species-head__title-img` | 81 | 213 | 1098 | 79 | 1 |
-| `.species-head__lede` | 80 | 321 | null | 22 | 2 |
-| `.species-search input` | 56 | 407 | 1328 | 48 | 1 |
-| `.species-areas` | 56 | 519 | 280 | null | 1 |
-| `.species-area` (first = All) | 68 | 564 | 256 | 37 | 2 |
-| `.species-results` | 368 | 519 | 1016 | null | 1 |
-| `.species-sort select` | null | 519 | null | 33 | 2 |
-| `.species-group__head` | 368 | 576 | 1016 | 29 | 2 |
-| `.species-grid` | 368 | 619 | 1016 | null | 2 |
-| `.species-card` (first) | 378 | 629 | 325 | 426 | 2 |
-| `.species-group:nth-of-type(4) .species-grid > li:nth-child(2) .species-card` (P: 2nd card) | 713 | null | 325 | null | 2 |
-| `.species-card__photo` (first) | 393 | 644 | 295 | 220 | 2 |
+```js
+// R2 layout check for /species (docs/redesign/R2-species.md, Appendix F). Not committed: it
+// lives in node_modules/.cache/r2/. Run it through r2.sh: bash node_modules/.cache/r2/r2.sh measure <width> [<png>|-]
+// r2.sh regress also runs it on other pages: their rows print MISSING and regress filters them out.
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE);
+const [url, widthArg = "1440", shot] = process.argv.slice(2);
+const width = Number(widthArg);
 
-15 rows. The All item's box: x 56 + border 1 + padding 12 = 69, y 519 + 1 + 16 + title 19 +
-margin 9 = 564, width 280 − 2 − 24 = 254; Figma (inside strokes) has 68, 564, 256: within 2px.
+// Expected boxes at 1440 (Figma frame 550:773; seeded database + fixture):
+// [selector, x, y, w, h, tolerance]. null = not checked. querySelector = the first match.
+const EXPECT = [
+  [".nav", 0, 0, 1440, 118, 2],
+  [".species-head", 0, 118, 1440, 240, 1],
+  [".species-head__title", 80, 201, null, 104, 1],
+  [".species-head__title-img", 81, 213, 1098, 79, 1],
+  [".species-head__lede", 80, 321, null, 22, 2],
+  [".species-search input", 56, 407, 1328, 48, 1],
+  [".species-areas", 56, 519, 280, null, 1],
+  [".species-area", 68, 564, 256, 37, 2],
+  [".species-results", 368, 519, 1016, null, 1],
+  [".species-sort select", null, 519, null, 33, 2],
+  [".species-group__head", 368, 576, 1016, 29, 2],
+  [".species-grid", 368, 619, 1016, null, 2],
+  [".species-card", 378, 629, 325, 426, 2],
+  [".species-group:nth-of-type(4) .species-grid > li:nth-child(2) .species-card", 713, null, 325, null, 2],
+  [".species-card__photo", 393, 644, 295, 220, 2],
+];
+
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
+const page = await browser.newPage({ viewport: { width, height: 900 } });
+await page.goto(url, { waitUntil: "networkidle" });
+// Load lazy images (card photos, the footer logo) before checks and shots (vault trap).
+await page.evaluate(() =>
+  Promise.all(
+    [...document.images].map((img) => {
+      img.loading = "eager";
+      return img.complete ? null : new Promise((r) => { img.onload = img.onerror = r; });
+    }),
+  ),
+);
+await page.waitForLoadState("networkidle");
+const data = await page.evaluate((sels) => {
+  const box = (el) => {
+    const b = el.getBoundingClientRect();
+    return { x: Math.round(b.x), y: Math.round(b.y + scrollY), w: Math.round(b.width), h: Math.round(b.height) };
+  };
+  const boxes = {};
+  for (const s of sels) {
+    const el = document.querySelector(s);
+    boxes[s] = el ? box(el) : null;
+  }
+  const overflow = [...document.querySelectorAll(".page *")]
+    .filter((el) => el.getBoundingClientRect().right > innerWidth + 1 && el.getClientRects().length)
+    .filter((el) => !el.closest(".forest-backdrop, .species-areas__list"))
+    .map((el) => `${el.tagName.toLowerCase()}.${[...el.classList].join(".")}`)
+    .slice(0, 20);
+  const headings = [...document.querySelectorAll("h1, h2, h3")].map((h) => {
+    const img = h.querySelector("img");
+    return `${h.tagName}: ${(h.textContent.trim() || (img && img.alt) || "").replace(/\s+/g, " ")}`;
+  });
+  const images = [...document.querySelectorAll(".page img")]
+    .filter((i) => !i.closest(".forest-backdrop"))
+    .map((i) => `${i.getAttribute("src")} alt="${i.alt}" ok=${i.complete && i.naturalWidth > 0}`);
+  const buttons = [...document.querySelectorAll(".species-browse button")]
+    .map((b) => (b.getAttribute("aria-label") || b.textContent).trim().replace(/\s+/g, " "));
+  const browse = document.querySelector(".species-browse");
+  const footer = document.querySelector(".footer");
+  const footerGap = browse && footer
+    ? Math.round(footer.getBoundingClientRect().top - browse.getBoundingClientRect().bottom)
+    : null;
+  return {
+    pageHeight: document.documentElement.scrollHeight,
+    hscroll: document.documentElement.scrollWidth > innerWidth,
+    boxes, overflow, headings, images, buttons, footerGap,
+  };
+}, EXPECT.map((e) => e[0]));
+
+console.log(`width ${width}, page height ${data.pageHeight}`);
+let passed = 0;
+for (const [sel, x, y, w, h, tol] of EXPECT) {
+  const b = data.boxes[sel];
+  if (!b) { console.log(`MISSING ${sel}`); continue; }
+  if (width !== 1440) { console.log(`  ${sel} ${JSON.stringify(b)}`); continue; }
+  const bad = [["x", x], ["y", y], ["w", w], ["h", h]]
+    .filter(([k, v]) => v !== null && Math.abs(b[k] - v) > tol)
+    .map(([k, v]) => `${k}=${b[k]} (want ${v}±${tol})`);
+  if (!bad.length) passed += 1;
+  console.log(`${bad.length ? "FAIL" : "PASS"} ${sel} ${JSON.stringify(b)} ${bad.join(" ")}`);
+}
+if (width === 1440) console.log(`rows: ${passed} PASS, ${EXPECT.length - passed} FAIL or MISSING`);
+if (data.footerGap !== null) {
+  const ok = Math.abs(data.footerGap - 154) <= 2;
+  console.log(`footer gap ${data.footerGap}` + (width === 1440 ? ` ${ok ? "PASS" : "FAIL"} (want 154±2)` : ""));
+}
+console.log(`horizontal scroll: ${data.hscroll ? "YES" : "none"}`);
+console.log(`overflow past the viewport: ${data.overflow.length ? data.overflow.join(", ") : "none"}`);
+console.log("headings:\n  " + data.headings.join("\n  "));
+console.log("images:\n  " + data.images.join("\n  "));
+console.log("buttons:\n  " + data.buttons.join("\n  "));
+if (shot) { await page.screenshot({ path: shot, fullPage: true }); console.log(`screenshot ${shot}`); }
+await browser.close();
+```
 
 ## Appendix G — `states.mjs` checks (1440)
 
-Copy the skeleton of `docs/redesign/R3-landing.md` Appendix E (launch, `check()`, output, PASS
-count) and implement these checks in order. A row whose element does not exist yet prints
-`SKIP` (T4: rows 15–30). Names come from the fixture database (*Test environment*).
+**Written by the main session in T1** (a spec, not a verbatim file). Copy the skeleton of
+`docs/redesign/R3-landing.md` Appendix E (launch with `reducedMotion: "reduce"`, `check()`,
+`style()`, output, PASS count) and implement these checks in order, one `check()` line each,
+numbered `01`…`30` at the start of the line. Before row 15 run one probe: if clicking Rafflesia
+manillana's card shows no `.plant-modal` within 2 s (T4), rows 15–30 print `SKIP <n> <name>` and
+the script ends; the summary is then `14/14 PASS, 16 SKIP`, else `30/30 PASS`. Names and numbers
+come from *Test environment* → *The nine plants*. **Ids are read from the page, never hard-coded.**
+Scroll with `behavior: "instant"` before pointer actions (vault trap). Focus-ring checks read
+`` `${s.outlineStyle} ${s.outlineWidth} ${s.outlineColor}` `` as R3 does.
 
 1. All count `9`; 3D Plant Models count `4`; place counts in order `1, 2, 1, 1, 1`.
 2. Results line `Showing 9 plants · All, sorted by name (A to Z)`.
 3. Group letters `J K N P R V W`; first card name `Jade Vine`.
 4. Click Tree World → 2 cards (Jade Vine, Philippine Tree Fern); both card areas `Tree World`;
-   URL has `area=<id>`; line `Showing 2 plants · Tree World, sorted by name (A to Z)`.
+   URL has `area=<id>` (keep this id as `treeWorldId` for row 10); line `Showing 2 plants · Tree
+   World, sorted by name (A to Z)`.
 5. Click 3D Plant Models → 4 cards; URL `area=3d`; click All → URL has no `area`.
 6. Type `vine` → 3 cards; line ends ` · matching “vine”`.
 7. Type `zzz` → `.species-empty` text exact; clear the search.
 8. Sort Z–A → first card `Waling-Waling Orchid`, first group `W`.
 9. Sort scientific → groups `M N P R S V W #`; last group's card `Philippine Tree Fern`; reset sort.
-10. Load `/species?area=<Tree World id>` → Tree World `aria-pressed="true"`.
-11. Keyboard: focus the search, Tab → first area button focused (`:focus-visible`), Tab ×N reaches
-    the sort select, then the first card button; its card shows outline `solid 2px rgb(233, 233, 145)`.
+10. Load `/species?area=<treeWorldId>` → the Tree World button has `aria-pressed="true"` and the
+    results line names Tree World.
+11. Keyboard (from a fresh load of `/species`): focus the search input, Tab → the All button is
+    focused and matches `:focus-visible`; keep pressing Tab (at most 12 times) until the sort
+    `select` is focused, then once more → the first card's `.species-card__open` is focused, and
+    its `.species-card` reads `solid 2px rgb(233, 233, 145)`.
 12. Hover an area button → background `rgba(45, 59, 33, 0.6)`.
 13. Card hover → border colour `rgb(233, 233, 145)`.
 14. Every card button's `aria-label` starts `View description of `.
 15. Click Rafflesia manillana's card (centre of the card, not the button) → `.plant-modal` visible;
     `document.activeElement` is `#plant-modal-title`; URL has `plant=<id>`.
 16. Pills: `Molave Forest`, `RARE · PARASITIC`, `3D model`; tabs `3D model` (pressed), `Photos`.
-17. `.plant-modal__viewer .map2-viewer` exists; before step 15 no request URL contained `three`
-    (collect `page.on("request")` from the start).
-18. Facts `FAMILY Rafflesiaceae`, `ORIGIN Luzon, Philippines`, `STATUS` (conservation status from
-    the seed); section headings `About the plant, Uses and importance, Did you know?, References`;
-    the References link `href` = `https://en.wikipedia.org/wiki/Rafflesia_manillana`.
+17. Lazy Three.js. From the start of the script, keep the body of every response whose
+    `request().resourceType()` is `script` (`page.on("response")`, `await res.text()`), tagged
+    with whether row 15 had happened. Row 17: no script loaded **before** row 15 contains the
+    string `webgl2` (Three's renderer has it; Next's own code does not); after
+    `.plant-modal__viewer .map2-viewer` appears, wait for network idle → at least one script
+    loaded **after** row 15 contains `webgl2`. (Chunk URLs are hashed, so a URL check proves
+    nothing.)
+18. Facts `FAMILY Rafflesiaceae`, `ORIGIN Luzon, Philippines`, `STATUS Endangered`; section
+    headings `About the plant, Uses and importance, Did you know?, References`; the References
+    link `href` = `https://en.wikipedia.org/wiki/Rafflesia_manillana`, `target="_blank"`.
 19. `Found at: Molave Forest`; counter `6 of 9`.
 20. Click Photos → `.plant-gallery img` alt `Forest floor`; no nav buttons (1 photo).
 21. Next → name `Red Jade Vine`, counter `7 of 9`, tab reset to `3D model`.
 22. Escape → modal gone; focus on Red Jade Vine's card button; URL has no `plant`.
-23. Open Jade Vine → no tabs, no `3D model` pill; gallery count `1 / 3`; Next photo → `2 / 3`.
+23. Open Jade Vine → no tabs, no `3D model` pill; pills `Tree World`, `VULNERABLE`; gallery count
+    `1 / 3`, image alt `Jade vine flowers`; Next photo → `2 / 3`. Keep the `plant=` value from the
+    URL as `jadeVineId` for row 28.
 24. Previous disabled on Jade Vine (`1 of 9`); press Next ×8 → `9 of 9`, Next disabled and focus on
     Previous.
 25. Tab ×20 inside the modal → focus never leaves `.plant-modal`.
 26. Backdrop click (corner of the backdrop) → modal closes.
-27. Open Narra → no facts row, no sections except About the plant (seed description), no
-    `Found at` (Narra has no place).
-28. Load `/species?plant=<Jade Vine id>` → modal open with `Jade Vine`.
+27. Open Narra → no `.plant-modal__facts`, only the `About the plant` section (seed
+    description), no `.plant-modal__found` (Narra has no place), `.plant-gallery__empty` reads
+    `No photo yet`.
+28. Load `/species?plant=<jadeVineId>` → modal open with `Jade Vine`.
 29. While open, `document.body.style.overflow` is `hidden`; after close it is restored.
 30. Back to Gallery closes and returns focus.
 
@@ -1286,29 +1644,89 @@ Expected: T4 `14/14 PASS` + 16 `SKIP`; T5 `30/30 PASS`.
 
 ## Appendix H — `node_modules/.cache/r2/modal.mjs`
 
-Arguments: `<url> <width> <png> <plant common name> [photos]`. Launch Chromium like Appendix D,
-viewport `<width>`×900, `reducedMotion: "reduce"`, go to `<url>`, wait for network idle, click the
-card button whose `aria-label` is `View description of <plant>`, wait for `.plant-modal`; when the
-fifth argument is `photos`, click the `Photos` tab; wait 1500 ms (model load); save a **viewport**
-screenshot to `<png>`; print `modal box x,y,w,h` from `.plant-modal`'s bounding box (rounded).
+**Written by the main session in T1** (a spec). Arguments (from `r2.sh modal`): `<url> <width>
+<png> <plant common name>`. Launch Chromium as `measure.mjs` does (Appendix F: `PLAYWRIGHT_MODULE`,
+`CHROMIUM`), viewport `<width>`×900, `reducedMotion: "reduce"`; go to `<url>`, wait for network
+idle; find the card button whose `aria-label` is `View description of <plant>` (exit 1 with
+`no card for <plant>` if missing), scroll it to the centre with `scrollIntoView({ block: "center",
+behavior: "instant" })` (vault trap: smooth scroll), click it, wait for `.plant-modal`; wait
+1500 ms (model or photo load); save a **viewport** screenshot to `<png>`; print
+`modal box X,Y,W,H` from `.plant-modal`'s bounding box (rounded integers) and `screenshot <png>`.
 
 ## Appendix I — `docs/evidence/r2/t4/t4-figma.json` (T4 step 11)
 
-Follow the format in `scripts/evidence/figma-compare.mjs:6`–`12` and the R3 example
-(`docs/evidence/r3/t2/t2-figma.json`): `"task": "t4"`, one page `{ "name": "species", "old":
-"/species", "new": "/species", "figma": "figma-src/r2-figma-species.jpg", "regions": [...] }`, refs
-in the legend `<T3>` → `<T4>`, regions (numbered in this order):
+Format: `scripts/evidence/figma-compare.mjs:6`–`12` and the R3 example
+`docs/evidence/r3/t2/t2-figma.json`. Write this file, replacing `<T3>` and `<T4>` with the short
+hashes (T4 step 11). A region is drawn only on the panels that define it: region 4 has no `old`
+(the old page had no results head). Paths resolve against the config's folder.
 
-| # | Label | old `sel` | new `sel` | figma `rect` | Legend (what was / was built / Figma has) |
-|---|-------|-----------|-----------|--------------|-------------------------------------------|
-| 1 | Header | `.page-header` | `.species-head` | `[0, 118, 1440, 240]` | flat "Species & Plants" heading / curved SVG title + lede / same |
-| 2 | Search | `.search` | `.species-search` | `[0, 379, 1440, 88]` | white pill above chips / yellow full-width pill / same |
-| 3 | Sidebar | `.chip-row` | `.species-areas` | `[56, 519, 280, 688]` | category chips / Browse by area with counts / same, sample places |
-| 4 | Results head | `.species__grid` (y0 0, y1 60) | `.species-results__head` | `[368, 519, 1016, 33]` | none / results line + sort / same |
-| 5 | Cards | `.species__grid` | `.species-group` (first) | `[368, 576, 1016, 945]` | 612px photo cards, map links / letter groups, 426px cards / same, invisible letters |
+```json
+{
+  "task": "t4",
+  "title": "R2 Species page",
+  "oldRef": "<T3>",
+  "newRef": "<T4>",
+  "pages": [
+    {
+      "name": "species",
+      "old": "/species",
+      "new": "/species",
+      "label": "/species",
+      "figma": "figma-src/r2-figma-species.jpg",
+      "figmaNode": "Species and Plants 550:773",
+      "regions": [
+        {
+          "title": "Header",
+          "old": { "sel": ".page-header" },
+          "new": { "sel": ".species-head" },
+          "figma": { "rect": [0, 118, 1440, 240] },
+          "oldText": "Flat \"Species & Plants\" page header.",
+          "newText": "Figma SVG title (D21) in a 104px h1 and the lede; header 240 tall.",
+          "figmaText": "347:720 header: title 572:922 (ITC Flora Bold 64, texture), lede 347:723 Inter 18."
+        },
+        {
+          "title": "Search",
+          "old": { "sel": ".search" },
+          "new": { "sel": ".species-search" },
+          "figma": { "rect": [0, 379, 1440, 128] },
+          "oldText": "White search pill above the category chips.",
+          "newText": "Yellow full-width pill, 1328x48 at y 407, in a 128-tall band.",
+          "figmaText": "638:1515 search frame (fixed 128) with input 638:1516."
+        },
+        {
+          "title": "Browse by area",
+          "old": { "sel": ".chip-row" },
+          "new": { "sel": ".species-areas" },
+          "figma": { "rect": [56, 519, 280, 688] },
+          "oldText": "Category chips (dropped, D3).",
+          "newText": "All, 3D Plant Models, divider, then the database's places with counts (D10, D11).",
+          "figmaText": "638:1519 area filter; its place names are sample data."
+        },
+        {
+          "title": "Results line and sort",
+          "new": { "sel": ".species-results__head" },
+          "figma": { "rect": [368, 519, 1016, 33] },
+          "oldText": "None: the old page had no results line or sort.",
+          "newText": "\"Showing 9 plants · All, sorted by name (A to Z)\" and a 3-option sort (D4, D14).",
+          "figmaText": "638:1576 results line, 638:1577 sort."
+        },
+        {
+          "title": "Letter groups and cards",
+          "old": { "sel": ".species__grid" },
+          "new": { "sel": ".species-group" },
+          "figma": { "rect": [368, 576, 1016, 945] },
+          "oldText": "612px photo cards with map links.",
+          "newText": "Cream letter headings (D4) and 325x426 cards: photo, status pill, name, scientific name, area, View Description.",
+          "figmaText": "638:1579 group, card 645:2948; Figma's letters are #21211C (invisible)."
+        }
+      ]
+    }
+  ]
+}
+```
 
-For T6 (`t6-figma.json`): the same file with `"task": "t6"`, `"figma":
-"../t4/figma-src/r2-figma-species.jpg"`, legend refs `b374b2e` → `<LAST>`.
+**T6 (`docs/evidence/r2/t6/t6-figma.json`):** the same file with `"task": "t6"`, `"oldRef":
+"b374b2e"`, `"newRef": "<LAST>"` and `"figma": "../t4/figma-src/r2-figma-species.jpg"`.
 
 ## Appendix J — `node_modules/.cache/r2/admin-shot.mjs` (verbatim)
 
@@ -1336,3 +1754,31 @@ await browser.close();
 
 `/admin/map/plants/1` is Jade Vine: the seed inserts `DEFAULT_SPECIES` first into an empty table
 (`scripts/seed.mjs:41`–`57`).
+
+## Appendix K — `node_modules/.cache/r2/admin-flow.mjs` (spec, T3 step 9)
+
+**Written by the main session in T3.** It runs through `bash node_modules/.cache/r2/r2.sh run
+admin-flow.mjs`, so `process.argv[2]` is the base URL and the working directory is the repo root.
+Launch Chromium and sign in exactly as `admin-shot.mjs` does (Appendix J; `admin@example.test` /
+`r2-test-pass`), viewport 1440×900. Print one line per check: `✅ C<n> <what>` or
+`❌ C<n> <what> (got <value>)`, then `<passed>/9 ✅`. Exit 1 if any check fails.
+
+Helpers: **save** = click `form:has(input[name="family"]) button[type="submit"]` and wait for
+`.admin-toast__text` with the expected text; **items** = `.admin-photos__item`; **thumb n** = the
+`src` of `.admin-photos__thumb` in item n; **on disk** = `fs.existsSync("public" + path)`. Jade
+Vine is `/admin/map/plants/1` (Appendix J note); C1 first checks that
+`input[name="common_name"]` is `Jade Vine`.
+
+| # | Steps | Expect |
+|---|-------|--------|
+| C1 | Open Jade Vine | 3 items; the Cover badge (`.admin-photos__cover`) only in item 1; thumb 1 `/images/jade-vine.jpg` |
+| C2 | Click "Move earlier" in item 3, then "Move earlier" in item 2 (the same photo, now second); save; reload | toast `Species saved.`; after reload thumb 1 `/images/forest-full.webp`, still 3 items (the migrated/fixture paths survive a save) |
+| C3 | `setInputFiles` on the "Add photos" input with `node_modules/.cache/r2/test-a.png` and `test-b.png`; wait for 5 items; save; reload | 5 items; thumbs 4 and 5 start `/uploads/species/`; both on disk. Also print (info, not a check) the HTTP status of thumb 4: `next start` may not serve files added after the build; nginx serves `/uploads/` in production |
+| C4 | Note thumb 5's path; click "Remove" in item 5; save; reload | 4 items; that path is no longer on disk |
+| C5 | Fill `family` = `Fabaceae`, `uses` = `Ornamental vine` + newline + `Bat pollinated`; save; reload | both values kept |
+| C6 | Fill `family` with 121 × `a`; click submit | a `.field__error` with `That family is too long.`; after reload `family` is still `Fabaceae` |
+| C7 | Copy `test-b.png` to `node_modules/.cache/r2/limit-1.png` … `limit-9.png` (`fs.copyFileSync`); `setInputFiles` with the nine | 12 items; the message `Only 12 photos per plant; the rest were skipped.`; the file input is disabled. Do **not** save (reload to discard) |
+| C8 | `/admin/map/plants/new`: `common_name` = `R2 test plant`, add `test-a.png`, wait for 1 item, submit | URL matches `/admin/map/plants/<id>?notice=species-added`; toast `Species added.`; 1 item, its path on disk (note it) |
+| C9 | `/admin/map/plants`: in the `li.admin-card` containing `R2 test plant`, click "Delete" then "Confirm" | URL ends `?notice=species-deleted`; toast `Species deleted.`; C8's path is no longer on disk |
+
+After the run the main session applies `r2.sh fixture` (T3 step 9) to restore Jade Vine.
