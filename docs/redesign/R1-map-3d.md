@@ -153,7 +153,7 @@ task. Evidence goes in `docs/evidence/r1/t<k>/`; the pre-R1 shots in `docs/evide
 | [x] | T2 Asset pipeline: garden GLB, top-down render, Landing picture, plant models | Sonnet 5.5 · high | 0fea463 | `r1.sh assets` clean; `garden.glb` 2.84 MB (230,155 tris, Draco + WebP); renders and nine posters pass the visual gate; regress: only home changes (about/species 1-run noise, never twice in a row). |
 | [x] | T3 Migration `0010_places`, seed, data layer | Opus 5.5 · high | 7e8fbdb | `0010_places` applies once; 30 places, 8 links (7 seeded + the fixture's Kabatete); species `15\|10\|9`; step 8 output exact. Build needed 3 admin call sites of the removed `setSpeciesStations`/`getSpeciesStationIds`/`moveMap2Station` carried to the new API (owner-approved, T4 builds the forms). regress: home 0; about/faq sub-visible noise (max 3/255, same between two runs of one build); species changes as expected. |
 | [x] | T4 Admin: Places, numbers, picker, move, featured, Place select | Opus 5.5 · high | 286e842 | `admin-flow.mjs` 11/11 PASS (L12 SKIP: it checks `/map`'s legend, which T5 builds). Fixed a T3 bug in `lib/map2.js`: `setMap2StationSpecies` bound the ids as `text[]`, so every move failed with `integer = text` and rolled the save back (`lib/map2.js` added to *Files*). regress: every page matches the T3 baseline in at least one of two runs; the one non-zero page swaps between runs of the same build (sub-visible photo noise, max 16/255 over 93 px). |
-| [ ] | T5 `/map` page, 3D scene, markers, zoom, legend, list | Opus 5.5 · high | | |
+| [x] | T5 `/map` page, 3D scene, markers, zoom, legend, list | Opus 5.5 · high | d68d695 | `measure 1440` 13 PASS + footer PASS; `states` 14/14 PASS (rows 15–31 SKIP until T6); 1080/390 stack map → preview → list → legend with no horizontal scroll. The lights of Appendix D were left as specified: the 3D garden reads the same as `garden-topdown.webp`. Markers carry no `aria-expanded`/`aria-controls` yet — T6 adds them with the card they refer to. regress: four `diff 0` against the T4 baseline on the third run; no page differs twice in a row (the known sub-visible photo noise). |
 | [ ] | T6 Hover card, preview window, pop-up, `?place=`, Species link, phone | Opus 5.5 · high | | |
 | [ ] | T7 Retire Unity and `/map2`; links; Landing | Sonnet 5.5 · high | | |
 | [ ] | T8 Docs, audit, evidence, PR | Sonnet 5.5 · high | | |
@@ -983,7 +983,7 @@ shows the other places; no "station" left in admin copy).
 
 **Commit:** `feat(admin): places with unique numbers, top-down picker, plant moves, featured plant`
 
-### ◻ T5 — `/map` page, 3D scene, markers, zoom, legend, list
+### ✅ T5 — `/map` page, 3D scene, markers, zoom, legend, list
 
 **Model:** Opus 5.5, high (main session); grunt (Haiku) for checks.
 
@@ -1066,10 +1066,10 @@ scroll, zoom limits, +/- buttons, drag pan, legend layout and inertness, list or
 no-WebGL poster mode, marker accessibility); other pages unchanged.
 
 **Done when:**
-- [ ] `measure 1440`: 13 PASS and footer PASS; 1080/390 no horizontal scroll.
-- [ ] `states` rows 01–14 PASS.
-- [ ] `regress` four `diff 0`; build passes.
-- [ ] `t5-map-figma.jpg`, the 1080/390 shots and `t5-states.md` written.
+- [x] `measure 1440`: 13 PASS and footer PASS; 1080/390 no horizontal scroll.
+- [x] `states` rows 01–14 PASS.
+- [x] `regress` four `diff 0`; build passes.
+- [x] `t5-map-figma.jpg`, the 1080/390 shots and `t5-states.md` written.
 
 **Evidence:** `t5-map-figma.jpg` (Old Unity page | New | Figma), `t5-after-map-1080.jpg`,
 `t5-after-map-390.jpg`, `t5-states.md`.
