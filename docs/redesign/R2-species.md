@@ -89,7 +89,8 @@ Status: **approved by the owner (2026-12-06)**. Build starts with T1.
       asset files only;
    2. the **done commit** `docs(redesign): R2 T<k> done [skip deploy]`: the task's evidence
       folder (`docs/evidence/r2/t<k>/`, plus `baseline/` in T1) and this file, with the Progress
-      row (`[x]`, code commit short hash, one-line Outcome) and the task's **Done when** boxes ticked.
+      row (`[x]`, code commit short hash, one-line Outcome), the task's **Done when** boxes ticked,
+      and the task's own header glyph changed from `◻` to `✅`.
 
    T6 lists its own commits.
 9. **Test script bugs.** `states.mjs`, `modal.mjs` and `admin-flow.mjs` are written from specs, so a `FAIL` can be a
@@ -130,22 +131,44 @@ task. Evidence goes in `docs/evidence/r2/t<k>/`; the pre-R2 shots in `docs/evide
 | Done | Task | Model (main session) | Code commit | Outcome |
 |------|------|----------------------|-------------|---------|
 | [x] | T1 Test setup, baseline shots, title asset | Sonnet 5.5 · medium | `f31366b` | `r2-pg` up and seeded (9 plants/5 stations); baselines: 1440→2848px, 1080→3603px, 390→5191px, no horizontal scroll at any width; `regress` baseline clean (home's `landing-wave` overflow is pre-existing, unrelated to R2); `species.svg` 1098×79 with one `feTurbulence`; three Figma JPEGs at spec sizes (1440×2457, 1001×774×2) |
-| [ ] | T2 Migration `0009_species_profile` + data layer | Opus 5.5 · high | | |
+| [x] | T2 Migration `0009_species_profile` + data layer | Opus 5.5 · high | `35dd722` | `0009_species_profile` applied once (second `db-up` skips it); fixture Jade Vine 3 / Rafflesia 1 photos; `getSpeciesPage()` checked on `r2-pg` (9 plants, places 1/2/1/1/1 in station order) and on defaults (4 plants, 4 places); old `/species` 2848px, no horizontal scroll; `regress` four `diff 0` |
 | [ ] | T3 Admin: new fields + photo gallery editor | Opus 5.5 · high | | |
 | [ ] | T4 `/species` page (header, search, sidebar, sort, groups, cards) | Opus 5.5 · high | | |
 | [ ] | T5 PlantDetails pop-up (tabs, gallery, prev/next) | Opus 5.5 · high | | |
 | [ ] | T6 Docs, audit, evidence, PR | Sonnet 5.5 · high | | |
 
-**Start prompts.** Open a new session on the task's model and paste its line. The next task is
-the first row that is not `[x]`.
+**Start prompts.** Open a new session on the task's model, at the effort level given, and paste
+its prompt as the first message. The next task to run is the first *Progress* row that is not
+`[x]`.
 
+**T1 — Sonnet 5.5, medium**
 ```text
-T1 (Sonnet · medium): Do R2 T1 from docs/redesign/R2-species.md. Follow "How to follow this plan", read only T1's Read line, use grunt for the steps marked grunt, and stop after T1's done commit.
-T2 (Opus · high):     Do R2 T2 from docs/redesign/R2-species.md. Follow "How to follow this plan", read only T2's Read line, use grunt for the steps marked grunt, and stop after T2's done commit.
-T3 (Opus · high):     Do R2 T3 from docs/redesign/R2-species.md. Follow "How to follow this plan", read only T3's Read line, use grunt for the steps marked grunt, and stop after T3's done commit.
-T4 (Opus · high):     Do R2 T4 from docs/redesign/R2-species.md. Follow "How to follow this plan", read only T4's Read line, use grunt for the steps marked grunt, and stop after T4's done commit.
-T5 (Opus · high):     Do R2 T5 from docs/redesign/R2-species.md. Follow "How to follow this plan", read only T5's Read line, use grunt for the steps marked grunt, and stop after T5's done commit.
-T6 (Sonnet · high):   Do R2 T6 from docs/redesign/R2-species.md. Follow "How to follow this plan", read only T6's Read line, use grunt for the steps marked grunt, and stop when T6 says the PR is open.
+Do R2 T1 from docs/redesign/R2-species.md. Follow "How to follow this plan", read only T1's Read line, use grunt for the steps marked grunt, and stop after T1's done commit.
+```
+
+**T2 — Opus 5.5, high**
+```text
+Do R2 T2 from docs/redesign/R2-species.md. Follow "How to follow this plan", read only T2's Read line, use grunt for the steps marked grunt, and stop after T2's done commit.
+```
+
+**T3 — Opus 5.5, high**
+```text
+Do R2 T3 from docs/redesign/R2-species.md. Follow "How to follow this plan", read only T3's Read line, use grunt for the steps marked grunt, and stop after T3's done commit.
+```
+
+**T4 — Opus 5.5, high**
+```text
+Do R2 T4 from docs/redesign/R2-species.md. Follow "How to follow this plan", read only T4's Read line, use grunt for the steps marked grunt, and stop after T4's done commit.
+```
+
+**T5 — Opus 5.5, high**
+```text
+Do R2 T5 from docs/redesign/R2-species.md. Follow "How to follow this plan", read only T5's Read line, use grunt for the steps marked grunt, and stop after T5's done commit.
+```
+
+**T6 — Sonnet 5.5, high**
+```text
+Do R2 T6 from docs/redesign/R2-species.md. Follow "How to follow this plan", read only T6's Read line, use grunt for the steps marked grunt, and stop when T6 says the PR is open.
 ```
 
 ## Decisions
@@ -423,7 +446,7 @@ Forest 4, Forest Pavilion 5. Rafflesia's `conservation_status` comes from the Ma
 
 ## Tasks
 
-### T1 — Test setup, baseline shots, title asset
+### ✅ T1 — Test setup, baseline shots, title asset
 
 **Model:** Sonnet 5.5, medium (main session); grunt (Haiku) for the three batches below.
 
@@ -496,7 +519,7 @@ sizes.
 
 **Commit:** `chore(species): RESULT Species title asset`
 
-### T2 — Migration `0009_species_profile` and data layer
+### ✅ T2 — Migration `0009_species_profile` and data layer
 
 **Model:** Opus 5.5, high (main session); grunt (Haiku) for the batched checks.
 
@@ -580,15 +603,15 @@ still renders; the four other pages are unchanged; `species_photos` counts: Jade
 Rafflesia manillana 1, others 0 (after the fixture).
 
 **Done when:**
-- [ ] `_migrations` lists `0009_species_profile`; the second `db-up` applies nothing new.
-- [ ] Build passes; old `/species` renders without horizontal scroll; `regress` prints four `diff … 0`.
-- [ ] The admin still edits a plant as before (single photo): the T2 commit changes no write path.
+- [x] `_migrations` lists `0009_species_profile`; the second `db-up` applies nothing new.
+- [x] Build passes; old `/species` renders without horizontal scroll; `regress` prints four `diff … 0`.
+- [x] The admin still edits a plant as before (single photo): the T2 commit changes no write path.
 
 **Evidence:** `t2-data-compare.md` (nothing changes on screen).
 
 **Commit:** `feat(species): species profile fields and photo gallery table (migration 0009)`
 
-### T3 — Admin: new fields and photo gallery editor
+### ◻ T3 — Admin: new fields and photo gallery editor
 
 **Model:** Opus 5.5, high (main session); grunt (Haiku) for the batched checks.
 
@@ -719,7 +742,7 @@ the code, the admin flow script and its run, the fixture restore, the commits.
 
 **Commit:** `feat(admin): plant profile fields and photo gallery editor`
 
-### T4 — `/species` page
+### ◻ T4 — `/species` page
 
 **Model:** Opus 5.5, high (main session); grunt (Haiku) for the greps and batched checks.
 
@@ -852,7 +875,7 @@ buttons, sort, first card button with a visible focus ring.
 
 **Commit:** `feat(species): Species page to the RESULT design`
 
-### T5 — PlantDetails pop-up
+### ◻ T5 — PlantDetails pop-up
 
 **Model:** Opus 5.5, high (main session); grunt (Haiku) for the batched checks.
 
@@ -965,7 +988,7 @@ new, there is no old state), `t5-modal-photos-1440.png`, `t5-modal-1080.png`, `t
 
 **Commit:** `feat(species): plant details pop-up with 3D model and photo gallery`
 
-### T6 — Docs, audit, evidence, PR
+### ◻ T6 — Docs, audit, evidence, PR
 
 **Model:** Sonnet 5.5, high (main session: audit and fixes); grunt (Haiku) runs the checks.
 
