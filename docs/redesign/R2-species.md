@@ -290,6 +290,11 @@ instance is `673:7085`.
 10. **Backdrop covers the whole page** and the page fill is flat `--green-deep` (D27): Figma's
     backdrop is 2250 tall over a light frame fill, which reaches the footer band only with its 6
     sample cards. The photo is scaled up more on long pages, as on About.
+11. **Placeholder dash pattern:** CSS `1.5px dashed` instead of Figma's 6/4 dash on the card
+    photo and pop-up gallery placeholders (as R4 deviation 2; R2 audit).
+12. **Pop-up stroke radius:** one 1.5px `#2B2F2A` border at radius 20; Figma puts the stroke on an
+    inner frame (`638:2753`) at radius 16 inside the radius-20 fill. An extra wrapper for a 4px
+    corner difference is not worth it (R2 audit).
 
 ## Routes and redirects
 

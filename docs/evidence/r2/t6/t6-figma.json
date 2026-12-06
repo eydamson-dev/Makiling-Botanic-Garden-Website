@@ -1,0 +1,115 @@
+{
+  "task": "t6",
+  "title": "R2 Species page",
+  "oldRef": "b374b2e",
+  "newRef": "8a8481a",
+  "pages": [
+    {
+      "name": "species",
+      "old": "/species",
+      "new": "/species",
+      "label": "/species",
+      "figma": "../t4/figma-src/r2-figma-species.jpg",
+      "figmaNode": "Species and Plants 550:773",
+      "regions": [
+        {
+          "title": "Header",
+          "old": {
+            "sel": ".page-header"
+          },
+          "new": {
+            "sel": ".species-head"
+          },
+          "figma": {
+            "rect": [
+              0,
+              118,
+              1440,
+              240
+            ]
+          },
+          "oldText": "Flat \"Species & Plants\" page header.",
+          "newText": "Figma SVG title (D21) in a 104px h1 and the lede; header 240 tall.",
+          "figmaText": "347:720 header: title 572:922 (ITC Flora Bold 64, texture), lede 347:723 Inter 18."
+        },
+        {
+          "title": "Search",
+          "old": {
+            "sel": ".search"
+          },
+          "new": {
+            "sel": ".species-search"
+          },
+          "figma": {
+            "rect": [
+              0,
+              379,
+              1440,
+              128
+            ]
+          },
+          "oldText": "White search pill above the category chips.",
+          "newText": "Yellow full-width pill, 1328x48 at y 407, in a 128-tall band.",
+          "figmaText": "638:1515 search frame (fixed 128) with input 638:1516."
+        },
+        {
+          "title": "Browse by area",
+          "old": {
+            "sel": ".chip-row"
+          },
+          "new": {
+            "sel": ".species-areas"
+          },
+          "figma": {
+            "rect": [
+              56,
+              519,
+              280,
+              688
+            ]
+          },
+          "oldText": "Category chips (dropped, D3).",
+          "newText": "All, 3D Plant Models, divider, then the database's places with counts (D10, D11).",
+          "figmaText": "638:1519 area filter; its place names are sample data."
+        },
+        {
+          "title": "Results line and sort",
+          "new": {
+            "sel": ".species-results__head"
+          },
+          "figma": {
+            "rect": [
+              368,
+              519,
+              1016,
+              33
+            ]
+          },
+          "oldText": "None: the old page had no results line or sort.",
+          "newText": "\"Showing 9 plants · All, sorted by name (A to Z)\" and a 3-option sort (D4, D14).",
+          "figmaText": "638:1576 results line, 638:1577 sort."
+        },
+        {
+          "title": "Card list",
+          "old": {
+            "sel": ".species__grid"
+          },
+          "new": {
+            "sel": ".species-list"
+          },
+          "figma": {
+            "rect": [
+              368,
+              576,
+              1016,
+              945
+            ]
+          },
+          "oldText": "612px photo cards with map links.",
+          "newText": "One sorted grid between two lines, no letter headings (D4 amended); 325x426 cards: photo, status pill, name, scientific name, area, View Description.",
+          "figmaText": "638:1579 group, card 645:2948; Figma's letters are #21211C (invisible)."
+        }
+      ]
+    }
+  ]
+}
