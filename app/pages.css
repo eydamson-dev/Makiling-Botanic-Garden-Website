@@ -286,7 +286,8 @@
   top: 50%;
   transform: translateY(-50%);
   color: #e9e991;
-  font-size: 10px;
+  font-size: 13px;
+  font-weight: 600;
   pointer-events: none;
 }
 
@@ -793,6 +794,16 @@
   scrollbar-color: #b9beb3 transparent;
 }
 
+/* Figma 638:2821: a 6px #B9BEB3 thumb, radius 3 (Chromium/WebKit; Firefox uses thin). */
+.plant-modal__scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.plant-modal__scroll::-webkit-scrollbar-thumb {
+  background: #b9beb3;
+  border-radius: 3px;
+}
+
 .plant-modal__section {
   display: flex;
   flex-direction: column;
@@ -816,10 +827,16 @@
 
 .plant-modal__section ul {
   margin: 0;
-  padding-left: 18px;
+  padding-left: 0;
+  list-style-position: inside;
   display: flex;
   flex-direction: column;
   gap: 6px;
+}
+
+/* Figma 638:2820: references are plain lines, no bullets (D17). */
+.plant-modal__section ul.plant-modal__refs {
+  list-style: none;
 }
 
 .plant-modal__section a {

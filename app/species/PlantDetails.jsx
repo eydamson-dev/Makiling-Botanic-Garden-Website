@@ -18,7 +18,7 @@ const URL_LINE = /^https?:\/\/\S+$/;
 
 function References({ items }) {
   return (
-    <ul>
+    <ul className="plant-modal__refs">
       {items.map((line, i) =>
         URL_LINE.test(line) ? (
           <li key={i}>
