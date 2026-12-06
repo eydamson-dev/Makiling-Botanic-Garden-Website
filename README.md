@@ -1,7 +1,7 @@
 # Makiling Botanic Garden — Website
 
 Server-rendered Next.js 16 (App Router) site that embeds the Unity WebGL build of the garden
-map and includes a Postgres-backed admin for inquiries, species &amp; plants, FAQs and site
+map and includes a Postgres-backed admin for species &amp; plants, FAQs and site
 content (contact details, office hours, and the external booking form link).
 
 ## Run locally
@@ -71,10 +71,8 @@ docker compose down            # stop (add -v to also drop the DB + uploads volu
 ## Admin
 
 - `/admin/login` — sign in with the account seeded from `ADMIN_EMAIL`/`ADMIN_PASSWORD`.
-- `/admin` — dashboard (inquiry and species counts).
-- `/admin/inquiries` — inbox: filter by status/topic, search, paginate.
-- `/admin/inquiries/[id]` — view a message, set status (`new → read → replied → closed`),
-  add an internal note, reply by email.
+- `/admin` — dashboard (species counts). `/admin/inquiries*` redirects here: the inquiry
+  inbox was removed in R5.
 - `/admin/map` — **Map & Plants**, with `Stations` and `Plants` tabs:
   - `/admin/map/stations` — add, edit, reorder, publish/hide and delete stations; drag pins on the
     map and search/assign the plants that grow there.
@@ -88,8 +86,8 @@ docker compose down            # stop (add -v to also drop the DB + uploads volu
 
 The public `/`, `/about`, `/map`, `/faq` and `/species` pages read
 their content from the database, so admin edits appear without a redeploy.
-`/dos-and-donts` and `/inquiries` 308-redirect to `/faq` (R0, `next.config.mjs`); the
-rules and the inquiry form live there until the FAQ redesign (R5).
+`/dos-and-donts` and `/inquiries` 308-redirect to `/faq` (R0, `next.config.mjs`), which holds
+the FAQ, the Do's & Don'ts and the Contact MBG card (R5).
 
 Photos are uploaded through `POST /api/media` (admin-only) and saved under
 `public/uploads/species/` (one photo per plant). In production that directory is a Coolify
