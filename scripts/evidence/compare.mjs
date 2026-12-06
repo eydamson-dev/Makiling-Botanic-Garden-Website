@@ -46,7 +46,7 @@ async function shoot(browser, url) {
   return png;
 }
 
-const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined, args: (process.env.CHROMIUM_ARGS || "").split(" ").filter(Boolean) });
 mkdirSync(opt.out, { recursive: true });
 for (const spec of pages) {
   const [name, routes] = spec.split("=");

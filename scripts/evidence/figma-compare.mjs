@@ -84,7 +84,7 @@ function panel(title, sub, shot, regions) {
   </figure>`;
 }
 
-const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined, args: (process.env.CHROMIUM_ARGS || "").split(" ").filter(Boolean) });
 mkdirSync(opt.out, { recursive: true });
 for (const p of cfg.pages) {
   const oldShot = await shoot(browser, opt.old + p.old, p.regions.map((r) => r.old));
