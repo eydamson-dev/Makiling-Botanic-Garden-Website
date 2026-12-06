@@ -149,7 +149,7 @@ task. Evidence goes in `docs/evidence/r1/t<k>/`; the pre-R1 shots in `docs/evide
 
 | Done | Task | Model (main session) | Code commit | Outcome |
 |------|------|----------------------|-------------|---------|
-| [ ] | T1 Test setup, baselines, Figma refs, title asset | Sonnet 5.5 · medium | | |
+| [x] | T1 Test setup, baselines, Figma refs, title asset | Sonnet 5.5 · medium | ad628fa | `webgl2: yes`; r1-pg up; baselines and `explore.svg` (662×92) done; evidence scripts take `CHROMIUM_ARGS`. |
 | [ ] | T2 Asset pipeline: garden GLB, top-down render, Landing picture, plant models | Sonnet 5.5 · high | | |
 | [ ] | T3 Migration `0010_places`, seed, data layer | Opus 5.5 · high | | |
 | [ ] | T4 Admin: Places, numbers, picker, move, featured, Place select | Opus 5.5 · high | | |
@@ -546,7 +546,7 @@ materials, bounds X −6.842…6.838, Y 0…1.55, Z −7.618…7.635; render 27 
 
 ## Tasks
 
-### ◻ T1 — Test setup, baselines, Figma refs, title asset
+### ✅ T1 — Test setup, baselines, Figma refs, title asset
 
 **Model:** Sonnet 5.5, medium (main session); grunt (Haiku) for the batches.
 
@@ -608,10 +608,10 @@ evidence `.md`, the commits.
 baseline JPEGs exist; `explore.svg` 662 × 92 with one `feTurbulence`.
 
 **Done when:**
-- [ ] Helpers in `node_modules/.cache/r1/` (verbatim) and `webgl2: yes`.
-- [ ] `r1-pg` up and seeded; baselines in `node_modules/.cache/r1/` and `docs/evidence/r1/baseline/`.
-- [ ] `public/images/map/titles/explore.svg` and `docs/evidence/r1/t5/figma-src/r1-figma-map.jpg` exist.
-- [ ] Both evidence scripts pass `CHROMIUM_ARGS`.
+- [x] Helpers in `node_modules/.cache/r1/` (verbatim) and `webgl2: yes`.
+- [x] `r1-pg` up and seeded; baselines in `node_modules/.cache/r1/` and `docs/evidence/r1/baseline/`.
+- [x] `public/images/map/titles/explore.svg` and `docs/evidence/r1/t5/figma-src/r1-figma-map.jpg` exist.
+- [x] Both evidence scripts pass `CHROMIUM_ARGS`.
 
 **Evidence:** `t1-setup-compare.md` (nothing changes on screen) and `baseline/`. The
 `t5/figma-src/` JPEG is committed in T1's done commit.
