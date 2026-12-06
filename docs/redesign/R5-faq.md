@@ -115,7 +115,7 @@ the recommended Claude model and effort for the build session.
 | Task | Model | Status | Code commit | Outcome |
 |------|-------|--------|-------------|---------|
 | T1 Baseline shots + assets | Haiku · low | ✅ Done | 96318be | Assets and four baseline shots committed. Baseline measure: page height 3193 at 1440 (expected); sign-in lands on `/admin/inquiries` |
-| T2 FAQ page (header, accordion, Do/Don't, contact + poster) | Opus · high | ⬜ Not started | | |
+| T2 FAQ page (header, accordion, Do/Don't, contact + poster) | Opus · high | ✅ Done | 6376497 | 1440: 17/17 measure rows PASS, page 3220; no overflow at 1280/1080/390; 12/12 state checks PASS |
 | T3 Contact defaults, settings form, footer Facebook link | Sonnet · medium | ⬜ Not started | | |
 | T4 Remove the inquiry form, API, inbox and dashboard counts | Sonnet · medium | ⬜ Not started | | |
 | T5 Migration `0008_faq_redesign` | Sonnet · low | ⬜ Not started | | |
@@ -408,7 +408,7 @@ open, as `db-up` leaves them. At 1080 and 390 the rows only print boxes; what co
 
 **Model:** Opus 5.5, high effort. Whole-page rebuild checked against the frame.
 
-**Status: ⬜ Not started.**
+**Status: ✅ Done (`6376497`).** Every find/anchor matched; 1440 all PASS (page 3220), states 12/12 PASS, compare regions line up with Figma.
 
 **Files:** `app/faq/page.jsx` (whole file: Appendix A), `app/pages.css` (CSS script); evidence:
 `docs/evidence/r5/t2/figma-src/r5-figma-faq.jpg` (from T1), `t2-figma.json`, `t2-faq-figma.jpg`,
@@ -466,16 +466,16 @@ open, as `db-up` leaves them. At 1080 and 390 the rows only print boxes; what co
 9. **(main)** Open `t2-faq-figma.jpg` and check the four boxed regions line up.
 
 **Done when:**
-- [ ] 1440: every measure row `PASS`; page height 3221 ± 12; headings exactly
+- [x] 1440: every measure row `PASS`; page height 3221 ± 12; headings exactly
       `H1: Quick answers before you ask!`, `H2: Do's & Don'ts`, `H3: ✓Do`, `H3: ✕Don't`,
       `H2: Contact MBG` (the icon glyph is `aria-hidden`, so the accessible names are "Do" and
       "Don't"); every image line ends `ok=true`.
-- [ ] 1080 and 390: `overflow past the viewport: none`; step 4 checks pass.
-- [ ] Contact card on this database (old placeholders until T5): the "contact links" lines show
+- [x] 1080 and 390: `overflow past the viewport: none`; step 4 checks pass.
+- [x] Contact card on this database (old placeholders until T5): the "contact links" lines show
       no link for "[Official MBG page]" or "[official email address]" (D8: neither is a URL or
       an address); the poster link and the footer's Viber/Email links are listed.
-- [ ] Step 5 states all pass.
-- [ ] Regression: `bash node_modules/.cache/r5/r5.sh measure 1440 - /about` and `… - /species`
+- [x] Step 5 states all pass.
+- [x] Regression: `bash node_modules/.cache/r5/r5.sh measure 1440 - /about` and `… - /species`
       print `overflow past the viewport: none` (their rows print `MISSING`; that is expected).
 
 **Evidence:** `t2-faq-figma.jpg` (Old | New | Figma), the 1080/390 shots, `t2-states.md`.
