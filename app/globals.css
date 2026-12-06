@@ -65,7 +65,6 @@ img {
 
 /* Display face for the big, botanical headings (rebrand). */
 .hero__title,
-.page-header__title,
 .section-title,
 .display {
   font-family: var(--font-display);
