@@ -1,6 +1,6 @@
 # R5 — FAQ (detailed plan)
 
-Status: **approved by the owner (2026-12-06)**. Build from T1.
+Status: **built; [PR #25](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/25) open against `feat/redesign`** (approved 2026-12-06).
 
 ## Header
 
@@ -915,7 +915,7 @@ table is dropped when `feat/redesign` reaches `main`, or on a preview deploy onl
 **Model:** Opus 5.5, high effort for the audit and its fixes; grunt runs the evidence, build and
 upload.
 
-**Status: ✅ Done (PR #25).** figma-fidelity audit: 0 MISMATCH, 0 PARTIAL, ~55 MATCH, 16 ACCEPTED (deviations 1–7, D2–D16), 1 UNKNOWN (baked-in title SVG styling, not inspectable by the auditor). No fix commits needed. Docs updated; 1440 17 PASS, no overflow at 1440/1280.
+**Status: ✅ Done ([PR #25](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/25)).** figma-fidelity audit: 0 MISMATCH, 0 PARTIAL, ~55 MATCH, 16 ACCEPTED (deviations 1–7, D2–D16), 1 UNKNOWN (baked-in title SVG styling, not inspectable by the auditor). No fix commits needed. Docs updated; 1440 17 PASS, no overflow at 1440/1280.
 
 **Files:** `AGENTS.md`, `README.md`, `.claude/agents/figma-fidelity.md`,
 `.opencode/agents/figma-fidelity.md`, `docs/REDESIGN_PLAN.md`, this file; evidence
