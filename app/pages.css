@@ -553,12 +553,20 @@
   max-height: calc(100vh - 32px);
   padding: 50px;
   overflow: auto;
+  scrollbar-width: none;
   border: 1.5px solid #2b2f2a;
   border-radius: 20px;
   background:
     linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)),
     linear-gradient(0deg, #435e27 0%, #1a250f 40%);
   color: #c9cdb5;
+}
+
+/* Figma's 774px frame has no outer scrollbar; .plant-modal__scroll handles the
+   description text's own scroll. overflow stays auto here only as a safety net
+   if content runs slightly taller than the frame (owner, 2026-12-07). */
+.plant-modal::-webkit-scrollbar {
+  display: none;
 }
 
 .plant-modal__tags {
@@ -894,17 +902,6 @@
   min-height: 0;
   height: 100%;
   border-radius: 0;
-  background: #e1e4de;
-}
-
-.explore-preview__viewer .map2-viewer__loading,
-.explore-preview__viewer .map2-viewer__error {
-  color: #4a5048;
-}
-
-.explore-preview__viewer .map2-btn {
-  border-color: #202e13;
-  color: #202e13;
 }
 
 .plant-modal__actions {

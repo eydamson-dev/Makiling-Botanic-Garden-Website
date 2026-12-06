@@ -1163,6 +1163,15 @@ except the found-at line; Appendix F still passes.
 
 **Commit:** `feat(map): hover card, preview window, plant pop-up and place links`
 
+**Follow-up (owner, 2026-12-07):** the preview window's 3D stage kept a light `#e1e4de`
+background (plus light-tuned hint/button colors) from before the viewer moved in; it now falls
+back to the same dark `.map2-viewer__stage` gradient the pop-up modal uses — see
+`app/pages.css` `.explore-preview__viewer .map2-viewer__stage`. Also, `.plant-modal`'s fixed
+774px box was showing a native scrollbar because real content runs slightly taller than that;
+`overflow` stays `auto` (so nothing clips) but the scrollbar itself is now hidden
+(`scrollbar-width: none` + `::-webkit-scrollbar { display: none }`); `.plant-modal__scroll`'s
+own thin scrollbar for the description text is unaffected.
+
 ### ✅ T7 — Retire Unity and `/map2`; links; Landing
 
 **Model:** Sonnet 5.5, high (main session); grunt (Haiku) for deletions-by-list, greps and
