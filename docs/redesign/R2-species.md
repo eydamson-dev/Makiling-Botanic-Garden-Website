@@ -133,7 +133,7 @@ task. Evidence goes in `docs/evidence/r2/t<k>/`; the pre-R2 shots in `docs/evide
 | [x] | T1 Test setup, baseline shots, title asset | Sonnet 5.5 · medium | `f31366b` | `r2-pg` up and seeded (9 plants/5 stations); baselines: 1440→2848px, 1080→3603px, 390→5191px, no horizontal scroll at any width; `regress` baseline clean (home's `landing-wave` overflow is pre-existing, unrelated to R2); `species.svg` 1098×79 with one `feTurbulence`; three Figma JPEGs at spec sizes (1440×2457, 1001×774×2) |
 | [x] | T2 Migration `0009_species_profile` + data layer | Opus 5.5 · high | `35dd722` | `0009_species_profile` applied once (second `db-up` skips it); fixture Jade Vine 3 / Rafflesia 1 photos; `getSpeciesPage()` checked on `r2-pg` (9 plants, places 1/2/1/1/1 in station order) and on defaults (4 plants, 4 places); old `/species` 2848px, no horizontal scroll; `regress` four `diff 0` |
 | [x] | T3 Admin: new fields + photo gallery editor | Opus 5.5 · high | `d1acb3f` | Admin flow 9/9 ✅ (reorder keeps fixture paths, uploads on disk, removed/deleted files gone, 12-photo cap, 121-char family rejected); `next start` serves new uploads 404 (expected, nginx serves `/uploads/` in prod); fixture restored (Jade Vine 3 / Rafflesia 1); build OK; old `/species` 2848px, no horizontal scroll; `regress` four `diff 0` |
-| [ ] | T4 `/species` page (header, search, sidebar, sort, groups, cards) | Opus 5.5 · high | | |
+| [x] | T4 `/species` page (header, search, sidebar, sort, groups, cards) | Opus 5.5 · high | `ebc262a` | 1440 `rows: 15 PASS` after adding `display: flow-root` to `.species-head__title` (the image's 12px margin collapsed through the h1: title/lede 12px low); `footer gap` 127, accepted by the owner (the band's ≈−27px margin collapses with the 154px margin; the band's layout box sits at 154 as in Figma; the plan's note missed it); no horizontal scroll/overflow 1440…390; `states` 14/14 PASS, 16 SKIP; `regress` four `diff 0`; ≤760 is 1 card column per D22 (step 10's "2 columns at 760" contradicts D22/CSS spec); dead `page-header`/chip/search/empty-state/media-ph/map-placeholder/help-strip CSS removed |
 | [ ] | T5 PlantDetails pop-up (tabs, gallery, prev/next) | Opus 5.5 · high | | |
 | [ ] | T6 Docs, audit, evidence, PR | Sonnet 5.5 · high | | |
 
@@ -742,7 +742,7 @@ the code, the admin flow script and its run, the fixture restore, the commits.
 
 **Commit:** `feat(admin): plant profile fields and photo gallery editor`
 
-### ◻ T4 — `/species` page
+### ✅ T4 — `/species` page
 
 **Model:** Opus 5.5, high (main session); grunt (Haiku) for the greps and batched checks.
 
@@ -865,11 +865,11 @@ last group "#"; `?area=<Tree World id>` preselects it; keyboard: Tab reaches sea
 buttons, sort, first card button with a visible focus ring.
 
 **Done when:**
-- [ ] 1440: `rows: 15 PASS`; `footer gap` `PASS`.
-- [ ] 1280…390: no horizontal scroll, no overflow; step 10 checks pass.
-- [ ] `t4-states.md`: `14/14 PASS`, 16 `SKIP`; `regress` prints four `diff … 0`.
-- [ ] Step 8's re-grep shows no dead selector.
-- [ ] `node_modules/.cache/r2/states.mjs` holds rows 01–14 and the row-15 probe (step 8a).
+- [x] 1440: `rows: 15 PASS`; `footer gap` `PASS` (127 accepted by the owner, see Outcome).
+- [x] 1280…390: no horizontal scroll, no overflow; step 10 checks pass.
+- [x] `t4-states.md`: `14/14 PASS`, 16 `SKIP`; `regress` prints four `diff … 0`.
+- [x] Step 8's re-grep shows no dead selector.
+- [x] `node_modules/.cache/r2/states.mjs` holds rows 01–14 and the row-15 probe (step 8a).
 
 **Evidence:** `t4-species-figma.jpg` (Old | New | Figma), the 1080/760/390 shots, `t4-states.md`.
 
