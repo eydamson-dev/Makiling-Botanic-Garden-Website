@@ -7,7 +7,8 @@ import {
   DEFAULT_SETTINGS,
   DEFAULT_SPECIES,
   DEFAULT_MAP2_SPECIES,
-  DEFAULT_MAP2_STATIONS,
+  DEFAULT_PLACES,
+  DEFAULT_PLACE_PLANTS,
 } from "../db/content-defaults.mjs";
 
 const url = process.env.DATABASE_URL;
@@ -76,13 +77,14 @@ async function main() {
           insert into species (
             common_name, scientific_name, status_tag, description, categories,
             position, bloom_season, conservation_status,
-            model_path, model_poster_path
+            model_path, model_poster_path, published
           ) values (
             ${plant.common_name}, ${plant.scientific_name || null},
             ${plant.status_tag || null}, ${plant.description || null},
             ${sql.array(plant.categories || [])}, ${nextPosition++},
             ${plant.bloom_season || null}, ${plant.conservation_status || null},
-            ${plant.model_path || null}, ${plant.model_poster_path || null}
+            ${plant.model_path || null}, ${plant.model_poster_path || null},
+            ${plant.published !== false}
           )
           returning *`;
         row = inserted[0];
@@ -118,10 +120,14 @@ async function main() {
     }
   }
 
-  const [{ count: stationCount }] = await sql`
+  // -- Places (R1 D11, D12) ---------------------------------------------
+  // Migration 0010_places empties map2_stations, so this block seeds the 30
+  // numbered legend places and the default plant links. MBG edits them in
+  // /admin/map/stations; the block never touches an existing set of places.
+  const [{ count: placeCount }] = await sql`
     select count(*)::int as count from map2_stations`;
-  if (stationCount === 0) {
-    // Include pre-existing species (e.g. Waling-Waling) in station lookups.
+  if (placeCount === 0) {
+    // Include pre-existing species (e.g. Waling-Waling) in place lookups.
     const allSpecies = await sql`select id, common_name from species`;
     for (const row of allSpecies) {
       if (!speciesByName.has(row.common_name)) {
@@ -129,45 +135,35 @@ async function main() {
       }
     }
 
-    let position = 0;
-    for (const station of DEFAULT_MAP2_STATIONS) {
+    const placeIdByNumber = new Map();
+    for (const place of DEFAULT_PLACES) {
       const inserted = await sql`
         insert into map2_stations (
-          title, eyebrow, description, photo_path, photo_alt, map_x, map_y,
-          model_path, model_poster_path, position, published
+          number, title, description, map_x, map_y, position, published
         ) values (
-          ${station.title}, ${station.eyebrow || null},
-          ${station.description || null}, ${station.photo_path || null},
-          ${station.photo_alt || null}, ${station.map_x}, ${station.map_y},
-          ${station.model_path || null}, ${station.model_poster_path || null},
-          ${position++}, true
+          ${place.number}, ${place.title}, ${place.description || null},
+          ${place.map_x}, ${place.map_y}, ${place.number}, true
         )
         returning id`;
-      const stationId = inserted[0].id;
-
-      const linked = station.species ? speciesByName.get(station.species) : null;
-      if (linked) {
-        await sql`
-          insert into map2_station_species (
-            station_id, species_id, position, is_featured
-          ) values (${stationId}, ${linked.id}, 0, true)
-          on conflict do nothing`;
-      }
-
-      let hotspotPosition = 0;
-      for (const hotspot of station.hotspots || []) {
-        await sql`
-          insert into map2_hotspots (
-            station_id, label, description, x, y, z, position
-          ) values (
-            ${stationId}, ${hotspot.label}, ${hotspot.description || null},
-            ${hotspot.x}, ${hotspot.y}, ${hotspot.z}, ${hotspotPosition++}
-          )`;
-      }
+      placeIdByNumber.set(place.number, inserted[0].id);
     }
-    console.log(`seeded ${DEFAULT_MAP2_STATIONS.length} Map2 stations`);
+
+    const positionByPlace = new Map();
+    for (const link of DEFAULT_PLACE_PLANTS) {
+      const plant = speciesByName.get(link.plant);
+      const placeId = placeIdByNumber.get(link.place);
+      if (!plant || !placeId) continue;
+      const position = positionByPlace.get(link.place) || 0;
+      positionByPlace.set(link.place, position + 1);
+      await sql`
+        insert into map2_station_species (
+          station_id, species_id, position, is_featured
+        ) values (${placeId}, ${plant.id}, ${position}, ${link.featured === true})
+        on conflict do nothing`;
+    }
+    console.log(`seeded ${DEFAULT_PLACES.length} places`);
   } else {
-    console.log(`map2_stations already has ${stationCount} row(s)`);
+    console.log(`map2_stations already has ${placeCount} row(s)`);
   }
 
   const email = process.env.ADMIN_EMAIL;

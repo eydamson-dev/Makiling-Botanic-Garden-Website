@@ -5,7 +5,6 @@ import { createSpeciesAction, updateSpeciesAction } from "./actions";
 import { SaveToast } from "./AdminToast";
 import HotspotFields from "./HotspotFields";
 import ModelUpload from "./ModelUpload";
-import MultiPicker from "./MultiPicker";
 import PhotoListField from "./PhotoListField";
 
 // Shared create/edit form. In edit mode `species` is the database row; in
@@ -16,7 +15,7 @@ export default function SpeciesForm({
   categories,
   hotspots = [],
   stations = [],
-  linkedStationIds = [],
+  linkedStationId = null,
   photos = [],
 }) {
   const isEdit = Boolean(species);
@@ -221,19 +220,27 @@ export default function SpeciesForm({
         </div>
       </fieldset>
 
-      <MultiPicker
-        name="station_ids"
-        label="Stations"
-        hint="Search and tick the stations where this plant grows. The plant is listed under these areas on the Species page and appears on the map."
-        options={stations.map((station) => ({
-          value: station.id,
-          label: station.title,
-          meta: station.published ? "" : "hidden",
-        }))}
-        initialValues={linkedStationIds}
-        searchPlaceholder="Search stations…"
-        emptyLabel="Not linked to a station."
-      />
+      <label className="admin-field">
+        <span className="admin-field__label">Place</span>
+        <select
+          className="admin-field__input"
+          name="station_id"
+          defaultValue={linkedStationId ?? ""}
+        >
+          <option value="">Not on the map</option>
+          {stations.map((station) => (
+            <option key={station.id} value={station.id}>
+              {`#${station.number} ${station.title}${
+                station.published ? "" : " (hidden)"
+              }`}
+            </option>
+          ))}
+        </select>
+        <span className="admin-hint">
+          A plant is at one place. Choosing a place moves the plant there and
+          lists it under that area on the Species page.
+        </span>
+      </label>
 
       <PhotoListField
         initial={photos}

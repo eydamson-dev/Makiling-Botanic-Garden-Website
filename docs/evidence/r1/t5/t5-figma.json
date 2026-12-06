@@ -1,0 +1,52 @@
+{
+  "task": "t5",
+  "title": "R1 Explore Map",
+  "oldRef": "286e842",
+  "newRef": "d68d695",
+  "pages": [
+    {
+      "name": "map",
+      "old": "/map",
+      "new": "/map",
+      "label": "/map",
+      "figma": "figma-src/r1-figma-map.jpg",
+      "figmaNode": "Explore the Map 550:765",
+      "regions": [
+        {
+          "title": "Title and lede",
+          "old": { "sel": ".map-stage__head" },
+          "new": { "sel": ".explore-head" },
+          "figma": { "rect": [0, 118, 1440, 219] },
+          "oldText": "Live-text \"Explore the Grounds\" and tagline over the Unity frame.",
+          "newText": "Figma SVG title 662x92 at 63,182 and the lede without brackets (D26).",
+          "figmaText": "595:2029: TEXT_PATH I550:771;300:685, lede 595:2031."
+        },
+        {
+          "title": "3D map",
+          "old": { "sel": ".map-stage__canvas" },
+          "new": { "sel": ".explore-stage" },
+          "figma": { "rect": [58, 455, 844, 886] },
+          "oldText": "Unity WebGL iframe with decorative zoom icons.",
+          "newText": "Three.js garden, whole-garden first view (D1), 29 numbered markers, working zoom pill.",
+          "figmaText": "595:2301 map image (west part enlarged) + zoom pill 599:1089; deviations 1, 2."
+        },
+        {
+          "title": "3D plants and preview",
+          "new": { "sel": ".explore-panel" },
+          "figma": { "rect": [928, 455, 458, 1241] },
+          "oldText": "None.",
+          "newText": "Six plants with models sorted by place number; preview placeholder until T6.",
+          "figmaText": "599:1032 panel: list 595:2115, preview 595:2152."
+        },
+        {
+          "title": "Legend",
+          "new": { "sel": ".explore-legend" },
+          "figma": { "rect": [64, 1383, 838, 313] },
+          "oldText": "None.",
+          "newText": "29 published places, three columns filled top to bottom, guide only (D21).",
+          "figmaText": "611:2677 legend, 30 places."
+        }
+      ]
+    }
+  ]
+}

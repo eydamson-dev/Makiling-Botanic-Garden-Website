@@ -54,13 +54,13 @@ export default function PlantCard({ plant, stations = [], index, count }) {
                 className="admin-chip"
                 href={`/admin/map/stations/${station.station_id}`}
               >
-                {station.station_title}
+                #{station.station_number} {station.station_title}
               </Link>
             ))}
           </div>
         ) : (
           <p className="admin-card__meta admin-card__meta--muted">
-            Not linked to a station.
+            Not on the map.
           </p>
         )}
       </div>

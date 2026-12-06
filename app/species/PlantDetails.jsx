@@ -9,7 +9,7 @@ import PlantGallery from "./PlantGallery";
 // docs/redesign/R2-species.md D5, D16–D20). Three.js loads only when the 3D tab of a
 // modeled plant is shown (D20). Rendered into <body>: .species-browse is its own
 // stacking context (z-index 1), which would put the backdrop under the nav.
-const ModelViewer = dynamic(() => import("../map2/ModelViewer"), { ssr: false });
+const ModelViewer = dynamic(() => import("../ModelViewer"), { ssr: false });
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -34,8 +34,21 @@ function References({ items }) {
   );
 }
 
-export default function PlantDetails({ plant, area, index, total, onPrev, onNext, onClose }) {
-  const defaultTab = plant.model ? "model" : "photos";
+export default function PlantDetails({
+  plant,
+  place,
+  index,
+  total,
+  onPrev,
+  onNext,
+  onClose,
+  initialTab,
+  backLabel = "Back to Gallery",
+  placeLink = true,
+}) {
+  // "View in 3D" on /map asks for the 3D tab (R1 D.7); a plant without a model falls back.
+  const defaultTab =
+    initialTab === "photos" ? "photos" : plant.model ? "model" : "photos";
   // The tab resets to the plant's default whenever the plant changes (D18).
   const [tabState, setTabState] = useState({ id: plant.id, tab: defaultTab });
   const tab = tabState.id === plant.id ? tabState.tab : defaultTab;
@@ -100,7 +113,7 @@ export default function PlantDetails({ plant, area, index, total, onPrev, onNext
   ].filter(([, value]) => value);
   const uses = plant.uses.filter(Boolean);
   const references = plant.references.filter(Boolean);
-  const hasTags = area || plant.tag || plant.model;
+  const hasTags = place || plant.tag || plant.model;
 
   return createPortal(
     <div
@@ -119,7 +132,9 @@ export default function PlantDetails({ plant, area, index, total, onPrev, onNext
       >
         {hasTags ? (
           <div className="plant-modal__tags">
-            {area ? <span className="plant-modal__pill plant-modal__pill--area">{area}</span> : null}
+            {place ? (
+              <span className="plant-modal__pill plant-modal__pill--area">{place.title}</span>
+            ) : null}
             {plant.tag ? (
               <span className="plant-modal__pill plant-modal__pill--status">{plant.tag}</span>
             ) : null}
@@ -209,10 +224,18 @@ export default function PlantDetails({ plant, area, index, total, onPrev, onNext
                 </section>
               ) : null}
             </div>
-            {area ? (
+            {place ? (
               <p className="plant-modal__found">
                 <span className="plant-modal__found-label">Found at:</span>{" "}
-                <span className="plant-modal__found-value">{area}</span>
+                {placeLink ? (
+                  <a className="plant-modal__found-link" href={`/map?place=${place.number}`}>
+                    {place.title} · Stop {place.number}
+                  </a>
+                ) : (
+                  <span className="plant-modal__found-value">
+                    {place.title} · Stop {place.number}
+                  </span>
+                )}
               </p>
             ) : null}
           </div>
@@ -241,7 +264,7 @@ export default function PlantDetails({ plant, area, index, total, onPrev, onNext
             </button>
           </div>
           <button type="button" className="plant-modal__btn plant-modal__back" onClick={onClose}>
-            Back to Gallery
+            {backLabel}
           </button>
         </div>
       </div>

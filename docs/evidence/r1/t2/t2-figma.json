@@ -1,0 +1,27 @@
+{
+  "task": "t2",
+  "title": "R1 Landing map picture",
+  "oldRef": "ad628fa",
+  "newRef": "0fea463",
+  "pages": [
+    {
+      "name": "home",
+      "old": "/",
+      "new": "/",
+      "label": "/",
+      "figma": "figma-src/r3-figma-landing.jpg",
+      "figmaNode": "Landing 550:770",
+      "regions": [
+        {
+          "title": "Map picture",
+          "old": { "sel": ".landing-map" },
+          "new": { "sel": ".landing-map" },
+          "figma": { "rect": [365, 1450, 704, 903] },
+          "oldText": "Figma's illustrated map picture (R3 D5, interim).",
+          "newText": "Top-down render of garden.glb contained in the same 704x903 slot, shadow baked in (D28).",
+          "figmaText": "I550:770;530:409 picture with shadow 0 13px 22.7px #060A07; intended deviation 3."
+        }
+      ]
+    }
+  ]
+}

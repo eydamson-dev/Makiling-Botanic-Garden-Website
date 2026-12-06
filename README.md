@@ -1,7 +1,7 @@
 # Makiling Botanic Garden — Website
 
-Server-rendered Next.js 16 (App Router) site that embeds the Unity WebGL build of the garden
-map and includes a Postgres-backed admin for species &amp; plants, FAQs and site
+Server-rendered Next.js 16 (App Router) site with a 3D garden map at `/map` (Three.js) and a
+Postgres-backed admin for species &amp; plants, FAQs and site
 content (contact details, office hours, and the external booking form link).
 
 ## Run locally
@@ -41,9 +41,6 @@ by another project, use a documented offset (e.g. app `3001`, Postgres `55432`) 
 
 `db:seed` is idempotent and only creates the admin account when it does not already exist —
 changing `ADMIN_PASSWORD` later will **not** reset an existing account's password.
-
-The embedded map is served from `public/build/` (produced by the Unity project and copied
-here). Without it, the iframe will be blank.
 
 ## Build / run
 
@@ -108,14 +105,12 @@ secrets). It builds whatever is pushed to `origin/main` and waits for the result
 `npm run deploy` remains a manual fallback: it triggers the same Coolify build, refuses to
 run with unpushed commits, and does not commit/push.
 
+## Map assets
+
+The 3D map and the sample plant models are built from `assets/source/` with
+`bash scripts/assets/build-assets.sh` (Blender ≥ 5.2, ImageMagick 7); commit the outputs.
+
 ## Notes
 
-- The Unity build lives at `public/build/index.html` (+ `Build/`), served from the same
-  origin as the page. nginx serves `/build/` and `/_next/static/` straight from disk.
-- `public/build/index.html` contains a `<base href="/build/">` tag (not emitted by Unity).
-  It keeps the build's relative asset paths working. **Re-add it after regenerating the
-  Unity build.**
-- The map iframe is attached lazily and asks the Unity page to fill the frame
-  (see `app/MapEmbed.jsx`).
 - Admin/back-end history is in `docs/ADMIN_PLAN.md`; the rebrand plan (M0–M5) is in
   `docs/REBRAND_PLAN.md`; live progress is in `docs/HANDOFF.md`.

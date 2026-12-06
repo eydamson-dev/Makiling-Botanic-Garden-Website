@@ -255,7 +255,7 @@ export default function SpeciesBrowser({ plants, areas }) {
       {openPlantData ? (
         <PlantDetails
           plant={openPlantData}
-          area={areaOf(openPlantData)}
+          place={openPlantData.areas[0] || null}
           index={openIndex}
           total={visible.length}
           onPrev={() => stepPlant(-1)}

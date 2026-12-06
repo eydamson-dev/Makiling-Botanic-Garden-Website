@@ -317,4 +317,28 @@ export const migrations = [
           and not exists (select 1 from species_photos p where p.species_id = sp.id)`,
     ],
   },
+  {
+    id: "0010_places",
+    statements: [
+      // R1 (docs/redesign/R1-map-3d.md): places are numbered (unique) and a plant is at most at
+      // one place. The old stations sit at 2D-picture coordinates, so they are deleted with their
+      // links (D2; station hotspots went in 0007). scripts/seed.mjs adds the 30 legend places.
+      `delete from map2_stations`,
+      `alter table map2_stations add column if not exists number integer`,
+      `alter table map2_stations alter column number set not null`,
+      `alter table map2_stations add constraint map2_stations_number_key unique (number)`,
+      `alter table map2_stations add constraint map2_stations_number_check
+        check (number between 1 and 999)`,
+      `create unique index if not exists map2_station_species_species_key
+        on map2_station_species (species_id)`,
+      // R1 D6: the sample Rafflesia and Mucuna models replace the seeded ones. Only rows that
+      // still point at the seeded files change; a model uploaded in the admin is kept.
+      `update species set model_path = '/models/plants/rafflesia.glb',
+        model_poster_path = '/models/plants/rafflesia-poster.webp'
+        where model_path = '/models/map2/rafflesia.glb'`,
+      `update species set model_path = '/models/plants/red-jade-vine.glb',
+        model_poster_path = '/models/plants/red-jade-vine-poster.webp'
+        where model_path = '/models/map2/red-bloom.glb'`,
+    ],
+  },
 ];

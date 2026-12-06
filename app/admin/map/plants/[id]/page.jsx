@@ -8,7 +8,7 @@ import {
 } from "../../../../../lib/species";
 import {
   getSpeciesModelHotspots,
-  getSpeciesStationIds,
+  getSpeciesPlaceId,
   listMap2StationsAdmin,
 } from "../../../../../lib/map2";
 import AdminShell from "../../../AdminShell";
@@ -28,18 +28,20 @@ export default async function EditPlantPage({ params }) {
   let stations = [];
   let hotspots = [];
   let photos = [];
-  let linkedStationIds = [];
+  let linkedStationId = null;
   try {
     [species, stations] = await Promise.all([
       getSpecies(numericId),
       listMap2StationsAdmin(),
     ]);
     if (species) {
-      [hotspots, linkedStationIds, photos] = await Promise.all([
+      let placeId;
+      [hotspots, placeId, photos] = await Promise.all([
         getSpeciesModelHotspots(numericId),
-        getSpeciesStationIds(numericId),
+        getSpeciesPlaceId(numericId),
         getSpeciesPhotos(numericId),
       ]);
+      linkedStationId = placeId;
     }
   } catch (error) {
     console.error("getSpecies failed:", error.message);
@@ -63,7 +65,7 @@ export default async function EditPlantPage({ params }) {
         categories={SPECIES_CATEGORIES}
         hotspots={hotspots}
         stations={stations}
-        linkedStationIds={linkedStationIds}
+        linkedStationId={linkedStationId}
         photos={photos.map(({ path, alt }) => ({ path, alt: alt || "" }))}
       />
     </AdminShell>

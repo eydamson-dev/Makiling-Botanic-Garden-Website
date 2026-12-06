@@ -2,8 +2,10 @@
 
 import { useMemo, useState } from "react";
 
-// Searchable multi-select used for station → plants and plant → stations.
-// Selections submit as repeated hidden inputs named `name`.
+// Searchable multi-select used for place → plants.
+// Selections submit as repeated hidden inputs named `name`. `onChange` reports
+// the new selection (insertion order) after every toggle, so a form can react
+// to it (R1: the "Featured plant" radios follow the ticked plants).
 export default function MultiPicker({
   name,
   label,
@@ -12,6 +14,7 @@ export default function MultiPicker({
   initialValues = [],
   searchPlaceholder = "Search…",
   emptyLabel = "None selected.",
+  onChange,
 }) {
   const [selected, setSelected] = useState(
     () => new Set(initialValues.map(String)),
@@ -39,12 +42,11 @@ export default function MultiPicker({
 
   function toggle(value) {
     const key = String(value);
-    setSelected((current) => {
-      const next = new Set(current);
-      if (next.has(key)) next.delete(key);
-      else next.add(key);
-      return next;
-    });
+    const next = new Set(selected);
+    if (next.has(key)) next.delete(key);
+    else next.add(key);
+    setSelected(next);
+    onChange?.([...next]);
   }
 
   return (

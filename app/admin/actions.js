@@ -30,11 +30,11 @@ import {
   createMap2Station,
   updateMap2Station,
   deleteMap2Station,
-  moveMap2Station,
   getMap2Station,
   setMap2StationSpecies,
-  setSpeciesStations,
+  setSpeciesPlace,
   setMap2Hotspots,
+  findPlaceByNumber,
 } from "../../lib/map2";
 import { deleteUpload } from "../../lib/media";
 
@@ -245,14 +245,10 @@ function parseSpeciesForm(formData, keepPaths = []) {
   const published = formData.get("published") === "on";
   const removeModel = formData.get("remove_model") === "1";
 
-  const stationIds = [
-    ...new Set(
-      formData
-        .getAll("station_ids")
-        .map((value) => Number(value))
-        .filter((value) => Number.isInteger(value) && value > 0),
-    ),
-  ];
+  // R1: a plant is at one place, chosen with a single select.
+  const stationIdRaw = Number(formData.get("station_id"));
+  const stationId =
+    Number.isInteger(stationIdRaw) && stationIdRaw > 0 ? stationIdRaw : null;
 
   const photos = parsePhotos(formData, keepPaths);
   const modelPath = removeModel
@@ -308,7 +304,7 @@ function parseSpeciesForm(formData, keepPaths = []) {
       trivia: trivia || null,
       plant_references: references || null,
     },
-    stationIds,
+    stationId,
     photos,
   };
 }
@@ -331,10 +327,10 @@ export async function createSpeciesAction(prevState, formData) {
 
   const id = await createSpecies(parsed.data);
   await setSpeciesPhotos(id, parsed.photos);
-  await setSpeciesStations(id, parsed.stationIds);
+  await setSpeciesPlace(id, parsed.stationId);
   await setMap2Hotspots({ speciesId: id }, hotspots.spots);
   revalidatePath("/species");
-  revalidatePath("/map2");
+  revalidatePath("/map");
   revalidatePath("/admin/map/plants");
   redirect(`/admin/map/plants/${id}?notice=species-added`);
 }
@@ -400,10 +396,10 @@ export async function updateSpeciesAction(prevState, formData) {
     model_path: modelPath,
     model_poster_path: posterPath,
   });
-  await setSpeciesStations(id, parsed.stationIds);
+  await setSpeciesPlace(id, parsed.stationId);
   await setMap2Hotspots({ speciesId: id }, hotspots.spots);
   revalidatePath("/species");
-  revalidatePath("/map2");
+  revalidatePath("/map");
   revalidatePath("/admin/map/plants");
   revalidatePath(`/admin/map/plants/${id}`);
   return { ok: true, message: "Species saved." };
@@ -443,22 +439,42 @@ export async function moveSpeciesAction(prevState, formData) {
   return { ok: true, message: "Species order updated." };
 }
 
-// -- Map2 stations --------------------------------------------------------
+// -- Map places (map2_stations) -------------------------------------------
 
 const MAX_STATION_TITLE = 200;
 const MAX_STATION_DESC = 1000;
-const MAX_STATION_EYEBROW = 60;
+
+// A place number is unique (R1 D22). The clash is looked up before saving, and
+// the unique constraint is caught as well in case two saves race.
+function numberClash(error) {
+  if (error?.code !== "23505") return false;
+  const where = `${error.constraint_name || ""} ${error.detail || ""} ${error.message || ""}`;
+  return where.includes("map2_stations_number_key") || where.includes("(number)");
+}
+
+function clashError(number, title) {
+  return {
+    ok: false,
+    errors: {
+      number: title
+        ? `Place #${number} already exists: ${title}.`
+        : `Place #${number} already exists.`,
+    },
+    message: "Please fix the highlighted fields.",
+  };
+}
+
+function savedMessage(moved) {
+  if (moved === 0) return "Place saved.";
+  if (moved === 1) return "Place saved. Moved 1 plant here from other places.";
+  return `Place saved. Moved ${moved} plants here from other places.`;
+}
 
 function parseMap2StationForm(formData) {
+  const number = Number(formData.get("number"));
   const title = String(formData.get("title") ?? "").trim();
-  const eyebrow = String(formData.get("eyebrow") ?? "").trim();
   const description = String(formData.get("description") ?? "").trim();
-  const photoAlt = String(formData.get("photo_alt") ?? "").trim();
   const published = formData.get("published") === "on";
-  const photoPath = assetPath(formData.get("photo_path"), [
-    "/uploads/stations/",
-    "/images/map2/",
-  ]);
 
   const mapX = Number(formData.get("map_x"));
   const mapY = Number(formData.get("map_y"));
@@ -471,16 +487,17 @@ function parseMap2StationForm(formData) {
         .filter((value) => Number.isInteger(value) && value > 0),
     ),
   ];
+  const featuredRaw = Number(formData.get("featured_species_id"));
+  const featuredId =
+    Number.isInteger(featuredRaw) && featuredRaw > 0 ? featuredRaw : null;
 
   const errors = {};
-  if (!title) errors.title = "A station title is required.";
-  else if (title.length > MAX_STATION_TITLE) errors.title = "That title is too long.";
-  if (eyebrow.length > MAX_STATION_EYEBROW)
-    errors.eyebrow = "That eyebrow is too long.";
+  if (!Number.isInteger(number) || number < 1 || number > 999)
+    errors.number = "Enter a number from 1 to 999.";
+  if (!title) errors.title = "A name is required.";
+  else if (title.length > MAX_STATION_TITLE) errors.title = "That name is too long.";
   if (description.length > MAX_STATION_DESC)
     errors.description = "That description is too long.";
-  if (photoAlt.length > MAX_STATION_TITLE)
-    errors.photo_alt = "That alt text is too long.";
   if (!Number.isFinite(mapX) || mapX < 0 || mapX > 1)
     errors.map_x = "Pick a position on the map.";
   if (!Number.isFinite(mapY) || mapY < 0 || mapY > 1)
@@ -490,16 +507,15 @@ function parseMap2StationForm(formData) {
 
   return {
     data: {
+      number,
       title,
-      eyebrow: eyebrow || null,
       description: description || null,
-      photo_path: photoPath,
-      photo_alt: photoAlt || null,
       map_x: mapX,
       map_y: mapY,
       published,
     },
     speciesIds,
+    featuredId,
   };
 }
 
@@ -515,12 +531,30 @@ export async function createMap2StationAction(prevState, formData) {
     };
   }
 
-  const id = await createMap2Station(parsed.data);
-  await setMap2StationSpecies(id, parsed.speciesIds);
-  revalidatePath("/map2");
+  const clash = await findPlaceByNumber(parsed.data.number, null);
+  if (clash) return clashError(parsed.data.number, clash.title);
+
+  let id;
+  try {
+    id = await createMap2Station(parsed.data);
+  } catch (error) {
+    if (numberClash(error)) return clashError(parsed.data.number, null);
+    throw error;
+  }
+
+  const { moved } = await setMap2StationSpecies(
+    id,
+    parsed.speciesIds,
+    parsed.featuredId,
+  );
+  revalidatePath("/map");
   revalidatePath("/species");
   revalidatePath("/admin/map/stations");
-  redirect(`/admin/map/stations/${id}?notice=station-added`);
+  redirect(
+    `/admin/map/stations/${id}?notice=${
+      moved > 0 ? "place-added-moved" : "place-added"
+    }`,
+  );
 }
 
 export async function updateMap2StationAction(prevState, formData) {
@@ -528,7 +562,7 @@ export async function updateMap2StationAction(prevState, formData) {
 
   const id = Number(formData.get("id"));
   if (!Number.isInteger(id) || id <= 0) {
-    return { ok: false, message: "Unknown station." };
+    return { ok: false, message: "Unknown place." };
   }
 
   const parsed = parseMap2StationForm(formData);
@@ -540,16 +574,29 @@ export async function updateMap2StationAction(prevState, formData) {
     };
   }
 
-  const current = await getMap2Station(id);
-  if (!current) return { ok: false, message: "That station no longer exists." };
+  const clash = await findPlaceByNumber(parsed.data.number, id);
+  if (clash) return clashError(parsed.data.number, clash.title);
 
-  await updateMap2Station(id, parsed.data);
-  await setMap2StationSpecies(id, parsed.speciesIds);
-  revalidatePath("/map2");
+  const current = await getMap2Station(id);
+  if (!current) return { ok: false, message: "That place no longer exists." };
+
+  try {
+    await updateMap2Station(id, parsed.data);
+  } catch (error) {
+    if (numberClash(error)) return clashError(parsed.data.number, null);
+    throw error;
+  }
+
+  const { moved } = await setMap2StationSpecies(
+    id,
+    parsed.speciesIds,
+    parsed.featuredId,
+  );
+  revalidatePath("/map");
   revalidatePath("/species");
   revalidatePath("/admin/map/stations");
   revalidatePath(`/admin/map/stations/${id}`);
-  return { ok: true, message: "Station saved." };
+  return { ok: true, message: savedMessage(moved) };
 }
 
 export async function deleteMap2StationAction(prevState, formData) {
@@ -557,30 +604,12 @@ export async function deleteMap2StationAction(prevState, formData) {
 
   const id = Number(formData.get("id"));
   if (!Number.isInteger(id) || id <= 0) {
-    return { ok: false, message: "That station no longer exists." };
+    return { ok: false, message: "That place no longer exists." };
   }
 
   await deleteMap2Station(id);
-  revalidatePath("/map2");
+  revalidatePath("/map");
   revalidatePath("/species");
   revalidatePath("/admin/map/stations");
-  redirect("/admin/map/stations?notice=station-deleted");
-}
-
-export async function moveMap2StationAction(prevState, formData) {
-  await requireUser();
-
-  const id = Number(formData.get("id"));
-  const direction = String(formData.get("direction") ?? "");
-  if (!Number.isInteger(id) || id <= 0) {
-    return { ok: false, message: "That station no longer exists." };
-  }
-  if (direction !== "up" && direction !== "down") {
-    return { ok: false, message: "Unknown direction." };
-  }
-
-  await moveMap2Station(id, direction);
-  revalidatePath("/map2");
-  revalidatePath("/admin/map/stations");
-  return { ok: true, message: "Station order updated." };
+  redirect("/admin/map/stations?notice=place-deleted");
 }

@@ -2,7 +2,7 @@ import Image from "next/image";
 
 // Shared forest photo behind every public page (Figma RESULT "picture bg").
 // shade: overlay opacity; height: px of page covered by the photo (default: whole page).
-// variant: a page-specific overlay instead of the shade gradient ("about").
+// variant: a page-specific overlay instead of the shade gradient ("about", "map").
 // src: "/images/forest-full.webp" is Figma's full-size fill (3024×4032) for pages whose
 // backdrop is taller than 1920px, where the 1440×1920 hero.jpg would be stretched (R4 D15).
 export default function ForestBackdrop({
