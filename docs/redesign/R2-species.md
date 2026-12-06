@@ -132,7 +132,7 @@ task. Evidence goes in `docs/evidence/r2/t<k>/`; the pre-R2 shots in `docs/evide
 |------|------|----------------------|-------------|---------|
 | [x] | T1 Test setup, baseline shots, title asset | Sonnet 5.5 · medium | `f31366b` | `r2-pg` up and seeded (9 plants/5 stations); baselines: 1440→2848px, 1080→3603px, 390→5191px, no horizontal scroll at any width; `regress` baseline clean (home's `landing-wave` overflow is pre-existing, unrelated to R2); `species.svg` 1098×79 with one `feTurbulence`; three Figma JPEGs at spec sizes (1440×2457, 1001×774×2) |
 | [x] | T2 Migration `0009_species_profile` + data layer | Opus 5.5 · high | `35dd722` | `0009_species_profile` applied once (second `db-up` skips it); fixture Jade Vine 3 / Rafflesia 1 photos; `getSpeciesPage()` checked on `r2-pg` (9 plants, places 1/2/1/1/1 in station order) and on defaults (4 plants, 4 places); old `/species` 2848px, no horizontal scroll; `regress` four `diff 0` |
-| [ ] | T3 Admin: new fields + photo gallery editor | Opus 5.5 · high | | |
+| [x] | T3 Admin: new fields + photo gallery editor | Opus 5.5 · high | `d1acb3f` | Admin flow 9/9 ✅ (reorder keeps fixture paths, uploads on disk, removed/deleted files gone, 12-photo cap, 121-char family rejected); `next start` serves new uploads 404 (expected, nginx serves `/uploads/` in prod); fixture restored (Jade Vine 3 / Rafflesia 1); build OK; old `/species` 2848px, no horizontal scroll; `regress` four `diff 0` |
 | [ ] | T4 `/species` page (header, search, sidebar, sort, groups, cards) | Opus 5.5 · high | | |
 | [ ] | T5 PlantDetails pop-up (tabs, gallery, prev/next) | Opus 5.5 · high | | |
 | [ ] | T6 Docs, audit, evidence, PR | Sonnet 5.5 · high | | |
@@ -611,7 +611,7 @@ Rafflesia manillana 1, others 0 (after the fixture).
 
 **Commit:** `feat(species): species profile fields and photo gallery table (migration 0009)`
 
-### ◻ T3 — Admin: new fields and photo gallery editor
+### ✅ T3 — Admin: new fields and photo gallery editor
 
 **Model:** Opus 5.5, high (main session); grunt (Haiku) for the batched checks.
 
@@ -734,7 +734,7 @@ the code, the admin flow script and its run, the fixture restore, the commits.
 **Test plan:** step 9 flow; step 10 shots; `/species` and the other pages unchanged.
 
 **Done when:**
-- [ ] Every line of `t3-admin-flow.md` is ✅; the fixture is restored; build passes; `regress`
+- [x] Every line of `t3-admin-flow.md` is ✅; the fixture is restored; build passes; `regress`
   prints four `diff … 0`.
 
 **Evidence:** `t3-admin-plant-compare.jpg` (Old | New, admin has no Figma design),
