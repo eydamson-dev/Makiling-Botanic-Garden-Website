@@ -168,9 +168,11 @@ function ModelScene({
   );
 }
 
-// 3D species viewer used inside the Map2 profile dialog. Hotspots are DOM
-// buttons projected from model space so they remain keyboard-accessible.
-export default function ModelViewer({ model, hotspots = [] }) {
+// 3D species viewer: the Map2 profile dialog, the /species pop-up and the /map preview
+// window (R1 T6). Hotspots are DOM buttons projected from model space so they remain
+// keyboard-accessible. `hint={false}` drops the bottom hint line (R1 D.6: the 295px
+// preview window has no room for it).
+export default function ModelViewer({ model, hotspots = [], hint = true }) {
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const [activeHotspot, setActiveHotspot] = useState(null);
@@ -304,9 +306,11 @@ export default function ModelViewer({ model, hotspots = [] }) {
           </div>
         ) : null}
 
-        <p className="map2-viewer__hint">
-          Drag to rotate · scroll or pinch to zoom · tap a hotspot
-        </p>
+        {hint ? (
+          <p className="map2-viewer__hint">
+            Drag to rotate · scroll or pinch to zoom · tap a hotspot
+          </p>
+        ) : null}
       </div>
     </div>
   );

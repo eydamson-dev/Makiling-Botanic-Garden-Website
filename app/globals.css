@@ -1546,6 +1546,49 @@ img {
   line-height: 16px;
 }
 
+/* Hover card (R1 D15, T6): the R2 species card of the place's featured plant, placed
+   beside its marker inside .explore-stage-wrap, or below the map at <= 760. */
+.explore-card {
+  position: absolute;
+  z-index: 5;
+  width: 325px;
+}
+
+.explore-card .species-card {
+  box-shadow: 0 13px 22.7px rgb(6 10 7 / 0.6);
+}
+
+.explore-card--below {
+  position: static;
+  width: auto;
+  max-width: 325px;
+  margin: 16px auto 0;
+}
+
+/* A place without plants: number, name and the seeded description (R1 D30). */
+.explore-place-card {
+  padding: 16px;
+  border: 1px solid #b9beb3;
+  border-radius: 10px;
+  background: linear-gradient(0deg, #435e27 0%, #1a250f 30%);
+  color: #fff;
+}
+
+.explore-place-card__title {
+  margin: 12px 0 6px;
+  font-family: var(--font-flora);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.explore-place-card__text {
+  margin: 0;
+  color: #c9cdb5;
+  font-size: 13px;
+  line-height: 18px;
+}
+
 @media (min-width: 1081px) and (max-width: 1199px) {
   .explore {
     padding: 96px 32px 0;

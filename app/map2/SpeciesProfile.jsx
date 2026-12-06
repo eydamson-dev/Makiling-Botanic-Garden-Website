@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import ModelViewer from "./ModelViewer";
+import ModelViewer from "../ModelViewer";
 
 // Expanded profile from Figma 329:1431. The model area and the info panel are
 // separate columns on desktop and stack on mobile.

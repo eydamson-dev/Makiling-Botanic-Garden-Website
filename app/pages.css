@@ -330,7 +330,7 @@
   list-style: none;
 }
 
-.species-page .species-card {
+:is(.species-page, .explore-page) .species-card {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -344,16 +344,16 @@
     linear-gradient(0deg, #435e27 0%, #1a250f 30%);
 }
 
-.species-page .species-card:hover {
+:is(.species-page, .explore-page) .species-card:hover {
   border-color: #e9e991;
 }
 
-.species-page .species-card:has(.species-card__open:focus-visible) {
+:is(.species-page, .explore-page) .species-card:has(.species-card__open:focus-visible) {
   outline: 2px solid #e9e991;
   outline-offset: 2px;
 }
 
-.species-page .species-card__photo {
+:is(.species-page, .explore-page) .species-card__photo {
   display: block;
   width: 100%;
   height: 220px;
@@ -361,7 +361,7 @@
   object-fit: cover;
 }
 
-.species-page .species-card__photo--empty {
+:is(.species-page, .explore-page) .species-card__photo--empty {
   display: grid;
   place-items: center;
   background: #e1e4de;
@@ -370,7 +370,7 @@
   font-size: 13px;
 }
 
-.species-page .species-card__status {
+:is(.species-page, .explore-page) .species-card__status {
   align-self: flex-start;
   padding: 3px 10px;
   border: 1px solid #8a9186;
@@ -382,13 +382,13 @@
   line-height: 13px;
 }
 
-.species-page .species-card__text {
+:is(.species-page, .explore-page) .species-card__text {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-.species-page .species-card__name {
+:is(.species-page, .explore-page) .species-card__name {
   margin: 0;
   color: #e9e991;
   font-family: var(--font-flora);
@@ -397,32 +397,32 @@
   line-height: 29px;
 }
 
-.species-page .species-card__meta {
+:is(.species-page, .explore-page) .species-card__meta {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.species-page .species-card__sci {
+:is(.species-page, .explore-page) .species-card__sci {
   margin: 0;
   color: #c9cdb5;
   font-size: 13px;
   line-height: 16px;
 }
 
-.species-page .species-card__area {
+:is(.species-page, .explore-page) .species-card__area {
   margin: 0;
   color: #c9cdb5;
   font-size: 12px;
   line-height: 15px;
 }
 
-.species-page .species-card__actions {
+:is(.species-page, .explore-page) .species-card__actions {
   display: flex;
   justify-content: flex-end;
 }
 
-.species-page .species-card__open {
+:is(.species-page, .explore-page) .species-card__open {
   padding: 0;
   border: 0;
   background: none;
@@ -435,19 +435,19 @@
 }
 
 /* The button covers the whole card: one tab stop, the whole card clickable (D15). */
-.species-page .species-card__open::after {
+:is(.species-page, .explore-page) .species-card__open::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: 10px;
 }
 
-.species-page .species-card__open:hover {
+:is(.species-page, .explore-page) .species-card__open:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.species-page .species-card__open:focus-visible {
+:is(.species-page, .explore-page) .species-card__open:focus-visible {
   outline: none;
 }
 
@@ -864,6 +864,47 @@
   color: #e9e991;
   font-size: 13px;
   font-weight: 600;
+}
+
+/* On /species the found-at value links to the place on the map (R1 D4); on /map itself
+   it stays the plain .plant-modal__found-value span. */
+.plant-modal__found-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.plant-modal__found-link:hover {
+  color: #e9e991;
+}
+
+.plant-modal__found-link:focus-visible {
+  outline: 2px solid #e9e991;
+  outline-offset: 2px;
+}
+
+/* The /map preview window holds the same ModelViewer in a 295px light box. Two classes
+   beat the one-class .map2-viewer__stage rules of globals.css (R1 T6). */
+.explore-preview__viewer,
+.explore-preview__viewer .map2-viewer {
+  height: 100%;
+}
+
+.explore-preview__viewer .map2-viewer__stage {
+  min-height: 0;
+  height: 100%;
+  border-radius: 0;
+  background: #e1e4de;
+}
+
+.explore-preview__viewer .map2-viewer__loading,
+.explore-preview__viewer .map2-viewer__error {
+  color: #4a5048;
+}
+
+.explore-preview__viewer .map2-btn {
+  border-color: #202e13;
+  color: #202e13;
 }
 
 .plant-modal__actions {
