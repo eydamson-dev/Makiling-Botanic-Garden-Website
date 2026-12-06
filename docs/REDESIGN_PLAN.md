@@ -167,7 +167,7 @@ Status key: *Not started* · *In progress* · *In PR #n* · *Merged* (into `feat
 | P | Planning (this file, workflow) | `feat/redesign-foundation` | this file | Merged | [#19](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/19) |
 | R0 | Foundation | `feat/foundation-redesign` | [R0-foundation.md](redesign/R0-foundation.md) | Merged `62e6944` | [#23](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/23) |
 | R4 | About | `feat/about-redesign` | [R4-about.md](redesign/R4-about.md) | Merged `ae5cf22` | [#24](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/24) |
-| R5 | FAQ | `feat/faq-redesign` | [R5-faq.md](redesign/R5-faq.md) | In PR #25 | [#25](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/25) |
+| R5 | FAQ | `feat/faq-redesign` | [R5-faq.md](redesign/R5-faq.md) | Merged `95a099f` | [#25](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/25) |
 | R3 | Landing | `feat/landing-redesign` | | Not started | |
 | R2 | Species & Plants | `feat/species-redesign` | | Not started | |
 | R1 | 3D map | `feat/map-3d` | | Not started | |

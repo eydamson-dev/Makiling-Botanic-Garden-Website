@@ -1,6 +1,6 @@
 # R5 — FAQ (detailed plan)
 
-Status: **built; [PR #25](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/25) open against `feat/redesign`** (approved 2026-12-06).
+Status: **merged** into `feat/redesign` as `95a099f` ([PR #25](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/25), 2026-12-06).
 
 ## Header
 
