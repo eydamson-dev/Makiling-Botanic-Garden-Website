@@ -16,8 +16,9 @@ Figma file `rMr6PAgg6ZPWsDdQwbPGgk`, section **`546:225` "RESULT [don't edit her
 | Species and Plants | `550:773` | `550:768` |
 | Inquiries → **FAQ** | `550:774` | `550:769` |
 
-Key map nodes: legend `I550:771;611:2677`, stops list `I550:771;595:2115`, selected-stop
-window `I550:771;595:2152`, zoom pill `I550:771;599:1089`.
+Key map nodes: legend `I550:771;611:2677`, "3D plants" list `I550:771;595:2115`, preview
+window `I550:771;595:2152`, zoom pill `I550:771;599:1089`, marker hover card `646:4652`,
+plant pop-up `648:6113` (PlantDetails, `648:6114`).
 
 The Figma map is a flat image with the stop pins drawn into it. It is a **reference only**. The
 real map is the 3D model supplied in `resources/map.glb`.
@@ -27,10 +28,14 @@ real map is the 3D model supplied in `resources/map.glb`.
 | Topic | Decision |
 |-------|----------|
 | Map | **Top-down 3D map** (Three.js / R3F) built from `map.glb`. Replaces the PixiJS map. |
-| Map interaction | **No drag, wheel or scroll.** Hovering a legend item pans the camera to that place and fills the lower-right info window. Only legend places are clickable on the map; scenery is not. |
-| Stops list | Kept. Lists places whose featured plant has a 3D model; behaves exactly like the legend. |
-| Info window | Shows the place's **one featured plant** (3D preview, name, "Place · Stop N", **View in 3D**). A place with no plant shows its name and description. |
-| Zoom / touch | **+/- zoom buttons kept.** On touch screens, tapping does what hover does. |
+| Map interaction | **Drag pans, mouse wheel zooms** (always, even though the page scrolls; zoom stops at its limits); drag/pinch on touch. Pan only, no rotation. Only place markers are interactive; scenery is not (owner, 2026-12-06; replaces "no drag, wheel or scroll", see *Map interaction change*). |
+| Legend (bottom) | **A guide only:** no hover, click or camera effect. Sorted by place number. |
+| Place numbers | **Unique**: the admin rejects a duplicate number with a field error; the database enforces it (`number integer unique`). |
+| Map markers | Hovering a numbered marker shows the **hover card** (Figma `646:4652`: photo, status, name, scientific name, area, "View Description") for the place's **featured plant** (else its first plant). A place with no plants shows a plain card (number, name, description, no button). The card stays open while the pointer is on it. "View Description" opens the **PlantDetails pop-up** (`648:6113`). Hover also loads the plant into the preview window, which **keeps it** until another marker or list item replaces it. On touch, tapping does what hover does. |
+| "3D plants" list | Replaces the stops list (`595:2115`). Lists **every published plant with a 3D model that is linked to a place**, sorted by place number, and scrolls. The red badge is the place number. Clicking a plant **centres and zooms the camera on its place** and loads **that plant** into the preview window. |
+| Preview window | Lower right (`595:2152`): the selected plant's 3D preview, name and area, plus **View in 3D**, which opens the PlantDetails pop-up on its 3D model tab. |
+| One place per plant | **A plant is linked to at most one place** (owner, 2026-12-06). Migration `0010` makes `map2_station_species.species_id` unique and keeps any one existing link (there is no real multi-link data). In the admin, adding a plant that is at another place **moves it**: the picker shows "currently at #N Name" and the save toast says it moved. The plant page's multi-select "Stations" becomes a single "Place" select. |
+| Zoom buttons | **+/- buttons kept** (Figma zoom pill), alongside wheel and pinch. |
 | Map URL | New map at **`/map`**. `/map2` 308-redirects there. **The Unity build is retired.** |
 | Areas | An "area" on the Species page **is** a legend place (one list, no separate table). |
 | Plant detail | "View Description" opens the **PlantDetails pop-up** (Figma `648:6114`: 3D model / Photos tabs, facts, sections, previous/next) with a **photo gallery** per plant (R2 D5, D9). No new page. |
@@ -53,8 +58,9 @@ real map is the 3D model supplied in `resources/map.glb`.
 - **Shared:** new footer (logo, Explore + Contact columns, wavy cream lines; the newsletter
   input and Privacy/Terms are dropped); ITC Flora display headings, several set on a curve
   (Figma `TEXT_PATH`); a full-bleed forest photo with dark gradients behind every page.
-- **Explore Map:** 3D map with zoom pill on the left; right column with the stops list and the
-  selected-stop window; a 3-column, 30-place legend below the map. The station pop-up card is gone.
+- **Explore Map:** 3D map (drag pans, wheel zooms) with the +/- zoom pill; numbered markers with
+  a hover card; right column with the scrollable "3D plants" list and the preview window; a
+  3-column, 30-place legend below the map (a guide only). The old station pop-up card is gone.
 - **Landing:** hero unchanged in structure; "find your way…" map render with script captions;
   "Get to know our featured plants" photo band; "Simple steps to plan your visit" (4 steps);
   visitor group photo.
@@ -95,20 +101,23 @@ real map is the 3D model supplied in `resources/map.glb`.
 
 **Camera and interaction**
 
-- Fixed top-down camera (slight tilt if it reads better; decide on the real model). Legend or
-  stops-list hover (or tap) eases the camera to the place and selects it. +/- steps the zoom.
-  No pointer drag, no wheel zoom, no page-scroll capture.
-- The selected-stop window shows the featured plant's model (lazy R3F canvas) or its poster.
-  "View in 3D" opens the existing full plant viewer with hotspots.
-- Narrow screens stack: map, info window, stops list, legend.
+- Top-down camera (slight tilt if it reads better; decide on the real model). Drag pans, the
+  wheel and pinch zoom, +/- steps the zoom; no rotation. Pan and zoom are clamped to the garden.
+- A "3D plants" list click eases the camera to the plant's place and zooms in. Marker hover or tap
+  shows the hover card and sets the preview; it does not move the camera. The legend does nothing.
+- The preview window shows the selected plant's model (lazy R3F canvas) or its poster.
+  "View in 3D" opens the PlantDetails pop-up on its 3D model tab.
+- Narrow screens stack: map, preview window, "3D plants" list, legend.
 
 **Data (migration `0010`; R5 took `0008`, R2 `0009`)**
 
 - Keep the `map2_stations` table (it becomes the "places" table, so no rename churn). Add
   `number integer unique`. `map_x`/`map_y` are reinterpreted as ground x/z and **every place is
   re-placed**. The featured plant uses the existing `map2_station_species.is_featured`.
+- Add a unique index on `map2_station_species.species_id`: one place per plant. Delete extra
+  links first (keep any one).
 - Seed the 30 legend places from the Figma legend (names below), replacing the 5 seeded stations.
-- Species "area" = first linked place; "3D Plant Models" = species with `model_path`; every published plant is listed, linked or not (R2 D2, D10).
+- Species "area" = the plant's place; "3D Plant Models" = species with `model_path`; every published plant is listed, linked or not (R2 D2, D10).
 - `drop table inquiries`: R5's migration `0008_faq_redesign`.
 
 **Retired with the Unity map**
@@ -210,14 +219,15 @@ resolved or recorded below, screenshots embedded in the PR, and this checklist u
 ### R1 — 3D map
 
 - [ ] Asset pipeline in `scripts/assets/`: Draco/WebP `garden.glb` (≤ 5 MB target), top-down render
-- [ ] Migration `0010`: `map2_stations.number`; 30 legend places seeded, replacing the 5 stations
-- [ ] `/map`: top-down 3D scene, fixed camera, no drag/wheel/scroll capture, +/- zoom
-- [ ] Numbered DOM markers (only places are clickable), legend hover/tap pans the camera
-- [ ] Stops list (places whose featured plant has a model) behaves like the legend
-- [ ] Info window: featured plant preview, "Place · Stop N", View in 3D → full viewer; no-plant fallback
+- [ ] Migration `0010`: `map2_stations.number` (unique); 30 legend places seeded, replacing the 5 stations; unique `map2_station_species.species_id` (one place per plant)
+- [ ] `/map`: top-down 3D scene, drag to pan, wheel/pinch zoom, +/- zoom, clamped to the garden
+- [ ] Numbered DOM markers (only places are interactive): hover/tap shows the hover card (`646:4652`) and sets the preview; no-plant card; "View Description" → PlantDetails pop-up
+- [ ] Legend below the map: guide only, sorted by number, no interaction
+- [ ] "3D plants" list (published plants with a model and a place, sorted by number, scrolls): click centres/zooms on the place and previews that plant
+- [ ] Preview window: selected plant's 3D preview, name, area; View in 3D → PlantDetails pop-up (3D tab)
 - [ ] Phone layout (stacked; tap = hover) and no-WebGL poster fallback
-- [ ] Admin: place name + number editable, top-down placement picker
-- [ ] Admin: assign plants to a place and pick its featured plant (`is_featured`); one featured plant per place
+- [ ] Admin: place name + number editable (duplicate number = field error), top-down placement picker
+- [ ] Admin: assign plants to a place and pick its featured plant (`is_featured`); one featured plant per place; adding a plant from another place moves it ("currently at #N" + toast); plant page gets a single "Place" select
 - [ ] Unity build, `MapEmbed.jsx`, nginx `/build/`, Dockerfile LFS check, PixiJS removed; `/map2` → `/map`
 - [ ] `AGENTS.md` Unity/Map2 sections rewritten
 - [ ] Landing map picture replaced by the top-down render, linking to `/map`
@@ -363,6 +373,15 @@ details it.
 R4 D15 replaces R0 D7 (backdrop photo) on About, Species, FAQ, `/map` and `/map2`: they use
 Figma's full-size fill `public/images/forest-full.webp` through `ForestBackdrop src`; Landing
 keeps `hero.jpg`, centred like Figma's FILL (`variant="landing"`, R3 D8).
+
+## Map interaction change (owner, 2026-12-06)
+
+Replaced the 2026-12-05 interaction decisions before R1 was planned. **Was:** no drag, wheel or
+scroll; hovering a legend item panned the camera and filled the info window; the stops list
+listed places whose featured plant had a model and behaved like the legend; places could hold
+many plants and a plant could be at many places. **Now:** see the *Decisions* rows from *Map
+interaction* to *Zoom buttons*. The legend is only a guide, markers carry the interaction, the
+right column lists plants (not places), and each plant has at most one place.
 
 ## Legend places (from Figma, spelling to confirm with MBG)
 
