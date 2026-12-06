@@ -1,0 +1,15 @@
+0001_init|2026-10-10 04:03:11.005497+00
+0002_species|2026-10-10 09:40:41.656374+00
+0003_rentals|2026-10-13 01:15:51.013523+00
+0004_nearby|2026-10-13 02:48:48.176234+00
+0005_bookings|2026-10-13 03:28:56.247273+00
+0006_map2|2026-10-27 11:14:39.41416+00
+0007_station_models_removed|2026-10-27 14:37:53.818579+00
+booking_url|https://forms.gle/vznwapBKXm18a9eS7
+closed_weekdays|1
+contact_email|mcme.uplb@up.edu.ph
+contact_facebook|https://www.facebook.com/makilingbotanic
+contact_phone|+63 9399845991
+location|Makiling Botanic Garden, UPLB, Los Baños
+office_hours|Tue – Sun, 8:00 AM – 4:00 PM · Closed Mo
+response_time|within office hours. Inquiries sent on M
