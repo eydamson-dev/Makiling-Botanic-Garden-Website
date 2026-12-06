@@ -54,8 +54,8 @@ export default async function AdminPlantsPage() {
       ) : null}
 
       <p className="admin-hint">
-        Only plants linked to a station appear on the public Species page. Assign
-        a plant to a station here or from the station editor.
+        Every published plant appears on the public Species page. Link a plant
+        to a station to list it under that area.
       </p>
 
       <p className="admin-lead">

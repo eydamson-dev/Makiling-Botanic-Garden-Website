@@ -1949,6 +1949,47 @@
   flex: 1 1 240px;
 }
 
+.admin-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-photos__item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid #d9ddd3;
+  border-radius: 10px;
+}
+
+.admin-photos__thumb {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.admin-photos__cover {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: #1f3a24;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-photos__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .admin-form-actions {
   display: flex;
   align-items: center;

@@ -18,9 +18,9 @@ export default function PlantCard({ plant, stations = [], index, count }) {
       <SaveToast state={deleteState} />
 
       <div className="admin-card__media">
-        {plant.photo_path ? (
+        {plant.cover_path ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={plant.photo_path} alt="" />
+          <img src={plant.cover_path} alt="" />
         ) : (
           <span className="admin-card__ph" aria-hidden="true" />
         )}
