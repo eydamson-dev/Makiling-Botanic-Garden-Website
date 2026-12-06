@@ -1,6 +1,6 @@
 # R3 — Landing (detailed plan)
 
-Status: **approved by the owner** (2026-12-06). T1 done (`1814003`), T2 done (`246c914`); next is T3.
+Status: **approved by the owner** (2026-12-06). T1 done (`1814003`), T2 done (`246c914`), T3 done (`d319c1f`); next is T4.
 
 ## Header
 
@@ -118,7 +118,7 @@ the recommended Claude model and effort for the build session.
 |------|-------|--------|-------------|---------|
 | T1 Baseline shots + assets | Haiku · low | ✅ Done | `1814003` | Baseline shots taken; baseline numbers match *Facts* (page 5393, 1 PASS / 21 FAIL, regress 5118 / 3220 / 2848 / 2533). Assets: `hero.svg` 952×169, `landing-ground.svg` 1440×4528, `landing-map.webp` 1408×1806 (278 KB). Nothing on screen changed |
 | T2 Landing page (hero, map section, featured band, steps, photo, footer) | Opus · high | ✅ Done | `246c914` | 1440: 22/22 rows PASS, page 5553; no scroll/overflow at 1280–390 (heights = dry run); states 9/9 PASS; `/about`, `/faq`, `/species`, `/map2` 0 px differ; New matches Figma in all four regions of `t2-home-figma.jpg` |
-| T3 Remove `CurvedTitle` and unused Landing images | Sonnet · low | ⬜ Not started | | |
+| T3 Remove `CurvedTitle` and unused Landing images | Sonnet · low | ✅ Done | `d319c1f` | After-grep `(no matches)`; build passes; 1440 22/22 PASS, page 5553; `/about`, `/faq`, `/species`, `/map2` 0 px differ |
 | T4 Docs, audit, evidence, PR | Opus · high | ⬜ Not started | | |
 
 ## Decisions
@@ -527,7 +527,7 @@ image alts below.
 
 **Model:** Sonnet 5.5, low effort (grunt runs it all; the main session commits).
 
-**Status: ⬜ Not started.**
+**Status: ✅ Done (`d319c1f`).** Nothing references the removed files; no layout change.
 
 **Grunt:** "R3 T3 cleanup" (before/after greps into the evidence file, `git rm`, the CSS script,
 serve, `measure 1440`, `regress` + four pixel comparisons, `git add`). **Main:** the commit.
