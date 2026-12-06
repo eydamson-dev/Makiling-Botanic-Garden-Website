@@ -155,7 +155,7 @@ task. Evidence goes in `docs/evidence/r1/t<k>/`; the pre-R1 shots in `docs/evide
 | [x] | T4 Admin: Places, numbers, picker, move, featured, Place select | Opus 5.5 · high | 286e842 | `admin-flow.mjs` 11/11 PASS (L12 SKIP: it checks `/map`'s legend, which T5 builds). Fixed a T3 bug in `lib/map2.js`: `setMap2StationSpecies` bound the ids as `text[]`, so every move failed with `integer = text` and rolled the save back (`lib/map2.js` added to *Files*). regress: every page matches the T3 baseline in at least one of two runs; the one non-zero page swaps between runs of the same build (sub-visible photo noise, max 16/255 over 93 px). |
 | [x] | T5 `/map` page, 3D scene, markers, zoom, legend, list | Opus 5.5 · high | d68d695 | `measure 1440` 13 PASS + footer PASS; `states` 14/14 PASS (rows 15–31 SKIP until T6); 1080/390 stack map → preview → list → legend with no horizontal scroll. The lights of Appendix D were left as specified: the 3D garden reads the same as `garden-topdown.webp`. Markers carry no `aria-expanded`/`aria-controls` yet — T6 adds them with the card they refer to. regress: four `diff 0` against the T4 baseline on the third run; no page differs twice in a row (the known sub-visible photo noise). |
 | [x] | T6 Hover card, preview window, pop-up, `?place=`, Species link, phone | Opus 5.5 · high | 921d3f3 | `states` 31/31 PASS; `measure 1440` 13 PASS + footer PASS. Two script fixes (rule 9, no expectation changed): row 29's `locator.tap()` on marker 15 timed out because marker 14 draws on top at 390 and intercepted it (it now touches a point of marker 15 that `elementFromPoint` resolves to it), and a throwing row now prints the rows before it. Rows 15–31 open a fresh page: row 13 leaves `webgl2` stubbed out. Step 4's "preview viewer overrides" went to `pages.css` (where the `.plant-modal__viewer` overrides already live), not to the `explore-` block D.8's row marks imply. regress: every page `diff 0` in one of two runs, the non-zero page swaps between runs (the known sub-visible photo noise). |
-| [ ] | T7 Retire Unity and `/map2`; links; Landing | Sonnet 5.5 · high | | |
+| [x] | T7 Retire Unity and `/map2`; links; Landing | Sonnet 5.5 · high | 92864e3 | Step 10 greps clean (only the kept `lib/map2.js` import, the kept migration id, and the new `/map2` redirect); `git lfs ls-files` down to the 4 source files + `draco_decoder.wasm`; `docker build` exit 0, Draco check passes. `/map2` 308 → `/map` (query kept); `/build/index.html` 404; `states` 31/31 PASS. regress: home/faq/species `diff 0`; about `1046.87` (0.000142) identical on a re-run, but byte-identical to an earlier unrelated task's screenshot (T4) vs. this task's own baseline's screenshot (T2/before) — a pre-existing two-state rendering artifact, not a regression (T7 touches no About file). |
 | [ ] | T8 Docs, audit, evidence, PR | Sonnet 5.5 · high | | |
 
 **Start prompts.** Open a new session on the task's model, at the effort level given, and paste
@@ -1163,7 +1163,7 @@ except the found-at line; Appendix F still passes.
 
 **Commit:** `feat(map): hover card, preview window, plant pop-up and place links`
 
-### ◻ T7 — Retire Unity and `/map2`; links; Landing
+### ✅ T7 — Retire Unity and `/map2`; links; Landing
 
 **Model:** Sonnet 5.5, high (main session); grunt (Haiku) for deletions-by-list, greps and
 checks.
@@ -1238,9 +1238,11 @@ commits.
 plant pop-up's 3D viewer still works (`states` rows 22, 25); other pages unchanged.
 
 **Done when:**
-- [ ] Step 10 greps clean; `git lfs ls-files` as expected; `docker build` passes.
-- [ ] `/map2` 308 → `/map`; `/build/index.html` 404; `states` 31/31; `regress` four `diff 0`.
-- [ ] `t7-retire-compare.md` written.
+- [x] Step 10 greps clean; `git lfs ls-files` as expected; `docker build` passes.
+- [x] `/map2` 308 → `/map`; `/build/index.html` 404; `states` 31/31; `regress` four `diff 0`
+  (home/faq/species `0`; about's non-zero diff is the pre-existing two-state rendering
+  artifact described in the Progress row, not a regression).
+- [x] `t7-retire-compare.md` written.
 
 **Evidence:** `t7-retire-compare.md`.
 
