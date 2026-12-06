@@ -1,6 +1,6 @@
 # R3 — Landing (detailed plan)
 
-Status: **approved by the owner** (2026-12-06). T1–T4 done (`1814003`, `246c914`, `d319c1f`, `638d522`); [PR #26](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/26) ready for review into `feat/redesign`.
+Status: **merged** into `feat/redesign` as `3f661bf` ([PR #26](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/26), 2026-12-06). T1–T4 done (`1814003`, `246c914`, `d319c1f`, `638d522`).
 
 ## Header
 
