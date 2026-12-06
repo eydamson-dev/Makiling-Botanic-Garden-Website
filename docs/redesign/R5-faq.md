@@ -116,7 +116,7 @@ the recommended Claude model and effort for the build session.
 |------|-------|--------|-------------|---------|
 | T1 Baseline shots + assets | Haiku · low | ✅ Done | 96318be | Assets and four baseline shots committed. Baseline measure: page height 3193 at 1440 (expected); sign-in lands on `/admin/inquiries` |
 | T2 FAQ page (header, accordion, Do/Don't, contact + poster) | Opus · high | ✅ Done | 6376497 | 1440: 17/17 measure rows PASS, page 3220; no overflow at 1280/1080/390; 12/12 state checks PASS |
-| T3 Contact defaults, settings form, footer Facebook link | Sonnet · medium | ⬜ Not started | | |
+| T3 Contact defaults, settings form, footer Facebook link | Sonnet · medium | ✅ Done | 77600dc | No `response_time` left; Facebook link `target=_blank` in footer on FAQ and /about; `mbg_fresh` has the six expected rows; settings save toast OK |
 | T4 Remove the inquiry form, API, inbox and dashboard counts | Sonnet · medium | ⬜ Not started | | |
 | T5 Migration `0008_faq_redesign` | Sonnet · low | ⬜ Not started | | |
 | T6 Docs, audit, evidence, PR | Opus · high | ⬜ Not started | | |
@@ -486,7 +486,7 @@ open, as `db-up` leaves them. At 1080 and 390 the rows only print boxes; what co
 
 **Model:** Sonnet 5.5, medium effort.
 
-**Status: ⬜ Not started.**
+**Status: ✅ Done — 77600dc. All five edits applied; every Done-when check passed.**
 
 **Files:** `db/content-defaults.mjs`, `app/admin/SettingsForm.jsx`, `app/SiteFooter.jsx`;
 evidence `docs/evidence/r5/t3/t3-contact-compare.md`, `t3-settings-compare.jpg`.
