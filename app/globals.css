@@ -2051,15 +2051,17 @@ img {
   }
 }
 
-/* Admin — Map2 placement + hotspot editors. */
+/* Admin — place placement + hotspot editors. The backdrop is the top-down
+   garden render, so a click here lands where the marker lands on /map. */
 .admin-placement {
   position: relative;
   width: 100%;
-  max-width: 720px;
+  max-width: 540px;
+  aspect-ratio: 1800 / 2000;
   overflow: hidden;
   border: 1px solid rgba(32, 46, 19, 0.25);
   border-radius: 12px;
-  background: #e9e6d3;
+  background: #2d3b21;
   cursor: crosshair;
   touch-action: none;
 }
@@ -2067,29 +2069,55 @@ img {
 .admin-placement img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: fill;
   pointer-events: none;
   user-select: none;
 }
 
+/* The other places, for context. */
+.admin-placement__other {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  background: #8a9186;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 16px;
+  text-align: center;
+  pointer-events: none;
+}
+
 .admin-placement__pin {
   position: absolute;
-  width: 22px;
-  height: 22px;
-  border: 3px solid #fff;
-  border-radius: 50% 50% 50% 0;
-  background: var(--pink);
-  transform: translate(-50%, -100%) rotate(-45deg);
+  z-index: 1;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #f54747;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
   pointer-events: none;
 }
 
-.admin-placement__pin::after {
-  content: "";
-  position: absolute;
-  inset: 5px;
-  border-radius: 50%;
-  background: #fff;
+/* The place number stands in for a card photo in the admin list. */
+.admin-card__media.admin-card__media--number {
+  display: grid;
+  place-items: center;
+  background: #f54747;
+  color: #fff;
+  font-size: 28px;
+  font-weight: 700;
 }
 
 .admin-hotspot {

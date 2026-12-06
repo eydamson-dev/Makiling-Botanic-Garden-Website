@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const TABS = [
-  { key: "stations", label: "Stations", href: "/admin/map/stations" },
+  { key: "stations", label: "Places", href: "/admin/map/stations" },
   { key: "plants", label: "Plants", href: "/admin/map/plants" },
 ];
 

@@ -5,7 +5,9 @@ import { useActionState, useState } from "react";
 import { deleteMap2StationAction } from "./actions";
 import { SaveToast } from "./AdminToast";
 
-export default function StationCard({ station, plants = [], index, count }) {
+// One place in the admin list (R1 D22): its number stands in for the card
+// photo, which places no longer have.
+export default function StationCard({ station, plants = [] }) {
   const [confirming, setConfirming] = useState(false);
   const [deleteState, deleteAction] = useActionState(
     deleteMap2StationAction,
@@ -16,20 +18,12 @@ export default function StationCard({ station, plants = [], index, count }) {
     <li className="admin-card">
       <SaveToast state={deleteState} />
 
-      <div className="admin-card__media">
-        {station.photo_path ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={station.photo_path} alt="" />
-        ) : (
-          <span className="admin-card__ph" aria-hidden="true" />
-        )}
+      <div className="admin-card__media admin-card__media--number">
+        <span>#{station.number}</span>
       </div>
 
       <div className="admin-card__body">
         <div className="admin-card__badges">
-          {station.eyebrow ? (
-            <span className="admin-badge admin-badge--tag">{station.eyebrow}</span>
-          ) : null}
           {!station.published ? <span className="admin-badge">Hidden</span> : null}
         </div>
 
@@ -65,7 +59,7 @@ export default function StationCard({ station, plants = [], index, count }) {
           </div>
         ) : (
           <p className="admin-card__meta admin-card__meta--muted">
-            No plants linked yet.
+            No plants here yet.
           </p>
         )}
       </div>

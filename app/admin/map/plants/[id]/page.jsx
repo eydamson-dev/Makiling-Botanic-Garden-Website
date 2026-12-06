@@ -28,7 +28,7 @@ export default async function EditPlantPage({ params }) {
   let stations = [];
   let hotspots = [];
   let photos = [];
-  let linkedStationIds = [];
+  let linkedStationId = null;
   try {
     [species, stations] = await Promise.all([
       getSpecies(numericId),
@@ -41,8 +41,7 @@ export default async function EditPlantPage({ params }) {
         getSpeciesPlaceId(numericId),
         getSpeciesPhotos(numericId),
       ]);
-      // R1: one place per plant (T4 turns the picker into a single select).
-      linkedStationIds = placeId == null ? [] : [placeId];
+      linkedStationId = placeId;
     }
   } catch (error) {
     console.error("getSpecies failed:", error.message);
@@ -66,7 +65,7 @@ export default async function EditPlantPage({ params }) {
         categories={SPECIES_CATEGORIES}
         hotspots={hotspots}
         stations={stations}
-        linkedStationIds={linkedStationIds}
+        linkedStationId={linkedStationId}
         photos={photos.map(({ path, alt }) => ({ path, alt: alt || "" }))}
       />
     </AdminShell>

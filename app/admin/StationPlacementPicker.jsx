@@ -2,13 +2,22 @@
 
 import { useRef, useState } from "react";
 
-// Visual placement editor: click or drag the marker over the real map artwork.
-// Coordinates are stored normalized (0..1) so they survive any display size.
-export default function StationPlacementPicker({ initialX = 0.5, initialY = 0.5 }) {
+// Visual placement editor: click or drag the marker over the top-down garden
+// render. The render is exactly the map frame (R1 D10), so a click here lands
+// where the marker lands on /map. Coordinates are stored normalized (0..1).
+export default function StationPlacementPicker({
+  initialX = 0.5,
+  initialY = 0.5,
+  number,
+  others = [],
+  errorX,
+  errorY,
+}) {
   const [x, setX] = useState(Number(initialX));
   const [y, setY] = useState(Number(initialY));
   const hostRef = useRef(null);
   const draggingRef = useRef(false);
+  const error = errorX || errorY;
 
   function updateFromEvent(event) {
     const host = hostRef.current;
@@ -39,7 +48,7 @@ export default function StationPlacementPicker({ initialX = 0.5, initialY = 0.5 
     <fieldset className="admin-fieldset">
       <legend className="admin-field__label">Map position</legend>
       <p className="admin-hint">
-        Click or drag to place the station pin. Stored as normalized coordinates
+        Click or drag to set the marker. Grey dots are the other places. Position
         ({x.toFixed(3)}, {y.toFixed(3)}).
       </p>
 
@@ -55,13 +64,36 @@ export default function StationPlacementPicker({ initialX = 0.5, initialY = 0.5 
         onPointerCancel={pointerUp}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/map2/map.webp" alt="Garden map" draggable={false} />
+        <img
+          src="/images/map/garden-topdown.webp"
+          alt="Garden map, top view"
+          width={1800}
+          height={2000}
+          draggable={false}
+        />
+        {others.map((other) => (
+          <span
+            key={other.id}
+            className="admin-placement__other"
+            style={{
+              left: `${Number(other.map_x) * 100}%`,
+              top: `${Number(other.map_y) * 100}%`,
+            }}
+            aria-hidden="true"
+          >
+            {other.number}
+          </span>
+        ))}
         <span
           className="admin-placement__pin"
           style={{ left: `${x * 100}%`, top: `${y * 100}%` }}
           aria-hidden="true"
-        />
+        >
+          {number || ""}
+        </span>
       </div>
+
+      {error ? <span className="field__error">{error}</span> : null}
     </fieldset>
   );
 }

@@ -29,6 +29,9 @@ const NOTICES = {
   "species-added": "Species added.",
   "species-deleted": "Species deleted.",
   "faq-deleted": "FAQ deleted.",
+  "place-added": "Place added.",
+  "place-added-moved": "Place added. Plants from other places were moved here.",
+  "place-deleted": "Place deleted.",
 };
 
 let nextId = 0;
