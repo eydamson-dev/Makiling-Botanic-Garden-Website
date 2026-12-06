@@ -169,7 +169,7 @@ Status key: *Not started* · *In progress* · *In PR #n* · *Merged* (into `feat
 | R4 | About | `feat/about-redesign` | [R4-about.md](redesign/R4-about.md) | Merged `ae5cf22` | [#24](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/24) |
 | R5 | FAQ | `feat/faq-redesign` | [R5-faq.md](redesign/R5-faq.md) | Merged `95a099f` | [#25](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/25) |
 | R3 | Landing | `feat/landing-redesign` | [R3-landing.md](redesign/R3-landing.md) | Merged `3f661bf` | [#26](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/26) |
-| R2 | Species & Plants | `feat/species-redesign` | | Not started | |
+| R2 | Species & Plants | `feat/species-redesign` | [R2-species.md](redesign/R2-species.md) | In progress | |
 | R1 | 3D map | `feat/map-3d` | | Not started | |
 | — | Ship: `feat/redesign` → `main` | `feat/redesign` | | Not started | |
 
@@ -212,6 +212,10 @@ resolved or recorded below, screenshots embedded in the PR, and this checklist u
 - [ ] Results line + sort dropdown
 - [ ] New cards (photo, status pill, name, scientific name, area, "View Description →")
 - [ ] "View Description" opens the plant profile pop-up
+- [ ] Migration `0009_species_profile`: family, origin, uses, trivia, references; `species_photos` gallery (R2 D6, D9)
+- [ ] Admin: profile fields and photo gallery editor (up to 12, cover first) (R2 D6, D9)
+- [ ] PlantDetails pop-up: tabs, gallery, facts, sections, previous/next (Figma `648:6114`, R2 D5, D16–D20)
+- [ ] `SpeciesExplorer`, `PageHeader` and the old species CSS removed (R2 D24)
 
 ### R3 — Landing
 
@@ -332,6 +336,7 @@ Mount Makiling, Mini falls, Natural pool, Boardwalk, MBG Cafe and Souvenir Shop.
   legend; MBG corrects it in `/admin/map`.
 - Timeline archive photos (six placeholders on `/about`); originals of the team photo and org chart (Figma copies ship since R4); org chart typos to confirm ("GENETAL ADMINISTRATIVE", "BOTANIC GARDESNS"); Do/Don't text; FAQ answers; the next FAQ holiday poster (the current one covers December–January 1).
 - Real plant and house models (the current `.blend` files are samples).
+- **Deferred (owner, 2026-12-06):** leftover upload files: deleting a plant keeps its 3D model and poster uploads, and photos uploaded on a never-saved form stay on disk (R2 *Open questions*). Decide whether to drop `/map2` completely after R1 (R2 D8).
 
 ## Risks
 
