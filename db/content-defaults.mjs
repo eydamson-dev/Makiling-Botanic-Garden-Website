@@ -54,7 +54,18 @@ export const DEFAULT_PLANTS = [
       "https://www.stuartxchange.org/Kahoi-dalaga.html",
       "https://en.wikipedia.org/wiki/Mussaenda_philippica",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/dona-aurora-1.webp",
+        alt: "Doña Aurora: a shrub covered in white calyx lobes",
+        credit: "Photo: M108t, CC BY 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Mussaenda_philippica_in_Southeast_Botanical_Garden,_Okinawa_1.jpg",
+      },
+      {
+        src: "/images/plants/dona-aurora-2.webp",
+        alt: "Doña Aurora: flowers with white calyx lobes and a small yellow flower",
+        credit: "Photo: M108t, CC BY 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Mussaenda_philippica_%27Aurora%27_in_Tropical_Dream_Center,_Motobu,_Okinawa.jpg",
+      },
+    ],
   },
   // 2
   {
@@ -82,7 +93,18 @@ export const DEFAULT_PLANTS = [
       "https://www.stuartxchange.org/Kamuning.html",
       "https://en.wikipedia.org/wiki/Murraya_paniculata",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/kamuning-1.webp",
+        alt: "Kamuning: a flowering shrub",
+        credit: "Photo: Vijayanrajapuram, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Murraya_paniculata_at_Madikai_Ambalathukara_02.jpg",
+      },
+      {
+        src: "/images/plants/kamuning-2.webp",
+        alt: "Kamuning: white, scented flowers",
+        credit: "Photo: Vijayanrajapuram, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Murraya_paniculata_flower_captured_by_Vijayanrajapuram.jpg",
+      },
+    ],
   },
   // 3
   {
@@ -110,7 +132,18 @@ export const DEFAULT_PLANTS = [
       "https://www.stuartxchange.org/IlangIlang.html",
       "https://en.wikipedia.org/wiki/Cananga_odorata",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/ilang-ilang-1.webp",
+        alt: "Ilang-ilang: a mature tree",
+        credit: "Photo: Steve Fitzgerald, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Cananga_odorata_SF26077-01.jpg",
+      },
+      {
+        src: "/images/plants/ilang-ilang-2.webp",
+        alt: "Ilang-ilang: a yellow flower",
+        credit: "Photo: Prenn, CC BY-SA 3.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Cananga_odorata_02.JPG",
+      },
+    ],
   },
   // 4
   {
@@ -138,7 +171,18 @@ export const DEFAULT_PLANTS = [
       "https://www.stuartxchange.org/Pakpak-Lauin.html",
       "https://en.wikipedia.org/wiki/Asplenium_nidus",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/bird-s-nest-fern-1.webp",
+        alt: "Bird's-nest Fern: a fern rosette on the forest floor",
+        credit: "Photo: Steve Fitzgerald, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Asplenium-nidus-SF24082-01.jpg",
+      },
+      {
+        src: "/images/plants/bird-s-nest-fern-2.webp",
+        alt: "Bird's-nest Fern: a glossy green rosette of fronds",
+        credit: "Photo: Steve Fitzgerald, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Asplenium-nidus-SF24240-01.jpg",
+      },
+    ],
   },
   // 5
   {
@@ -166,7 +210,18 @@ export const DEFAULT_PLANTS = [
       "https://www.iucnredlist.org/species/33241/2835450",
       "https://www.stuartxchange.org/Narra.html",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/narra-1.webp",
+        alt: "Narra: a tree in yellow bloom",
+        credit: "Photo: Zarate123, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Pterocarpus_indicus_in_the_Philippines.jpg",
+      },
+      {
+        src: "/images/plants/narra-2.webp",
+        alt: "Narra: a mature tree in a garden",
+        credit: "Photo: Richard N Horne, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Pterocarpus_indicus,_Burmese_rose_wood_tree_in_the_Penang_Botanic_Garden.jpg",
+      },
+    ],
   },
   {
     common_name: "Kalumpang",
@@ -193,7 +248,18 @@ export const DEFAULT_PLANTS = [
       "https://www.stuartxchange.org/Kalumpang.html",
       "https://en.wikipedia.org/wiki/Sterculia_foetida",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/kalumpang-1.webp",
+        alt: "Kalumpang: a spreading tree",
+        credit: "Photo: Wendy Cutler, CC BY-SA 2.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Sterculia-foetida-feuillage-15878689963_49f32da077_o.jpg",
+      },
+      {
+        src: "/images/plants/kalumpang-2.webp",
+        alt: "Kalumpang: a canopy with orange-brown foliage",
+        credit: "Photo: Sunil D'Monte, CC0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Sterculia_foetida_112877016.jpg",
+      },
+    ],
   },
   // 6
   {
@@ -220,7 +286,18 @@ export const DEFAULT_PLANTS = [
       "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:553618-1",
       "https://www.stuartxchange.org/Banaba.html",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/banaba-1.webp",
+        alt: "Banaba: a tree in pink bloom",
+        credit: "Photo: A. J. T. Johnsingh, WWF-India and NCF, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Lagerstroemia_speciosa,_Pride_of_India,_AJT_Johnsingh._P1010651.jpg",
+      },
+      {
+        src: "/images/plants/banaba-2.webp",
+        alt: "Banaba: a purple flower",
+        credit: "Photo: Vinayaraj, CC BY-SA 3.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Lagerstroemia_speciosa_27.JPG",
+      },
+    ],
   },
   // 7
   {
@@ -248,7 +325,18 @@ export const DEFAULT_PLANTS = [
       "https://www.stuartxchange.org/WalingWaling.html",
       "https://www.philippineplants.org/Families/Orchidaceae.html",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/waling-waling-orchid-1.webp",
+        alt: "Waling-Waling Orchid: flowers with white petals and a brown-red lip",
+        credit: "Photo: NasserHalaweh, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Orchidaceae_Vanda_sanderiana_1.1.jpg",
+      },
+      {
+        src: "/images/plants/waling-waling-orchid-2.webp",
+        alt: "Waling-Waling Orchid: a flowering plant against a dark background",
+        credit: "Photo: Motohiro Sunouchi, CC BY 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Vanda_sanderiana_(Rchb.f.)_Rchb.f.-_Gard._Chron.-_n.s.-_17-_588_(1882)._20241201_153841.jpg",
+      },
+    ],
   },
   {
     common_name: "Red Jade Vine",
@@ -293,7 +381,18 @@ export const DEFAULT_PLANTS = [
         z: 0.5,
       },
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/red-jade-vine-1.webp",
+        alt: "Red Jade Vine: a hanging cluster of orange-red flowers",
+        credit: "Photo: Steve Fitzgerald, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Mucuna_bennettii_SF25268-01.jpg",
+      },
+      {
+        src: "/images/plants/red-jade-vine-2.webp",
+        alt: "Red Jade Vine: flower clusters hanging in the canopy",
+        credit: "Photo: Steve Fitzgerald, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Mucuna-bennettii-SF24228-01.jpg",
+      },
+    ],
   },
   // 8
   {
@@ -325,7 +424,18 @@ export const DEFAULT_PLANTS = [
     model_path: "/models/plants/jade-vine.glb",
     model_poster_path: "/models/plants/jade-vine-poster.webp",
     hotspots: [],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/jade-vine-1.webp",
+        alt: "Jade Vine: a hanging cluster of turquoise flowers",
+        credit: "Photo: Rhododendrites, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Jade_vine_(70200).jpg",
+      },
+      {
+        src: "/images/plants/jade-vine-2.webp",
+        alt: "Jade Vine: turquoise flower clusters",
+        credit: "Photo: Photograph by Mike Peel (www.mikepeel.net)., CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:At_Royal_Botanic_Gardens,_Kew_2024_204.jpg",
+      },
+    ],
   },
   {
     common_name: "Philippine Ground Orchid",
@@ -352,7 +462,18 @@ export const DEFAULT_PLANTS = [
       "https://www.philippineplants.org/Families/Orchidaceae.html",
       "https://en.wikipedia.org/wiki/Spathoglottis_plicata",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/philippine-ground-orchid-1.webp",
+        alt: "Philippine Ground Orchid: a plant with pink-purple flowers",
+        credit: "Photo: Obsidian Soul, CC0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Spathoglottis_plicata_(Philippine_ground_orchid)_1.jpg",
+      },
+      {
+        src: "/images/plants/philippine-ground-orchid-2.webp",
+        alt: "Philippine Ground Orchid: a pink flower close up",
+        credit: "Photo: Filo gèn', CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Spathoglottis_plicata,_flower.jpg",
+      },
+    ],
   },
   // 9
   {
@@ -380,7 +501,18 @@ export const DEFAULT_PLANTS = [
       "https://www.stuartxchange.org/Timbangan.html",
       "https://en.wikipedia.org/wiki/Aristolochia_tagala",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/philippine-dutchman-s-pipe-1.webp",
+        alt: "Philippine Dutchman's Pipe: a vine climbing a trellis",
+        credit: "Photo: Steve Fitzgerald, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Aristolochia-acuminata-SF24182-01.jpg",
+      },
+      {
+        src: "/images/plants/philippine-dutchman-s-pipe-2.webp",
+        alt: "Philippine Dutchman's Pipe: the hooked flower",
+        credit: "Photo: Steve Fitzgerald, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Aristolochia-acuminata-SF25058-02.jpg",
+      },
+    ],
   },
   {
     common_name: "Kapal-kapal",
@@ -407,7 +539,18 @@ export const DEFAULT_PLANTS = [
       "https://www.stuartxchange.org/Kapal-kapal.html",
       "https://en.wikipedia.org/wiki/Calotropis_gigantea",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/kapal-kapal-1.webp",
+        alt: "Kapal-kapal: a shrub with a flower cluster",
+        credit: "Photo: Vengolis, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Calotropis_gigantea_3137.jpg",
+      },
+      {
+        src: "/images/plants/kapal-kapal-2.webp",
+        alt: "Kapal-kapal: a flower seen close up",
+        credit: "Photo: Sandipoutsider, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:The_side_view_of_Giant_Milkweed_(Calotropis_gigantea)_(%E0%A6%86%E0%A6%95%E0%A6%A8%E0%A7%8D%E0%A6%A6)_flower_WLB_DSC_0255.jpg",
+      },
+    ],
   },
   // 10
   {
@@ -434,7 +577,18 @@ export const DEFAULT_PLANTS = [
       "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:579210-1",
       "https://www.stuartxchange.org/Santol.html",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/santol-1.webp",
+        alt: "Santol: foliage with young fruit",
+        credit: "Photo: Татьяна Максимова, CC BY 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Sandoricum_koetjape_251714778.jpg",
+      },
+      {
+        src: "/images/plants/santol-2.webp",
+        alt: "Santol: ripe yellow fruit",
+        credit: "Photo: portioid, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Sandoricum_koetjape_296681664.jpg",
+      },
+    ],
   },
   {
     common_name: "Lanzones",
@@ -461,7 +615,18 @@ export const DEFAULT_PLANTS = [
       "https://www.stuartxchange.org/Lansones.html",
       "https://en.wikipedia.org/wiki/Lansium_domesticum",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/lanzones-1.webp",
+        alt: "Lanzones: fruit clusters hanging from a branch",
+        credit: "Photo: Mike Gonzalez (TheCoffee), CC BY-SA 3.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Lanzones.jpg",
+      },
+      {
+        src: "/images/plants/lanzones-2.webp",
+        alt: "Lanzones: a bunch of harvested fruit",
+        credit: "Photo: Dr. Alexey Yakovlev, CC BY-SA 2.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Lansium_domesticum_(Meliaceae)_%E2%80%93_langsat_(49970785386).jpg",
+      },
+    ],
   },
   // 11
   {
@@ -489,7 +654,18 @@ export const DEFAULT_PLANTS = [
       "https://www.stuartxchange.org/Lagundi.html",
       "https://en.wikipedia.org/wiki/Vitex_negundo",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/lagundi-1.webp",
+        alt: "Lagundi: a plant with pale blue flowers",
+        credit: "Photo: Alex Abair, CC BY 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Vitex_negundo_306708062.jpg",
+      },
+      {
+        src: "/images/plants/lagundi-2.webp",
+        alt: "Lagundi: compound leaves with five leaflets",
+        credit: "Photo: Alex Abair, CC BY 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Vitex_negundo_415168109.jpg",
+      },
+    ],
   },
   {
     common_name: "Sambong",
@@ -516,7 +692,18 @@ export const DEFAULT_PLANTS = [
       "https://www.stuartxchange.org/Sambong.html",
       "https://en.wikipedia.org/wiki/Blumea_balsamifera",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/sambong-1.webp",
+        alt: "Sambong: a leafy plant",
+        credit: "Photo: Daramlagon, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Lakad-bulan_-_Blumea_balsamifera_(Philippines).jpg",
+      },
+      {
+        src: "/images/plants/sambong-2.webp",
+        alt: "Sambong: leaves and flower heads",
+        credit: "Photo: David E Mead, CC0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Sambong_(Blumea_balsamifera).jpg",
+      },
+    ],
   },
   {
     common_name: "Akapulko",
@@ -542,7 +729,18 @@ export const DEFAULT_PLANTS = [
       "https://www.stuartxchange.org/Akapulko.html",
       "https://en.wikipedia.org/wiki/Senna_alata",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/akapulko-1.webp",
+        alt: "Akapulko: a tall yellow flower spike",
+        credit: "Photo: Ajaykuyiloor (talk), CC BY 3.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Senna_alata_01.jpg",
+      },
+      {
+        src: "/images/plants/akapulko-2.webp",
+        alt: "Akapulko: a plant with pinnate leaves",
+        credit: "Photo: Nativeplants garden, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Senna_alata_8.jpg",
+      },
+    ],
   },
   // 12
   {
@@ -568,7 +766,18 @@ export const DEFAULT_PLANTS = [
       "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:69546-1",
       "https://www.stuartxchange.org/Dao.html",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/dao-1.webp",
+        alt: "Dao: a young tree with a fan of pinnate leaves",
+        credit: "Photo: Bibamwen, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Dracontomelon_dao_jeune_plan.jpg",
+      },
+      {
+        src: "/images/plants/dao-2.webp",
+        alt: "Dao: the buttress at the base of a mature trunk",
+        credit: "Photo: Bibamwen, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Dracontomelon_dao_racines_palettes_Laos.jpg",
+      },
+    ],
   },
   // 13
   {
@@ -600,7 +809,18 @@ export const DEFAULT_PLANTS = [
     model_path: "/models/plants/medinilla.glb",
     model_poster_path: "/models/plants/medinilla-poster.webp",
     hotspots: [],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/medinilla-1.webp",
+        alt: "Medinilla: a hanging flower cluster with pink bracts",
+        credit: "Photo: Rhododendrites, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Medinilla_magnifica_(70487).jpg",
+      },
+      {
+        src: "/images/plants/medinilla-2.webp",
+        alt: "Medinilla: a plant in bloom in a greenhouse",
+        credit: "Photo: Mokkie, CC BY-SA 3.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Rose_Grape_(Medinilla_magnifica)_3.jpg",
+      },
+    ],
   },
   // 14
   {
@@ -628,7 +848,18 @@ export const DEFAULT_PLANTS = [
       "https://www.stuartxchange.org/Sampaguita.html",
       "https://en.wikipedia.org/wiki/Jasminum_sambac",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/sampaguita-1.webp",
+        alt: "Sampaguita: double white flowers",
+        credit: "Photo: Taken by Fanghong, CC BY-SA 3.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:JasminumSambac.jpg",
+      },
+      {
+        src: "/images/plants/sampaguita-2.webp",
+        alt: "Sampaguita: a potted shrub with white flowers",
+        credit: "Photo: Dinkun Chen, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Jasminum_sambac_in_China.jpg",
+      },
+    ],
   },
   {
     common_name: "Santan",
@@ -655,7 +886,18 @@ export const DEFAULT_PLANTS = [
       "https://www.stuartxchange.org/Santan.html",
       "https://en.wikipedia.org/wiki/Ixora_coccinea",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/santan-1.webp",
+        alt: "Santan: a cluster of red flowers",
+        credit: "Photo: Challiyan at Malayalam Wikipedia, CC BY-SA 2.5, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:%E0%B4%9A%E0%B5%86%E0%B4%A4%E0%B5%8D%E0%B4%A4%E0%B4%BF%E0%B4%AA%E0%B5%8D%E0%B4%AA%E0%B5%82.jpg",
+      },
+      {
+        src: "/images/plants/santan-2.webp",
+        alt: "Santan: pink-red flower heads above glossy leaves",
+        credit: "Photo: Wilfredo Rodríguez (Wilfredor), CC0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Ixora_coccinea_(Rubiaceae).jpg",
+      },
+    ],
   },
   // 15
   {
@@ -683,7 +925,18 @@ export const DEFAULT_PLANTS = [
       "https://www.stuartxchange.org/Mabolo.html",
       "https://en.wikipedia.org/wiki/Diospyros_blancoi",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/kamagong-1.webp",
+        alt: "Kamagong: a fruit held in the hand",
+        credit: "Photo: Symoum Syfullah Priyo, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Diospyros_blancoi_or_Velvet_apple.jpg",
+      },
+      {
+        src: "/images/plants/kamagong-2.webp",
+        alt: "Kamagong: glossy green leaves",
+        credit: "Photo: Sus scrofa, CC BY 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Diospyros_blancoi_412876949.jpg",
+      },
+    ],
   },
   {
     common_name: "Philippine Teak",
@@ -710,7 +963,18 @@ export const DEFAULT_PLANTS = [
       "https://uses.plantnet-project.org/en/Tectona_philippinensis_(PROSEA)",
       "https://theatercomplex.upd.edu.ph/washingtonsycip/philippine-teak/",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/philippine-teak-1.webp",
+        alt: "Philippine Teak: a tree in its forest setting",
+        credit: "Photo: Paul Christian B. Yang-ed, CC0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Philippine_Teak_(Tectona_philippinensis)--an_endangered_and_endemic_tree_01.jpg",
+      },
+      {
+        src: "/images/plants/philippine-teak-2.webp",
+        alt: "Philippine Teak: a slender trunk and canopy",
+        credit: "Photo: Paul Christian B. Yang-ed, CC0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Philippine_Teak_(Tectona_philippinensis)--an_endangered_and_endemic_tree_02.jpg",
+      },
+    ],
   },
   // 16
   {
@@ -738,7 +1002,18 @@ export const DEFAULT_PLANTS = [
       "https://www.stuartxchange.org/TorchGinger.html",
       "https://en.wikipedia.org/wiki/Etlingera_elatior",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/torch-ginger-1.webp",
+        alt: "Torch Ginger: a red-pink torch flower head",
+        credit: "Photo: Krzysztof Ziarnek, Kenraiz, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Etlingera_elatior_kz01.jpg",
+      },
+      {
+        src: "/images/plants/torch-ginger-2.webp",
+        alt: "Torch Ginger: flower heads among tall leafy stems",
+        credit: "Photo: Moon rabbit 365, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Etlingera_elatior_in_St.Lucia_(by_Moon_rabbit_365).jpg",
+      },
+    ],
   },
   {
     common_name: "Luya",
@@ -765,7 +1040,18 @@ export const DEFAULT_PLANTS = [
       "https://www.stuartxchange.org/Luya.html",
       "https://en.wikipedia.org/wiki/Ginger",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/luya-1.webp",
+        alt: "Luya: a clump of leafy stems above the rhizomes",
+        credit: "Photo: Steffen Bauer (www.saatpilot.de), CC BY 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Zingiber_officinale_(ginger),_ginger_clump_with_leafy_stems_and_a_pale_rhizome_visible_at_the_soil_surface_(SaatPilot).jpg",
+      },
+      {
+        src: "/images/plants/luya-2.webp",
+        alt: "Luya: upright leafy shoots",
+        credit: "Photo: Steffen Bauer (www.saatpilot.de), CC BY 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Zingiber_officinale_(ginger),_clump_of_upright_leafy_shoots_with_narrow_leaves_(SaatPilot).jpg",
+      },
+    ],
   },
   // 17
   {
@@ -793,7 +1079,13 @@ export const DEFAULT_PLANTS = [
       "https://uses.plantnet-project.org/en/Caryota_(PROSEA)",
       "https://en.wikipedia.org/wiki/Caryota",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/pugahan-1.webp",
+        alt: "Pugahan: a dense cluster of fruits",
+        credit: "Photo: ANNE LOTTE, CC BY 2.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Natur_(15450133435).jpg",
+      },
+    ],
   },
   {
     common_name: "Kaong",
@@ -819,7 +1111,18 @@ export const DEFAULT_PLANTS = [
       "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:664261-1",
       "https://www.stuartxchange.org/Kaong.html",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/kaong-1.webp",
+        alt: "Kaong: the trunk of the palm",
+        credit: "Photo: Krzysztof Ziarnek, Kenraiz, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Arenga_pinnata_kz01.jpg",
+      },
+      {
+        src: "/images/plants/kaong-2.webp",
+        alt: "Kaong: a palm above a coastal hillside",
+        credit: "Photo: Oleg Kosterin, CC BY 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Arenga_pinnata_103590492.jpg",
+      },
+    ],
   },
   // 18
   {
@@ -874,7 +1177,18 @@ export const DEFAULT_PLANTS = [
       "https://www.philippineplants.org/Families/Dipterocarpaceae.html",
       "https://www.stuartxchange.org/LauanPuti.html",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/white-lauan-1.webp",
+        alt: "White Lauan: a young seedling in the nursery",
+        credit: "Photo: JDipterocarpus, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Shorea_contorta333.jpg",
+      },
+      {
+        src: "/images/plants/white-lauan-2.webp",
+        alt: "White Lauan: seedlings in the nursery with a name label",
+        credit: "Photo: JDipterocarpus, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Shorea_contorta68.jpg",
+      },
+    ],
   },
   // 19
   {
@@ -902,7 +1216,18 @@ export const DEFAULT_PLANTS = [
       "https://www.stuartxchange.org/Kauayan.html",
       "https://en.wikipedia.org/wiki/Bambusa_spinosa",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/kawayan-tinik-1.webp",
+        alt: "Kawayan Tinik: a clump of thorny bamboo beside water",
+        credit: "Photo: BreakdownDiode, CC BY-SA 3.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Bambusa_blumeana.jpg",
+      },
+      {
+        src: "/images/plants/kawayan-tinik-2.webp",
+        alt: "Kawayan Tinik: dense foliage of the clump",
+        credit: "Photo: Wibowo Djatmiko (Wie146), CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Bambus_blumean_160603-59102_ponr.JPG",
+      },
+    ],
   },
   {
     common_name: "Giant Bamboo",
@@ -929,7 +1254,18 @@ export const DEFAULT_PLANTS = [
       "https://uses.plantnet-project.org/en/Dendrocalamus_asper_(PROSEA)",
       "https://en.wikipedia.org/wiki/Dendrocalamus_asper",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/giant-bamboo-1.webp",
+        alt: "Giant Bamboo: thick culms at the base of a clump",
+        credit: "Photo: Daderot, CC0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Dendrocalamus_asper_-_McKee_Botanical_Garden_-_Vero_Beach,_Florida_-_DSC03214.jpg",
+      },
+      {
+        src: "/images/plants/giant-bamboo-2.webp",
+        alt: "Giant Bamboo: a tall clump along a path",
+        credit: "Photo: Daderot, CC0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Dendrocalamus_asper_%27Betung_Hitam%27_-_Marie_Selby_Botanical_Gardens_-_Sarasota,_Florida_-_DSC01212.jpg",
+      },
+    ],
   },
   // 20
   {
@@ -974,7 +1310,13 @@ export const DEFAULT_PLANTS = [
         z: 0.5,
       },
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/rafflesia-1.webp",
+        alt: "Rafflesia: old, blackened flowers on the forest floor",
+        credit: "Photo: Pauline Carmel Joy Eje, CC BY 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Rafflesia_lagascae_17310263.jpg",
+      },
+    ],
   },
   {
     common_name: "Tuai",
@@ -1001,7 +1343,18 @@ export const DEFAULT_PLANTS = [
       "https://www.stuartxchange.org/Tuai.html",
       "https://www.philippineplants.org/Families/Phyllanthaceae.html",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/tuai-1.webp",
+        alt: "Tuai: a mature tree with a rounded crown",
+        credit: "Photo: Geographer, CC BY-SA 3.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Bischofia_javanica.jpg",
+      },
+      {
+        src: "/images/plants/tuai-2.webp",
+        alt: "Tuai: leaves made of three leaflets",
+        credit: "Photo: Krzysztof Ziarnek, Kenraiz, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Bischofia_javanica_kz03.jpg",
+      },
+    ],
   },
   // 21
   {
@@ -1047,7 +1400,18 @@ export const DEFAULT_PLANTS = [
         z: 0.5,
       },
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/vanilla-orchid-1.webp",
+        alt: "Vanilla Orchid: a vine climbing a tree trunk",
+        credit: "Photo: Krzysztof Ziarnek, Kenraiz, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Vanilla_planifolia_kz02.jpg",
+      },
+      {
+        src: "/images/plants/vanilla-orchid-2.webp",
+        alt: "Vanilla Orchid: cured vanilla pods in a basket",
+        credit: "Photo: Diego Delso, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Vainilla_(Vanilla_planifolia),_Ampasipohy,_Nosy_Be,_Madagascar,_2025-09-21,_DD_25.jpg",
+      },
+    ],
   },
   // 22
   {
@@ -1075,7 +1439,18 @@ export const DEFAULT_PLANTS = [
       "https://www.stuartxchange.org/Anahaw.html",
       "https://www.philippineplants.org/Families/Arecaceae.html",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/anahaw-1.webp",
+        alt: "Anahaw: a fan palm with a shaggy trunk",
+        credit: "Photo: Krzysztof Ziarnek, Kenraiz, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Saribus_rotundifolius_kz02.jpg",
+      },
+      {
+        src: "/images/plants/anahaw-2.webp",
+        alt: "Anahaw: a tall fan palm",
+        credit: "Photo: Kumar83, CC BY-SA 3.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Livistonia_Rotundifolia.jpg",
+      },
+    ],
   },
   {
     common_name: "Buri",
@@ -1102,7 +1477,18 @@ export const DEFAULT_PLANTS = [
       "https://www.stuartxchange.org/Buri.html",
       "https://en.wikipedia.org/wiki/Corypha_utan",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/buri-1.webp",
+        alt: "Buri: palms along a track",
+        credit: "Photo: coenobita, CC BY 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Corypha_utan_26137844.jpg",
+      },
+      {
+        src: "/images/plants/buri-2.webp",
+        alt: "Buri: a tall palm at the end of its life, topped with flower stalks",
+        credit: "Photo: Bruceanthro at English Wikipedia, CC BY-SA 3.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:CabbagePalm01.jpg",
+      },
+    ],
   },
   // 23
   {
@@ -1130,7 +1516,18 @@ export const DEFAULT_PLANTS = [
       "https://www.stuartxchange.org/EucalyptusDeglupta.html",
       "https://en.wikipedia.org/wiki/Eucalyptus_deglupta",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/bagras-1.webp",
+        alt: "Bagras: a tall trunk with smooth pale bark",
+        credit: "Photo: Photo by David J. Stang, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Eucalyptus_deglupta_8zz.jpg",
+      },
+      {
+        src: "/images/plants/bagras-2.webp",
+        alt: "Bagras: peeling bark on a young trunk",
+        credit: "Photo: Photo by David J. Stang, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Eucalyptus_deglupta_12zz.jpg",
+      },
+    ],
   },
   {
     common_name: "Duhat",
@@ -1157,7 +1554,18 @@ export const DEFAULT_PLANTS = [
       "https://www.stuartxchange.org/Duhat.html",
       "https://www.philippineplants.org/Families/Myrtaceae.html",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/duhat-1.webp",
+        alt: "Duhat: a plate of ripe dark purple fruits",
+        credit: "Photo: Khả Vân Đại Hãn, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Syzygium_cumini_(black_plum).jpg",
+      },
+      {
+        src: "/images/plants/duhat-2.webp",
+        alt: "Duhat: glossy green leaves",
+        credit: "Photo: Steve Fitzgerald, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Syzygium-cumini-SF24280-05.jpg",
+      },
+    ],
   },
   // 24
   {
@@ -1212,7 +1620,18 @@ export const DEFAULT_PLANTS = [
       "https://www.stuartxchange.org/Rimas.html",
       "https://en.wikipedia.org/wiki/Breadfruit",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/rimas-1.webp",
+        alt: "Rimas: a green fruit among deeply lobed leaves",
+        credit: "Photo: Forest & Kim Starr, CC BY 3.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Starr_031209-0031_Artocarpus_altilis.jpg",
+      },
+      {
+        src: "/images/plants/rimas-2.webp",
+        alt: "Rimas: a large lobed leaf",
+        credit: "Photo: Manojk, CC BY-SA 3.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Artocarpus_altilis_%E0%B4%95%E0%B4%9F%E0%B4%AA%E0%B5%8D%E0%B4%B2%E0%B4%BE%E0%B4%B5%E0%B5%8D.jpg",
+      },
+    ],
   },
   {
     common_name: "Antipolo",
@@ -1267,7 +1686,18 @@ export const DEFAULT_PLANTS = [
       "https://www.philippineplants.org/Families/Lamiaceae.html",
       "https://en.wikipedia.org/wiki/Vitex_parviflora",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/molave-1.webp",
+        alt: "Molave: a tree with a rounded crown",
+        credit: "Photo: Judgefloro, CC0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:0546jfIba_Ibayo_Schools_Roads_Trees_Hagonoy,_Bulacanfvf_23.jpg",
+      },
+      {
+        src: "/images/plants/molave-2.webp",
+        alt: "Molave: flowers and leaves",
+        credit: "Photo: Forest and Kim Starr, CC BY 3.0 us, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Starr-091104-9126-Vitex_parviflora-flowers_and_leaves-Kahanu_Gardens_NTBG_Kaeleku_Hana-Maui_(24895355111).jpg",
+      },
+    ],
   },
   // 26
   {
@@ -1294,7 +1724,18 @@ export const DEFAULT_PLANTS = [
       "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:853688-1",
       "https://www.stuartxchange.org/Hauili.html",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/hauili-1.webp",
+        alt: "Hauili: a leafy shrub",
+        credit: "Photo: Steve Fitzgerald, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Ficus-septica-SF26038-01.jpg",
+      },
+      {
+        src: "/images/plants/hauili-2.webp",
+        alt: "Hauili: small figs on a branch",
+        credit: "Photo: Junglenut, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Ficus-septica-SF23312-02.jpg",
+      },
+    ],
   },
   // 27
   {
@@ -1367,7 +1808,18 @@ export const DEFAULT_PLANTS = [
       "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:60444565-2",
       "https://www.stuartxchange.org/Biga.html",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/biga-1.webp",
+        alt: "Biga: large glossy leaves beside a stairway",
+        credit: "Photo: Fred Hsu on en.wikipedia, CC BY-SA 3.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Taiwan_2009_JinGuaShi_Historic_Gold_Mine_Abandoned_Trail_Giant_Taro_Elephant_Ear_Taro_FRD_8760.jpg",
+      },
+      {
+        src: "/images/plants/biga-2.webp",
+        alt: "Biga: a plant with huge arrow-shaped leaves",
+        credit: "Photo: Kelly2357, CC BY-SA 4.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Alocasia_macrorrhizos_young_2.jpg",
+      },
+    ],
   },
   // 29
   {
@@ -1423,7 +1875,18 @@ export const DEFAULT_PLANTS = [
       "https://uses.plantnet-project.org/en/Coffea_liberica_(PROSEA)",
       "https://en.wikipedia.org/wiki/Kapeng_barako",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/kapeng-barako-1.webp",
+        alt: "Kapeng Barako: a coffee tree on a hillside",
+        credit: "Photo: DXLINH, CC BY-SA 3.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Coffee_tree_chary.jpg",
+      },
+      {
+        src: "/images/plants/kapeng-barako-2.webp",
+        alt: "Kapeng Barako: dark green leaves with ripening berries",
+        credit: "Photo: Dinesh Valke from Thane, India, CC BY-SA 2.0, Wikimedia Commons — https://commons.wikimedia.org/wiki/File:Coffea_liberica_(5597934575).jpg",
+      },
+    ],
   },
   // Sample models: hidden and unplaced until MBG names them in /admin/map/plants (D12).
   {
