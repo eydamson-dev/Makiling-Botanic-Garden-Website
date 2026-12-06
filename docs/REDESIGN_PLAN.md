@@ -168,7 +168,7 @@ Status key: *Not started* · *In progress* · *In PR #n* · *Merged* (into `feat
 | R0 | Foundation | `feat/foundation-redesign` | [R0-foundation.md](redesign/R0-foundation.md) | Merged `62e6944` | [#23](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/23) |
 | R4 | About | `feat/about-redesign` | [R4-about.md](redesign/R4-about.md) | Merged `ae5cf22` | [#24](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/24) |
 | R5 | FAQ | `feat/faq-redesign` | [R5-faq.md](redesign/R5-faq.md) | Merged `95a099f` | [#25](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/25) |
-| R3 | Landing | `feat/landing-redesign` | | Not started | |
+| R3 | Landing | `feat/landing-redesign` | [R3-landing.md](redesign/R3-landing.md) | In progress | |
 | R2 | Species & Plants | `feat/species-redesign` | | Not started | |
 | R1 | 3D map | `feat/map-3d` | | Not started | |
 | — | Ship: `feat/redesign` → `main` | `feat/redesign` | | Not started | |
@@ -219,6 +219,7 @@ resolved or recorded below, screenshots embedded in the PR, and this checklist u
 - [ ] "find your way…" section with the interim Figma map picture (`I550:770;530:409`) linking to the Explore Map target (`/map2` until R1)
 - [ ] "Get to know our featured plants" photo band
 - [ ] "Simple steps to plan your visit" (4 steps) + visitor group photo
+- [ ] `CurvedTitle` component and the unused Landing images (`garden-map.jpg`, `plant-band.jpg`) removed (R3 D4, D15)
 
 ### R4 — About
 
