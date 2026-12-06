@@ -114,7 +114,7 @@ the recommended Claude model and effort for the build session.
 
 | Task | Model | Status | Code commit | Outcome |
 |------|-------|--------|-------------|---------|
-| T1 Baseline shots + assets | Haiku · low | ⬜ Not started | | |
+| T1 Baseline shots + assets | Haiku · low | ✅ Done | 96318be | Assets and four baseline shots committed. Baseline measure: page height 3193 at 1440 (expected); sign-in lands on `/admin/inquiries` |
 | T2 FAQ page (header, accordion, Do/Don't, contact + poster) | Opus · high | ⬜ Not started | | |
 | T3 Contact defaults, settings form, footer Facebook link | Sonnet · medium | ⬜ Not started | | |
 | T4 Remove the inquiry form, API, inbox and dashboard counts | Sonnet · medium | ⬜ Not started | | |
@@ -339,7 +339,7 @@ open, as `db-up` leaves them. At 1080 and 390 the rows only print boxes; what co
 
 **Model:** Haiku 5.5, low effort (grunt), plus one **(main)** step.
 
-**Status: ⬜ Not started.**
+**Status: ✅ Done (`96318be`).** Assets and baseline shots committed; the poster shows the holiday schedule; the baseline dashboard shows 1 test inquiry.
 
 **Files:** new `public/images/faq/titles/faq.svg`, `public/images/faq/titles/rules.svg`,
 `public/images/faq/holiday-poster.webp`, `docs/evidence/r5/baseline/before-faq-1440.png`,
@@ -396,9 +396,9 @@ open, as `db-up` leaves them. At 1080 and 390 the rows only print boxes; what co
    `before-admin-1440.png`: the dashboard with inquiry counts. Then commit (subject below).
 
 **Done when:**
-- [ ] The two SVGs are 974×81 and 427×59 with one `feTurbulence` each; the poster is 1920×1080
+- [x] The two SVGs are 974×81 and 427×59 with one `feTurbulence` each; the poster is 1920×1080
       and between 150 and 230 KB.
-- [ ] Four baseline PNGs exist; `git status --short` matches step 5.4.
+- [x] Four baseline PNGs exist; `git status --short` matches step 5.4.
 
 **Evidence:** `t1-assets-compare.md` (nothing changes on screen) and the four baseline shots.
 
