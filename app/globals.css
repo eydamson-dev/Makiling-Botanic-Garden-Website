@@ -1550,7 +1550,8 @@ img {
    beside its marker inside .explore-stage-wrap, or below the map at <= 760. */
 .explore-card {
   position: absolute;
-  z-index: 5;
+  /* Above the markers' inline z-index (max 999, R1 D13) so the card never hides under one. */
+  z-index: 1001;
   width: 325px;
 }
 
