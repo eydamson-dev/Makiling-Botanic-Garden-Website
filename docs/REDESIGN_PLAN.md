@@ -125,24 +125,42 @@ All work goes through the integration branch **`feat/redesign`** (created from `
 in a single deploy, merged with a **merge commit**. Fixes that land on `main` meanwhile are
 merged into `feat/redesign` (no rebase).
 
-## Workflow — one session per milestone
+## Workflow — one planning session, then one session per task
 
-Each milestone (R0–R5, and the final ship) runs in its **own AI session**:
+Each milestone (R0–R5, and the final ship) is **planned in one AI session** and **built in one new
+session per task** (owner, 2026-12-06: keeps each session's context small to save usage and tokens):
 
-1. **Start:** read this file (Decisions, the milestone's checklist under *Progress*), the vault
-   project note's Traps and Handoff, and any earlier milestone plans the work depends on.
-   `git fetch --prune`; if the previous milestone's PR is merged, set its row to *Merged*.
+1. **Start (planning session):** read this file (Decisions, the milestone's checklist under
+   *Progress*), the vault project note's Traps and Handoff, and any earlier milestone plans the work
+   depends on. `git fetch --prune`; if the previous milestone's PR is merged, set its row to *Merged*.
 2. **Branch** from the latest `origin/feat/redesign` (the branch named in the Progress table).
 3. **Detailed plan:** inspect the milestone's Figma nodes and the code it touches, then write
    `docs/redesign/R<n>-<name>.md`: scope, Figma node map, files to change, data/migration
-   changes, step-by-step tasks, test plan, open questions. Link it in the Progress table.
+   changes, step-by-step tasks, test plan, open questions. Link it in the Progress table. Built for
+   per-task sessions:
+   - every task has a **Model** line (the main session's model and effort) and a **Read:** line
+     (the plan sections, appendices and outside docs that task's session needs);
+   - models: **Opus · high** for tasks that write new components, data layers or admin flows;
+     **Sonnet** for setup, docs and the PR task; **Haiku** as the main session only when every main
+     step is mechanical; grunt (Haiku) supports every task;
+   - the plan's *Progress* table has a `[ ]`/`[x]` **Done** column, the model per task and a
+     copy-paste **start prompt** per task;
+   - a test script written from a spec is written in the task that builds what it tests.
 4. **Approval:** the owner reviews the plan in the session. **No code before the plan is
    approved.** Approved changes to scope go into the plan file and this file's checklist.
-5. **Build** the milestone; keep its checklist ticked as tasks land. Each task ends with its
-   old-vs-new evidence in its own folder, `docs/evidence/r<n>/t<k>/` (`scripts/evidence/compare.sh`; rules in
-   `AGENTS.md` → *Git workflow*), and the plan's test plans name the pages to compare.
-6. **PR** into `feat/redesign` with test steps, test evidence (build, figma-fidelity audit,
-   inline screenshots, including the per-task comparisons) and the row set to *In PR #n*. Not a draft once the work is done.
+5. **Build, one new session per task:** open a session on the model the task's Progress row
+   gives and paste its start prompt. Choose the model when the session opens and keep it (switching
+   mid-session discards the prompt cache). The session reads `AGENTS.md`, the vault Traps and
+   Handoff, the plan's rules, *Quick reference* and *Progress*, and only its task's **Read:** line,
+   never the whole plan. Grunt takes **batches** of mechanical steps and commands with long output;
+   a single quick command (`mkdir`, `git status`, one `grep`) runs inline in the main session. The
+   task ends with its done commit (Progress row `[x]`, this file's checklist ticked as items land),
+   and the session updates the vault Handoff's next step and stops. Each task ends with its
+   old-vs-new evidence in its own folder, `docs/evidence/r<n>/t<k>/` (`scripts/evidence/compare.sh`;
+   rules in `AGENTS.md` → *Git workflow*), and the plan's test plans name the pages to compare.
+6. **PR** (the last task's session) into `feat/redesign` with test steps, test evidence (build,
+   figma-fidelity audit, inline screenshots, including the per-task comparisons) and the row set to
+   *In PR #n*. Not a draft once the work is done.
 7. **Merge:** the owner verifies and asks for the merge; it is **squash-merged into
    `feat/redesign`**, never into `main`. Delete the milestone branch.
 8. **End:** update the vault Handoff with the PR link and the next milestone.

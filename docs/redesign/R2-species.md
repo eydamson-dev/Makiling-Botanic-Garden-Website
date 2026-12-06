@@ -27,10 +27,12 @@ Status: **approved by the owner (2026-12-06)**. Build starts with T1.
   **PR target:** `feat/redesign`, never `main`.
 - **Base commit for every `file:line` below:** `b374b2e`. Grunt inventoried every referenced file
   at that commit (2026-12-06, four inventories).
-- **Read first (build session):** `AGENTS.md`, the vault project note's Traps and Handoff,
-  `docs/REDESIGN_PLAN.md` (Decisions, R2 checklist, Risks, Accepted deviations), this file, and
-  `docs/redesign/R3-landing.md` Appendix E (the `states.mjs` skeleton Appendix G reuses). Next 16
-  docs (AGENTS.md requires them before code): `node_modules/next/dist/docs/01-app/02-guides/lazy-loading.md`
+- **Read first (build sessions):** one session per task (rule 1). Every task session reads
+  `AGENTS.md`, the vault project note's Traps and Handoff, this file's *How to follow this plan*,
+  *Quick reference* and *Progress*, and then **only the task's own Read: line**. That line names
+  the sections and appendices of this file, the parts of `docs/REDESIGN_PLAN.md` and
+  `docs/redesign/R3-landing.md`, and the Next 16 docs the task needs; never read this whole file.
+  The Next 16 docs (AGENTS.md requires them before code; T4 and T5 read them): `node_modules/next/dist/docs/01-app/02-guides/lazy-loading.md`
   (`next/dynamic`; `ssr: false` works **only inside a Client Component**, so `PlantDetails` must be
   `"use client"`) and `node_modules/next/dist/docs/01-app/01-getting-started/04-linking-and-navigating.md`
   § *Native History API* (`window.history.replaceState` works with the App Router and does not
@@ -38,8 +40,12 @@ Status: **approved by the owner (2026-12-06)**. Build starts with T1.
 
 ## How to follow this plan (build session rules)
 
-1. **Do the tasks in order, T1 → T6.** Each starts from the previous task's commit and ends when
-   every box under its **Done when** is ticked.
+1. **One session per task, in order, T1 → T6.** Open a **new session** for each task on the model
+   its *Progress* row gives, and start it with that task's start prompt (*Progress*). Choose the
+   model when the session opens and keep it: switching models mid-session discards the prompt
+   cache. The session reads only what *Read first* and the task's **Read:** line name. Each task
+   starts from the previous task's done commit and ends when every box under its **Done when** is
+   ticked and its *Progress* row reads `[x]`; then the session stops.
 2. **Specs are exact.** Unlike R3, this plan gives component contracts, data shapes, CSS values and
    copy instead of whole files (the work is mostly new React state, not fixed positioning). Every
    value, name, path and string in the spec tables is binding. **If the spec does not cover a case
@@ -50,11 +56,15 @@ Status: **approved by the owner (2026-12-06)**. Build starts with T1.
 4. **Who does what.** Grunt (`~/.claude/agents/grunt.md`, Haiku) runs the mechanical steps:
    greps, the `r2.sh` commands marked *grunt* in the Quick reference (serve, stop, measure, states,
    regress, modal, admin), `mkdir`, `magick`/`identify`, read-only `git status`/`git log`, and
-   writing the **verbatim** helper files. Grunt's own rules forbid committing, pushing or any other
+   writing the **verbatim** helper files. Spawn grunt for **batches** of these steps and for
+   commands with long output (build, `serve`, `measure`, `states`, `regress`, shots). A **single
+   quick command** (`mkdir`, `ls`, `identify`, `head`, one `grep`, read-only `git status`/`git log`)
+   runs inline in the main session: each grunt spawn starts cold and costs more than the command.
+   Grunt's own rules forbid committing, pushing or any other
    git state change, Docker, migrations and seeding, so these are always **(main)**: `git add`,
    `git commit`, `git push`, `gh release`, `gh pr`, `r2.sh compare` (it creates git worktrees),
    `r2.sh db-up`/`fixture`/`db-down`, and `docker exec`. The main session also writes all code
-   (including `states.mjs` and `modal.mjs`, which are specs, not verbatim files), the evidence JSON
+   (including `states.mjs` in T4–T5 and `modal.mjs` in T5, which are specs, not verbatim files), the evidence JSON
    and the `.md` files other than command output, and judges screenshots and the audit. Each task's
    **Grunt** line names its prompts; start each prompt with: *"R2 Species build
    (docs/redesign/R2-species.md). The app under test runs on 127.0.0.1:3001 and the test database
@@ -79,7 +89,7 @@ Status: **approved by the owner (2026-12-06)**. Build starts with T1.
       asset files only;
    2. the **done commit** `docs(redesign): R2 T<k> done [skip deploy]`: the task's evidence
       folder (`docs/evidence/r2/t<k>/`, plus `baseline/` in T1) and this file, with the Progress
-      row (code commit short hash, ✅, one-line Outcome) and the task's **Done when** boxes ticked.
+      row (`[x]`, code commit short hash, one-line Outcome) and the task's **Done when** boxes ticked.
 
    T6 lists its own commits.
 9. **Test script bugs.** `states.mjs`, `modal.mjs` and `admin-flow.mjs` are written from specs, so a `FAIL` can be a
@@ -113,17 +123,30 @@ a `regress` diff is not `0` twice in a row (re-run `regress` once first); the mi
 
 ## Progress
 
-✅ done · 🟡 in progress · ⬜ not started. Evidence goes in `docs/evidence/r2/t<k>/`; the pre-R2
-shots in `docs/evidence/r2/baseline/`.
+`[x]` done · `[ ]` not done (not started or interrupted). Each task runs in its **own new
+session** on the model below (rule 1); grunt (Haiku) takes the batched mechanical steps in every
+task. Evidence goes in `docs/evidence/r2/t<k>/`; the pre-R2 shots in `docs/evidence/r2/baseline/`.
 
-| Task | Model | Status | Code commit | Outcome |
-|------|-------|--------|-------------|---------|
-| T1 Test setup, baseline shots, title asset | Haiku · low (grunt) + main | ⬜ | | |
-| T2 Migration `0009_species_profile` + data layer | Opus · high | ⬜ | | |
-| T3 Admin: new fields + photo gallery editor | Opus · high | ⬜ | | |
-| T4 `/species` page (header, search, sidebar, sort, groups, cards) | Opus · high | ⬜ | | |
-| T5 PlantDetails pop-up (tabs, gallery, prev/next) | Opus · high | ⬜ | | |
-| T6 Docs, audit, evidence, PR | Opus · high | ⬜ | | |
+| Done | Task | Model (main session) | Code commit | Outcome |
+|------|------|----------------------|-------------|---------|
+| [ ] | T1 Test setup, baseline shots, title asset | Sonnet 5.5 · medium | | |
+| [ ] | T2 Migration `0009_species_profile` + data layer | Opus 5.5 · high | | |
+| [ ] | T3 Admin: new fields + photo gallery editor | Opus 5.5 · high | | |
+| [ ] | T4 `/species` page (header, search, sidebar, sort, groups, cards) | Opus 5.5 · high | | |
+| [ ] | T5 PlantDetails pop-up (tabs, gallery, prev/next) | Opus 5.5 · high | | |
+| [ ] | T6 Docs, audit, evidence, PR | Sonnet 5.5 · high | | |
+
+**Start prompts.** Open a new session on the task's model and paste its line. The next task is
+the first row that is not `[x]`.
+
+```text
+T1 (Sonnet · medium): Do R2 T1 from docs/redesign/R2-species.md. Follow "How to follow this plan", read only T1's Read line, use grunt for the steps marked grunt, and stop after T1's done commit.
+T2 (Opus · high):     Do R2 T2 from docs/redesign/R2-species.md. Follow "How to follow this plan", read only T2's Read line, use grunt for the steps marked grunt, and stop after T2's done commit.
+T3 (Opus · high):     Do R2 T3 from docs/redesign/R2-species.md. Follow "How to follow this plan", read only T3's Read line, use grunt for the steps marked grunt, and stop after T3's done commit.
+T4 (Opus · high):     Do R2 T4 from docs/redesign/R2-species.md. Follow "How to follow this plan", read only T4's Read line, use grunt for the steps marked grunt, and stop after T4's done commit.
+T5 (Opus · high):     Do R2 T5 from docs/redesign/R2-species.md. Follow "How to follow this plan", read only T5's Read line, use grunt for the steps marked grunt, and stop after T5's done commit.
+T6 (Sonnet · high):   Do R2 T6 from docs/redesign/R2-species.md. Follow "How to follow this plan", read only T6's Read line, use grunt for the steps marked grunt, and stop when T6 says the PR is open.
+```
 
 ## Decisions
 
@@ -301,8 +324,8 @@ block), `AGENTS.md`, `README.md`, `docs/REDESIGN_PLAN.md`, `.claude/agents/figma
 
 **Local helpers** (git-ignored, under `node_modules/.cache/r2/`, never committed): verbatim
 `r2.sh` (Appendix E), `measure.mjs` (Appendix F), `fixture.sql` (Appendix B) and `admin-shot.mjs`
-(Appendix J); from a spec, by the main session, `states.mjs` (Appendix G), `modal.mjs`
-(Appendix H) and `admin-flow.mjs` (Appendix K); test PNGs, logs, `server.pid`, regression shots,
+(Appendix J); from a spec, by the main session, `states.mjs` (Appendix G; T4 and T5), `modal.mjs`
+(Appendix H; T5) and `admin-flow.mjs` (Appendix K; T3); test PNGs, logs, `server.pid`, regression shots,
 `pr-body.md`. Figma downloads in `node_modules/.cache/figma-r2/` (vault trap: the Figma MCP only
 writes inside the repo; the planning session already downloaded `species-frame.png`,
 `species-title.svg`, `modal-3d.png`, `modal-plain.png` there).
@@ -402,12 +425,15 @@ Forest 4, Forest Pavilion 5. Rafflesia's `conservation_status` comes from the Ma
 
 ### T1 — Test setup, baseline shots, title asset
 
-**Model:** Haiku 5.5, low (grunt), plus **(main)** steps.
+**Model:** Sonnet 5.5, medium (main session); grunt (Haiku) for the three batches below.
+
+**Read:** *Test environment*; *New dependencies and assets*; this task. Grunt copies Appendices B,
+E, F and J itself, so the main session does not read them.
 
 **Grunt:** "R2 helpers" (write the four verbatim helper files), "R2 T1 baseline" (serve,
 baseline shots, regress, admin shot), "R2 T1 assets" (title SVG check, Figma JPEGs, evidence
-`.md`). **Main:** `states.mjs` and `modal.mjs`, `db-up`, the Figma downloads, staging, both
-commits.
+`.md`). **Main:** `db-up`, the Figma downloads, staging, both commits. `states.mjs` and
+`modal.mjs` are written in T4 and T5, by the sessions that build what they test.
 
 **Files:** new `public/images/species/titles/species.svg` (code commit); done commit:
 `docs/evidence/r2/baseline/before-species-1440.png`, `before-species-1080.png`,
@@ -425,9 +451,9 @@ that `git status` stays clean in T2–T5).
    (Appendix B), `node_modules/.cache/r2/admin-shot.mjs` (Appendix J). Then report
    `wc -l node_modules/.cache/r2/*`, `grep -c r3 node_modules/.cache/r2/r2.sh` (expect `0`),
    `ss -ltn 'sport = :3001'` (header line only) and `bash node_modules/.cache/r2/r2.sh; echo "exit $?"`
-   (the usage text, then `exit 2`).
-2. **(main)** Write `node_modules/.cache/r2/states.mjs` (Appendix G) and
-   `node_modules/.cache/r2/modal.mjs` (Appendix H). Then `bash node_modules/.cache/r2/r2.sh db-up`.
+   (the usage text, then `exit 2`). A first T1 session (2026-12-06, before the per-task
+   workflow) already wrote the four files; grunt still rewrites them, which changes nothing.
+2. **(main)** `bash node_modules/.cache/r2/r2.sh db-up` (expected last lines: *Test environment*).
 3. **Grunt — "R2 T1 baseline":** report `git log --oneline -3` (HEAD = the plan commit on top of
    `b374b2e`) and `git status --short` (empty); `mkdir -p docs/evidence/r2/baseline`;
    `r2.sh serve`; `r2.sh measure 1440 docs/evidence/r2/baseline/before-species-1440.png`;
@@ -463,8 +489,8 @@ sizes.
 **Done when:**
 - [ ] `species.svg` is 1098×79 with one `feTurbulence`; three Figma JPEGs at the sizes above.
 - [ ] Four baseline shots exist; `regress` prints four heights with no horizontal scroll.
-- [ ] The four verbatim helpers, `states.mjs` and `modal.mjs` exist in `node_modules/.cache/r2/`;
-  `r2.sh` with no command prints its usage and exits 2.
+- [ ] The four verbatim helpers exist in `node_modules/.cache/r2/`; `r2.sh` with no command
+  prints its usage and exits 2.
 
 **Evidence:** `t1-assets-compare.md` (nothing changes on screen) and the baseline shots.
 
@@ -472,7 +498,10 @@ sizes.
 
 ### T2 — Migration `0009_species_profile` and data layer
 
-**Model:** Opus 5.5, high.
+**Model:** Opus 5.5, high (main session); grunt (Haiku) for the batched checks.
+
+**Read:** *Decisions* D6, D9, D10; *Data, migrations and seed*; *Facts the edits rely on*;
+*Test environment*; this task; Appendices A, B and D (*Data contract* only).
 
 **Grunt:** "R2 T2 check" (serve, `regress`, `measure 1440` of the unchanged page). **Main:** the
 code, `db:migrate` via `r2.sh db-up`, `fixture`, the `psql` queries into the evidence file, the
@@ -561,7 +590,10 @@ Rafflesia manillana 1, others 0 (after the fixture).
 
 ### T3 — Admin: new fields and photo gallery editor
 
-**Model:** Opus 5.5, high.
+**Model:** Opus 5.5, high (main session); grunt (Haiku) for the batched checks.
+
+**Read:** *Decisions* D2, D6, D9; *Files*; *Facts the edits rely on*; *Test environment*; this
+task; Appendices C, J and K.
 
 **Grunt:** "R2 T3 check" (serve, admin shots, `regress`, `measure 1440` of `/species`). **Main:**
 the code, the admin flow script and its run, the fixture restore, the commits.
@@ -689,10 +721,17 @@ the code, the admin flow script and its run, the fixture restore, the commits.
 
 ### T4 — `/species` page
 
-**Model:** Opus 5.5, high.
+**Model:** Opus 5.5, high (main session); grunt (Haiku) for the greps and batched checks.
+
+**Read:** *Decisions* (all; D2–D4, D10–D14 and D24 drive this task); *Figma node map*; *Routes
+and redirects*; *Facts the edits rely on*; *Test environment*; this task; Appendices C, D (*Data
+contract*, *Icons*, *CSS spec (page)*), F, G (rows 01–14 and the probe) and I;
+`docs/redesign/R3-landing.md` Appendix E (the `states.mjs` skeleton);
+`node_modules/next/dist/docs/01-app/01-getting-started/04-linking-and-navigating.md` § *Native
+History API* (D12).
 
 **Grunt:** "R2 T4 cleanup greps", "R2 T4 check" (serve, seven `measure` widths, `states`,
-`regress`). **Main:** the code, the CSS deletions, `t4-figma.json`, `compare`, judging shots, the
+`regress`). **Main:** the code, the CSS deletions, `states.mjs` (step 8a), `t4-figma.json`, `compare`, judging shots, the
 commits.
 
 **Files:** new `app/species/SpeciesBrowser.jsx`, `app/species/SpeciesCard.jsx`;
@@ -771,6 +810,10 @@ commits.
    `.page-header__title,`) remove just that selector and keep the list valid. Delete a comment
    heading that is left with no rules under it. A class with a JS user stays. Re-run the step 7
    grep: every remaining CSS hit must have a JS/JSX user in the same output.
+8a. **(main)** Write `node_modules/.cache/r2/states.mjs` from Appendix G: the R3 skeleton, rows
+    01–14, and the probe before row 15. While no `.plant-modal` exists, rows 15–30 print
+    `SKIP <n> <name>`; T5 adds their checks. Selectors come from the components this task built
+    and from Appendix D.
 9. **Grunt — "R2 T4 check"** (every command as `bash node_modules/.cache/r2/r2.sh …`): `serve`;
    `measure 1440 -` (expect `rows: 15 PASS, 0 FAIL or MISSING` and the `footer gap` line `PASS`);
    `measure 1280 -`; `measure 1200 -`; `measure 1199 -`;
@@ -803,6 +846,7 @@ buttons, sort, first card button with a visible focus ring.
 - [ ] 1280…390: no horizontal scroll, no overflow; step 10 checks pass.
 - [ ] `t4-states.md`: `14/14 PASS`, 16 `SKIP`; `regress` prints four `diff … 0`.
 - [ ] Step 8's re-grep shows no dead selector.
+- [ ] `node_modules/.cache/r2/states.mjs` holds rows 01–14 and the row-15 probe (step 8a).
 
 **Evidence:** `t4-species-figma.jpg` (Old | New | Figma), the 1080/760/390 shots, `t4-states.md`.
 
@@ -810,10 +854,16 @@ buttons, sort, first card button with a visible focus ring.
 
 ### T5 — PlantDetails pop-up
 
-**Model:** Opus 5.5, high.
+**Model:** Opus 5.5, high (main session); grunt (Haiku) for the batched checks.
+
+**Read:** *Decisions* D5, D8, D10, D16–D22; *Figma node map*; *Facts the edits rely on*; *Test
+environment*; this task; Appendices C, D (*CSS spec (pop-up)*), G (rows 15–30) and H;
+`node_modules/next/dist/docs/01-app/02-guides/lazy-loading.md` and the *Native History API*
+section named in T4's Read line.
 
 **Grunt:** "R2 T5 check" (serve, `states` full, `modal` shots at 1440/1080/390, side-by-side
-images, `regress`). **Main:** the code, judging the shots, the commits.
+images, `regress`). **Main:** the code, `states.mjs` rows 15–30 and `modal.mjs` (step 4a),
+judging the shots, the commits.
 
 **Files:** new `app/species/PlantDetails.jsx`, `app/species/PlantGallery.jsx`;
 `app/species/SpeciesBrowser.jsx`, `app/pages.css`; evidence
@@ -870,6 +920,9 @@ images, `regress`). **Main:** the code, judging the shots, the commits.
 4. **CSS** (`app/pages.css`, end of the species block from T4): Appendix D *CSS spec (pop-up)*,
    including the `ModelViewer` overrides inside `.plant-modal__viewer`
    (`.map2-viewer__stage { min-height: 0; height: 401px; border-radius: 8px }`).
+4a. **(main)** In `node_modules/.cache/r2/states.mjs`, replace the `SKIP` lines of rows 15–30 with
+    their checks (Appendix G; keep the probe), and write `node_modules/.cache/r2/modal.mjs`
+    (Appendix H).
 5. **Grunt — "R2 T5 check"** (`R` = `bash node_modules/.cache/r2/r2.sh`; write each command out
    in full in the prompt). Which shot pairs with which Figma variant: Rafflesia manillana (has a
    model) ↔ `648:6113` "3d plant" = `node_modules/.cache/figma-r2/modal-3d.png`; Jade Vine (no
@@ -903,6 +956,7 @@ not loaded before a 3D tab is shown (no script contains `webgl2` until then; App
 
 **Done when:**
 - [ ] `t5-states.md`: `30/30 PASS`.
+- [ ] `states.mjs` has all 30 rows and `modal.mjs` exists (step 4a).
 - [ ] Compares checked (step 6); `regress` prints four `diff … 0`; build passes.
 
 **Evidence:** `t5-modal-3d-compare.jpg`, `t5-modal-plain-compare.jpg` (New | Figma: the pop-up is
@@ -913,7 +967,11 @@ new, there is no old state), `t5-modal-photos-1440.png`, `t5-modal-1080.png`, `t
 
 ### T6 — Docs, audit, evidence, PR
 
-**Model:** Opus 5.5, high (audit and fixes); grunt runs the checks.
+**Model:** Sonnet 5.5, high (main session: audit and fixes); grunt (Haiku) runs the checks.
+
+**Read:** *Decisions*; *Figma node map*; *Test plan (milestone)*; *Risks*; *Traceability*; *Open
+questions*; this task; Appendix I (the format `t6-figma.json` follows); `docs/REDESIGN_PLAN.md`
+(*Progress* → R2 checklist, *Accepted deviations*, *Open items*).
 
 **Grunt:** "R2 T6 check" (serve, `measure 1440`, `states`, listing the evidence). **Main:** the
 audit and fixes, doc edits, `t6-figma.json`, `compare`, the PR body, every commit, push, release
@@ -1579,7 +1637,8 @@ await browser.close();
 
 ## Appendix G — `states.mjs` checks (1440)
 
-**Written by the main session in T1** (a spec, not a verbatim file). Copy the skeleton of
+**Written by the main session** (a spec, not a verbatim file): rows 01–14, the probe and the
+`SKIP` path in T4 (step 8a); rows 15–30 in T5 (step 4a). Copy the skeleton of
 `docs/redesign/R3-landing.md` Appendix E (launch with `reducedMotion: "reduce"`, `check()`,
 `style()`, output, PASS count) and implement these checks in order, one `check()` line each,
 numbered `01`…`30` at the start of the line. Before row 15 run one probe: if clicking Rafflesia
@@ -1644,7 +1703,7 @@ Expected: T4 `14/14 PASS` + 16 `SKIP`; T5 `30/30 PASS`.
 
 ## Appendix H — `node_modules/.cache/r2/modal.mjs`
 
-**Written by the main session in T1** (a spec). Arguments (from `r2.sh modal`): `<url> <width>
+**Written by the main session in T5** (step 4a; a spec). Arguments (from `r2.sh modal`): `<url> <width>
 <png> <plant common name>`. Launch Chromium as `measure.mjs` does (Appendix F: `PLAYWRIGHT_MODULE`,
 `CHROMIUM`), viewport `<width>`×900, `reducedMotion: "reduce"`; go to `<url>`, wait for network
 idle; find the card button whose `aria-label` is `View description of <plant>` (exit 1 with

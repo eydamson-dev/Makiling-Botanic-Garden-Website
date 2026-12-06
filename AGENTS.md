@@ -259,9 +259,11 @@ with file:line references.
   integration branch **`feat/redesign`** and their PRs target it, not `main`, so production
   (push-to-deploy on `main`) never shows a half-finished redesign. Keep `feat/redesign` current
   by merging `main` into it (no rebase). It reaches `main` in one final PR, merged with a
-  **merge commit** so the milestone history survives. **Each milestone is its own session: read
-  `docs/REDESIGN_PLAN.md` → *Workflow* first, write the milestone's detailed plan in
-  `docs/redesign/`, and get the owner's approval before writing code.**
+  **merge commit** so the milestone history survives. **Each milestone is planned in one session and built in
+  one new session per task: read `docs/REDESIGN_PLAN.md` → *Workflow* first. The planning session
+  writes the milestone's detailed plan in `docs/redesign/` and gets the owner's approval before
+  any code; each task session uses the model and start prompt from the plan's *Progress* table and
+  reads only its task's Read: line.**
 - After the user verifies, they will tell you to **merge and commit** to `main`, and
   **optionally push to production**. Only then merge/commit/deploy.
 - Never force-push or rewrite history. Never commit secrets (`git` ignores `.env*`; ship
