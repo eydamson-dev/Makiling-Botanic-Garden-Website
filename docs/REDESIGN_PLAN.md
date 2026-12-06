@@ -274,10 +274,10 @@ resolved or recorded below, screenshots embedded in the PR, and this checklist u
 
 ### C1 — Plant content seed and production preview
 
-- [ ] One `DEFAULT_PLANTS` list; plants seeded only into an empty table; `npm run db:reset-content` (T1)
-- [ ] Profiles for the 48 placed plants, every place with one featured plant (T2, T3)
-- [ ] Wikimedia Commons photos with credits in `public/images/plants/` (T4)
-- [ ] Docs, evidence, PR (T5)
+- [x] One `DEFAULT_PLANTS` list; plants seeded only into an empty table; `npm run db:reset-content` (T1)
+- [x] Profiles for the 48 placed plants, every place with one featured plant (T2, T3)
+- [x] Wikimedia Commons photos with credits in `public/images/plants/` (T4)
+- [x] Docs, evidence, PR (T5)
 - [ ] Production wiped, Coolify branch `feat/redesign`, deployed and seeded (T6)
 
 ### Ship
@@ -433,7 +433,7 @@ Mount Makiling, Mini falls, Natural pool, Boardwalk, MBG Cafe and Souvenir Shop.
   legend; MBG corrects it in `/admin/map`.
 - Timeline archive photos (six placeholders on `/about`); originals of the team photo and org chart (Figma copies ship since R4); org chart typos to confirm ("GENETAL ADMINISTRATIVE", "BOTANIC GARDESNS"); Do/Don't text; FAQ answers; the next FAQ holiday poster (the current one covers December–January 1).
 - Real plant and house models (the current `.blend` files are samples).
-- Plant profile content (family, origin, uses, trivia, references, photos) per plant, in the admin.
+- Plant profile content (family, origin, uses, trivia, references, photos) per plant, in the admin. C1 seeded all of it for the 48 placed plants (texts from POWO, IUCN, philippineplants.org, stuartxchange.org; photos from Wikimedia Commons, credits in References); **MBG reviews it in the admin**. Five plants have no photo (Apitong, Balete, Antipolo, Philippine Tree Fern, Palasan).
 - **Deferred (owner, 2026-12-06):** leftover upload files: deleting a plant keeps its 3D model and poster uploads, and photos uploaded on a never-saved form stay on disk (R2 *Open questions*). `/map2` is dropped in R1 (R1 D5).
 - Sample plant models (R1 D6): Jade Vine, Medinilla and new Red Jade Vine and Rafflesia models
   ship from the sample `.blend` files; five unnamed samples are hidden plants "Sample plant

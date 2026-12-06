@@ -23,7 +23,12 @@ is the 3D map plan; `docs/PAGES_SPEC.md` maps pages to their Figma designs.
   This is the verification step: there is **no lint, test, or typecheck script**.
 - `npm run db:migrate` — apply pending migrations (`db/migrations.mjs`).
 - `npm run db:seed` — seed default FAQ/site settings and, if `ADMIN_EMAIL`/`ADMIN_PASSWORD`
-  are set, the first admin account. Idempotent; runs on every container start.
+  are set, the first admin account. Idempotent; runs on every container start. Plants (with
+  hotspots and photos) are seeded **only into an empty `species` table**, so admin edits and
+  deletions stick.
+- `npm run db:reset-content -- --yes` — empties every content table (plants, places, photos, FAQs,
+  legacy rental/booking tables; keeps users, sessions, settings) so the next `db:seed` refills
+  them. Without `--yes` it prints what it would empty and exits 1.
 - `npm run deploy` — triggers a Coolify deploy (see Deployment).
 - `docker compose up --build` — optional local **full stack** (Postgres + the production app
   image behind nginx, migrations/seed on start) on **:8080**; see `compose.yaml` / README. Uses
@@ -62,6 +67,9 @@ Route handlers, Server Actions, `proxy.js`, and request-time rendering are all a
 - **Booking (M2):** there is no in-app booking form. Every "Book Now" CTA opens an
   **admin-editable external form URL** (`booking_url`, a `site_settings` key, in a new tab)
   and falls back to `/faq` when unset. See `docs/REBRAND_PLAN.md`.
+- **Default plant photos:** the 84 seeded photos live in `public/images/plants/<slug>-<n>.webp`
+  (committed, not LFS, not the uploads volume); credits are in each plant's References.
+  `scripts/assets/fetch-plant-photos.mjs` + `apply-plant-photos.mjs` build them (C1 T4).
 - **Uploads:** admin-only `POST /api/media` (`lib/media.js`, `savePhoto(file, folder)`) saves
   images under `public/uploads/species/` with random names (a gallery of up to 12 photos per plant in `species_photos`, migration `0009`; the first is the cover). The public
   `/species` page reads `getSpeciesPage()` in `lib/species.js` (every published plant; areas
