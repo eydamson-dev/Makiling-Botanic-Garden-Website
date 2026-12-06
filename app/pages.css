@@ -1,4 +1,4 @@
-/* Styles for the public pages (about, species, do's & don'ts, inquiries)
+/* Styles for the public pages (about, species, FAQ)
  * plus the admin species forms. Loaded after globals.css so
  * overrides here win. */
 
@@ -879,96 +879,6 @@
   font-size: 15px;
   line-height: 1.5;
 }
-/* --- Do's & Don'ts --- */
-.rules {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.rules__card {
-  padding: 40px;
-  border-radius: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-}
-
-.rules__card--do {
-  background: var(--mist);
-}
-
-.rules__card--dont {
-  background: var(--peach);
-}
-
-.rules__title {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin: 0;
-  font-size: 36px;
-  font-weight: 600;
-}
-
-.rules__card--do .rules__title {
-  color: var(--green);
-}
-
-.rules__card--dont .rules__title {
-  color: #a8452b;
-}
-
-.rules__icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--green);
-  color: var(--white);
-  font-size: 20px;
-}
-
-.rules__icon--no {
-  background: #a8452b;
-}
-
-.rules__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-}
-
-.rules__item {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  font-size: 17px;
-  line-height: 1.4;
-}
-
-.rules__dot {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--white);
-  color: var(--green);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.rules__dot--no {
-  color: #a8452b;
-}
 
 .safety {
   margin-top: 32px;
@@ -992,99 +902,6 @@
   line-height: 1.5;
 }
 
-.checkbox-row {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-size: 15px;
-  line-height: 1.5;
-  cursor: pointer;
-}
-
-.checkbox-row input {
-  flex: 0 0 auto;
-  width: 26px;
-  height: 26px;
-  margin: 0;
-  accent-color: var(--green);
-  cursor: pointer;
-}
-
-.acknowledge {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
-  text-align: center;
-}
-
-.acknowledge .checkbox-row {
-  color: var(--white);
-  font-size: 17px;
-}
-/* --- Forms (inquiries) --- */
-.form-card {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding: 36px;
-  background: var(--white);
-  border: 1.5px solid #d9ddd3;
-  border-radius: 24px;
-}
-
-.form-card__title {
-  margin: 0;
-  font-size: 28px;
-  font-weight: 600;
-}
-
-.form-card__note {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.5;
-}
-
-.inquiry__success {
-  align-items: flex-start;
-}
-
-.field-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.field__label {
-  color: var(--green);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.field__input {
-  padding: 14px 16px;
-  border: 1.5px solid #d9ddd3;
-  border-radius: 12px;
-  background: var(--white);
-  font: inherit;
-  font-size: 15px;
-}
-
-.field__input:focus {
-  outline: 2px solid var(--green);
-  outline-offset: 1px;
-}
-
-.field__input--area {
-  resize: vertical;
-}
-
 .field__error {
   color: #a8452b;
   font-size: 12px;
@@ -1095,76 +912,73 @@
   font-size: 14px;
 }
 
-/* --- Contact card --- */
-.contact-card {
-  padding: 32px;
-  background: var(--mist);
-  border-radius: 24px;
+/* --- FAQ page (RESULT 550:774, docs/redesign/R5-faq.md) --- */
+.faq-page {
+  /* The forest photo is the shared ForestBackdrop (app/ForestBackdrop.jsx). */
+  background-color: var(--green-deep);
+  color: var(--paper);
 }
 
-.contact-card--note {
-  padding: 20px 24px;
-  background: var(--peach);
-  border-radius: 20px;
+/* Figma 355:799 sits 56px below the nav, with 56/48 padding (R5 D10). */
+.faq-head {
+  padding: 112px 0 48px;
 }
 
-.contact-card__title {
-  margin: 0 0 16px;
-  font-size: 26px;
-  font-weight: 600;
-}
-
-.contact-card--note .contact-card__title {
-  margin-bottom: 8px;
-  font-size: 16px;
-}
-
-.contact-card__list {
-  margin: 0;
+.faq-head__inner,
+.faq-rules__head {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 12px;
 }
 
-.contact-card__row dt {
-  color: var(--green);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-}
-
-.contact-card__row dd {
-  margin: 4px 0 0;
-  font-size: 16px;
-  line-height: 1.4;
-}
-
-.contact-card__body {
+.faq-head__title,
+.faq-rules__title {
   margin: 0;
-  font-size: 15px;
-  line-height: 1.5;
 }
 
-/* --- FAQ accordion --- */
-.faq-section {
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
+/* Curved headings are Figma SVG exports inside the heading element (R5 D4). The
+   padding gives each image Figma's auto-layout box (title 104 / 90 tall), as R4 T6
+   found for About's curved titles. */
+.faq-heading-img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.faq-heading-img--faq {
+  padding: 13px 0 10px;
+}
+
+.faq-heading-img--rules {
+  padding: 16px 0 15px;
+}
+
+.faq-lede {
+  max-width: 760px;
+  margin: 0;
+  color: var(--sage);
+  font-size: 18px;
+  line-height: 22px;
+}
+
+/* FAQ accordion (app/FaqAccordion.jsx), Figma 355:776. */
+.faq-list {
+  padding-block: 80px;
 }
 
 .faq {
-  list-style: none;
-  margin: 0;
-  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .faq__item {
-  background: var(--white);
-  border-radius: 16px;
   overflow: hidden;
+  border-radius: 16px;
+  background: var(--cream);
 }
 
 .faq__question {
@@ -1176,328 +990,309 @@
   padding: 22px 28px;
   border: 0;
   background: transparent;
-  color: var(--ink);
+  color: #21211c;
   font: inherit;
   font-size: 18px;
   font-weight: 600;
+  line-height: 22px;
   text-align: left;
   cursor: pointer;
 }
 
-.faq__mark {
-  color: var(--green);
-  font-size: 20px;
-}
-
-.faq__answer {
-  margin: 0;
-  padding: 0 28px 22px;
-  font-size: 15px;
-  line-height: 1.5;
-  color: #3d3d36;
-}
-
-/* --- Inquiries page (UPDATED HI-FRAME) --- */
-.inquiries-page {
-  /* The forest photo is the shared ForestBackdrop (app/ForestBackdrop.jsx). */
-  background-color: var(--green-deep);
-  color: var(--paper);
-}
-
-.inquiries-page .section {
-  padding-block: 56px;
-}
-
-.inquiries-page .inquiries-faq {
-  padding-block: 80px;
-  background: transparent;
-}
-
-.inquiries-page .page-header {
-  background: transparent;
-}
-
-.inquiries-page .page-header__inner {
-  padding-block: 56px 48px;
-  gap: 12px;
-}
-
-.inquiries-page .page-header__title {
-  font-size: 52px;
-  font-weight: 600;
-}
-
-.inquiries-page .page-header__lede {
-  color: var(--sage);
-}
-
-.inquiries-page .section-eyebrow {
-  color: var(--pink);
-  font-size: 14px;
-  font-style: normal;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.inquiries-page .section-head {
-  gap: 12px;
-}
-
-.inquiries-page .section-head__title {
-  color: var(--cream);
-  font-family: var(--font-display);
-  font-size: 52px;
-  font-weight: 600;
-  line-height: 1.1;
-}
-
-.inquiries-faq {
-  background: var(--green-deep);
-}
-
-.inquiries-faq .section-head__title {
-  font-size: 36px;
-}
-
-.inquiries-faq .faq {
-  gap: 14px;
-}
-
-.inquiries-page .faq__item {
+.faq__question:focus-visible {
+  outline: 2px solid #2c5a36;
+  outline-offset: -4px;
   border-radius: 16px;
-  background: var(--cream);
 }
 
-.inquiries-page .faq__question {
-  padding: 22px 28px;
-  color: #21211c;
-  font-size: 18px;
-}
-
-.inquiries-page .faq__answer {
-  padding-top: 10px;
-}
-
-.inquiries-page .faq__mark {
+.faq__mark {
+  flex: none;
   color: #2c5a36;
   font-size: 22px;
   font-weight: 600;
+  line-height: 27px;
 }
 
-.inquiries-page .faq__answer {
+/* Line heights are Figma's "auto" (Inter ≈1.21) rounded to whole px, so the
+   boxes add up to the frame (R5 D11). Figma: 10px between the question row and
+   the answer, 22px below it. */
+.faq__answer {
+  margin: -12px 0 0;
+  padding: 0 28px 22px;
   color: #5b5b52;
+  font-size: 15px;
+  line-height: 18px;
 }
 
-.inquiries-page .inquiries-rules {
-  background: transparent;
+/* Do's & Don'ts, Figma 355:705 (head) and 355:709 (cards). */
+.faq-rules {
+  margin-top: 5px;
+}
+
+.faq-rules__head {
+  padding-block: 56px 48px;
+}
+
+.faq-rules__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 27px;
   padding-block: 64px 40px;
 }
 
-.inquiries-rules__head {
+.faq-rules__card {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-bottom: 112px;
-}
-
-/* This eyebrow is a sentence-case italic line in the design, not a label. */
-.inquiries-rules .section-eyebrow {
-  font-size: 16px;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: normal;
-  text-transform: none;
-}
-
-.inquiries-rules .section-head__title {
-  font-size: 52px;
-}
-
-.inquiries-rules__lede {
-  margin: 0;
-  max-width: 760px;
-  color: var(--sage);
-  font-size: 18px;
-  line-height: 1.45;
-}
-
-.inquiries-page .rules {
-  gap: 32px;
-}
-
-.inquiries-page .rules__card {
+  gap: 22px;
   padding: 40px;
   border-radius: 24px;
-  gap: 22px;
 }
 
-.inquiries-page .rules__card--do {
+.faq-rules__card--do {
   background: var(--cream);
 }
 
-.inquiries-page .rules__card--dont {
+.faq-rules__card--dont {
   background: var(--peach);
 }
 
-.inquiries-page .rules__title {
-  color: var(--green);
+.faq-rules__card-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
   font-size: 36px;
+  font-weight: 600;
+  line-height: 44px;
 }
 
-.inquiries-page .rules__card--do .rules__title {
+.faq-rules__card--do .faq-rules__card-title {
   color: #2c5a36;
 }
 
-.inquiries-page .rules__card--dont .rules__title {
+.faq-rules__card--dont .faq-rules__card-title {
   color: #a8452b;
 }
 
-.inquiries-page .rules__icon {
+.faq-rules__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
   background: #2c5a36;
   color: var(--white);
   font-size: 20px;
-}
-
-.inquiries-page .rules__icon--no {
-  background: #a8452b;
-  color: var(--white);
-}
-
-.inquiries-page .rules__item {
-  color: #21211c;
-  font-size: 17px;
-}
-
-.inquiries-page .rules__dot {
-  background: var(--white);
-  color: #2c5a36;
-}
-
-.inquiries-page .rules__dot--no {
-  color: #a8452b;
-}
-
-.inquiries-form-section {
-  background: rgba(32, 46, 19, 0.46);
-}
-
-.inquiries-page .split--form {
-  align-items: flex-start;
-  gap: 40px;
-}
-
-.inquiries-page .split__aside {
-  gap: 20px;
-}
-
-.inquiries-page .form-card {
-  padding: 36px;
-  border: 1.5px solid var(--stone);
-  border-radius: 24px;
-  background: var(--white);
-  color: var(--ink);
-}
-
-.inquiries-page .form-card__title {
-  color: #21211c;
-  font-size: 28px;
-}
-
-.inquiries-page .form-card__note {
-  color: #5b5b52;
-}
-
-.inquiries-page .field__label {
-  color: #2c5a36;
-}
-
-.inquiries-page .field__input {
-  height: 48px;
-  border-color: var(--stone);
-  border-radius: 12px;
-}
-
-.inquiries-page .field__input:focus {
-  outline-color: var(--green-mid);
-}
-
-.inquiries-page .field__input--area {
-  height: 150px;
-}
-
-.inquiries-page .checkbox-row {
-  gap: 12px;
-  color: #5b5b52;
-  font-size: 14px;
-}
-
-.inquiries-page .checkbox-row input {
-  appearance: none;
-  width: 22px;
-  height: 22px;
-  border: 1.5px solid var(--green);
-  border-radius: 6px;
-  background: var(--white);
-}
-
-.inquiries-page .checkbox-row input:checked {
-  background: var(--green);
-  box-shadow: inset 0 0 0 3px var(--white);
-}
-
-.inquiries-page .btn--primary {
-  align-self: flex-start;
-  padding: 14px 28px;
-  border-radius: var(--radius-pill);
-  background: #2c5a36;
-  color: var(--white);
-  font-size: 16px;
   font-weight: 600;
 }
 
-.inquiries-page .btn--primary:hover,
-.inquiries-page .btn--primary:focus-visible {
-  background: var(--pink);
-  border-color: var(--pink);
+.faq-rules__card--dont .faq-rules__icon {
+  background: #a8452b;
 }
 
-.inquiries-page .contact-card {
-  padding: 32px;
-  border-radius: 24px;
-  background: #e5f0e5;
-  color: var(--green-deep);
+.faq-rules__list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.inquiries-page .contact-card__title {
-  margin-bottom: 18px;
+.faq-rules__item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
   color: #21211c;
-  font-size: 26px;
+  font-size: 17px;
+  line-height: 21px;
 }
 
-.inquiries-page .contact-card__row dt {
+.faq-rules__dot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--white);
   color: #2c5a36;
+  font-size: 13px;
+  font-weight: 600;
 }
 
-.inquiries-page .contact-card__row dd {
-  color: #21211c;
+.faq-rules__card--dont .faq-rules__dot {
+  color: #a8452b;
 }
 
-.inquiries-page .contact-card--note {
-  padding: 20px 24px;
-  border-radius: 20px;
-  background: var(--cream);
-  color: var(--green-deep);
+/* Contact MBG + holiday poster, Figma 358:237. */
+.faq-contact {
+  margin-top: 80px;
+  margin-bottom: 120px;
+  padding-block: 56px;
+  background: rgba(32, 46, 19, 0.46);
 }
 
-.inquiries-page .contact-card--note .contact-card__title {
-  margin-bottom: 6px;
-  color: var(--green-deep);
+.faq-contact__inner {
+  display: flex;
+  align-items: center;
+  gap: 84px;
+}
+
+.faq-contact__card {
+  display: flex;
+  flex: 0 0 544px;
+  flex-direction: column;
+  gap: 18px;
+  padding: 32px;
+}
+
+.faq-contact__title {
+  margin: 0;
+  color: #ffffef;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 31px;
+}
+
+.faq-contact__list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 422px;
+  margin: 0;
+}
+
+.faq-contact__item dt {
+  color: #69f587;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 15px;
+  letter-spacing: 0.04em;
+}
+
+.faq-contact__item dd {
+  margin: 4px 0 0;
+  color: #ffffef;
   font-size: 16px;
+  line-height: 19px;
+  overflow-wrap: anywhere;
 }
 
-.inquiries-page .contact-card--note .contact-card__body {
-  color: var(--green-deep);
+.faq-contact__item a:hover,
+.faq-contact__item a:focus-visible {
+  text-decoration: underline;
+}
+
+.faq-contact__item a:focus-visible,
+.faq-contact__poster:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 3px;
+}
+
+.faq-contact__poster {
+  display: block;
+  flex: 0 0 663px;
+  overflow: hidden;
+  border-radius: 10px;
+  cursor: zoom-in;
+}
+
+.faq-contact__poster img {
+  width: 100%;
+  height: auto;
+}
+
+/* Figma frame heights at 1440 (R5 D11): the contact band is 458 tall with its
+   content centred, and the footer starts 235px below it. */
+@media (min-width: 1081px) {
+  .faq-contact {
+    display: flex;
+    align-items: center;
+    min-height: 458px;
+    margin-bottom: 235px;
+    padding-block: 41px;
+  }
+}
+
+/* Between the stacked layout and the 1440 frame the poster shrinks instead of being clipped
+   (R5 D12; the audit dry run found it cut off at 1081-1370). At 1440 it keeps Figma's 663. */
+@media (min-width: 1081px) and (max-width: 1439px) {
+  .faq-contact__inner {
+    gap: 48px;
+  }
+
+  .faq-contact__poster {
+    flex: 0 1 663px;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 1080px) {
+  .faq-head {
+    padding-top: 72px;
+  }
+
+  .faq-contact__inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+  }
+
+  .faq-contact__card {
+    flex: none;
+    max-width: 544px;
+    padding: 0;
+  }
+
+  .faq-contact__poster {
+    flex: none;
+    width: 100%;
+    max-width: 663px;
+  }
+}
+
+@media (max-width: 760px) {
+  .faq-head {
+    padding-top: 48px;
+  }
+
+  .faq-list {
+    padding-block: 48px;
+  }
+
+  .faq__question {
+    padding: 18px 20px;
+    font-size: 16px;
+  }
+
+  .faq__answer {
+    margin-top: -8px;
+    padding: 0 20px 18px;
+  }
+
+  .faq-rules__head {
+    padding-block: 40px 0;
+  }
+
+  .faq-rules__grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-top: 24px;
+    padding-block: 0 40px;
+  }
+
+  .faq-rules__card {
+    padding: 28px;
+  }
+
+  .faq-rules__card-title {
+    font-size: 30px;
+  }
 }
 
 /* --- Responsive --- */
@@ -1558,9 +1353,7 @@
 
   .grid--2,
   .grid--3,
-  .grid--4,
-  .rules,
-  .field-row {
+  .grid--4 {
     grid-template-columns: 1fr;
   }
 
@@ -1598,10 +1391,6 @@
   .about-intro__media img {
     height: auto;
     aspect-ratio: 4096 / 2731;
-  }
-
-  .rules__card {
-    padding: 28px;
   }
 }
 
