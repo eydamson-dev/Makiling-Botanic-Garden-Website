@@ -198,7 +198,7 @@ Status key: *Not started* · *In progress* · *In PR #n* · *Merged* (into `feat
 | R5 | FAQ | `feat/faq-redesign` | [R5-faq.md](redesign/R5-faq.md) | Merged `95a099f` | [#25](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/25) |
 | R3 | Landing | `feat/landing-redesign` | [R3-landing.md](redesign/R3-landing.md) | Merged `3f661bf` | [#26](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/26) |
 | R2 | Species & Plants | `feat/species-redesign` | [R2-species.md](redesign/R2-species.md) | Merged `5fe4881` | [#27](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/27) |
-| R1 | 3D map | `feat/map-3d` | [R1-map-3d.md](redesign/R1-map-3d.md) | In progress | |
+| R1 | 3D map | `feat/map-3d` | [R1-map-3d.md](redesign/R1-map-3d.md) | In PR #28 | [#28](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/28) |
 | — | Ship: `feat/redesign` → `main` | `feat/redesign` | | Not started | |
 
 Every milestone PR also needs: `npm run build` passing, a figma-fidelity audit with findings
