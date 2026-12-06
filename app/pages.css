@@ -99,10 +99,10 @@
 }
 
 /* --- Species page (RESULT 550:773) — docs/redesign/R2-species.md --- */
+/* Flat --green-deep like the other forest pages, not Figma's frame fill (a gradient to
+   rgba(233,233,145,.2)), which only shows under the footer in Figma (R2 D27). */
 .species-page {
-  background:
-    linear-gradient(180deg, rgba(31, 58, 36, 0.09) 0%, rgba(233, 233, 145, 0.2) 100%),
-    #212e14;
+  background-color: var(--green-deep);
 }
 
 .species-page .species-head {

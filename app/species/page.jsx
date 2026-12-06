@@ -21,7 +21,8 @@ export default async function SpeciesPage() {
 
   return (
     <div className="page species-page page--forest">
-      <ForestBackdrop shade={0.69} height={2250} src="/images/forest-full.webp" />
+      {/* Whole page, so the footer band sits on the photo however long the list is (R2 D27). */}
+      <ForestBackdrop shade={0.69} src="/images/forest-full.webp" />
       <SiteNav active="/species" bookingUrl={settings.booking_url} />
 
       <header className="species-head">

@@ -202,6 +202,7 @@ Do R2 T6 from docs/redesign/R2-species.md. Follow "How to follow this plan", rea
 | D24 | **Removed:** `app/SpeciesExplorer.jsx`, `app/PageHeader.jsx` (only `/species` imports either), `getPublicSpecies`/`toPublicSpecies` (`lib/species.js:16`–`77`), the old species CSS (`app/pages.css:222`–`434` and `:1888`–`1894`). The shared chip/search/empty-state/media-ph/map-placeholder rules (`pages.css:142`–`220`) and the `.page-header*` rules (`pages.css:81`–`118`, `:1350`, `globals.css:68`) are deleted **only where** `git grep` finds no JS/JSX user (T4 step 8 decides from the step 7 grep output) | Dead code after T4 | Planner (grep) |
 | D25 | **Default content:** the seed and `db/content-defaults.mjs` get no values for the new fields (sections stay hidden). The no-database fallback (`DEFAULT_MAP2_SPECIES`, 4 plants, `DEFAULT_MAP2_STATIONS`) keeps working through the new data function | MBG writes real content in the admin | Planner |
 | D26 | Test data for evidence comes from a **fixture** (Appendix B), applied only to `r2-pg`: Family/Origin/Uses/trivia/References and 3 gallery photos on Jade Vine, the same fields on Rafflesia manillana, and Jade Vine linked to Tree World. Photos point at shipped images (`/images/jade-vine.jpg`, `/images/home/gate-band.jpg`, `/images/forest-full.webp`), so worktree builds in `compare.sh` show them | The seed has no photos or new fields; `public/uploads` does not exist in worktrees | Planner |
+| D27 | **The forest backdrop covers the whole page** (no `height={2250}`, like About) and the **page fill is flat `--green-deep`**, not Figma's frame fill (`linear-gradient(180deg, rgba(31,58,36,.09), rgba(233,233,145,.2))` over `#212e14`). Figma's 2250px backdrop reaches the footer band only because its list is 6 cards; with the real list the band fell below the photo, onto its 240px fade and the frame fill's light bottom (owner, 2026-12-06). The photo is scaled up more on long pages, as on About | Found in the T4 evidence | Owner |
 
 **Departures from `docs/REDESIGN_PLAN.md`** (amended in T6, edits P.1–P.8):
 
@@ -239,7 +240,7 @@ instance is `673:7085`.
 | Item | Node(s) | Spec |
 |------|---------|------|
 | Page fill | `550:768` | `#212E14` under `linear-gradient(180deg, rgba(31,58,36,.09) 0%, rgba(233,233,145,.2) 100%)` |
-| Backdrop | `553:1291` | 1440×2250, `linear-gradient(180deg, rgba(0,0,0,.69), rgba(32,46,19,.69))` over photo `77b8203e…` (= `forest-full.webp`). Already built: `app/species/page.jsx:25` `ForestBackdrop shade={0.69} height={2250} src="/images/forest-full.webp"` |
+| Backdrop | `553:1291` | 1440×2250, `linear-gradient(180deg, rgba(0,0,0,.69), rgba(32,46,19,.69))` over photo `77b8203e…` (= `forest-full.webp`). Built as `app/species/page.jsx:25` `ForestBackdrop shade={0.69} src="/images/forest-full.webp"`, whole page (D27) |
 | Nav | `358:444` | R0, active "Species & Plants" |
 | Header | `347:720` | x 0 (Figma −1), y 118, 1440×240, padding 83/80/0. Title `572:922`: TEXT_PATH, ITC Flora Bold 64 +0.01em upper `#E9E991`; export 1098×79 at x 81, y 213 (D21); layout box 104 tall + 16 padding below. Lede `347:723` "Browse any plant of Makiling Botanic Garden. Tap cards to read the plant's profile." Inter Regular 18 `#FFFFFF`, 1018 wide, box y 321, h 22 |
 | Section | `638:1493` | y 358, 1440, padding 21/0 |
@@ -1344,7 +1345,7 @@ two paths with `stroke="#E9E991" stroke-width="1.2" stroke-linejoin="round"`:
 
 | Selector | Rules |
 |----------|-------|
-| `.species-page` | `background: linear-gradient(180deg, rgba(31,58,36,.09) 0%, rgba(233,233,145,.2) 100%), #212e14` |
+| `.species-page` | `background-color: var(--green-deep)` (D27; was Figma's frame fill) |
 | `.species-head` | `position: relative; z-index: 1; height: 240px; padding: 83px 80px 0` |
 | `.species-head__title` | `margin: 0; height: 104px; line-height: 0` |
 | `.species-head__title-img` | `display: block; width: 1098px; max-width: 100%; height: auto; margin: 12px 0 0 1px` |
