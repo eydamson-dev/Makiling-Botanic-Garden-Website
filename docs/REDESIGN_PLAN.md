@@ -46,7 +46,7 @@ real map is the 3D model supplied in `resources/map.glb`.
 | Landing map (interim) | Until R1, the Landing "find your way…" section shows the **Figma map picture** (Landing instance `I550:770;530:409`, image fill `08730534…`, with its drop shadow) and links where "Explore Map" points (`/map2` until R1). R1 swaps in the top-down render (owner, 2026-12-05). |
 | Species areas (interim) | Until R1, the "Browse by area" sidebar lists the existing `map2_stations` with published plants (the same table becomes the places table). R1's reseed to 30 places changes the list without code changes; MBG re-assigns plants in the admin. |
 | Footer contact | **Fixed copy in code** from Figma (Viber, Facebook, Email, address); not admin-editable (owner, 2026-12-05). |
-| Production deploys | **Nothing goes to production until `feat/redesign` is complete** and shipped via `main`. On the owner's request, a feature branch may be deployed to production for MBG to preview; production is then redeployed from `main` (owner, 2026-12-05). A branch with a migration (R1 `0008`, R5's `inquiries` drop) changes the production database permanently: preview it only after a `pg_dump` backup that is restored afterwards, or on a separate preview app with its own database. |
+| Production deploys | **Nothing goes to production until `feat/redesign` is complete** and shipped via `main`. On the owner's request, a feature branch may be deployed to production for MBG to preview; production is then redeployed from `main` (owner, 2026-12-05). A branch with a migration (R1 `0009`, R5's `0008` `inquiries` drop; R5 D13) changes the production database permanently: preview it only after a `pg_dump` backup that is restored afterwards, or on a separate preview app with its own database. |
 
 ## What changes, page by page
 
@@ -102,14 +102,14 @@ real map is the 3D model supplied in `resources/map.glb`.
   "View in 3D" opens the existing full plant viewer with hotspots.
 - Narrow screens stack: map, info window, stops list, legend.
 
-**Data (migration `0008`)**
+**Data (migration `0009`; R5 took `0008`, R5 D13)**
 
 - Keep the `map2_stations` table (it becomes the "places" table, so no rename churn). Add
   `number integer unique`. `map_x`/`map_y` are reinterpreted as ground x/z and **every place is
   re-placed**. The featured plant uses the existing `map2_station_species.is_featured`.
 - Seed the 30 legend places from the Figma legend (names below), replacing the 5 seeded stations.
 - Species "area" = first linked place; "3D Plant Models" = species with `model_path`.
-- `drop table inquiries` (in the FAQ milestone).
+- `drop table inquiries`: R5's migration `0008_faq_redesign`.
 
 **Retired with the Unity map**
 
@@ -167,7 +167,7 @@ Status key: *Not started* · *In progress* · *In PR #n* · *Merged* (into `feat
 | P | Planning (this file, workflow) | `feat/redesign-foundation` | this file | Merged | [#19](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/19) |
 | R0 | Foundation | `feat/foundation-redesign` | [R0-foundation.md](redesign/R0-foundation.md) | Merged `62e6944` | [#23](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/23) |
 | R4 | About | `feat/about-redesign` | [R4-about.md](redesign/R4-about.md) | Merged `ae5cf22` | [#24](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/24) |
-| R5 | FAQ | `feat/faq-redesign` | | Not started | |
+| R5 | FAQ | `feat/faq-redesign` | [R5-faq.md](redesign/R5-faq.md) | In progress | |
 | R3 | Landing | `feat/landing-redesign` | | Not started | |
 | R2 | Species & Plants | `feat/species-redesign` | | Not started | |
 | R1 | 3D map | `feat/map-3d` | | Not started | |
@@ -192,7 +192,7 @@ resolved or recorded below, screenshots embedded in the PR, and this checklist u
 ### R1 — 3D map
 
 - [ ] Asset pipeline in `scripts/assets/`: Draco/WebP `garden.glb` (≤ 5 MB target), top-down render
-- [ ] Migration `0008`: `map2_stations.number`; 30 legend places seeded, replacing the 5 stations
+- [ ] Migration `0009`: `map2_stations.number`; 30 legend places seeded, replacing the 5 stations
 - [ ] `/map`: top-down 3D scene, fixed camera, no drag/wheel/scroll capture, +/- zoom
 - [ ] Numbered DOM markers (only places are clickable), legend hover/tap pans the camera
 - [ ] Stops list (places whose featured plant has a model) behaves like the legend
@@ -232,6 +232,7 @@ resolved or recorded below, screenshots embedded in the PR, and this checklist u
 - [ ] `/faq` page: FAQ accordion, Do / Don't cards, Contact MBG card + holiday poster
 - [ ] Inquiry form, `POST /api/inquiries`, admin inbox and dashboard counts removed
 - [ ] Migration drops the `inquiries` table
+- [ ] Contact MBG card from site settings with the Figma defaults; Facebook linked in the card and the footer; `response_time` setting removed; `/admin/inquiries*` redirects to `/admin` (R5 D2, D3, D9, D14)
 
 ### Ship
 
