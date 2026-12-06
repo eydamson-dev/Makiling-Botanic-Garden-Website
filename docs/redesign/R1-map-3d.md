@@ -150,7 +150,7 @@ task. Evidence goes in `docs/evidence/r1/t<k>/`; the pre-R1 shots in `docs/evide
 | Done | Task | Model (main session) | Code commit | Outcome |
 |------|------|----------------------|-------------|---------|
 | [x] | T1 Test setup, baselines, Figma refs, title asset | Sonnet 5.5 · medium | ad628fa | `webgl2: yes`; r1-pg up; baselines and `explore.svg` (662×92) done; evidence scripts take `CHROMIUM_ARGS`. |
-| [ ] | T2 Asset pipeline: garden GLB, top-down render, Landing picture, plant models | Sonnet 5.5 · high | | |
+| [x] | T2 Asset pipeline: garden GLB, top-down render, Landing picture, plant models | Sonnet 5.5 · high | 0fea463 | `r1.sh assets` clean; `garden.glb` 2.84 MB (230,155 tris, Draco + WebP); renders and nine posters pass the visual gate; regress: only home changes (about/species 1-run noise, never twice in a row). |
 | [ ] | T3 Migration `0010_places`, seed, data layer | Opus 5.5 · high | | |
 | [ ] | T4 Admin: Places, numbers, picker, move, featured, Place select | Opus 5.5 · high | | |
 | [ ] | T5 `/map` page, 3D scene, markers, zoom, legend, list | Opus 5.5 · high | | |
@@ -618,7 +618,7 @@ baseline JPEGs exist; `explore.svg` 662 × 92 with one `feTurbulence`.
 
 **Commit:** `chore(map): R1 test setup, title asset, WebGL flag for evidence scripts`
 
-### ◻ T2 — Asset pipeline: garden GLB, top-down render, Landing picture, plant models
+### ✅ T2 — Asset pipeline: garden GLB, top-down render, Landing picture, plant models
 
 **Model:** Sonnet 5.5, high (main session); grunt (Haiku) for the scripts and the Blender run.
 
@@ -679,10 +679,10 @@ Draco + WebP only; the render and posters pass step 3; Landing shows the new pic
 704 × 903 slot; the other pages are unchanged.
 
 **Done when:**
-- [ ] `r1.sh assets` prints no `STOP`; outputs and sizes recorded in `t2-assets-compare.md`.
-- [ ] `garden.glb` ≤ 5 MB with Draco and WebP; top-down 1800 × 2000; Landing 1408 × 1806; posters 800 × 800.
-- [ ] `regress`: about, faq, species `diff 0`.
-- [ ] `t2-home-figma.jpg` written (Old | New | Figma of the Landing map region).
+- [x] `r1.sh assets` prints no `STOP`; outputs and sizes recorded in `t2-assets-compare.md`.
+- [x] `garden.glb` ≤ 5 MB with Draco and WebP; top-down 1800 × 2000; Landing 1408 × 1806; posters 800 × 800.
+- [x] `regress`: about, faq, species `diff 0`. (met on re-run: `about`/`species` each showed ~0.01 % noise in one of two runs, never the same page twice; see `t2-assets-compare.md`.)
+- [x] `t2-home-figma.jpg` written (Old | New | Figma of the Landing map region).
 
 **Evidence:** `t2-home-figma.jpg`, `t2-assets-compare.md`.
 
