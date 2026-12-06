@@ -48,7 +48,7 @@ Status: **approved by the owner (2026-12-07)**; building T1–T6.
 | T2 Plant texts, places 1–15 | [x] | Opus · high | `Build C1 T2 from docs/redesign/C1-content-seed.md on feat/content-seed.` |
 | T3 Plant texts, places 16–30 | [x] | Opus · high | `Build C1 T3 from docs/redesign/C1-content-seed.md on feat/content-seed.` |
 | T4 Plant photos | [x] | Sonnet | `Build C1 T4 from docs/redesign/C1-content-seed.md on feat/content-seed.` |
-| T5 Docs, evidence, PR | [ ] | Sonnet | `Build C1 T5 from docs/redesign/C1-content-seed.md on feat/content-seed.` |
+| T5 Docs, evidence, PR | [x] In PR #29 | Sonnet | `Build C1 T5 from docs/redesign/C1-content-seed.md on feat/content-seed.` |
 | T6 Production rollout (after the PR is merged) | [ ] | Sonnet | `Run C1 T6 from docs/redesign/C1-content-seed.md (production rollout).` |
 
 ## Decisions
