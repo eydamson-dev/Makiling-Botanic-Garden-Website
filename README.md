@@ -39,6 +39,10 @@ prefix each command with the variables.
 **Ports:** the app uses **3000** and Postgres **5432** by default. If either is already taken
 by another project, use a documented offset (e.g. app `3001`, Postgres `55432`) and say so.
 
+`npm run db:reset-content -- --yes` empties the plant/place/FAQ content tables (not users,
+sessions or settings) so the next `db:seed` refills them with the defaults; plants are seeded
+only into an empty `species` table.
+
 `db:seed` is idempotent and only creates the admin account when it does not already exist —
 changing `ADMIN_PASSWORD` later will **not** reset an existing account's password.
 

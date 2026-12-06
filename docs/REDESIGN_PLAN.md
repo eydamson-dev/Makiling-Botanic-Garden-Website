@@ -199,6 +199,7 @@ Status key: *Not started* · *In progress* · *In PR #n* · *Merged* (into `feat
 | R3 | Landing | `feat/landing-redesign` | [R3-landing.md](redesign/R3-landing.md) | Merged `3f661bf` | [#26](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/26) |
 | R2 | Species & Plants | `feat/species-redesign` | [R2-species.md](redesign/R2-species.md) | Merged `5fe4881` | [#27](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/27) |
 | R1 | 3D map | `feat/map-3d` | [R1-map-3d.md](redesign/R1-map-3d.md) | Merged `ff078b7` | [#28](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/28) |
+| C1 | Plant content seed + production preview | `feat/content-seed` | [C1-content-seed.md](redesign/C1-content-seed.md) | In PR #29 | |
 | — | Ship: `feat/redesign` → `main` | `feat/redesign` | | Not started | |
 
 Every milestone PR also needs: `npm run build` passing, a figma-fidelity audit with findings
@@ -271,8 +272,17 @@ resolved or recorded below, screenshots embedded in the PR, and this checklist u
 - [x] Migration drops the `inquiries` table
 - [x] Contact MBG card from site settings with the Figma defaults; Facebook linked in the card and the footer; `response_time` setting removed; `/admin/inquiries*` redirects to `/admin` (R5 D2, D3, D9, D14)
 
+### C1 — Plant content seed and production preview
+
+- [x] One `DEFAULT_PLANTS` list; plants seeded only into an empty table; `npm run db:reset-content` (T1)
+- [x] Profiles for the 48 placed plants, every place with one featured plant (T2, T3)
+- [x] Wikimedia Commons photos with credits in `public/images/plants/` (T4)
+- [x] Docs, evidence, PR (T5)
+- [ ] Production wiped, Coolify branch `feat/redesign`, deployed and seeded (T6)
+
 ### Ship
 
+- [ ] Coolify `git_branch` set back to `main` (C1 D1)
 - [ ] `main` merged into `feat/redesign`, full build + smoke test of every page
 - [ ] Final PR `feat/redesign` → `main` merged with a merge commit; production checked
 - [ ] Old plans marked historical (`REBRAND_PLAN.md`, `MAP2_PLAN.md`); vault updated
@@ -423,7 +433,7 @@ Mount Makiling, Mini falls, Natural pool, Boardwalk, MBG Cafe and Souvenir Shop.
   legend; MBG corrects it in `/admin/map`.
 - Timeline archive photos (six placeholders on `/about`); originals of the team photo and org chart (Figma copies ship since R4); org chart typos to confirm ("GENETAL ADMINISTRATIVE", "BOTANIC GARDESNS"); Do/Don't text; FAQ answers; the next FAQ holiday poster (the current one covers December–January 1).
 - Real plant and house models (the current `.blend` files are samples).
-- Plant profile content (family, origin, uses, trivia, references, photos) per plant, in the admin.
+- Plant profile content (family, origin, uses, trivia, references, photos) per plant, in the admin. C1 seeded all of it for the 48 placed plants (texts from POWO, IUCN, philippineplants.org, stuartxchange.org; photos from Wikimedia Commons, credits in References); **MBG reviews it in the admin**. Five plants have no photo (Apitong, Balete, Antipolo, Philippine Tree Fern, Palasan).
 - **Deferred (owner, 2026-12-06):** leftover upload files: deleting a plant keeps its 3D model and poster uploads, and photos uploaded on a never-saved form stay on disk (R2 *Open questions*). `/map2` is dropped in R1 (R1 D5).
 - Sample plant models (R1 D6): Jade Vine, Medinilla and new Red Jade Vine and Rafflesia models
   ship from the sample `.blend` files; five unnamed samples are hidden plants "Sample plant

@@ -9,7 +9,8 @@
     "preview": "npx serve out",
     "deploy": "node scripts/deploy.mjs",
     "db:migrate": "node scripts/migrate.mjs",
-    "db:seed": "node scripts/seed.mjs"
+    "db:seed": "node scripts/seed.mjs",
+    "db:reset-content": "node scripts/reset-content.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",
