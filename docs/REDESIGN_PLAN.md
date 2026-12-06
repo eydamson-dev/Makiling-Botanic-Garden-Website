@@ -34,7 +34,7 @@ real map is the 3D model supplied in `resources/map.glb`.
 | Map markers | Hovering a numbered marker shows the **hover card** (Figma `646:4652`: photo, status, name, scientific name, area, "View Description") for the place's **featured plant** (else its first plant). A place with no plants shows a plain card (number, name, description, no button). The card stays open while the pointer is on it. "View Description" opens the **PlantDetails pop-up** (`648:6113`). Hover also loads the plant into the preview window, which **keeps it** until another marker or list item replaces it. On touch, tapping does what hover does. |
 | "3D plants" list | Replaces the stops list (`595:2115`). Lists **every published plant with a 3D model that is linked to a place**, sorted by place number, and scrolls. The red badge is the place number. Clicking a plant **centres and zooms the camera on its place** and loads **that plant** into the preview window. |
 | Preview window | Lower right (`595:2152`): the selected plant's 3D preview, name and area, plus **View in 3D**, which opens the PlantDetails pop-up on its 3D model tab. |
-| One place per plant | **A plant is linked to at most one place** (owner, 2026-12-06). Migration `0010` makes `map2_station_species.species_id` unique and keeps any one existing link (there is no real multi-link data). In the admin, adding a plant that is at another place **moves it**: the picker shows "currently at #N Name" and the save toast says it moved. The plant page's multi-select "Stations" becomes a single "Place" select. |
+| One place per plant | **A plant is linked to at most one place** (owner, 2026-12-06). Migration `0010` makes `map2_station_species.species_id` unique; it first deletes every old station and its links (wipe and reseed, owner 2026-12-06, R1 D2). In the admin, adding a plant that is at another place **moves it**: the picker shows "currently at #N Name" and the save toast says it moved. The plant page's multi-select "Stations" becomes a single "Place" select. |
 | Zoom buttons | **+/- buttons kept** (Figma zoom pill), alongside wheel and pinch. |
 | Map URL | New map at **`/map`**. `/map2` 308-redirects there. **The Unity build is retired.** |
 | Areas | An "area" on the Species page **is** a legend place (one list, no separate table). |
@@ -80,7 +80,8 @@ real map is the 3D model supplied in `resources/map.glb`.
 
 - Sources move to **`assets/source/`** in Git LFS: `map.glb`, the `.blend` files. Nothing in
   `public/` is a source file.
-- An in-repo pipeline (`scripts/assets/`) using Blender headless + `gltf-transform` produces:
+- An in-repo pipeline (`scripts/assets/`) using Blender headless (its glTF exporter does Draco
+  and WebP; no `gltf-transform`, R1 D9) produces:
   - `public/models/map/garden.glb`: Draco geometry, WebP textures ≤ 2048px, merged static
     meshes. Raw file is 19 MB / ~307k triangles; target **≤ 5 MB** (to be measured).
   - `public/images/map/garden-topdown.webp`: an orthographic top-down render. Used as the
@@ -101,7 +102,7 @@ real map is the 3D model supplied in `resources/map.glb`.
 
 **Camera and interaction**
 
-- Top-down camera (slight tilt if it reads better; decide on the real model). Drag pans, the
+- Top-down perspective camera looking straight down, field of view 30° (R1 D8). Drag pans, the
   wheel and pinch zoom, +/- steps the zoom; no rotation. Pan and zoom are clamped to the garden.
 - A "3D plants" list click eases the camera to the plant's place and zooms in. Marker hover or tap
   shows the hover card and sets the preview; it does not move the camera. The legend does nothing.
@@ -114,8 +115,8 @@ real map is the 3D model supplied in `resources/map.glb`.
 - Keep the `map2_stations` table (it becomes the "places" table, so no rename churn). Add
   `number integer unique`. `map_x`/`map_y` are reinterpreted as ground x/z and **every place is
   re-placed**. The featured plant uses the existing `map2_station_species.is_featured`.
-- Add a unique index on `map2_station_species.species_id`: one place per plant. Delete extra
-  links first (keep any one).
+- Add a unique index on `map2_station_species.species_id`: one place per plant. The old
+  stations and their links are deleted first and the 30 places reseeded (R1 D2).
 - Seed the 30 legend places from the Figma legend (names below), replacing the 5 seeded stations.
 - Species "area" = the plant's place; "3D Plant Models" = species with `model_path`; every published plant is listed, linked or not (R2 D2, D10).
 - `drop table inquiries`: R5's migration `0008_faq_redesign`.
@@ -197,7 +198,7 @@ Status key: *Not started* · *In progress* · *In PR #n* · *Merged* (into `feat
 | R5 | FAQ | `feat/faq-redesign` | [R5-faq.md](redesign/R5-faq.md) | Merged `95a099f` | [#25](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/25) |
 | R3 | Landing | `feat/landing-redesign` | [R3-landing.md](redesign/R3-landing.md) | Merged `3f661bf` | [#26](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/26) |
 | R2 | Species & Plants | `feat/species-redesign` | [R2-species.md](redesign/R2-species.md) | Merged `5fe4881` | [#27](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/27) |
-| R1 | 3D map | `feat/map-3d` | | Not started | |
+| R1 | 3D map | `feat/map-3d` | [R1-map-3d.md](redesign/R1-map-3d.md) | In progress | |
 | — | Ship: `feat/redesign` → `main` | `feat/redesign` | | Not started | |
 
 Every milestone PR also needs: `npm run build` passing, a figma-fidelity audit with findings
@@ -232,6 +233,9 @@ resolved or recorded below, screenshots embedded in the PR, and this checklist u
 - [ ] `AGENTS.md` Unity/Map2 sections rewritten
 - [ ] Landing map picture replaced by the top-down render, linking to `/map`
 - [ ] Species "Browse by area" re-checked against the 30 places (counts, empty places hidden)
+- [ ] Sample plant models exported to `public/models/plants/`: Jade Vine, Medinilla, new Red Jade Vine and Rafflesia models, five hidden sample plants (R1 D6); places seeded with descriptions (R1 D30)
+- [ ] `/map?place=N` deep link; Species "Found at: <place> · Stop N" links to it (R1 D4, D18)
+- [ ] `/map2` code deleted; `ModelViewer` moved to `app/ModelViewer.jsx` (R1 D5)
 
 ### R2 — Species & Plants
 
@@ -401,7 +405,7 @@ Mount Makiling, Mini falls, Natural pool, Boardwalk, MBG Cafe and Souvenir Shop.
 - Timeline archive photos (six placeholders on `/about`); originals of the team photo and org chart (Figma copies ship since R4); org chart typos to confirm ("GENETAL ADMINISTRATIVE", "BOTANIC GARDESNS"); Do/Don't text; FAQ answers; the next FAQ holiday poster (the current one covers December–January 1).
 - Real plant and house models (the current `.blend` files are samples).
 - Plant profile content (family, origin, uses, trivia, references, photos) per plant, in the admin.
-- **Deferred (owner, 2026-12-06):** leftover upload files: deleting a plant keeps its 3D model and poster uploads, and photos uploaded on a never-saved form stay on disk (R2 *Open questions*). Decide whether to drop `/map2` completely after R1 (R2 D8).
+- **Deferred (owner, 2026-12-06):** leftover upload files: deleting a plant keeps its 3D model and poster uploads, and photos uploaded on a never-saved form stay on disk (R2 *Open questions*). `/map2` is dropped in R1 (R1 D5).
 
 ## Risks
 
