@@ -257,12 +257,14 @@ export const DEFAULT_MAP2_STATIONS = [
   },
 ];
 
-export const DEFAULT_SETTINGS = {  contact_facebook: "[Official MBG page]",
-  contact_email: "[official email address]",
-  contact_phone: "[contact number]",
-  office_hours: "Tue – Sun, 8:00 AM – 5:00 PM · Closed Mondays",
+// Contact values from the RESULT FAQ frame (Figma 358:270, R5 D2). MBG edits them in
+// /admin/settings; migration 0008 swaps the old placeholders for them.
+export const DEFAULT_SETTINGS = {
+  contact_facebook: "https://web.facebook.com/makilingbotanicgardens",
+  contact_email: "mcme.uplb@up.edu.ph",
+  contact_phone: "09399845991- Viber calls only",
+  office_hours: "Tue – Sun, 8:00 AM – 5:00 PM · Including Holidays",
   location: "Makiling Botanic Garden, UPLB, Los Baños, Laguna",
-  response_time: "[__] business days",
   // External booking form (Google Forms, Typeform, …). Empty means "unset":
   // every Book Now CTA falls back to /faq. See docs/REBRAND_PLAN.md M2.
   booking_url: "",
