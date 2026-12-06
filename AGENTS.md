@@ -11,10 +11,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 # Makiling Botanic Garden — Website
 
 Server-rendered Next.js 16 (App Router) site with a **Postgres-backed admin** (plants, map, FAQs, contact settings),
-plus the embedded Unity WebGL garden map. `README.md` has run/build notes;
+plus the 3D garden map at `/map` (Three.js). `README.md` has run/build notes;
 `docs/HANDOFF.md` tracks live progress; `docs/ADMIN_PLAN.md` is the admin/back-end plan;
-`docs/MAP2_PLAN.md` is the planned PixiJS `/map2` map + Three.js species viewer;
-`docs/PAGES_SPEC.md` maps pages to their Figma designs.
+`docs/MAP2_PLAN.md` is the history of the retired `/map2` map; `docs/redesign/R1-map-3d.md`
+is the 3D map plan; `docs/PAGES_SPEC.md` maps pages to their Figma designs.
 
 ## Commands
 
@@ -81,72 +81,41 @@ Routes are served by Next; there is no static `.html` fallback any more. Local d
 - `jsconfig.json` defines the `@/*` alias, but existing code uses **relative imports** — keep
   matching the surrounding style.
 
-## Map2 (`/map2`, PixiJS + Three.js)
+## Explore Map (`/map`, Three.js)
 
-A second, web-native map ships at **`/map2`** — now the public **Explore Map** target —
-alongside the Unity `/map`, which remains directly accessible.
-See `docs/MAP2_PLAN.md` for the plan and history.
+The public map is a top-down 3D garden at **`/map`** (R1, `docs/redesign/R1-map-3d.md`). `/map2`
+308-redirects to it; the Unity build and the PixiJS map are retired (history:
+`docs/MAP2_PLAN.md`, the Unity repo `github.com/eydamson-dev/Makiling-Botanic-Garden-Map`).
 
-- **Map:** PixiJS renders `/public/images/map2/map.webp` (the Unity station-map artwork);
-  station pins/labels are React DOM buttons positioned from normalized coordinates, so they are
-  keyboard-accessible. Pan/zoom is implemented in `app/map2/GardenMap.jsx` (no viewport library).
-- **Station popup:** `app/map2/StationCard.jsx` (Figma `362:321`) lists linked species and opens
-  the profile. The profile (`SpeciesProfile.jsx` → `ModelViewer.jsx`, Figma `329:1431`) is
-  dynamically imported (Three.js + R3F) only when requested. Hotspots are DOM buttons projected
-  from model space each frame.
-- **Species pop-up:** `/species` opens `app/species/PlantDetails.jsx` (RESULT `648:6114`),
-  which lazy-loads `ModelViewer` for plants with a model. `/map2` keeps `SpeciesProfile.jsx`.
-- **3D assets:** `public/models/map2/*.glb` (Draco-compressed, WebP textures, ≤15 MB),
-  `*-poster.webp` fallbacks, and the Draco decoder in `public/draco/`. Export script lives
-  outside the repo (Blender headless); models are normalized to 1 unit with their base at y=0.
-  Admin model uploads go to the persisted `/uploads/models/` volume.
-- **Data:** migration `0006_map2` (`map2_stations`, `map2_station_species`, `map2_hotspots`,
-  species profile/model columns). `lib/map2.js` holds public payload shaping + admin CRUD; the
-  five seeded stations are in `db/content-defaults.mjs` and created by `scripts/seed.mjs`.
-- **Admin:** the merged **Map & Plants** section at `/admin/map` — `Stations`
-  (`/admin/map/stations`, + `/new`, `/[id]`) with a visual placement picker and a searchable
-  plant picker; `Plants` (`/admin/map/plants`, + `/new`, `/[id]`) with the plant profile, model,
-  hotspots and a reverse "Stations" picker. Stations never own 3D models. Old
-  `/admin/map2-stations*` and `/admin/species*` URLs 308-redirect here.
-- **Navigation:** the nav/footer “Explore Map” and “Directions” links and the Home map CTAs
-  point to `/map2`. `/map` still serves the Unity build at its own URL.
-
-## Unity map (Git LFS)
-
-The Unity build is produced in a **separate repo** and copied into `public/build/`; it is
-not built here.
-
-- `public/build/Build/WebGL.wasm` (~36 MB uncompressed) and `WebGL.data` are Git LFS objects
-  (`.gitattributes`). A clone/builder without LFS ships ~130-byte pointer files and a
-  blank map.
-- `public/build/index.html` is generated output with a **hand-added `<base href="/build/">`**.
-  It pins the build's relative asset paths. **Re-add it after regenerating the Unity build.**
-- `app/MapEmbed.jsx` lazily attaches `/build/index.html` in a same-origin iframe and injects
-  CSS so the Unity canvas fills the frame with no chrome.
-- nginx serves `/build/` (and `/_next/static/`) from disk with `gzip_static`; keep those
-  `location` blocks in `nginx.conf` in sync if the build layout changes.
-
-## Related Unity project
-
-The map is built in a separate repo, `github.com/eydamson-dev/Makiling-Botanic-Garden-Map`
-(locally a sibling: `../Makiling Botanic Garden Map`). It has its own `AGENTS.md`,
-`docs/TECHNICAL_SPEC.md`, `docs/PLAN.md`, and `docs/HANDOFF.md` — consult those for map
-internals instead of working from this repo's copy.
-
-- Unity `6000.6.4f1` (URP + Input System); scene `Assets/Scenes/map.unity`; Web build
-  profiles in `Assets/Settings/Build Profiles/`.
-- A map update is built to the Unity repo's `Builds/WebGL/`, then copied into this repo's
-  `public/build/` and the `<base href="/build/">` is re-added (see above). There is no
-  automated copy step.
-- Plant data is local `PlantDefinition` ScriptableObjects in the map repo; it is **not**
-  managed by this site's admin yet (deferred — see `docs/ADMIN_PLAN.md`).
-- URP post-processing is **disabled** on the map camera: it breaks WebGL rendering
-  (shader stripping). Don't re-enable it without re-testing in a browser.
+- **Assets:** `public/models/map/garden.glb` (Draco geometry, WebP textures) and
+  `public/images/map/garden-topdown.webp` (orthographic render of the same frame: loading and
+  no-WebGL poster, admin placement backdrop) are built from `assets/source/map.glb` by
+  `scripts/assets/build-assets.sh` (Blender ≥ 5.2 + ImageMagick 7 on a workstation; outputs are
+  committed). The script also renders the Landing picture `public/images/home/landing-map.webp`
+  and exports the sample plant models into `public/models/plants/`. Re-run it after changing a
+  source file.
+- **Frame:** glTF X −7.2…7.2, Z −8…8. Places store normalized `map_x`/`map_y` (0…1):
+  `X = map_x × 14.4 − 7.2`, `Z = map_y × 16 − 8`; the top-down image maps 1:1.
+- **Page:** `app/map/page.jsx` (server) → `MapExplorer` (state) → `GardenMap` (stage, poster,
+  DOM markers, zoom pill, hover card) → `GardenScene` (R3F canvas and camera, loaded with
+  `next/dynamic` only when `webgl2` exists). Markers are DOM buttons projected every frame.
+  `PlantPreview` and the Species pop-up use `app/ModelViewer.jsx`.
+- **Data:** `getMapPage()` in `lib/species.js`. Places are `map2_stations` rows with a unique
+  `number` (migration `0010_places`); a plant is at one place at most
+  (`map2_station_species.species_id` is unique); `is_featured` picks the hover-card plant.
+- **Admin:** Map & Plants → **Places** (`/admin/map/stations*`): number, name, top-down
+  placement picker, plants (ticking a plant from another place moves it), featured plant. The
+  plant form has one **Place** select.
+- **3D models:** `public/models/plants/` (samples), `public/models/map2/` (older, still
+  referenced by plants) and admin uploads in `/uploads/models/`. The Draco decoder is in
+  `public/draco/`; its `.wasm` is a Git LFS object and the Dockerfile fails fast on a pointer.
+- **Curved title:** `public/images/map/titles/explore.svg` is a Figma export with outlined ITC
+  Flora; a font swap re-exports it.
 
 ## Deployment (Coolify)
 
 Live at **https://makilingbotanicgardens.com**. The container listens on port 80 (nginx),
-which reverse-proxies to the Next server on `:3000` and serves `/build/` and `/_next/static/`
+which reverse-proxies to the Next server on `:3000` and serves `/_next/static/` and `/uploads/`
 from disk. Coolify publishes host port **3000**, and a Cloudflare Tunnel (the `cloudflared`
 container on the Proxmox host) routes the public hostname to that host port. The tunnel
 targets the host port directly, **not** Coolify's Traefik proxy, which forces HTTPS and would
@@ -183,7 +152,8 @@ loop against the tunnel's HTTP origin.
   remains a manual fallback.
 - Keep Coolify's force-HTTPS **off** (app `is_force_https_enabled=false`, server proxy
   `redirect_enabled=false`); re-enabling either breaks the tunnel with a redirect loop.
-- The Dockerfile fails fast with a clear message if the Unity binaries are LFS pointers.
+- The Dockerfile fails fast with a clear message if the Draco decoder
+  (`public/draco/draco_decoder.wasm`) is a Git LFS pointer.
 
 ## Design fidelity (required)
 
@@ -252,7 +222,7 @@ with file:line references.
     writes `<task>-<name>-figma.jpg`; the format is in `scripts/evidence/figma-compare.mjs`,
     and `r0/t5/` is the example. These pages get **no** separate two-panel image (decided
     2026-12-06: it duplicated the Old and New panels).
-  - **Page without a Figma frame** (e.g. the Unity `/map`, or a breakpoint Figma doesn't
+  - **Page without a Figma frame** (e.g. an admin page, or a breakpoint Figma doesn't
     draw): the two-panel image `<task-dir>/<task>-<name>-compare.jpg`, e.g.
     `r0/t4/t4-about-compare.jpg`. `compare.sh` makes it for every page not in `FIGMA_CONFIG`.
   - **Nothing to show on screen:** record the before/after command output in

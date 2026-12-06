@@ -1322,9 +1322,9 @@ format), *Open items*.
 **Test plan:** *Test plan (milestone)* below, all of it, on the final commit.
 
 **Done when:**
-- [ ] Docs updated (P.1–P.6); no stale Unity/`/map2` text (step 1 grep re-run shows only history).
-- [ ] Audit: 0 `MISMATCH`; every `PARTIAL` fixed or recorded.
-- [ ] Final `measure`/`states` pass; build passes.
+- [x] Docs updated (P.1–P.6); no stale Unity/`/map2` text (step 1 grep re-run shows only history).
+- [x] Audit: 0 `MISMATCH`; every `PARTIAL` fixed or recorded.
+- [x] Final `measure`/`states` pass; build passes.
 - [ ] PR open into `feat/redesign` with inline screenshots; vault Handoff updated; `r1-pg` down.
 
 **Evidence:** `t8-final.md` (+ `t8-map-figma.jpg` when the audit changed code).

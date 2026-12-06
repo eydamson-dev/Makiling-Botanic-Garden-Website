@@ -29,7 +29,7 @@ report, precisely, where they differ. You never change code and never run shell 
 | Page | Route | Figma node (RESULT instance) |
 |------|-------|------------------------------|
 | Landing | `/` | `550:770` |
-| Explore the Map | `/map2`, `/map` | `550:771` |
+| Explore the Map | `/map` | `550:765` (content `550:771`) |
 | About Us | `/about` | `550:772` |
 | Species and Plants | `/species` | `550:773` |
 | FAQ (Figma frame "INQUIRIES") | `/faq` | `550:774` |
@@ -38,9 +38,8 @@ report, precisely, where they differ. You never change code and never run shell 
 
 The milestone plans in `docs/redesign/` list finer nodes (e.g. the forest backdrop per page) and
 say which parts of each page a milestone has built; audit only those parts unless asked
-otherwise. Until R1 the maps keep their pre-redesign content; only their nav, footer and backdrop
-follow RESULT. The Landing body follows RESULT since R3, except its map picture, which stays the
-interim Figma picture until R1. The Species page and its plant pop-up (`648:6114`) follow RESULT since R2.
+otherwise. The Landing body follows RESULT since R3. The Species page and its plant pop-up
+(`648:6114`) follow RESULT since R2.
 
 Not audited: `/rentals`, `/getting-here`, `/nearby`, `/book` (external form link instead),
 and the redirects `/inquiries` and `/dos-and-donts` (both 308 to `/faq`).

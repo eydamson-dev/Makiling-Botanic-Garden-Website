@@ -219,23 +219,23 @@ resolved or recorded below, screenshots embedded in the PR, and this checklist u
 
 ### R1 — 3D map
 
-- [ ] Asset pipeline in `scripts/assets/`: Draco/WebP `garden.glb` (≤ 5 MB target), top-down render
-- [ ] Migration `0010`: `map2_stations.number` (unique); 30 legend places seeded, replacing the 5 stations; unique `map2_station_species.species_id` (one place per plant)
-- [ ] `/map`: top-down 3D scene, drag to pan, wheel/pinch zoom, +/- zoom, clamped to the garden
-- [ ] Numbered DOM markers (only places are interactive): hover/tap shows the hover card (`646:4652`) and sets the preview; no-plant card; "View Description" → PlantDetails pop-up
-- [ ] Legend below the map: guide only, sorted by number, no interaction
-- [ ] "3D plants" list (published plants with a model and a place, sorted by number, scrolls): click centres/zooms on the place and previews that plant
-- [ ] Preview window: selected plant's 3D preview, name, area; View in 3D → PlantDetails pop-up (3D tab)
-- [ ] Phone layout (stacked; tap = hover) and no-WebGL poster fallback
-- [ ] Admin: place name + number editable (duplicate number = field error), top-down placement picker
-- [ ] Admin: assign plants to a place and pick its featured plant (`is_featured`); one featured plant per place; adding a plant from another place moves it ("currently at #N" + toast); plant page gets a single "Place" select
-- [ ] Unity build, `MapEmbed.jsx`, nginx `/build/`, Dockerfile LFS check, PixiJS removed; `/map2` → `/map`
-- [ ] `AGENTS.md` Unity/Map2 sections rewritten
-- [ ] Landing map picture replaced by the top-down render, linking to `/map`
-- [ ] Species "Browse by area" re-checked against the 30 places (counts, empty places hidden)
-- [ ] Sample plant models exported to `public/models/plants/`: Jade Vine, Medinilla, new Red Jade Vine and Rafflesia models, five hidden sample plants (R1 D6); places seeded with descriptions (R1 D30)
-- [ ] `/map?place=N` deep link; Species "Found at: <place> · Stop N" links to it (R1 D4, D18)
-- [ ] `/map2` code deleted; `ModelViewer` moved to `app/ModelViewer.jsx` (R1 D5)
+- [x] Asset pipeline in `scripts/assets/`: Draco/WebP `garden.glb` (≤ 5 MB target), top-down render (T2)
+- [x] Migration `0010`: `map2_stations.number` (unique); 30 legend places seeded, replacing the 5 stations; unique `map2_station_species.species_id` (one place per plant) (T3)
+- [x] `/map`: top-down 3D scene, drag to pan, wheel/pinch zoom, +/- zoom, clamped to the garden (T5)
+- [x] Numbered DOM markers (only places are interactive): hover/tap shows the hover card (`646:4652`) and sets the preview; no-plant card; "View Description" → PlantDetails pop-up (T5, T6)
+- [x] Legend below the map: guide only, sorted by number, no interaction (T5)
+- [x] "3D plants" list (published plants with a model and a place, sorted by number, scrolls): click centres/zooms on the place and previews that plant (T5, T6)
+- [x] Preview window: selected plant's 3D preview, name, area; View in 3D → PlantDetails pop-up (3D tab) (T6)
+- [x] Phone layout (stacked; tap = hover) and no-WebGL poster fallback (T5, T6)
+- [x] Admin: place name + number editable (duplicate number = field error), top-down placement picker (T4)
+- [x] Admin: assign plants to a place and pick its featured plant (`is_featured`); one featured plant per place; adding a plant from another place moves it ("currently at #N" + toast); plant page gets a single "Place" select (T4)
+- [x] Unity build, `MapEmbed.jsx`, nginx `/build/`, Dockerfile LFS check, PixiJS removed; `/map2` → `/map` (T5, T7)
+- [x] `AGENTS.md` Unity/Map2 sections rewritten (T8)
+- [x] Landing map picture replaced by the top-down render, linking to `/map` (T2, T7)
+- [x] Species "Browse by area" re-checked against the 30 places (counts, empty places hidden) (T3, T6)
+- [x] Sample plant models exported to `public/models/plants/`: Jade Vine, Medinilla, new Red Jade Vine and Rafflesia models, five hidden sample plants (R1 D6); places seeded with descriptions (R1 D30) (T2, T3, T6)
+- [x] `/map?place=N` deep link; Species "Found at: <place> · Stop N" links to it (R1 D4, D18) (T6)
+- [x] `/map2` code deleted; `ModelViewer` moved to `app/ModelViewer.jsx` (R1 D5) (T7)
 
 ### R2 — Species & Plants
 
@@ -374,6 +374,25 @@ details it.
     inner frame (`638:2753`) at radius 16 inside the radius-20 fill. An extra wrapper for a 4px
     corner difference is not worth it (R2 audit).
 
+**R1** ([R1-map-3d.md](redesign/R1-map-3d.md), *Figma node map* → *Intended deviations*):
+
+1. **No yellow wash over the map** (D27): Figma's `rgba(233,233,145,.2)` layer is not drawn; the
+   lights are tuned to the top-down render instead.
+2. **First view is the whole garden** (D1); Figma's map shows the west part enlarged.
+3. **Landing picture** is the top-down render contained in Figma's slot with its shadow baked in
+   (D28); the garden is narrower than Figma's illustrated picture, so the slot has transparent
+   bands above and below it.
+4. **Lede without brackets** and real data instead of `[Plant name]`/`[Area Name]` (D26).
+5. **Preview fallbacks:** photo or "No 3D model yet" placeholder and a "View Description" button
+   for plants without a model (D16).
+6. **Placeholder dash pattern:** CSS `1.5px dashed` instead of 6/4 (as R2 deviation 11).
+7. **Legend columns** are as wide as their longest label (`max-content`) instead of Figma's fixed
+   277/178/217; with Figma's names the widths come out the same.
+8. **Marker hit area** is 32 × 32 around Figma's 20 px pin, for touch.
+9. **Breakpoint layouts, hover-card placement, the no-plant card and the poster fallback** have
+   no Figma frame (D15, D19, D20).
+10. **Backdrop covers the whole page** (R2 D27 pattern) instead of Figma's 2090-tall rect.
+
 R4 D15 replaces R0 D7 (backdrop photo) on About, Species, FAQ, `/map` and `/map2`: they use
 Figma's full-size fill `public/images/forest-full.webp` through `ForestBackdrop src`; Landing
 keeps `hero.jpg`, centred like Figma's FILL (`variant="landing"`, R3 D8).
@@ -406,6 +425,10 @@ Mount Makiling, Mini falls, Natural pool, Boardwalk, MBG Cafe and Souvenir Shop.
 - Real plant and house models (the current `.blend` files are samples).
 - Plant profile content (family, origin, uses, trivia, references, photos) per plant, in the admin.
 - **Deferred (owner, 2026-12-06):** leftover upload files: deleting a plant keeps its 3D model and poster uploads, and photos uploaded on a never-saved form stay on disk (R2 *Open questions*). `/map2` is dropped in R1 (R1 D5).
+- Sample plant models (R1 D6): Jade Vine, Medinilla and new Red Jade Vine and Rafflesia models
+  ship from the sample `.blend` files; five unnamed samples are hidden plants "Sample plant
+  1"–"Sample plant 5" for MBG to name and publish in the admin; the hut is not exported. Place
+  descriptions are seeded by the planner (R1 D30); MBG confirms them.
 
 ## Risks
 
