@@ -118,7 +118,7 @@ the recommended Claude model and effort for the build session.
 | T2 FAQ page (header, accordion, Do/Don't, contact + poster) | Opus · high | ✅ Done | 6376497 | 1440: 17/17 measure rows PASS, page 3220; no overflow at 1280/1080/390; 12/12 state checks PASS |
 | T3 Contact defaults, settings form, footer Facebook link | Sonnet · medium | ✅ Done | 77600dc | No `response_time` left; Facebook link `target=_blank` in footer on FAQ and /about; `mbg_fresh` has the six expected rows; settings save toast OK |
 | T4 Remove the inquiry form, API, inbox and dashboard counts | Sonnet · medium | ✅ Done | 9c8f101 | Routes and admin output match the plan (inbox 308 → /admin, API 404, sign-in lands on /admin); greps clean; /faq 17/17 PASS |
-| T5 Migration `0008_faq_redesign` | Sonnet · low | ⬜ Not started | | |
+| T5 Migration `0008_faq_redesign` | Sonnet · low | ✅ Done | d27e37a | Inquiries table dropped, placeholders swapped, edited phone kept, re-run skips; measure 17 PASS at 1440 |
 | T6 Docs, audit, evidence, PR | Opus · high | ⬜ Not started | | |
 
 ## Decisions
@@ -821,7 +821,7 @@ Replace with:
 
 **Model:** Sonnet 5.5, low effort. Mostly **(main)** (Docker and `db:migrate`).
 
-**Status: ⬜ Not started.**
+**Status: ✅ Done.** Migration applied and idempotent; measure 17 PASS.
 
 **Files:** `db/migrations.mjs`; evidence `docs/evidence/r5/t5/t5-migration-compare.md`.
 
