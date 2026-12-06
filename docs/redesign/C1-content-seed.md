@@ -44,7 +44,7 @@ Status: **approved by the owner (2026-12-07)**; building T1–T6.
 
 | Task | Done | Model | Start prompt |
 |------|------|-------|--------------|
-| T1 Seed structure + reset script | [ ] | Opus · high | `Build C1 T1 from docs/redesign/C1-content-seed.md on feat/content-seed.` |
+| T1 Seed structure + reset script | [x] | Opus · high | `Build C1 T1 from docs/redesign/C1-content-seed.md on feat/content-seed.` |
 | T2 Plant texts, places 1–15 | [ ] | Opus · high | `Build C1 T2 from docs/redesign/C1-content-seed.md on feat/content-seed.` |
 | T3 Plant texts, places 16–30 | [ ] | Opus · high | `Build C1 T3 from docs/redesign/C1-content-seed.md on feat/content-seed.` |
 | T4 Plant photos | [ ] | Sonnet | `Build C1 T4 from docs/redesign/C1-content-seed.md on feat/content-seed.` |
