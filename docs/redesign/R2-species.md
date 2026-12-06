@@ -1,6 +1,6 @@
 # R2 — Species & Plants (detailed plan)
 
-Status: **approved by the owner (2026-12-06)**. Build starts with T1.
+Status: **in PR [#27](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/27)** (approved by the owner 2026-12-06; built T1–T6).
 
 ## Header
 
@@ -136,7 +136,7 @@ task. Evidence goes in `docs/evidence/r2/t<k>/`; the pre-R2 shots in `docs/evide
 | [x] | T3 Admin: new fields + photo gallery editor | Opus 5.5 · high | `d1acb3f` | Admin flow 9/9 ✅ (reorder keeps fixture paths, uploads on disk, removed/deleted files gone, 12-photo cap, 121-char family rejected); `next start` serves new uploads 404 (expected, nginx serves `/uploads/` in prod); fixture restored (Jade Vine 3 / Rafflesia 1); build OK; old `/species` 2848px, no horizontal scroll; `regress` four `diff 0` |
 | [x] | T4 `/species` page (header, search, sidebar, sort, list, cards) | Opus 5.5 · high | `ebc262a`, `7de0d0c`, `139163f` | 1440 `rows: 15 PASS` after adding `display: flow-root` to `.species-head__title` (the image's 12px margin collapsed through the h1: title/lede 12px low); `footer gap` 127, accepted by the owner (the band's ≈−27px margin collapses with the 154px margin; the band's layout box sits at 154 as in Figma; the plan's note missed it); no horizontal scroll/overflow 1440…390; `states` 14/14 PASS, 16 SKIP; `regress` four `diff 0`; ≤760 is 1 card column per D22 (step 10's "2 columns at 760" contradicts D22/CSS spec); dead `page-header`/chip/search/empty-state/media-ph/map-placeholder/help-strip CSS removed. **Follow-up `7de0d0c` (owner, 2026-12-06):** letter headings dropped (D4 amended): one sorted grid between two 1px lines (also around the empty message); `measure` rows and `states` rows 03/07/08/09 updated (Appendices F, G); 1440 page 4988 → 2895px; re-run: 15 PASS, 14/14 PASS + 16 SKIP, four `diff 0`, compare regenerated **Follow-up `139163f` (owner, 2026-12-06):** with the full list the footer band fell below the 2250px backdrop, onto its 240px fade and the frame fill's light bottom (a light green strip); the backdrop now covers the whole page and the page fill is flat `--green-deep` (D27). Band checked on the photo at 1440/1080/390; Old \| New \| Figma in `t4-footer-species-figma.jpg` (`30fed67`) |
 | [x] | T5 PlantDetails pop-up (tabs, gallery, prev/next) | Opus 5.5 · high | `b259bbc` | `states` 30/30 PASS on the first run (no script fixes; row 17: 0 of 24 first-load scripts contain `webgl2`, 1 after the 3D tab); pop-up box 1001×774 at 220,63 (1440), 1001×868 scrolling (1080), full screen (390); compares line up with Figma; `regress` four `diff 0`; build OK. The pop-up renders through a portal into `<body>` (`.species-browse` is a z-index 1 stacking context, so a backdrop inside it would sit under the nav, z-index 20). **Owner, 2026-12-06:** in the 380px viewer, `ModelViewer`'s bottom hint overlapped "Reset view" → the hint moves to the top centre inside `.plant-modal__viewer` only (`/map2` unchanged). Grunt hit its usage limit after the first check run; the main session re-ran serve/states/shots/regress after the CSS change |
-| [ ] | T6 Docs, audit, evidence, PR | Sonnet 5.5 · high | | |
+| [x] | T6 Docs, audit, evidence, PR | Sonnet 5.5 · high | `8a8481a` | Audit: 46 MATCH, 26 ACCEPTED, 6 PARTIAL, 0 MISMATCH. 4 PARTIALs fixed in `8a8481a` (sort ▾ 13px SemiBold, 6px `#B9BEB3` scrollbar thumb, Uses bullets flush left, References without bullets); 2 recorded as intended deviations 11 (dash pattern) and 12 (pop-up stroke radius). Final `measure 1440` 15 PASS (footer gap 127, accepted in T4), `states` 30/30 PASS, build OK (checks ran on the tree that became `8a8481a`). Docs P.1–P.8, A.1–A.2, R.1–R.2, F.1–F.2. Evidence `t6-species-figma.jpg` (`b374b2e` → `8a8481a`). PR [#27](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/27) ready, base `feat/redesign`; run on Opus 5.5 |
 
 **Start prompts.** Open a new session on the task's model, at the effort level given, and paste
 its prompt as the first message. The next task to run is the first *Progress* row that is not
@@ -1000,7 +1000,7 @@ new, there is no old state), `t5-modal-photos-1440.png`, `t5-modal-1080.png`, `t
 
 **Commit:** `feat(species): plant details pop-up with 3D model and photo gallery`
 
-### ◻ T6 — Docs, audit, evidence, PR
+### ✅ T6 — Docs, audit, evidence, PR
 
 **Model:** Sonnet 5.5, high (main session: audit and fixes); grunt (Haiku) runs the checks.
 
@@ -1101,9 +1101,9 @@ and `gh pr` command, `stop`/`db-down`, the vault.
 shows every image inline.
 
 **Done when:**
-- [ ] Every audit finding fixed or recorded.
-- [ ] `docs/REDESIGN_PLAN.md` diff: P.1–P.8; `AGENTS.md` A.1–A.2; `README.md` R.1–R.2; agents F.1–F.2.
-- [ ] `gh pr view`: `isDraft: false`, base `feat/redesign`; images render inline.
+- [x] Every audit finding fixed or recorded.
+- [x] `docs/REDESIGN_PLAN.md` diff: P.1–P.8; `AGENTS.md` A.1–A.2; `README.md` R.1–R.2; agents F.1–F.2.
+- [x] `gh pr view`: `isDraft: false`, base `feat/redesign`; images render inline.
 
 **Evidence:** `t6-species-figma.jpg` (Old | New | Figma, `b374b2e` → last code commit).
 
