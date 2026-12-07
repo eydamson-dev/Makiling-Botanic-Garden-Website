@@ -1,6 +1,6 @@
 # A2 — Events and the privacy dialog (detailed plan)
 
-Status: **approved by the owner (2026-12-07)**.
+Status: **in PR #35** (approved by the owner 2026-12-07).
 
 ## Header
 
@@ -93,7 +93,7 @@ not `AE 0` or noise after one fix attempt; `git status --short` shows a file the
 | [x] | T1 Privacy dialog, Cookie settings button, `/privacy` removed | Opus 5.5 · high | `c998d75` | `privacy.mjs` on 15 PASS (P6 none under the pill, so no AD9 rule or effect), off 3 PASS; `consent.mjs` on 21 PASS / 1 INFO (C4b), off 6 PASS (footer 480); 0 tracking requests; script fix: C2c compares only `.consent-banner__btn` (the Privacy button is a `<button>` now) |
 | [x] | T2 `track()` and the site-wide events (nav, contact, FAQ, map) | Sonnet 5.5 · high | `f3d1bc8` | `events.mjs` on 18 PASS, booking 3 PASS, off 1 PASS (no INFO); pixel diff AE 0 on all 8 shots; script fix: E4 hovers an uncovered point of marker 2 (marker 1 draws over its centre) and checks its card opens |
 | [x] | T3 Plant, model and species events | Sonnet 5.5 · high | `e55612f` | `events.mjs` on 38 PASS (E0–E11, no INFO, no script fix); pixel diff AE 0 on all 8 shots; seen outside the spec rows: stepping back in one pop-up to an already-loaded model sends no second `model_view` (as AD3 words it) |
-| [ ] | T4 Audit, check 5, docs, PR | Sonnet 5.5 · medium | — (docs) | |
+| [x] | T4 Audit, check 5, docs, PR | Sonnet 5.5 · medium | `618ad7c` (audit fix) | Footer audit: link columns low (MISMATCH) and 2px right (PARTIAL), both older than A2, fixed and compared (`t4-home-figma.jpg`); final run `events.mjs` 38, `privacy.mjs` 15, `consent.mjs` 21 PASS / 1 INFO, 0 tracking requests; PR #35 ready |
 
 **Start prompts.** The next task is the first row that is not `[x]`.
 
@@ -468,8 +468,8 @@ approval* (PR number); this task; `docs/ANALYTICS_PLAN.md` (*Progress*, *Milesto
 **Test plan:** audit resolved; final build and the three scripts clean; PR images inline.
 
 **Done when:**
-- [ ] Audit findings fixed or recorded; A1-1/A1-3 withdrawn and A2-1 added in `docs/REDESIGN_PLAN.md`.
-- [ ] `gh pr view`: `isDraft: false`, base `feat/analytics`; images render inline.
+- [x] Audit findings fixed or recorded; A1-1/A1-3 withdrawn and A2-1 added in `docs/REDESIGN_PLAN.md`.
+- [x] `gh pr view`: `isDraft: false`, base `feat/analytics`; images render inline.
 
 **Evidence:** none new unless an audit fix changes the footer (then rerun T1's compare as `t4`).
 

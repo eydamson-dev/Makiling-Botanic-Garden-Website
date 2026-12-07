@@ -103,7 +103,7 @@ Status key: Not started · Planning · In progress · In PR #n · Merged · Live
 | # | Milestone | Scope | Branch | Detailed plan | Default model | Status | PR |
 |---|---|---|---|---|---|---|---|
 | A1 | Foundation & consent | S1, S2, S4 | `feat/analytics-a1` | [A1-foundation-consent.md](analytics/A1-foundation-consent.md) | Opus 5.5 · high | Merged (squash `a05189b`) | [#34](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/34) |
-| A2 | Events & privacy dialog | S3, S6 | `feat/analytics-a2` | [A2-events.md](analytics/A2-events.md) | Sonnet 5.5 · medium | In progress | [#35](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/35) |
+| A2 | Events & privacy dialog | S3, S6 | `feat/analytics-a2` | [A2-events.md](analytics/A2-events.md) | Sonnet 5.5 · medium | In PR #35 | [#35](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/35) |
 | A3 | Ship & hand-over | S5 | `feat/analytics-a3` | — | Sonnet 5.5 · medium | Not started | — |
 | Final | `feat/analytics` → `main` | A1–A3 | `feat/analytics` | — | (A3's last task) | Not started | — |
 
