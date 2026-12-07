@@ -1,5 +1,8 @@
 # Analytics plan — Google Analytics 4
 
+**Live** since 2026-12-08 (merge commit `5d57bbb`, PR #37). A1–A3 are done; what is left for the owner
+and MBG is under *Open after launch* at the end.
+
 Master plan, **approved by the owner 2026-12-07**. Three milestones (A1–A3), each planned in its own
 session into `docs/analytics/` and built one session per task, on the parent branch
 **`feat/analytics`**, which reaches `main` in one final PR. Start with **How to use this plan**.
@@ -103,7 +106,7 @@ Status key: Not started · Planning · In progress · In PR #n · Merged · Live
 | A1 | Foundation & consent | S1, S2, S4 | `feat/analytics-a1` | [A1-foundation-consent.md](analytics/A1-foundation-consent.md) | Opus 5.5 · high | Merged (squash `a05189b`) | [#34](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/34) |
 | A2 | Events & privacy dialog | S3, S6 | `feat/analytics-a2` | [A2-events.md](analytics/A2-events.md) | Sonnet 5.5 · medium | Merged (squash `c73b34c`) | [#35](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/35) |
 | A3 | Ship & hand-over | S5 | `feat/analytics-a3` | [A3-ship.md](analytics/A3-ship.md) | Sonnet 5.5 · medium | Merged (squash `5e6ab5f`) | [#36](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/36) |
-| Final | `feat/analytics` → `main` | A1–A3 | `feat/analytics` | — | (A3's last task) | In PR #37 | [#37](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/37) |
+| Final | `feat/analytics` → `main` | A1–A3 | `feat/analytics` | — | (A3's last task) | Live (merge commit `5d57bbb`) | [#37](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/37) |
 
 ## Milestones
 
@@ -138,7 +141,7 @@ the hand-over (S5).
 - [x] GA4 property: event-scoped custom dimensions for the event parameters; key events `book_now_click`, `plant_view`, `contact_click` (A2 AD11)
 - [x] `AGENTS.md`, `README.md`, `docs/HANDOFF.md` describe analytics
 - [x] Hand-over: GA4 set-up steps (custom dimensions, key events) in Admin → Settings, and `docs/analytics/MBG-handover.md` (D23)
-- [ ] Final PR `feat/analytics` → `main` with all milestones' evidence; after the owner's merge (merge commit): test ID set on production, this plan set to *Live*
+- [x] Final PR `feat/analytics` → `main` with all milestones' evidence; after the owner's merge (merge commit): test ID set on production, this plan set to *Live*
 
 ## Decisions (owner, 2026-12-07)
 
@@ -250,8 +253,8 @@ and outbound clicks without code.
 | `contact_click` | footer and `/faq` contact links, via one listener in `SiteAnalytics` | `method`: `phone` \| `facebook` \| `email` | key event |
 
 **Outcome (A2, owner 2026-12-07, D20):** history page views stay on; each pop-up or filter change
-is a page view with its `?plant=`/`?area=` path; `plant_view` is the key event. A3 check 10
-confirms it.
+is a page view with its `?plant=`/`?area=` path; `plant_view` is the key event. Confirmed by A3
+check 10 on the real property (2026-12-08).
 
 ## Verification
 
@@ -275,6 +278,9 @@ every request to `googletagmanager.com` and `google-analytics.com`.
     the visit and every event; the cookies match the privacy dialog (A3 AD6); the client-side page
     view of check 4 arrives. After the final merge, a smoke run on production.
 
+**Results (A3):** check 9 passed (`docs/evidence/a3/t2/t2-lcp-compare.md`). Check 10 passed on the local
+build (`docs/evidence/a3/t2/`) and on production after the merge (`docs/evidence/a3/t6/`).
+
 ## Evidence
 
 `docs/evidence/a<n>/t<k>/`, file names starting with the task (per `AGENTS.md`). Each detailed
@@ -293,9 +299,21 @@ plan names its files; at least:
   page never waits for it.
 - **Privacy copy is reviewed by the owner** before A1 merges. The draft states facts about
   GA4; it is not legal advice.
-- **Footer change departs from the RESULT design** (one "Privacy" link). Accepted deviation
-  under D11.
+- ~~**Footer change departs from the RESULT design** (one "Privacy" link).~~ Withdrawn in A2: the
+  link is gone and the footer matches the design again (D18).
 - **`book_now_click` means "booking intent" only once `booking_url` is set**; until then it
-  measures clicks that land on `/faq`.
+  measures clicks that land on `/faq`. At launch (2026-12-08) production has a booking form URL set.
 - Staff browsing the public site are counted once they accept. Optional later: a GA4 internal
   traffic filter by IP.
+
+## Open after launch
+
+Nothing here blocks the site; each needs the owner or MBG.
+
+- [ ] **MBG's own property (S0).** Production sends to the test property `G-TN5F4R95YQ` in the owner's
+      account. MBG follows `docs/analytics/MBG-handover.md`; data already collected is not moved.
+- [ ] **Privacy dialog wording** confirmed with MBG, and whether it should name a Data Protection
+      Officer (asked in PRs #34 and #35).
+- [ ] **Custom dimensions in reports:** they fill 24–48 hours after registration (2026-12-08); check
+      once that reports show them.
+- Optional: a GA4 internal-traffic filter so staff visits are not counted.

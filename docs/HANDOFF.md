@@ -28,7 +28,7 @@
 
 ## Snapshot
 
-- **Last updated:** 2026-12-07 (RESULT redesign + C1 plant content shipped to `main`, PR #31)
+- **Last updated:** 2026-12-08 (GA4 analytics live on production, PR #37)
 - **Branch:** `main` is the deployed source of truth (PR #31 merged as `ebe65a2`). Pushing
   `main` deploys via `.github/workflows/deploy.yml`; `npm run deploy` remains a manual fallback.
   Coolify `git_branch` is `main` again (it pointed at `feat/redesign` during the C1 preview).
@@ -116,7 +116,7 @@
 
 ## Completed milestones
 
-### GA4 analytics (A1–A3, final PR pending)
+### GA4 analytics (A1–A3) (2026-12-08, PR #37, merged `5d57bbb`)
 - Opt-in GA4 (no tracking before Accept), privacy dialog, Cookie settings pill, eleven events,
   Measurement ID in Admin → Settings. Built on `feat/analytics` (PRs #34, #35 and A3's).
 - Checked on the owner's test property (Realtime, history page views, LCP); MBG swaps in its own
