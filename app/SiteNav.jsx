@@ -8,14 +8,14 @@ import { usePathname } from "next/navigation";
 const LINKS = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Explore Map", href: "/map2" },
+  { label: "Explore Map", href: "/map" },
   { label: "Species & Plants", href: "/species" },
-  { label: "Inquiries", href: "/inquiries" },
+  { label: "FAQ’s", href: "/faq" },
 ];
 
 // The admin-editable external booking form URL (see docs/REBRAND_PLAN.md M2).
-// Unset falls back to the Inquiries page so the CTA is never inert.
-const BOOK_FALLBACK = "/inquiries";
+// Unset falls back to the FAQ page so the CTA is never inert.
+const BOOK_FALLBACK = "/faq";
 
 export default function SiteNav({ active, bookingUrl }) {
   const [open, setOpen] = useState(false);

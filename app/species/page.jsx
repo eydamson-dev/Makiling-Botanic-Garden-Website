@@ -1,8 +1,8 @@
-import PageHeader from "../PageHeader";
+import ForestBackdrop from "../ForestBackdrop";
 import SiteFooter from "../SiteFooter";
 import SiteNav from "../SiteNav";
-import SpeciesExplorer from "../SpeciesExplorer";
-import { getPublicSpecies, SPECIES_CATEGORIES } from "../../lib/species";
+import SpeciesBrowser from "./SpeciesBrowser";
+import { getSpeciesPage } from "../../lib/species";
 import { getSiteSettings } from "../../lib/content";
 
 export const dynamic = "force-dynamic";
@@ -10,33 +10,44 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Species & Plants — Makiling Botanic Gardens",
   description:
-    "Browse the flora of Makiling Botanic Garden — native, endemic, and endangered plants of the Philippine lowland forest.",
+    "Browse the plants of Makiling Botanic Garden by area, open each plant's profile, and explore modeled plants in 3D.",
 };
 
 export default async function SpeciesPage() {
-  const [species, settings] = await Promise.all([
-    getPublicSpecies(),
+  const [{ plants, areas }, settings] = await Promise.all([
+    getSpeciesPage(),
     getSiteSettings(),
   ]);
 
   return (
-    <div className="page species-page">
+    <div className="page species-page page--forest">
+      {/* Whole page, so the footer band sits on the photo however long the list is (R2 D27). */}
+      <ForestBackdrop shade={0.69} src="/images/forest-full.webp" />
       <SiteNav active="/species" bookingUrl={settings.booking_url} />
 
-      <PageHeader
-        eyebrow="every plant has a name and a story"
-        title="Species & Plants"
-        lede="Browse the flora of Makiling Botanic Garden. Explore modeled plants in 3D, or find them on the garden map."
-      />
+      <header className="species-head">
+        <div className="species-head__inner">
+          <h1 className="species-head__title">
+            {/* Figma I550:773;572:922 exported as SVG (outlined ITC Flora + texture), R2 D21. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className="species-head__title-img"
+              src="/images/species/titles/species.svg"
+              width={1098}
+              height={79}
+              alt="Every plant has a name and story!"
+            />
+          </h1>
+          <p className="species-head__lede">
+            Browse any plant of Makiling Botanic Garden. Tap cards to read the plant&apos;s
+            profile.
+          </p>
+        </div>
+      </header>
 
-      <SpeciesExplorer species={species} categories={SPECIES_CATEGORIES} />
+      <SpeciesBrowser plants={plants} areas={areas} />
 
-      <div className="mountain-band" aria-hidden="true">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/decor/mountain-band.svg" alt="" />
-      </div>
-
-      <SiteFooter bookingUrl={settings.booking_url} />
+      <SiteFooter />
     </div>
   );
 }

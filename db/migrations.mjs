@@ -267,4 +267,78 @@ export const migrations = [
       `delete from map2_hotspots where station_id is not null`,
     ],
   },
+  {
+    id: "0008_faq_redesign",
+    statements: [
+      // R5 (docs/redesign/R5-faq.md): the inquiry form, its API and the admin inbox are
+      // gone; the table is dropped without export (REDESIGN_PLAN *Inquiries*).
+      `drop table if exists inquiries`,
+      // "Response time" only described replies to inquiries.
+      `delete from site_settings where key = 'response_time'`,
+      // Contact values still at their old shipped placeholders take the Figma values
+      // (R5 D2); a value MBG has edited is left alone.
+      `update site_settings set value = 'https://web.facebook.com/makilingbotanicgardens', updated_at = now()
+        where key = 'contact_facebook' and value = '[Official MBG page]'`,
+      `update site_settings set value = 'mcme.uplb@up.edu.ph', updated_at = now()
+        where key = 'contact_email' and value = '[official email address]'`,
+      `update site_settings set value = '09399845991- Viber calls only', updated_at = now()
+        where key = 'contact_phone' and value = '[contact number]'`,
+      `update site_settings set value = 'Tue – Sun, 8:00 AM – 5:00 PM · Including Holidays', updated_at = now()
+        where key = 'office_hours' and value = 'Tue – Sun, 8:00 AM – 5:00 PM · Closed Mondays'`,
+    ],
+  },
+  {
+    id: "0009_species_profile",
+    statements: [
+      // R2 (docs/redesign/R2-species.md): the plant pop-up (Figma 648:6114) shows family,
+      // origin, uses, trivia and references; uses and plant_references hold one item per line.
+      `alter table species add column if not exists family text`,
+      `alter table species add column if not exists origin text`,
+      `alter table species add column if not exists uses text`,
+      `alter table species add column if not exists trivia text`,
+      `alter table species add column if not exists plant_references text`,
+      // Photo gallery (R2 D9): ordered photos per plant; the first is the cover.
+      `create table if not exists species_photos (
+        id serial primary key,
+        species_id integer not null references species(id) on delete cascade,
+        path text not null,
+        alt text,
+        position integer not null default 0,
+        created_at timestamptz not null default now()
+      )`,
+      `create index if not exists species_photos_species_idx
+        on species_photos (species_id, position, id)`,
+      // Existing single photos become each plant's first gallery photo. photo_path and
+      // photo_alt stay (unused by the app) so older code still works on this database.
+      `insert into species_photos (species_id, path, alt, position)
+        select sp.id, sp.photo_path, sp.photo_alt, 0
+        from species sp
+        where sp.photo_path is not null
+          and not exists (select 1 from species_photos p where p.species_id = sp.id)`,
+    ],
+  },
+  {
+    id: "0010_places",
+    statements: [
+      // R1 (docs/redesign/R1-map-3d.md): places are numbered (unique) and a plant is at most at
+      // one place. The old stations sit at 2D-picture coordinates, so they are deleted with their
+      // links (D2; station hotspots went in 0007). scripts/seed.mjs adds the 30 legend places.
+      `delete from map2_stations`,
+      `alter table map2_stations add column if not exists number integer`,
+      `alter table map2_stations alter column number set not null`,
+      `alter table map2_stations add constraint map2_stations_number_key unique (number)`,
+      `alter table map2_stations add constraint map2_stations_number_check
+        check (number between 1 and 999)`,
+      `create unique index if not exists map2_station_species_species_key
+        on map2_station_species (species_id)`,
+      // R1 D6: the sample Rafflesia and Mucuna models replace the seeded ones. Only rows that
+      // still point at the seeded files change; a model uploaded in the admin is kept.
+      `update species set model_path = '/models/plants/rafflesia.glb',
+        model_poster_path = '/models/plants/rafflesia-poster.webp'
+        where model_path = '/models/map2/rafflesia.glb'`,
+      `update species set model_path = '/models/plants/red-jade-vine.glb',
+        model_poster_path = '/models/plants/red-jade-vine-poster.webp'
+        where model_path = '/models/map2/red-bloom.glb'`,
+    ],
+  },
 ];

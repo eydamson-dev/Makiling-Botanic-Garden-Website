@@ -28,7 +28,7 @@
 
 ## Snapshot
 
-- **Last updated:** 2026-10-27 (species/map alignment + merged admin, PR #17 merged + deployed)
+- **Last updated:** 2026-12-05 (RESULT redesign planned; integration branch `feat/redesign`)
 - **Branch:** `main` is the deployed source of truth (PR #17 merged as `a022adf`). Pushing
   `main` deploys via `.github/workflows/deploy.yml`; `npm run deploy` remains a manual fallback.
 - **Live:** the **UPDATED HIFRAME** rebrand (M0–M5) plus the 2026-10-26 fidelity pass is live
@@ -37,9 +37,9 @@
   bookings/email surfaces (tables left dormant). Public surface: `/`, `/about`, `/map`,
   `/species`, `/inquiries`; admin: `/admin`, `/admin/inquiries`, `/admin/map` (Stations | Plants),
   `/admin/settings`, `/admin/faqs`.
-- **Current focus:** **nothing open.** Map2 v1 is merged and live; the public **Explore Map**
-  and **Directions** links target `/map2`, and `/map` still serves the unchanged Unity build
-  directly. Remaining items are content/credentials (see *Deferred / future*).
+- **Current focus:** the **RESULT redesign + 3D map**, built on the integration branch
+  `feat/redesign`. Milestone status and checklists live in **`docs/REDESIGN_PLAN.md` →
+  Progress**; do not duplicate them here.
 - **PRs:** [#2](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/2) (F0+F1)
   merged `c33be64`; [#3](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/3)
   (deploy hotfix) merged `d74f531`; [#4](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/4)
@@ -192,7 +192,7 @@
   silhouette, 259px zoom control, canvas shadow and tagline offset.
 - Two new Figma vector exports: `public/images/about/mission-title.svg`, the Map mountain and
   zoom icons, and `public/images/decor/mountain-inquiries.svg`.
-- `npm run build` green; evidence in `docs/evidence/ui-fidelity-*.jpeg`. Plan-level detail and
+- `npm run build` green; evidence in `docs/evidence/archive/ui-fidelity-*.jpeg`. Plan-level detail and
   the accepted deviations live in `docs/REBRAND_PLAN.md` → "UI fidelity pass".
 
 ### R6 — M3 page rebuilds + M4 map embed (2026-10-25)
@@ -209,7 +209,7 @@
 - Ran the `figma-fidelity` subagent over all five pages; fixed its HIGH/MEDIUM findings
   (casing, gutters, Species card body, Inquiries rhythm, footer rhythm) and recorded the
   remaining deviations in `docs/REBRAND_PLAN.md`.
-- `npm run build` green; evidence in `docs/evidence/m3-*.jpeg`.
+- `npm run build` green; evidence in `docs/evidence/archive/m3-*.jpeg`.
 
 ### W0 — Initial static site (2026-10-04 → 2026-10-07)
 - Static Next.js export embedding the Unity WebGL map at `/map` (same-origin iframe).
@@ -233,7 +233,7 @@
 - Expanded the site nav to the 9-link set on every page; wired the Home quick-links and the
   `Book a Visit` CTA to the new routes.
 - `npm run build` passes (11 static routes); browser tests pass with no console errors.
-  Evidence in `docs/evidence/`.
+  Evidence in `docs/evidence/archive/`.
 
 ### W4 — Getting to MBG page (2026-10-08)
 - Built `/getting-here` (`RouteTabs`, quick facts, "Before You Go" checklist); nav label
@@ -275,7 +275,7 @@
   Unity `.wasm` with correct MIME/gzip/cache. Fixed a real bug found only in the container:
   nginx must forward `Host` with its port (`$http_host`) or Next rejects Server Actions.
 - Figma-fidelity audit on `/inquiries`: **no HIGH findings, no new mismatches**.
-- Evidence in `docs/evidence/admin-*.png` (embedded in PR #2 via the `pr-2-evidence` release).
+- Evidence in `docs/evidence/archive/admin-*.png` (embedded in PR #2 via the `pr-2-evidence` release).
 - **Merged** to `main` via PR #2 (merge commit `c33be64`) and **deployed to production**
   2026-10-10 (deployment `d74f531`).
 
@@ -298,7 +298,7 @@
   actions are auth-checked and revalidate `/inquiries`.
 - Fixed a CSS specificity bug that made the admin **Sign out** button text invisible.
 - Merged via PR #4 (merge commit `260ff95`) and **deployed** (commit `194eabf`, deployment
-  `idsduv23yzqn7ox01qumczjv`). Evidence in `docs/evidence/admin-05..08-*.png`; Figma-fidelity
+  `idsduv23yzqn7ox01qumczjv`). Evidence in `docs/evidence/archive/admin-05..08-*.png`; Figma-fidelity
   audit on `/inquiries`: no new findings.
 
 ### F2 — Species & Plants (2026-10-10)
@@ -313,7 +313,7 @@
 - Verified end-to-end against the local dev DB (create → upload → edit → replace photo →
   reorder → publish/hide → delete; empty-name validation; 401 without a session; bad file type
   rejected). `npm run build` passes; `/species` stays visually identical. Evidence in
-  `docs/evidence/species-*.png`; Figma-fidelity audit on `/species`: no new mismatch, and it
+  `docs/evidence/archive/species-*.png`; Figma-fidelity audit on `/species`: no new mismatch, and it
   caught the missing `NATIVE` tags on Kabatete/Narra/Philippine Ground Orchid (fixed).
 - **Merged** via PR #5 (merge commit `0348fc6`) and **deployed** 2026-10-10 (deployment
   `eccjvwz8qdp0tzzspizpg5bo`); `/species` serves the seeded plants in production.
@@ -339,8 +339,8 @@
   `/rentals`; empty-title validation; 401 on `POST /api/media` without a session). `npm run
   build` passes. Figma-fidelity audit on `/rentals`: no new HIGH findings (one transient test
   state); fixed the page-level spacing items and recorded the carousel as an accepted
-  deviation (see `PAGES_SPEC.md`). Evidence in `docs/evidence/admin-rentals-*.png` and
-  `docs/evidence/rentals-admin-*.png`.
+  deviation (see `PAGES_SPEC.md`). Evidence in `docs/evidence/archive/admin-rentals-*.png` and
+  `docs/evidence/archive/rentals-admin-*.png`.
 - **Merged** via PR #6 (merge commit `d7f2c48`) and **deployed** 2026-10-13 (deployment
   `2eevj9fupa77logauw6zhty7`); the container applied migration `0003_rentals` and seeded the six
   rentals on start. Verified live: all pages 200, `/rentals` serves the six cards with derived
@@ -365,8 +365,8 @@
   `/nearby` + carousel; empty-title validation; 401 on `POST /api/media` without a session).
   `npm run build` passes. Figma-fidelity audit on `/nearby`: **no HIGH findings**; fixed the
   page-level spacing items and recorded the gallery/two-meta-lines as accepted deviations (see
-  `PAGES_SPEC.md`). Evidence in `docs/evidence/admin-nearby-*.png` and
-  `docs/evidence/nearby-admin-*.png`.
+  `PAGES_SPEC.md`). Evidence in `docs/evidence/archive/admin-nearby-*.png` and
+  `docs/evidence/archive/nearby-admin-*.png`.
 - Also in the same PR (local dev tooling): `README.md` now documents the local setup
   (Postgres via Docker, the `.env.local` loading caveat for `db:migrate`/`db:seed`, port
   offsets), and `compose.yaml` runs the full stack (Postgres + the production image on `:8080`)
@@ -399,8 +399,8 @@
   server rejecting a blocked date, a closed weekday and out-of-range guests (422). `npm run
   build` passes. Figma-fidelity audit on `/book`: one HIGH (a copy regression from F5) fixed
   plus a booking-style fidelity pass; remaining items recorded as accepted deviations (see
-  `PAGES_SPEC.md`). Evidence in `docs/evidence/book-admin-*.png` and
-  `docs/evidence/admin-bookings-*.png`.
+  `PAGES_SPEC.md`). Evidence in `docs/evidence/archive/book-admin-*.png` and
+  `docs/evidence/archive/admin-bookings-*.png`.
 - **Merged** via PR #8 (merge commit `ad049be`) and **deployed** 2026-10-13 (deployment
   `vnyye1hwcislbwlln14qyebt`); the container applied migration `0005_bookings` and seeded the four
   visit types + five time slots on start. Verified live: `/book` 200 and serving the DB types,
@@ -437,7 +437,7 @@
   on an unchanged status, `201` + `emailed:false` when email is off or SMTP is unreachable (47 ms,
   no stall), **database-over-env precedence proven**, and the encrypted password verified absent
   from the page HTML/flight data. `npm run build` passes. Evidence in
-  `docs/evidence/admin-email-settings.png`, `booking-email-confirmation.png`,
+  `docs/evidence/archive/admin-email-settings.png`, `booking-email-confirmation.png`,
   `booking-email-off-confirmation.png`, `booking-emails-mailpit.png`.
 - **A real leak was found and fixed during verification** (recorded in the engineering vault as
   *RSC Boundary Secret Leakage*): the admin-form accessor spread the decrypted password into the
@@ -530,7 +530,7 @@
 - Verified in the browser on the dev server: settings save, FAQ add (form resets)/save/reorder/
   delete, species save/reorder/create/delete, inquiry update, and an error toast (`role="alert"`,
   red). Flash notices appear once, the `?notice=` param is stripped, and a reload does not
-  repeat them. `npm run build` is green. Evidence: `docs/evidence/admin-toast-*.jpeg`.
+  repeat them. `npm run build` is green. Evidence: `docs/evidence/archive/admin-toast-*.jpeg`.
 - **Merged** into `main` as `e182f9e` (PR #10) on the user's verification; **since deployed
   with the rebrand** (2026-10-26).
 

@@ -18,9 +18,9 @@ export default function PlantCard({ plant, stations = [], index, count }) {
       <SaveToast state={deleteState} />
 
       <div className="admin-card__media">
-        {plant.photo_path ? (
+        {plant.cover_path ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={plant.photo_path} alt="" />
+          <img src={plant.cover_path} alt="" />
         ) : (
           <span className="admin-card__ph" aria-hidden="true" />
         )}
@@ -54,13 +54,13 @@ export default function PlantCard({ plant, stations = [], index, count }) {
                 className="admin-chip"
                 href={`/admin/map/stations/${station.station_id}`}
               >
-                {station.station_title}
+                #{station.station_number} {station.station_title}
               </Link>
             ))}
           </div>
         ) : (
           <p className="admin-card__meta admin-card__meta--muted">
-            Not linked to a station.
+            Not on the map.
           </p>
         )}
       </div>

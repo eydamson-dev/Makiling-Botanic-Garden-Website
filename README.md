@@ -1,7 +1,7 @@
 # Makiling Botanic Garden — Website
 
-Server-rendered Next.js 16 (App Router) site that embeds the Unity WebGL build of the garden
-map and includes a Postgres-backed admin for inquiries, species &amp; plants, FAQs and site
+Server-rendered Next.js 16 (App Router) site with a 3D garden map at `/map` (Three.js) and a
+Postgres-backed admin for species &amp; plants, FAQs and site
 content (contact details, office hours, and the external booking form link).
 
 ## Run locally
@@ -39,11 +39,12 @@ prefix each command with the variables.
 **Ports:** the app uses **3000** and Postgres **5432** by default. If either is already taken
 by another project, use a documented offset (e.g. app `3001`, Postgres `55432`) and say so.
 
+`npm run db:reset-content -- --yes` empties the plant/place/FAQ content tables (not users,
+sessions or settings) so the next `db:seed` refills them with the defaults; plants are seeded
+only into an empty `species` table.
+
 `db:seed` is idempotent and only creates the admin account when it does not already exist —
 changing `ADMIN_PASSWORD` later will **not** reset an existing account's password.
-
-The embedded map is served from `public/build/` (produced by the Unity project and copied
-here). Without it, the iframe will be blank.
 
 ## Build / run
 
@@ -71,14 +72,12 @@ docker compose down            # stop (add -v to also drop the DB + uploads volu
 ## Admin
 
 - `/admin/login` — sign in with the account seeded from `ADMIN_EMAIL`/`ADMIN_PASSWORD`.
-- `/admin` — dashboard (inquiry and species counts).
-- `/admin/inquiries` — inbox: filter by status/topic, search, paginate.
-- `/admin/inquiries/[id]` — view a message, set status (`new → read → replied → closed`),
-  add an internal note, reply by email.
+- `/admin` — dashboard (species counts). `/admin/inquiries*` redirects here: the inquiry
+  inbox was removed in R5.
 - `/admin/map` — **Map & Plants**, with `Stations` and `Plants` tabs:
   - `/admin/map/stations` — add, edit, reorder, publish/hide and delete stations; drag pins on the
     map and search/assign the plants that grow there.
-  - `/admin/map/plants` — add, edit, reorder, publish/hide and delete plants; photo, 3D model,
+  - `/admin/map/plants` — add, edit, reorder, publish/hide and delete plants; photo gallery, profile fields, 3D model,
     hotspots, and the stations they grow at. Uploads land under `public/uploads/` (a volume in
     production).
   - Old `/admin/species*` and `/admin/map2-stations*` URLs redirect here.
@@ -86,13 +85,13 @@ docker compose down            # stop (add -v to also drop the DB + uploads volu
   opens (external, in a new tab).
 - `/admin/faqs` — add, edit, reorder, and delete FAQs.
 
-The public `/`, `/about`, `/map`, `/inquiries` and `/species` pages read
+The public `/`, `/about`, `/map`, `/faq` and `/species` pages read
 their content from the database, so admin edits appear without a redeploy.
-`/dos-and-donts` is gone as of M3 — the rules now live on `/inquiries`, and the old path
-308-redirects there (`next.config.mjs`).
+`/dos-and-donts` and `/inquiries` 308-redirect to `/faq` (R0, `next.config.mjs`), which holds
+the FAQ, the Do's & Don'ts and the Contact MBG card (R5).
 
 Photos are uploaded through `POST /api/media` (admin-only) and saved under
-`public/uploads/species/` (one photo per plant). In production that directory is a Coolify
+`public/uploads/species/` (up to 12 photos per plant). In production that directory is a Coolify
 volume, so uploads survive redeploys — see `AGENTS.md`.
 
 ## Deploy
@@ -110,14 +109,12 @@ secrets). It builds whatever is pushed to `origin/main` and waits for the result
 `npm run deploy` remains a manual fallback: it triggers the same Coolify build, refuses to
 run with unpushed commits, and does not commit/push.
 
+## Map assets
+
+The 3D map and the sample plant models are built from `assets/source/` with
+`bash scripts/assets/build-assets.sh` (Blender ≥ 5.2, ImageMagick 7); commit the outputs.
+
 ## Notes
 
-- The Unity build lives at `public/build/index.html` (+ `Build/`), served from the same
-  origin as the page. nginx serves `/build/` and `/_next/static/` straight from disk.
-- `public/build/index.html` contains a `<base href="/build/">` tag (not emitted by Unity).
-  It keeps the build's relative asset paths working. **Re-add it after regenerating the
-  Unity build.**
-- The map iframe is attached lazily and asks the Unity page to fill the frame
-  (see `app/MapEmbed.jsx`).
 - Admin/back-end history is in `docs/ADMIN_PLAN.md`; the rebrand plan (M0–M5) is in
   `docs/REBRAND_PLAN.md`; live progress is in `docs/HANDOFF.md`.

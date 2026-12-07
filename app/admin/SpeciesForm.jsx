@@ -1,21 +1,22 @@
 "use client";
 
-import { useActionState, useRef, useState } from "react";
+import { useActionState, useState } from "react";
 import { createSpeciesAction, updateSpeciesAction } from "./actions";
 import { SaveToast } from "./AdminToast";
 import HotspotFields from "./HotspotFields";
 import ModelUpload from "./ModelUpload";
-import MultiPicker from "./MultiPicker";
+import PhotoListField from "./PhotoListField";
 
 // Shared create/edit form. In edit mode `species` is the database row; in
-// create mode it is undefined. Uploading is a separate step: the file goes to
-// POST /api/media and only the returned path is submitted with the form.
+// create mode it is undefined. Uploading is a separate step: each file goes to
+// POST /api/media and only the returned paths are submitted with the form.
 export default function SpeciesForm({
   species,
   categories,
   hotspots = [],
   stations = [],
-  linkedStationIds = [],
+  linkedStationId = null,
+  photos = [],
 }) {
   const isEdit = Boolean(species);
   const [state, formAction, pending] = useActionState(
@@ -23,51 +24,12 @@ export default function SpeciesForm({
     {},
   );
 
-  const [photoPath, setPhotoPath] = useState(species?.photo_path || "");
-  const [preview, setPreview] = useState(species?.photo_path || "");
-  const [removePhoto, setRemovePhoto] = useState(false);
-  const [uploading, setUploading] = useState(false);
-  const [uploadError, setUploadError] = useState("");
-  const fileRef = useRef(null);
+  const [photosBusy, setPhotosBusy] = useState(false);
   const [modelUploading, setModelUploading] = useState(false);
-
-  async function handleFile(event) {
-    const file = event.target.files?.[0];
-    if (!file) return;
-
-    setUploading(true);
-    setUploadError("");
-    try {
-      const body = new FormData();
-      body.append("file", file);
-      const response = await fetch("/api/media", { method: "POST", body });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        throw new Error(result.error || "Upload failed.");
-      }
-      setPhotoPath(result.path);
-      setPreview(result.path);
-      setRemovePhoto(false);
-    } catch (error) {
-      setUploadError(error.message);
-    } finally {
-      setUploading(false);
-      if (fileRef.current) fileRef.current.value = "";
-    }
-  }
-
-  function clearPhoto() {
-    setPhotoPath("");
-    setPreview("");
-    setRemovePhoto(Boolean(species?.photo_path));
-    setUploadError("");
-  }
 
   return (
     <form className="admin-panel" action={formAction}>
       {isEdit ? <input type="hidden" name="id" value={species.id} /> : null}
-      <input type="hidden" name="photo_path" value={photoPath} />
-      <input type="hidden" name="remove_photo" value={removePhoto ? "1" : "0"} />
 
       <SaveToast state={state} />
 
@@ -116,7 +78,7 @@ export default function SpeciesForm({
       </label>
 
       <label className="admin-field">
-        <span className="admin-field__label">Description</span>
+        <span className="admin-field__label">About the plant (description)</span>
         <textarea
           className="admin-field__input admin-field__input--area"
           name="description"
@@ -162,6 +124,85 @@ export default function SpeciesForm({
         </label>
       </div>
 
+      <div className="admin-form-grid">
+        <label className="admin-field">
+          <span className="admin-field__label">Family</span>
+          <input
+            className="admin-field__input"
+            name="family"
+            defaultValue={species?.family || ""}
+            placeholder="e.g. Fabaceae"
+            aria-invalid={Boolean(state?.errors?.family)}
+          />
+          {state?.errors?.family ? (
+            <span className="field__error">{state.errors.family}</span>
+          ) : null}
+        </label>
+
+        <label className="admin-field">
+          <span className="admin-field__label">Origin</span>
+          <input
+            className="admin-field__input"
+            name="origin"
+            defaultValue={species?.origin || ""}
+            placeholder="e.g. Philippines (endemic)"
+            aria-invalid={Boolean(state?.errors?.origin)}
+          />
+          {state?.errors?.origin ? (
+            <span className="field__error">{state.errors.origin}</span>
+          ) : null}
+        </label>
+      </div>
+
+      <label className="admin-field">
+        <span className="admin-field__label">Uses and importance</span>
+        <textarea
+          className="admin-field__input admin-field__input--area"
+          name="uses"
+          rows={4}
+          defaultValue={species?.uses || ""}
+          aria-invalid={Boolean(state?.errors?.uses)}
+        />
+        <span className="admin-field__hint">
+          One use per line; each line becomes a bullet.
+        </span>
+        {state?.errors?.uses ? (
+          <span className="field__error">{state.errors.uses}</span>
+        ) : null}
+      </label>
+
+      <label className="admin-field">
+        <span className="admin-field__label">Did you know?</span>
+        <textarea
+          className="admin-field__input admin-field__input--area"
+          name="trivia"
+          rows={3}
+          defaultValue={species?.trivia || ""}
+          aria-invalid={Boolean(state?.errors?.trivia)}
+        />
+        {state?.errors?.trivia ? (
+          <span className="field__error">{state.errors.trivia}</span>
+        ) : null}
+      </label>
+
+      <label className="admin-field">
+        <span className="admin-field__label">References</span>
+        <textarea
+          className="admin-field__input admin-field__input--area"
+          name="plant_references"
+          rows={3}
+          defaultValue={species?.plant_references || ""}
+          aria-invalid={Boolean(state?.errors?.plant_references)}
+        />
+        <span className="admin-field__hint">
+          One source per line. A line that is only a web address becomes a
+          link.
+        </span>
+        {state?.errors?.plant_references ? (
+          <span className="field__error">{state.errors.plant_references}</span>
+        ) : null}
+      </label>
+
       <fieldset className="admin-fieldset">
         <legend className="admin-field__label">Categories</legend>
         <div className="admin-checks">
@@ -179,70 +220,33 @@ export default function SpeciesForm({
         </div>
       </fieldset>
 
-      <MultiPicker
-        name="station_ids"
-        label="Stations"
-        hint="Search and tick the stations where this plant grows. Only linked plants appear on the public Species page and the map."
-        options={stations.map((station) => ({
-          value: station.id,
-          label: station.title,
-          meta: station.published ? "" : "hidden",
-        }))}
-        initialValues={linkedStationIds}
-        searchPlaceholder="Search stations…"
-        emptyLabel="Not linked to a station."
+      <label className="admin-field">
+        <span className="admin-field__label">Place</span>
+        <select
+          className="admin-field__input"
+          name="station_id"
+          defaultValue={linkedStationId ?? ""}
+        >
+          <option value="">Not on the map</option>
+          {stations.map((station) => (
+            <option key={station.id} value={station.id}>
+              {`#${station.number} ${station.title}${
+                station.published ? "" : " (hidden)"
+              }`}
+            </option>
+          ))}
+        </select>
+        <span className="admin-hint">
+          A plant is at one place. Choosing a place moves the plant there and
+          lists it under that area on the Species page.
+        </span>
+      </label>
+
+      <PhotoListField
+        initial={photos}
+        onBusyChange={setPhotosBusy}
+        error={state?.errors?.photos}
       />
-
-      <fieldset className="admin-fieldset">
-        <legend className="admin-field__label">Photo</legend>
-
-        {preview ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img className="admin-photo" src={preview} alt="" />
-        ) : (
-          <p className="admin-hint">
-            No photo yet. Cards without a photo use a placeholder.
-          </p>
-        )}
-
-        <div className="admin-photo__actions">
-          <input
-            ref={fileRef}
-            className="admin-field__input"
-            type="file"
-            accept="image/jpeg,image/png,image/webp,image/gif"
-            onChange={handleFile}
-            disabled={uploading}
-          />
-          {preview ? (
-            <button
-              className="admin-btn admin-btn--danger"
-              type="button"
-              onClick={clearPhoto}
-              disabled={uploading}
-            >
-              Remove photo
-            </button>
-          ) : null}
-        </div>
-
-        {uploading ? <p className="admin-hint">Uploading…</p> : null}
-        {uploadError ? <span className="field__error">{uploadError}</span> : null}
-
-        <label className="admin-field">
-          <span className="admin-field__label">Photo alt text</span>
-          <input
-            className="admin-field__input"
-            name="photo_alt"
-            defaultValue={species?.photo_alt || ""}
-            placeholder="Describe the photo for screen readers"
-            aria-invalid={Boolean(state?.errors?.photo_alt)}
-          />
-          {state?.errors?.photo_alt ? (
-            <span className="field__error">{state.errors.photo_alt}</span>
-          ) : null}
-        </label>
-      </fieldset>
 
       <ModelUpload
         initialModel={species?.model_path || ""}
@@ -265,7 +269,7 @@ export default function SpeciesForm({
         <button
           className="admin-btn admin-btn--primary"
           type="submit"
-          disabled={pending || uploading || modelUploading}
+          disabled={pending || photosBusy || modelUploading}
         >
           {pending ? "Saving…" : isEdit ? "Save changes" : "Add plant"}
         </button>

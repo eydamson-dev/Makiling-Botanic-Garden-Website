@@ -12,7 +12,7 @@ Target: **$ARGUMENTS**
 If the target above is empty, ask the owner which milestone or requirement change to plan, and stop. Do
 not guess it from the Handoff.
 
-Follow `docs/REDESIGN_PLAN.md` → "Workflow — one session per milestone", steps 1–4. Use the grunt agent
+Follow `docs/REDESIGN_PLAN.md` → "Workflow — one planning session, then one session per task", steps 1–4. Use the grunt agent
 (`.claude/agents/grunt.md`) for every mechanical step: searches, inventories, reading configs and scripts,
 running commands. Keep the design decisions and the plan itself for yourself. Change nothing in the repo
 before approval except the draft plan file in the working tree (step 4).
@@ -53,6 +53,14 @@ node map, files to change, data/migration changes, step-by-step tasks, test plan
   a mitigation tied to a task or a test.
 - **Traceability**: a table with one row per checklist item of the target under *Progress*: the task that
   delivers it and the evidence (`npm run build` output, figma-fidelity finding resolved, screenshot).
+- **Per-task sessions** (Workflow step 3; `docs/redesign/R2-species.md` is the example): a rule "one
+  session per task" first in the build rules; each task's **Model** line (main session model and effort:
+  Opus · high for new components, data or admin code; Sonnet for setup, docs and the PR task; Haiku only
+  when every main step is mechanical; grunt supports every task) and **Read:** line (exactly the sections,
+  appendices and outside docs the task needs); a *Progress* table with a `[ ]`/`[x]` Done column, the model
+  per task and a copy-paste start prompt per task. Grunt prompts batch steps; a single quick command runs
+  inline in the main session. A test script written from a spec belongs to the task that builds what it
+  tests.
 
 Write it on the milestone branch. No commit and no push until the owner approves. Do not present a chat summary instead of the file.
 
@@ -60,7 +68,8 @@ Write it on the milestone branch. No commit and no push until the owner approves
 
 Go through every item below against the file you wrote. Fix every gap, then re-check. Do not show the
 plan to the owner until every item holds. Judge the file as a self-contained document: a fresh build
-session sees only AGENTS.md, the vault Traps and Handoff, `docs/REDESIGN_PLAN.md` and this file.
+session sees only AGENTS.md, the vault Traps and Handoff, this file's rules, *Quick reference* and
+*Progress*, and its own task's **Read:** line, so that line must name everything the task needs.
 
 - [ ] **Header:** what the milestone delivers; dependencies and their status; the branch (from the
       *Progress* table, cut from `origin/feat/redesign`) and the PR target (`feat/redesign`); the base
@@ -69,7 +78,9 @@ session sees only AGENTS.md, the vault Traps and Handoff, `docs/REDESIGN_PLAN.md
       deviation is listed with its reason (it becomes an accepted deviation in `docs/REDESIGN_PLAN.md`).
 - [ ] **Every task** has: a "Grunt" line naming concrete delegations; an exact file list (new files marked,
       no "files where needed"); numbered steps; a test plan with concrete checks (pages, breakpoints,
-      states, admin flows, redirects); a commit message.
+      states, admin flows, redirects); an **old-vs-new evidence** line (the `scripts/evidence/compare.sh`
+      call with its pages, into `docs/evidence/r<n>/t<k>/`, or the command output to record when nothing
+      changes on screen; see `AGENTS.md` → *Git workflow*); a commit message.
 - [ ] **Hook points are written in the steps:** each one as `file:line` at the base commit with the
       function or component name, and grunt checked during planning that every path and line exists. A
       step may delegate a lookup only when the result does not change behaviour.
@@ -85,6 +96,9 @@ session sees only AGENTS.md, the vault Traps and Handoff, `docs/REDESIGN_PLAN.md
       owner's answer and date (a blanket "approved" date does not replace them).
 - [ ] **Risks and Traceability** parts are complete (step 4); exclusions are listed; new dependencies
       (npm packages, assets, services) are listed (or "none") with the owner's dated approval.
+- [ ] **Sessions:** every task has a Model line and a Read: line; the *Progress* table has the Done
+      column, the models and the start prompts; no grunt prompt is a single command; spec-written test
+      scripts are written in the task that builds what they test.
 - [ ] **Evidence:** the test plan ends with `npm run build`, the figma-fidelity audit and inline PR
       screenshots, as the *Progress* section requires.
 
@@ -99,4 +113,4 @@ could only partly meet and why). Then stop and wait for approval.
 On the milestone branch, commit the plan file together with the `docs/REDESIGN_PLAN.md` updates (link the plan in the Progress table, set the row to
 *In progress*, set a merged previous row to *Merged*, fold approved scope changes into the checklist),
 push, and open a draft PR into `feat/redesign` (body linking the plan, no AI attribution). Update the vault
-Handoff ("Next: <first task>", PR link). Then stop.
+Handoff ("Next: <first task> on <model>", PR link). Then stop.

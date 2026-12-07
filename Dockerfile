@@ -14,12 +14,12 @@ RUN npm ci --no-audit --no-fund
 # Copy the source (respects .dockerignore).
 COPY . .
 
-# Fail fast with a clear message if Coolify cloned Git LFS pointer files
-# instead of the real Unity payload. The real WebGL.wasm is ~36 MB.
+# Fail fast with a clear message if Coolify cloned Git LFS pointer files instead of the
+# real Draco decoder (~190 KB). Without it no 3D model (map or plant) can load.
 RUN set -eux; \
-    size=$(stat -c%s public/build/Build/WebGL.wasm 2>/dev/null || echo 0); \
-    if [ "$size" -lt 1000000 ]; then \
-      echo "ERROR: public/build/Build/WebGL.wasm is only ${size} bytes." >&2; \
+    size=$(stat -c%s public/draco/draco_decoder.wasm 2>/dev/null || echo 0); \
+    if [ "$size" -lt 100000 ]; then \
+      echo "ERROR: public/draco/draco_decoder.wasm is only ${size} bytes." >&2; \
       echo "It looks like a Git LFS pointer. Enable Git LFS for this app in" >&2; \
       echo "Coolify (and install git-lfs on the host), then redeploy." >&2; \
       exit 1; \
@@ -27,9 +27,8 @@ RUN set -eux; \
 
 RUN npm run build
 
-# Pre-compress static assets so nginx serves them from disk via gzip_static
-# instead of recompressing the ~52 MB Unity payload on every request.
-RUN find .next/static public/build -type f \
+# Pre-compress static assets so nginx serves them from disk via gzip_static.
+RUN find .next/static -type f \
       \( -name '*.html' -o -name '*.css' -o -name '*.js' -o -name '*.json' \
       -o -name '*.svg' -o -name '*.txt' -o -name '*.wasm' -o -name '*.data' \) \
       -size +1024c \

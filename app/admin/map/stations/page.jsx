@@ -39,11 +39,13 @@ export default async function AdminStationsPage() {
 
       <div className="admin-head">
         <div>
-          <h1 className="admin-title">Stations</h1>
-          <p className="admin-head__subtitle">Places on the garden map.</p>
+          <h1 className="admin-title">Places</h1>
+          <p className="admin-head__subtitle">
+            Numbered places on the garden map.
+          </p>
         </div>
         <p className="admin-count">
-          {stations.length} station{stations.length === 1 ? "" : "s"}
+          {stations.length} place{stations.length === 1 ? "" : "s"}
         </p>
       </div>
 
@@ -54,8 +56,9 @@ export default async function AdminStationsPage() {
       ) : null}
 
       <p className="admin-hint">
-        Stations appear on the <code>/map2</code> map. Place pins visually, link
-        plants, and attach 3D models. Changes appear immediately.
+        Places appear as numbered markers on the <code>/map</code> map and as
+        areas on the Species page. Each number is used once. Changes appear
+        immediately.
       </p>
 
       <p className="admin-lead">
@@ -63,21 +66,19 @@ export default async function AdminStationsPage() {
           className="admin-btn admin-btn--primary"
           href="/admin/map/stations/new"
         >
-          Add a station
+          Add a place
         </Link>
       </p>
 
       {stations.length === 0 ? (
-        <p className="admin-empty">No stations yet.</p>
+        <p className="admin-empty">No places yet.</p>
       ) : (
         <ul className="admin-card-grid">
-          {stations.map((station, index) => (
+          {stations.map((station) => (
             <StationCard
               key={station.id}
               station={station}
               plants={plantsByStation.get(station.id) || []}
-              index={index}
-              count={stations.length}
             />
           ))}
         </ul>

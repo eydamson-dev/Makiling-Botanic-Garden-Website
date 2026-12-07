@@ -9,14 +9,16 @@ const nextConfig = {
   // (instead of localhost) does not spam cross-origin warnings.
   allowedDevOrigins: ["127.0.0.1", "localhost"],
 
-  // M3 merges the standalone Do's & Don'ts page into /inquiries.
+  // M3 merges the standalone Do's & Don'ts page into /faq.
   async redirects() {
     return [
       {
         source: "/dos-and-donts",
-        destination: "/inquiries",
+        destination: "/faq",
         permanent: true,
       },
+      // R0 (docs/redesign/R0-foundation.md): Inquiries became the FAQ page.
+      { source: "/inquiries", destination: "/faq", permanent: true },
       // The admin Species and Map2-stations sections merged into "Map & Plants".
       {
         source: "/admin/species",
@@ -38,24 +40,18 @@ const nextConfig = {
         destination: "/admin/map/stations/:path*",
         permanent: true,
       },
+      // R5 (docs/redesign/R5-faq.md): the inquiries inbox was removed.
+      { source: "/admin/inquiries", destination: "/admin", permanent: true },
+      { source: "/admin/inquiries/:path*", destination: "/admin", permanent: true },
+      // R1 (docs/redesign/R1-map-3d.md): one map at /map; /map2 is retired (D5).
+      { source: "/map2", destination: "/map", permanent: true },
     ];
   },
 
-  // Cache headers for the Unity WebGL payload and media. In production nginx
-  // serves /build/ straight from disk with the same rules (see nginx.conf);
-  // these apply to `next dev` and to any asset Next serves itself.
+  // Cache headers for media. Admin uploads are served by nginx in
+  // production (see nginx.conf); these apply to `next dev` and to any asset Next serves itself.
   async headers() {
     return [
-      {
-        source: "/build/Build/:path*",
-        headers: [
-          { key: "Cache-Control", value: "public, max-age=86400" },
-        ],
-      },
-      {
-        source: "/build/:path*",
-        headers: [{ key: "Cache-Control", value: "no-cache" }],
-      },
       {
         source: "/images/:path*",
         headers: [

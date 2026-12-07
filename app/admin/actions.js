@@ -8,7 +8,6 @@ import {
   destroySession,
   requireUser,
 } from "../../lib/auth";
-import { STATUSES, updateInquiry } from "../../lib/inquiries";
 import {
   SETTING_KEYS,
   updateSettings,
@@ -20,6 +19,8 @@ import {
 import {
   normalizeCategories,
   getSpecies,
+  getSpeciesPhotos,
+  setSpeciesPhotos,
   createSpecies,
   updateSpecies,
   deleteSpecies,
@@ -29,11 +30,11 @@ import {
   createMap2Station,
   updateMap2Station,
   deleteMap2Station,
-  moveMap2Station,
   getMap2Station,
   setMap2StationSpecies,
-  setSpeciesStations,
+  setSpeciesPlace,
   setMap2Hotspots,
+  findPlaceByNumber,
 } from "../../lib/map2";
 import { deleteUpload } from "../../lib/media";
 
@@ -58,34 +59,12 @@ export async function loginAction(prevState, formData) {
   }
 
   await createSession(user.id);
-  redirect("/admin/inquiries");
+  redirect("/admin");
 }
 
 export async function logoutAction() {
   await destroySession();
   redirect("/admin/login");
-}
-
-export async function updateInquiryAction(prevState, formData) {
-  await requireUser();
-
-  const id = Number(formData.get("id"));
-  const status = String(formData.get("status") || "");
-  const note = String(formData.get("note") || "").trim();
-
-  if (!Number.isInteger(id) || id <= 0) {
-    return { ok: false, message: "That inquiry no longer exists." };
-  }
-  if (!STATUSES.includes(status)) {
-    return { ok: false, message: "Pick a valid status." };
-  }
-
-  await updateInquiry(id, { status, note: note || null });
-
-  revalidatePath(`/admin/inquiries/${id}`);
-  revalidatePath("/admin/inquiries");
-  revalidatePath("/admin");
-  return { ok: true, message: "Inquiry updated." };
 }
 
 const MAX_SETTING_LENGTH = 300;
@@ -113,7 +92,7 @@ export async function saveSettingsAction(prevState, formData) {
   }
 
   await updateSettings(entries);
-  revalidatePath("/inquiries");
+  revalidatePath("/faq");
   revalidatePath("/admin/settings");
   return { ok: true, message: "Settings saved." };
 }
@@ -139,7 +118,7 @@ export async function saveFaqAction(prevState, formData) {
   }
 
   revalidatePath("/admin/faqs");
-  revalidatePath("/inquiries");
+  revalidatePath("/faq");
   return { ok: true, message: id ? "FAQ saved." : "FAQ added." };
 }
 
@@ -153,7 +132,7 @@ export async function deleteFaqAction(prevState, formData) {
 
   await deleteFaq(id);
   revalidatePath("/admin/faqs");
-  revalidatePath("/inquiries");
+  revalidatePath("/faq");
   // The row unmounts together with the FAQ it belongs to, so a toast rendered
   // from its action state would never appear. Hand the outcome over in the URL
   // instead (same pattern as deleting a species).
@@ -174,7 +153,7 @@ export async function moveFaqAction(prevState, formData) {
 
   await moveFaq(id, direction);
   revalidatePath("/admin/faqs");
-  revalidatePath("/inquiries");
+  revalidatePath("/faq");
   return { ok: true, message: "FAQ order updated." };
 }
 
@@ -185,6 +164,11 @@ const MAX_SPECIES_TAG = 60;
 const MAX_SPECIES_DESC = 600;
 const MAX_SPECIES_ALT = 200;
 const MAX_FACT = 120;
+const MAX_FAMILY = 120;
+const MAX_ORIGIN = 120;
+const MAX_LIST = 1200;
+const MAX_TRIVIA = 600;
+const MAX_PHOTOS = 12;
 
 // Hotspot rows come from repeatable form fields. Coordinates are normalized
 // 0..1 within the exported model's bounding box.
@@ -226,31 +210,47 @@ function assetPath(value, prefixes) {
   return prefixes.some((prefix) => raw.startsWith(prefix)) ? raw : null;
 }
 
+// Gallery rows from the photo list: `photo_path` and `photo_alt` zipped by index.
+// A path is kept only if it is a species upload or already one of the plant's
+// stored photos (`keepPaths`: migrated and fixture photos can live elsewhere).
+function parsePhotos(formData, keepPaths) {
+  const paths = formData.getAll("photo_path").map((v) => String(v).trim());
+  const alts = formData.getAll("photo_alt").map((v) => String(v).trim());
+  const keep = new Set(keepPaths);
+  const seen = new Set();
+  const photos = [];
+  paths.forEach((path, index) => {
+    if (!path || seen.has(path)) return;
+    if (!path.startsWith("/uploads/species/") && !keep.has(path)) return;
+    seen.add(path);
+    photos.push({ path, alt: (alts[index] || "").slice(0, MAX_SPECIES_ALT) });
+  });
+  return photos;
+}
+
 // Shared parsing/validation for the species create + update forms.
-function parseSpeciesForm(formData) {
+function parseSpeciesForm(formData, keepPaths = []) {
   const commonName = String(formData.get("common_name") ?? "").trim();
   const scientificName = String(formData.get("scientific_name") ?? "").trim();
   const statusTag = String(formData.get("status_tag") ?? "").trim();
   const description = String(formData.get("description") ?? "").trim();
-  const photoAlt = String(formData.get("photo_alt") ?? "").trim();
   const bloomSeason = String(formData.get("bloom_season") ?? "").trim();
   const conservation = String(formData.get("conservation_status") ?? "").trim();
+  const family = String(formData.get("family") ?? "").trim();
+  const origin = String(formData.get("origin") ?? "").trim();
+  const uses = String(formData.get("uses") ?? "").trim();
+  const trivia = String(formData.get("trivia") ?? "").trim();
+  const references = String(formData.get("plant_references") ?? "").trim();
   const categories = normalizeCategories(formData.getAll("categories"));
   const published = formData.get("published") === "on";
-  const removePhoto = formData.get("remove_photo") === "1";
   const removeModel = formData.get("remove_model") === "1";
 
-  const stationIds = [
-    ...new Set(
-      formData
-        .getAll("station_ids")
-        .map((value) => Number(value))
-        .filter((value) => Number.isInteger(value) && value > 0),
-    ),
-  ];
+  // R1: a plant is at one place, chosen with a single select.
+  const stationIdRaw = Number(formData.get("station_id"));
+  const stationId =
+    Number.isInteger(stationIdRaw) && stationIdRaw > 0 ? stationIdRaw : null;
 
-  const rawPhoto = String(formData.get("photo_path") ?? "").trim();
-  const photoPath = rawPhoto.startsWith("/uploads/") ? rawPhoto : null;
+  const photos = parsePhotos(formData, keepPaths);
   const modelPath = removeModel
     ? null
     : assetPath(formData.get("model_path"), ["/uploads/models/", "/models/map2/"]);
@@ -271,12 +271,17 @@ function parseSpeciesForm(formData) {
     errors.status_tag = "That status is too long.";
   if (description.length > MAX_SPECIES_DESC)
     errors.description = "That description is too long.";
-  if (photoAlt.length > MAX_SPECIES_ALT)
-    errors.photo_alt = "That alt text is too long.";
   if (bloomSeason.length > MAX_FACT)
     errors.bloom_season = "That bloom season is too long.";
   if (conservation.length > MAX_FACT)
     errors.conservation_status = "That status is too long.";
+  if (family.length > MAX_FAMILY) errors.family = "That family is too long.";
+  if (origin.length > MAX_ORIGIN) errors.origin = "That origin is too long.";
+  if (uses.length > MAX_LIST) errors.uses = "That list is too long.";
+  if (trivia.length > MAX_TRIVIA) errors.trivia = "That text is too long.";
+  if (references.length > MAX_LIST)
+    errors.plant_references = "That list is too long.";
+  if (photos.length > MAX_PHOTOS) errors.photos = "Only 12 photos per plant.";
 
   if (Object.keys(errors).length > 0) return { errors };
 
@@ -287,17 +292,20 @@ function parseSpeciesForm(formData) {
       status_tag: statusTag || null,
       description: description || null,
       categories,
-      photo_path: photoPath,
-      photo_alt: photoAlt || null,
       published,
-      removePhoto,
       bloom_season: bloomSeason || null,
       conservation_status: conservation || null,
       model_path: modelPath,
       model_poster_path: posterPath,
       removeModel,
+      family: family || null,
+      origin: origin || null,
+      uses: uses || null,
+      trivia: trivia || null,
+      plant_references: references || null,
     },
-    stationIds,
+    stationId,
+    photos,
   };
 }
 
@@ -318,10 +326,11 @@ export async function createSpeciesAction(prevState, formData) {
   }
 
   const id = await createSpecies(parsed.data);
-  await setSpeciesStations(id, parsed.stationIds);
+  await setSpeciesPhotos(id, parsed.photos);
+  await setSpeciesPlace(id, parsed.stationId);
   await setMap2Hotspots({ speciesId: id }, hotspots.spots);
   revalidatePath("/species");
-  revalidatePath("/map2");
+  revalidatePath("/map");
   revalidatePath("/admin/map/plants");
   redirect(`/admin/map/plants/${id}?notice=species-added`);
 }
@@ -334,7 +343,11 @@ export async function updateSpeciesAction(prevState, formData) {
     return { ok: false, message: "Unknown species." };
   }
 
-  const parsed = parseSpeciesForm(formData);
+  const currentPhotos = await getSpeciesPhotos(id);
+  const parsed = parseSpeciesForm(
+    formData,
+    currentPhotos.map((p) => p.path),
+  );
   const hotspots = parseHotspots(formData);
   if (parsed.errors || hotspots.errors.length > 0) {
     return {
@@ -350,16 +363,12 @@ export async function updateSpeciesAction(prevState, formData) {
   const current = await getSpecies(id);
   if (!current) return { ok: false, message: "That species no longer exists." };
 
-  // Work out the photo to keep, removing any file we replace or clear.
-  let photoPath = parsed.data.photo_path;
-  if (parsed.data.removePhoto) {
-    if (current.photo_path) await deleteUpload(current.photo_path);
-    photoPath = null;
-  } else if (photoPath && photoPath !== current.photo_path) {
-    if (current.photo_path) await deleteUpload(current.photo_path);
-  } else {
-    photoPath = current.photo_path;
+  // Remove the files of photos dropped from the gallery, then store the list.
+  const keptPaths = new Set(parsed.photos.map((photo) => photo.path));
+  for (const photo of currentPhotos) {
+    if (!keptPaths.has(photo.path)) await deleteUpload(photo.path);
   }
+  await setSpeciesPhotos(id, parsed.photos);
 
   // Same handling for the 3D model + poster.
   let modelPath = parsed.data.model_path;
@@ -384,14 +393,13 @@ export async function updateSpeciesAction(prevState, formData) {
 
   await updateSpecies(id, {
     ...parsed.data,
-    photo_path: photoPath,
     model_path: modelPath,
     model_poster_path: posterPath,
   });
-  await setSpeciesStations(id, parsed.stationIds);
+  await setSpeciesPlace(id, parsed.stationId);
   await setMap2Hotspots({ speciesId: id }, hotspots.spots);
   revalidatePath("/species");
-  revalidatePath("/map2");
+  revalidatePath("/map");
   revalidatePath("/admin/map/plants");
   revalidatePath(`/admin/map/plants/${id}`);
   return { ok: true, message: "Species saved." };
@@ -405,8 +413,8 @@ export async function deleteSpeciesAction(prevState, formData) {
     return { ok: false, message: "That species no longer exists." };
   }
 
-  const photoPath = await deleteSpecies(id);
-  if (photoPath) await deleteUpload(photoPath);
+  const paths = await deleteSpecies(id);
+  for (const p of paths) await deleteUpload(p);
 
   revalidatePath("/species");
   revalidatePath("/admin/map/plants");
@@ -431,22 +439,42 @@ export async function moveSpeciesAction(prevState, formData) {
   return { ok: true, message: "Species order updated." };
 }
 
-// -- Map2 stations --------------------------------------------------------
+// -- Map places (map2_stations) -------------------------------------------
 
 const MAX_STATION_TITLE = 200;
 const MAX_STATION_DESC = 1000;
-const MAX_STATION_EYEBROW = 60;
+
+// A place number is unique (R1 D22). The clash is looked up before saving, and
+// the unique constraint is caught as well in case two saves race.
+function numberClash(error) {
+  if (error?.code !== "23505") return false;
+  const where = `${error.constraint_name || ""} ${error.detail || ""} ${error.message || ""}`;
+  return where.includes("map2_stations_number_key") || where.includes("(number)");
+}
+
+function clashError(number, title) {
+  return {
+    ok: false,
+    errors: {
+      number: title
+        ? `Place #${number} already exists: ${title}.`
+        : `Place #${number} already exists.`,
+    },
+    message: "Please fix the highlighted fields.",
+  };
+}
+
+function savedMessage(moved) {
+  if (moved === 0) return "Place saved.";
+  if (moved === 1) return "Place saved. Moved 1 plant here from other places.";
+  return `Place saved. Moved ${moved} plants here from other places.`;
+}
 
 function parseMap2StationForm(formData) {
+  const number = Number(formData.get("number"));
   const title = String(formData.get("title") ?? "").trim();
-  const eyebrow = String(formData.get("eyebrow") ?? "").trim();
   const description = String(formData.get("description") ?? "").trim();
-  const photoAlt = String(formData.get("photo_alt") ?? "").trim();
   const published = formData.get("published") === "on";
-  const photoPath = assetPath(formData.get("photo_path"), [
-    "/uploads/stations/",
-    "/images/map2/",
-  ]);
 
   const mapX = Number(formData.get("map_x"));
   const mapY = Number(formData.get("map_y"));
@@ -459,16 +487,17 @@ function parseMap2StationForm(formData) {
         .filter((value) => Number.isInteger(value) && value > 0),
     ),
   ];
+  const featuredRaw = Number(formData.get("featured_species_id"));
+  const featuredId =
+    Number.isInteger(featuredRaw) && featuredRaw > 0 ? featuredRaw : null;
 
   const errors = {};
-  if (!title) errors.title = "A station title is required.";
-  else if (title.length > MAX_STATION_TITLE) errors.title = "That title is too long.";
-  if (eyebrow.length > MAX_STATION_EYEBROW)
-    errors.eyebrow = "That eyebrow is too long.";
+  if (!Number.isInteger(number) || number < 1 || number > 999)
+    errors.number = "Enter a number from 1 to 999.";
+  if (!title) errors.title = "A name is required.";
+  else if (title.length > MAX_STATION_TITLE) errors.title = "That name is too long.";
   if (description.length > MAX_STATION_DESC)
     errors.description = "That description is too long.";
-  if (photoAlt.length > MAX_STATION_TITLE)
-    errors.photo_alt = "That alt text is too long.";
   if (!Number.isFinite(mapX) || mapX < 0 || mapX > 1)
     errors.map_x = "Pick a position on the map.";
   if (!Number.isFinite(mapY) || mapY < 0 || mapY > 1)
@@ -478,16 +507,15 @@ function parseMap2StationForm(formData) {
 
   return {
     data: {
+      number,
       title,
-      eyebrow: eyebrow || null,
       description: description || null,
-      photo_path: photoPath,
-      photo_alt: photoAlt || null,
       map_x: mapX,
       map_y: mapY,
       published,
     },
     speciesIds,
+    featuredId,
   };
 }
 
@@ -503,12 +531,30 @@ export async function createMap2StationAction(prevState, formData) {
     };
   }
 
-  const id = await createMap2Station(parsed.data);
-  await setMap2StationSpecies(id, parsed.speciesIds);
-  revalidatePath("/map2");
+  const clash = await findPlaceByNumber(parsed.data.number, null);
+  if (clash) return clashError(parsed.data.number, clash.title);
+
+  let id;
+  try {
+    id = await createMap2Station(parsed.data);
+  } catch (error) {
+    if (numberClash(error)) return clashError(parsed.data.number, null);
+    throw error;
+  }
+
+  const { moved } = await setMap2StationSpecies(
+    id,
+    parsed.speciesIds,
+    parsed.featuredId,
+  );
+  revalidatePath("/map");
   revalidatePath("/species");
   revalidatePath("/admin/map/stations");
-  redirect(`/admin/map/stations/${id}?notice=station-added`);
+  redirect(
+    `/admin/map/stations/${id}?notice=${
+      moved > 0 ? "place-added-moved" : "place-added"
+    }`,
+  );
 }
 
 export async function updateMap2StationAction(prevState, formData) {
@@ -516,7 +562,7 @@ export async function updateMap2StationAction(prevState, formData) {
 
   const id = Number(formData.get("id"));
   if (!Number.isInteger(id) || id <= 0) {
-    return { ok: false, message: "Unknown station." };
+    return { ok: false, message: "Unknown place." };
   }
 
   const parsed = parseMap2StationForm(formData);
@@ -528,16 +574,29 @@ export async function updateMap2StationAction(prevState, formData) {
     };
   }
 
-  const current = await getMap2Station(id);
-  if (!current) return { ok: false, message: "That station no longer exists." };
+  const clash = await findPlaceByNumber(parsed.data.number, id);
+  if (clash) return clashError(parsed.data.number, clash.title);
 
-  await updateMap2Station(id, parsed.data);
-  await setMap2StationSpecies(id, parsed.speciesIds);
-  revalidatePath("/map2");
+  const current = await getMap2Station(id);
+  if (!current) return { ok: false, message: "That place no longer exists." };
+
+  try {
+    await updateMap2Station(id, parsed.data);
+  } catch (error) {
+    if (numberClash(error)) return clashError(parsed.data.number, null);
+    throw error;
+  }
+
+  const { moved } = await setMap2StationSpecies(
+    id,
+    parsed.speciesIds,
+    parsed.featuredId,
+  );
+  revalidatePath("/map");
   revalidatePath("/species");
   revalidatePath("/admin/map/stations");
   revalidatePath(`/admin/map/stations/${id}`);
-  return { ok: true, message: "Station saved." };
+  return { ok: true, message: savedMessage(moved) };
 }
 
 export async function deleteMap2StationAction(prevState, formData) {
@@ -545,30 +604,12 @@ export async function deleteMap2StationAction(prevState, formData) {
 
   const id = Number(formData.get("id"));
   if (!Number.isInteger(id) || id <= 0) {
-    return { ok: false, message: "That station no longer exists." };
+    return { ok: false, message: "That place no longer exists." };
   }
 
   await deleteMap2Station(id);
-  revalidatePath("/map2");
+  revalidatePath("/map");
   revalidatePath("/species");
   revalidatePath("/admin/map/stations");
-  redirect("/admin/map/stations?notice=station-deleted");
-}
-
-export async function moveMap2StationAction(prevState, formData) {
-  await requireUser();
-
-  const id = Number(formData.get("id"));
-  const direction = String(formData.get("direction") ?? "");
-  if (!Number.isInteger(id) || id <= 0) {
-    return { ok: false, message: "That station no longer exists." };
-  }
-  if (direction !== "up" && direction !== "down") {
-    return { ok: false, message: "Unknown direction." };
-  }
-
-  await moveMap2Station(id, direction);
-  revalidatePath("/map2");
-  revalidatePath("/admin/map/stations");
-  return { ok: true, message: "Station order updated." };
+  redirect("/admin/map/stations?notice=place-deleted");
 }
