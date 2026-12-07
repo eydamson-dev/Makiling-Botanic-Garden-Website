@@ -10,6 +10,8 @@ import {
 } from "../../lib/auth";
 import {
   SETTING_KEYS,
+  GA_ID_PATTERN,
+  normalizeGaId,
   updateSettings,
   createFaq,
   updateFaq,
@@ -85,6 +87,13 @@ export async function saveSettingsAction(prevState, formData) {
   // The booking form URL is optional, but when set it must be a full http(s) URL.
   if (entries.booking_url && !/^https?:\/\//i.test(entries.booking_url)) {
     errors.booking_url = "Enter a full URL starting with http:// or https://.";
+  }
+
+  // Analytics ID (A1): optional; GA4 Measurement IDs are stored upper-case.
+  entries.ga_measurement_id = normalizeGaId(entries.ga_measurement_id);
+  if (entries.ga_measurement_id && !GA_ID_PATTERN.test(entries.ga_measurement_id)) {
+    errors.ga_measurement_id =
+      "Enter a Measurement ID like G-XXXXXXXXXX (letters and digits after G-).";
   }
 
   if (Object.keys(errors).length > 0) {
