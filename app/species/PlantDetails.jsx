@@ -168,7 +168,7 @@ export default function PlantDetails({
                 </div>
                 {tab === "model" ? (
                   <div className="plant-modal__viewer">
-                    <ModelViewer model={plant.model} hotspots={plant.hotspots} />
+                    <ModelViewer model={plant.model} hotspots={plant.hotspots} plantId={String(plant.id)} surface="plant_popup" />
                   </div>
                 ) : (
                   <PlantGallery key={plant.id} photos={plant.photos} name={plant.name} />
