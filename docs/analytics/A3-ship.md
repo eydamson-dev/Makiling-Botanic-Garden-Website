@@ -1,6 +1,6 @@
 # A3 — Ship & hand-over (detailed plan)
 
-Status: **in the final PR #37** (plan approved by the owner 2026-12-08).
+Status: **live** since 2026-12-08 (plan approved by the owner 2026-12-08).
 
 ## Header
 
@@ -97,7 +97,7 @@ shows a file the task does not list; the deploy in T6 fails.
 | [x] | T3 Admin hand-over steps, MBG note, docs | Sonnet 5.5 · medium | `90cc79f` | Appendix B applied verbatim (no AD2/AD3 variant); build and admin flow 7/7 PASS. Script fix: `admin-flow.mjs` F5 now expects the three help headings (B.1 adds one). Order fix: the flow ends with a blank ID, so the ID was set again before `privacy.mjs shots` (6 PASS before and after) |
 | [x] | T4 A3 PR ready | Sonnet 5.5 · medium | — | consent 22 PASS, privacy 15 PASS, 0 tracking requests before Accept; PR #36 ready, base `feat/analytics`; evidence in release `pr-36-evidence` (the dialog compare is in the PR body too) |
 | [x] | T5 Merge A3; final PR `feat/analytics` → `main` | Sonnet 5.5 · medium | — | #36 squash-merged as `5e6ab5f`; `main` had not moved (`7f3ccb3`); build OK (exit code checked); final PR #37 |
-| [ ] | T6 Merge to `main`; production check; *Live* | Sonnet 5.5 · medium | — | |
+| [x] | T6 Merge to `main`; production check; *Live* | Sonnet 5.5 · medium | — | #37 merged as `5d57bbb`, deploy green. ID entered by Claude in the owner's signed-in Brave (owner's choice in this session, replaces AD9's step). Smoke S1–S3 PASS; Realtime shows production `page_view`. The first Realtime window still held T2's local runs, so the smoke ran again at 02:02 for a production-only window. Docs PR merged on the owner's word (replaces *Do not merge*) |
 
 **Start prompts.** The next task is the first row that is not `[x]`.
 
@@ -528,7 +528,7 @@ shows `main` and `MERGEABLE`; the images render.
 **Test plan:** the Deploy workflow succeeds; `curl -sI https://makilingbotanicgardens.com/` 200;
 smoke S1–S3 `PASS`; Realtime lists `page_view`.
 
-**Done when:** [ ] deploy green; [ ] smoke S1–S3 `PASS`; [ ] Realtime shows production; [ ] docs PR open.
+**Done when:** [x] deploy green; [x] smoke S1–S3 `PASS`; [x] Realtime shows production; [x] docs PR open.
 
 **Evidence:** `t6-prod-smoke.md`, `t6-ga4-realtime-prod.png`.
 
