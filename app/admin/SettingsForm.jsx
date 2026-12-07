@@ -18,7 +18,7 @@ const CONTACT_FIELDS = [
 ];
 
 // docs/analytics/A1-foundation-consent.md (S1). Instructions checked against Google
-// Analytics' help pages on 2026-12-07.
+// Analytics' help pages on 2026-12-07; report set-up (A3) on 2026-12-08.
 const ANALYTICS_FIELDS = [
   { key: "ga_measurement_id", label: "Google Analytics Measurement ID", placeholder: "G-XXXXXXXXXX" },
 ];
@@ -104,14 +104,56 @@ export default function SettingsForm({ settings }) {
             <strong>Data collection</strong>, leave &ldquo;Enable Google signals data
             collection&rdquo; switched off.
           </li>
+          <li>
+            In the stream&rsquo;s <strong>Enhanced measurement</strong>, click the gear icon,
+            open the advanced settings under <strong>Page views</strong> and leave page changes
+            based on browser history events switched on. The map and species pages need it.
+          </li>
         </ol>
+
+        <h3>Reports: custom dimensions and key events</h3>
+        <p>
+          The website sends details with its events, such as which plant or place was opened.
+          Reports show them only after you register them once in each property. They appear in
+          reports 24&ndash;48 hours later and only for data sent after you register them.
+        </p>
+        <ol>
+          <li>
+            In <strong>Admin</strong>, under <strong>Data display</strong>, click{" "}
+            <strong>Custom definitions</strong> → <strong>Create custom dimension</strong>. For
+            each line below, enter the dimension name, choose scope <strong>Event</strong>, type
+            the event parameter exactly as written, and click <strong>Save</strong>.
+          </li>
+          <li>
+            In <strong>Admin</strong>, under <strong>Data display</strong>, click{" "}
+            <strong>Events</strong> → <strong>Create event</strong>. Enter{" "}
+            <code>book_now_click</code>, switch on <strong>Mark as key event</strong>, choose{" "}
+            <strong>Don&rsquo;t set a default key event value</strong>, choose{" "}
+            <strong>Create with code</strong> and click <strong>Create</strong>. Repeat for <code>plant_view</code> and{" "}
+            <code>contact_click</code>.
+          </li>
+        </ol>
+        <ul>
+          <li>Booking destination: <code>destination</code></li>
+          <li>Place number: <code>place_number</code></li>
+          <li>Place name: <code>place_name</code></li>
+          <li>Plant ID: <code>plant_id</code></li>
+          <li>Plant name: <code>plant_name</code></li>
+          <li>Plant view source: <code>source</code></li>
+          <li>Model surface: <code>surface</code></li>
+          <li>Map 3D reason: <code>reason</code></li>
+          <li>Species area: <code>area</code></li>
+          <li>Species sort: <code>sort</code></li>
+          <li>FAQ question: <code>question</code></li>
+          <li>Contact method: <code>method</code></li>
+        </ul>
 
         <h3>Moving to a new account</h3>
         <p>
           To move to another account (for example MBG&rsquo;s own), create the property as above
-          under that account, replace the ID here and click Save. The website switches at once.
-          Data already collected stays in the old property and is not moved; visitors keep the
-          choice they made on the banner.
+          under that account, repeat the report set-up above, replace the ID here and click Save.
+          The website switches at once. Data already collected stays in the old property and is
+          not moved; visitors keep the choice they made on the banner.
         </p>
       </details>
 

@@ -38,6 +38,7 @@
 - **Public surface:** `/`, `/about`, `/map`, `/species`, `/faq` (`/map2`, `/dos-and-donts`,
   `/inquiries` 308-redirect). **Admin:** `/admin`, `/admin/map` (Places | Plants),
   `/admin/settings`, `/admin/faqs`.
+- **Analytics:** GA4 with an opt-in banner and a privacy dialog (`docs/ANALYTICS_PLAN.md`); the Measurement ID is in Admin → Settings; MBG's hand-over: `docs/analytics/MBG-handover.md`.
 - **Plan and history:** milestone checklists, decisions and accepted deviations live in
   **`docs/REDESIGN_PLAN.md`**; do not duplicate them here.
 - **PRs:** [#2](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/2) (F0+F1)
@@ -114,6 +115,12 @@
 | R7 | **UI fidelity pass** on all five rebrand pages + push-to-main deploy | **done — merged + deployed (2026-10-26)** |
 
 ## Completed milestones
+
+### GA4 analytics (A1–A3, final PR pending)
+- Opt-in GA4 (no tracking before Accept), privacy dialog, Cookie settings pill, eleven events,
+  Measurement ID in Admin → Settings. Built on `feat/analytics` (PRs #34, #35 and A3's).
+- Checked on the owner's test property (Realtime, history page views, LCP); MBG swaps in its own
+  property with `docs/analytics/MBG-handover.md`.
 
 ### RESULT redesign + C1 plant content (2026-12-07, PR #31, merged)
 - Milestones R0–R5 (foundation, About, FAQ, Landing, Species & Plants, Three.js 3D map) and
@@ -631,6 +638,8 @@ Detail in `docs/ADMIN_PLAN.md`:
 
 ## Known issues
 
+- **Analytics undercounts:** only visitors who
+  accept the banner are measured, and ad blockers stop GA4.
 - **Plant 3D assets exist (2026-10-27).** Five models ship under `public/models/map2/`, and
   species cards link into `/map2`: “View in 3D” (`?species=<id>`) for modeled plants and
   “Find on map” (`?station=<id>`) for mapped ones. The old inert “View 3D profile” placeholder

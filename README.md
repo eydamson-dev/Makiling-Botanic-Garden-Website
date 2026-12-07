@@ -81,8 +81,9 @@ docker compose down            # stop (add -v to also drop the DB + uploads volu
     hotspots, and the stations they grow at. Uploads land under `public/uploads/` (a volume in
     production).
   - Old `/admin/species*` and `/admin/map2-stations*` URLs redirect here.
-- `/admin/settings` — contact/hours and the **booking form URL** that every "Book Now" CTA
-  opens (external, in a new tab).
+- `/admin/settings` — contact/hours, the **booking form URL** that every "Book Now" CTA
+  opens (external, in a new tab), and the **GA4 Measurement ID** (blank = no analytics; set-up
+  steps on the page; hand-over in `docs/analytics/MBG-handover.md`).
 - `/admin/faqs` — add, edit, reorder, and delete FAQs.
 
 The public `/`, `/about`, `/map`, `/faq` and `/species` pages read
