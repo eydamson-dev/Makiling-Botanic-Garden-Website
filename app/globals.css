@@ -1000,6 +1000,22 @@ img {
   line-height: 20px;
 }
 
+/* " · Privacy" on the © line (docs/analytics/A1-foundation-consent.md AD1, master plan D11). */
+.footer__privacy {
+  color: var(--sand);
+  transition: color 0.15s ease;
+}
+
+.footer__privacy:hover,
+.footer__privacy:focus-visible {
+  color: var(--paper);
+}
+
+.footer__privacy:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 2px;
+}
+
 .footer__links {
   display: flex;
   align-self: flex-end;
