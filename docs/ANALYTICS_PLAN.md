@@ -1,0 +1,258 @@
+# Analytics plan — Google Analytics 4 + Hotjar
+
+Master plan, **approved by the owner 2026-12-07**. Three milestones (A1–A3), each planned in its own
+session into `docs/analytics/` and built one session per task. Start with **How to use this plan**.
+
+## Goal
+
+Measure how visitors use the public site (which pages, places and plants draw interest, whether
+"Book Now" is used, whether the 3D map works on their device) with **GA4**, and see behaviour
+qualitatively with **Hotjar** heatmaps and recordings, without tracking anyone who has not
+agreed to it.
+
+## How to use this plan (owner)
+
+The work runs in three kinds of Claude Code session. Each starts fresh, so the files below carry
+everything between sessions.
+
+| Session | You type | It ends with |
+|---|---|---|
+| **Plan a milestone** | `/plan-milestone docs/ANALYTICS_PLAN.md A1` | a draft `docs/analytics/A1-<name>.md`, waiting for your approval |
+| **Build one task** | the task's start prompt from that file's *Progress* table | the task committed, its row ticked, the vault Handoff updated |
+| **Fix or merge** | "merge A1" (after you verified the PR), or what to change | a merged PR or a follow-up commit |
+
+Step by step:
+
+1. **Plan the milestone.** Open a new session on an up-to-date `main` and type
+   `/plan-milestone docs/ANALYTICS_PLAN.md A1` (later `A2`, `A3`). The session reads this plan and
+   the code (grunt does the searching), asks you its open questions, writes the detailed plan on
+   the milestone branch, checks it against the skill's quality gate and stops.
+2. **Review the detailed plan.** Read `docs/analytics/A1-<name>.md`. Ask for changes in the same
+   session until it is right, then say **"approved"**. It commits the plan, pushes, opens a
+   **draft PR into `main`**, sets the milestone's row below to *In progress* and stops.
+3. **Build task by task.** For each row of the detailed plan's *Progress* table, in order:
+   open a **new session**, switch to the row's model and effort (`/model`), paste the row's
+   start prompt. The session reads only what the task's **Read:** line names, does the work
+   (grunt does the mechanical parts), commits, ticks the row, updates the vault Handoff and stops.
+   Check its summary before you close it; if something is wrong, say so in that session.
+4. **Verify the PR.** The last task's session marks the PR ready, with test steps and evidence
+   (screenshots inline). Follow the test steps yourself.
+5. **Merge.** Tell a session "merge A1" (or merge on GitHub). Merging to `main` deploys to
+   production. That is safe after every milestone: with no IDs in Admin → Settings nothing
+   loads and no banner shows (D5).
+6. **Next milestone.** Back to step 1 with `A2`. Its planning session sets A1's row to *Merged*.
+
+A session that runs out of context mid-task: open a new one with the same start prompt plus
+"continue; the last commit is <hash>". Never start the next task until the current row is ticked.
+
+### Rules every session follows
+
+- **Branches and PRs:** each milestone branches from the latest `main` as `feat/analytics-a<n>`;
+  its PR targets **`main`** (no integration branch: D5 keeps unfinished work invisible in
+  production; the only visible change, `/privacy` and its footer link, is reviewed in A1). One PR
+  per milestone, merged with a merge commit, like earlier feature PRs. Never merge without the
+  owner's word in that session.
+- **Detailed plans** go in `docs/analytics/A<n>-<name>.md`, in the R2 format
+  (`docs/redesign/R2-species.md`): every task has **Model**, **Read:**, Files, numbered Steps
+  (grunt batches marked), Done when, Evidence and Commit; the *Progress* table has a Done
+  column, the model per task and a start prompt per task. Aim for a few hundred lines; put
+  exact copy (banner text, admin instructions, privacy draft) in the plan, not in the session.
+- **Grunt** (`.claude/agents/grunt.md`) does the mechanical work in every session: searches,
+  label collection, reading configs and scripts, installs, builds, network captures,
+  screenshots, evidence files. The main session keeps design decisions, code that needs
+  judgment and reviews.
+- **Models (defaults; the detailed plan sets each task):** A1 Opus 5.5 · high; A2 Sonnet 5.5 ·
+  medium; A3 Sonnet 5.5 · medium.
+- **Evidence** goes in `docs/evidence/a<n>/t<k>/`, file names starting with the task, as
+  `AGENTS.md` → *Git workflow* describes.
+- **`file:line` references** in a detailed plan are taken at its base commit; a task session
+  re-checks them before editing.
+- **Changes to this master plan** (a decision, the scope of a milestone) are made by the
+  planning session that needs them, recorded with the date and reason, and committed with its
+  detailed plan.
+
+## Progress
+
+Status key: Not started · Planning · In progress · In PR #n · Merged · Live.
+
+| # | Milestone | Scope | Branch | Detailed plan | Default model | Status | PR |
+|---|---|---|---|---|---|---|---|
+| A1 | Foundation & consent | S1, S2, S4 | `feat/analytics-a1` | — | Opus 5.5 · high | Not started | — |
+| A2 | Events | S3 | `feat/analytics-a2` | — | Sonnet 5.5 · medium | Not started | — |
+| A3 | Ship & hand-over | S5 | `feat/analytics-a3` | — | Sonnet 5.5 · medium | Not started | — |
+
+## Milestones
+
+### A1 — Foundation & consent
+
+Settings and admin instructions (S1), loader and consent banner (S2), `/privacy` and the footer
+link (S4). Grouped because the banner links to `/privacy` and must not ship without it.
+
+- [ ] `ga_measurement_id` and `hotjar_site_id` settings, validated, with set-up instructions on the admin page
+- [ ] `SiteAnalytics` + `ConsentBanner` on the six public pages; nothing loads before Accept, after Decline or on `/admin`
+- [ ] `/privacy` page with "Cookie settings"; footer "Privacy" link
+- [ ] Verification checks 1–4 and 6–8; owner has reviewed the privacy wording
+- [ ] Footer `figma-fidelity` audit; footer deviation (D11) recorded
+
+### A2 — Events
+
+All events in the *Events* table (S3), including the `?plant=` page-view check.
+
+- [ ] `lib/analytics.js` `track()`; every event wired at its hook point
+- [ ] Verification check 5; the `?plant=` page-view outcome recorded in this plan
+
+### A3 — Ship & hand-over
+
+Verification with the owner's test IDs, performance, docs and the hand-over (S5).
+
+- [ ] Test IDs in production Admin → Settings; verification check 10 (GA4 Realtime/DebugView, Hotjar install check)
+- [ ] Verification check 9 (LCP)
+- [ ] `AGENTS.md`, `README.md`, `docs/HANDOFF.md` describe analytics; this plan set to *Live*
+- [ ] Hand-over note for MBG (create own accounts, swap IDs via the admin instructions)
+
+## Decisions (owner, 2026-12-07)
+
+| # | Decision | Chosen | Rejected and why |
+|---|---|---|---|
+| D1 | How GA4 loads | **Direct gtag** via `@next/third-parties/google` `<GoogleAnalytics>`; Hotjar via `next/script` | Google Tag Manager: tags could change without code review; another tool to run |
+| D2 | Consent | **Opt-in banner for both tools**: nothing from Google or Hotjar loads until the visitor clicks Accept | Consent Mode "advanced" cookieless pings (little modelled data at this traffic); GA4 for everyone on legitimate interest with Hotjar opt-in; notice only ("by visiting you agree"): consent under RA 10173 / NPC guidance is an explicit act, and EU visitors need prior consent; Hotjar recordings are the most intrusive part |
+| D3 | Privacy notice | **New `/privacy` page**, linked from the footer and the banner | A section on `/faq` |
+| D4 | Where the IDs live | **Admin → Settings** (`site_settings` keys), editable by MBG staff, with set-up instructions on the page | Coolify env vars |
+| D14 | Workflow | Master plan → `/plan-milestone` session per milestone → one session per task; PRs into `main` | An integration branch (not needed, D5) |
+
+Design decisions taken while planning (the owner can overrule any of these in review):
+
+- **D5 No IDs, no banner.** If both IDs are blank, nothing renders: no banner, no scripts.
+  Clearing the IDs in the admin switches tracking off for everyone immediately (pages are
+  `force-dynamic`).
+- **D6 IDs are validated twice.** Once on save (admin error message) and again before they are
+  rendered into a script tag, so a bad row in the database cannot inject markup.
+  GA4: `^G-[A-Z0-9]{4,15}$` (input is upper-cased). Hotjar: `^\d{5,10}$`.
+- **D7 Mounted per public page, not in the root layout.** `<SiteAnalytics>` sits next to
+  `<SiteNav>` on `/`, `/about`, `/map`, `/species`, `/faq`, `/privacy`. The root layout also wraps
+  `/admin/*` and statically built routes; mounting per page keeps admin traffic and admin forms
+  out of GA4 and Hotjar by construction.
+- **D8 Consent is stored in `localStorage`** (`mbg_consent` = `{ v: 1, choice, at }`), not a
+  cookie: the server never needs it. The banner asks again after 12 months, or when `v` is
+  bumped (for example when a new tool is added).
+- **D9 Consent Mode v2 defaults are still set** before gtag loads: `analytics_storage: granted`
+  (only reached after Accept), `ad_storage`, `ad_user_data`, `ad_personalization`: **denied**
+  always. The site runs no ads; Google signals stays off in the GA4 admin.
+- **D10 Withdrawing consent** (Decline after an earlier Accept) sends a consent update,
+  deletes the `_ga*` and `_hj*` cookies for the domain and reloads the page, so no script stays
+  in memory.
+- **D11 "Cookie settings" lives on `/privacy`** (a button that reopens the banner), not in the
+  footer. The footer gets one link, "Privacy", in the brand block under the © line. That is the
+  only change to a Figma-designed component; record it as an accepted deviation (the RESULT
+  footer dropped Privacy/Terms in R0).
+- **D12 The banner has no Figma frame and must match the site's theme.** A non-modal bar fixed
+  to the bottom of the page: the site's colour tokens (deep green surface, cream text), Inter
+  body, ITC Flora only if a heading is used, the site's button styles (a `nav__cta`-like pill),
+  the same radius and spacing scale. **Accept** and **Decline** at equal weight (no nudging) and
+  a "Privacy" link. Copy: *We use Google Analytics and Hotjar to see how visitors use this site.*
+  `role="region"`, `aria-label="Cookie consent"`, keyboard reachable, no focus trap. Checked at
+  1440 and 390; on `/map` it must not block the zoom pill or the legend.
+- **D13 Key events are also sent to Hotjar** (`hj('event', name)`) so recordings can be
+  filtered by "booked", "opened a plant" and so on.
+
+Owner answers (2026-12-07): the owner creates **test** GA4 and Hotjar accounts; after the
+production deploy MBG creates its own and swaps the IDs using the admin instructions. The
+owner reviews the `/privacy` wording before A1 merges. No Figma frame for the banner (D12).
+
+## Current state (inventory, 2026-12-07, base `4957291`)
+
+- No analytics, consent, CSP or `next/script` anywhere. No `NEXT_PUBLIC_*` variables.
+- `site_settings` is a key/value table (`db/migrations.mjs:55`). Keys come from
+  `DEFAULT_SETTINGS` (`db/content-defaults.mjs:2239`); `lib/content.js:4` derives `SETTING_KEYS`
+  from it; `scripts/seed.mjs:37` inserts missing keys only. **Adding a key needs no migration.**
+- Admin settings: `app/admin/settings/page.jsx` → `app/admin/SettingsForm.jsx` (flat `FIELDS`
+  list, one panel) → `saveSettingsAction` (`app/admin/actions.js:74`, trims, 300-char limit,
+  `booking_url` must start with `http(s)://`).
+- All five public pages are `force-dynamic` and already call `getSiteSettings()`.
+- `SiteNav` is a client component; `SiteFooter` is a server component with hard-coded contact
+  links (`app/SiteFooter.jsx:13-23`).
+- **`booking_url` is blank in production**, so "Book Now" currently opens `/faq` in the same tab.
+- `@next/third-parties` 16.5.0 accepts Next 16 / React 19 (peer ranges checked).
+
+## Scope items
+
+Milestones group these; each detailed plan breaks its items into numbered tasks (T1, T2 …).
+
+| Item | What | Files | Milestone |
+|---|---|---|---|
+| **S0** (owner) | **Testing:** test GA4 property and Hotjar site on the owner's account (web stream for `makilingbotanicgardens.com`, enhanced measurement on, data retention 14 months, Google signals off). **Hand-over:** MBG creates its own and replaces the IDs in Admin → Settings. Data under the test IDs stays in the owner's accounts. | none | before A3 |
+| **S1** | Settings: `ga_measurement_id` and `hotjar_site_id` in `DEFAULT_SETTINGS` (blank); validation and error messages in `saveSettingsAction`; an "Analytics" group in `SettingsForm` with a hint ("Tracking starts only after a visitor accepts the cookie banner. Leave both blank to switch it off."); `getAnalyticsConfig(settings)` in `lib/content.js` that returns only valid IDs. **Set-up instructions** in a collapsible "How to get these IDs": GA4 (property, web data stream, Measurement ID `G-…`, recommended settings), Hotjar (add the site, Site ID), hand-over (create your own accounts, paste the new IDs, Save; old data stays in the old accounts). Each step checked against the live consoles. | `db/content-defaults.mjs`, `app/admin/SettingsForm.jsx`, `app/admin/actions.js`, `lib/content.js` | A1 |
+| **S2** | Loader and consent: `npm i @next/third-parties`; `app/SiteAnalytics.jsx` (client: reads consent, sets Consent Mode defaults, renders `<GoogleAnalytics>` and the Hotjar `<Script>` after Accept); `app/ConsentBanner.jsx`; `lib/consent.js` (read, write, withdraw, cookie cleanup); banner styles in `app/globals.css`; mounted on the public pages. | new files + the public `page.jsx` files | A1 |
+| **S3** | Events: `lib/analytics.js` and the hook points in the *Events* table. | `SiteNav`, `GardenMap`, `MapExplorer`, `SpeciesBrowser`, `ModelViewer`, `FaqAccordion`, `SiteFooter` (contact links become a small client component), `app/faq/page.jsx` | A2 |
+| **S4** | `/privacy`: `app/privacy/page.jsx` on the `/faq` skeleton (`ForestBackdrop`, `SiteNav`, `.shell`, `SiteFooter`, static `metadata`, `force-dynamic` because it reads the contact email from settings). Sections: who we are; what GA4 and Hotjar collect; cookies (names, purpose, lifetime); only with consent; retention; rights under RA 10173 and how to use them; contact. "Cookie settings" button (D11). Footer "Privacy" link. | `app/privacy/page.jsx`, `app/SiteFooter.jsx`, `app/pages.css` | A1 |
+| **S5** | Production check with test IDs; LCP before/after; docs (`AGENTS.md` admin/settings line and a short analytics section, `README.md`, `docs/HANDOFF.md`); hand-over note. | docs | A3 |
+
+## Events
+
+`lib/analytics.js` exports `track(name, params)`. It is a no-op until gtag exists (no consent,
+no ID, admin, server), and never throws. Parameter values are trimmed to GA4's 100-character
+limit. GA4 enhanced measurement adds page views (including client-side navigation), scrolls
+and outbound clicks without code.
+
+| Event | Fired from | Params | GA4 |
+|---|---|---|---|
+| `book_now_click` | `SiteNav.jsx:59-72` | `destination`: `external` \| `faq` | **key event** |
+| `map_place_select` | marker tap/keyboard, `GardenMap.jsx:85-92` (not hover) | `place_number`, `place_name` | |
+| `plant_view` | `openPlantById` (`MapExplorer.jsx:41`), `openPlant` (`SpeciesBrowser.jsx:137`), incl. `?plant=` deep links | `plant_id`, `plant_name`, `source`: `map` \| `species` | key event |
+| `model_view` | `ModelViewer.jsx` `onReady` | `plant_id` | |
+| `model_error` | `ModelViewer.jsx` error boundary | `plant_id` | |
+| `map_3d_unavailable` | `GardenMap.jsx:65` (no WebGL2), `:216` (scene error) | `reason`: `no_webgl2` \| `scene_error` | |
+| `search` (GA4 standard) | species search, 1 s after typing stops, non-empty | `search_term` | |
+| `species_filter` | `selectArea` (`SpeciesBrowser.jsx:130`) | `area` | |
+| `species_sort` | sort select (`SpeciesBrowser.jsx:225`) | `sort` | |
+| `faq_open` | `FaqAccordion.jsx:19` (opening only) | `question` (text; questions have no id) | |
+| `contact_click` | footer Viber/Facebook/email, `/faq` contact links | `method`: `phone` \| `facebook` \| `email` | key event |
+
+Check in A2: the species pop-up writes `?plant=` to the URL, and GA4's history-change page
+views may count each pop-up as a page view. Keep that if it reads well in GA4 reports (it gives
+per-plant page paths); otherwise switch history-change page views off in the data stream and
+rely on `plant_view`. Record the outcome here.
+
+## Verification
+
+There is no test suite; `npm run build` plus browser checks are the gate. Grunt drives Playwright
+against a throwaway seeded database with placeholder IDs (`G-TEST12345`, `1234567`) and records
+every request to `googletagmanager.com`, `google-analytics.com` and `*.hotjar.com`.
+
+1. IDs blank → no banner, zero tracking requests on every public page.
+2. IDs set, first visit → banner visible, zero tracking requests.
+3. Decline → banner gone, zero requests, still gone after reload.
+4. Accept → gtag and Hotjar load; `page_view` sent; navigating `/` → `/map` sends another.
+5. Each event in the table fires once per action with the expected params.
+6. `/admin` and `/admin/settings` (logged in, consent accepted) → zero tracking requests.
+7. `/privacy` → "Cookie settings" → Decline → `_ga*`/`_hj*` cookies gone, no further requests.
+8. Admin: `G-abc` upper-cases and saves; `UA-123`, `<script>` and `12ab` are rejected inline.
+9. LCP on `/` and `/map` (3 runs each, before vs after Accept) does not regress beyond noise.
+10. After deploy, with the owner's test IDs: GA4 Realtime/DebugView shows the visit; Hotjar's
+    install check passes.
+
+## Evidence
+
+`docs/evidence/a<n>/t<k>/`, file names starting with the task (per `AGENTS.md`). Each detailed
+plan names its files; at least:
+
+- A1: two-panel old/new `/admin/settings`; validation error shot; banner at 1440 and 390 on `/`
+  and `/map`; request logs for checks 1–4, 6–8 (`*-requests-compare.md`); `/privacy` at 1440
+  and 390; footer three-panel Old | New | Figma for `/` (`FIGMA_CONFIG`, the change boxed).
+- A2: event log for check 5 (`*-events.md`).
+- A3: LCP table (`*-lcp-compare.md`); GA4 Realtime and Hotjar install-check screenshots.
+
+## Risks and notes
+
+- **Hotjar cannot record WebGL.** The 3D garden is blank in recordings; DOM markers, cards and
+  pop-ups show. The map events cover what recordings miss.
+- **Hotjar is now part of Contentsquare.** Take the install snippet from the Hotjar dashboard
+  in A1, not from memory; the free plan caps recorded sessions per day.
+- **Privacy copy is reviewed by the owner** before A1 merges. The draft states facts about the
+  two tools; it is not legal advice.
+- **Footer change departs from the RESULT design** (one "Privacy" link). Accepted deviation
+  under D11.
+- **`book_now_click` means "booking intent" only once `booking_url` is set**; until then it
+  measures clicks that land on `/faq`.
+- Staff browsing the public site are counted once they accept. Optional later: a GA4 internal
+  traffic filter by IP.

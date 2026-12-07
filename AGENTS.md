@@ -14,7 +14,8 @@ Server-rendered Next.js 16 (App Router) site with a **Postgres-backed admin** (p
 plus the 3D garden map at `/map` (Three.js). `README.md` has run/build notes;
 `docs/HANDOFF.md` tracks live progress; `docs/ADMIN_PLAN.md` is the admin/back-end plan;
 `docs/MAP2_PLAN.md` is the history of the retired `/map2` map; `docs/redesign/R1-map-3d.md`
-is the 3D map plan; `docs/PAGES_SPEC.md` maps pages to their Figma designs.
+is the 3D map plan; `docs/PAGES_SPEC.md` maps pages to their Figma designs;
+`docs/ANALYTICS_PLAN.md` is the GA4 + Hotjar master plan (milestones A1–A3, plans in `docs/analytics/`).
 
 ## Commands
 
@@ -238,13 +239,19 @@ with file:line references.
   - **Nothing to show on screen:** record the before/after command output in
     `<task>-<topic>-compare.md` instead.
 - **Do not merge.** The PR is the hand-off for the user's manual verification.
-- **Large multi-milestone work** (the RESULT redesign was the example; it shipped to `main` on
-  2026-12-07 via PR #31): milestones branch from an integration branch and their PRs target it,
-  not `main`, so production (push-to-deploy on `main`) never shows half-finished work. Keep the
-  integration branch current by merging `main` into it (no rebase); it reaches `main` in one
-  final PR merged with a **merge commit**. Plan each milestone in one session and build it in one
-  new session per task (`docs/REDESIGN_PLAN.md` → *Workflow*). Feature PRs now target `main`
-  again.
+- **Large multi-milestone work** follows a **master plan** (`docs/<NAME>_PLAN.md`) with a
+  *How to use this plan* / *Workflow* section, a *Progress* table and per-milestone scope. Plan
+  each milestone in one session with **`/plan-milestone <master plan> <milestone>`**
+  (`.claude/skills/plan-milestone/SKILL.md`; e.g. `/plan-milestone docs/ANALYTICS_PLAN.md A1`),
+  which writes a detailed plan for approval; then build it in one new session per task, using the
+  model and start prompt from that plan's *Progress* table. The master plan says where milestone
+  PRs go:
+  - **Into `main`** when unfinished work stays invisible in production (the analytics plan: no
+    IDs set, nothing loads).
+  - **Into an integration branch** when it would show (the RESULT redesign, shipped 2026-12-07
+    via PR #31): milestones branch from it and target it; keep it current by merging `main` into
+    it (no rebase); it reaches `main` in one final PR merged with a **merge commit**.
+  Single-feature PRs target `main`.
 - After the user verifies, they will tell you to **merge and commit** to `main`, and
   **optionally push to production**. Only then merge/commit/deploy.
 - Never force-push or rewrite history. Never commit secrets (`git` ignores `.env*`; ship
