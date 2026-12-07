@@ -1,7 +1,7 @@
 # A1 — Foundation & consent (detailed plan)
 
 Status: **approved by the owner (2026-12-07)**; amended the same day (AM.8: **Hotjar removed**,
-GA4 only); draft [PR #34](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/34); T1 done (2026-12-07); next T2.
+GA4 only); draft [PR #34](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/34); T1–T3 done (2026-12-07); next T4.
 
 ## Header
 
@@ -94,7 +94,7 @@ GA4 only); draft [PR #34](https://github.com/eydamson-dev/Makiling-Botanic-Garde
 |---|---|---|---|---|
 | [x] | T1 Test setup, baselines, Figma references | Sonnet 5.5 · medium | — (none) | Helpers written, `a1-pg` seeded with `G-TEST12345`; baseline: 6 routes, 0 tracking requests, `/privacy` 404; admin shot + 5 Figma JPEGs (1440 wide). Run on Opus 5.5 |
 | [x] | T2 Settings: GA4 ID, validation, admin instructions | Opus 5.5 · high | `4133a4d` | Admin → Settings renamed, Analytics section + help; `admin-flow.mjs` 7/7 PASS (save waits for a *new* toast, as toasts stack); build OK; `requests` still 0 everywhere |
-| [ ] | T3 Loader, consent and banner | Opus 5.5 · high | | |
+| [x] | T3 Loader, consent and banner | Opus 5.5 · high | `03fa034` | Banner + `<GoogleAnalytics>` on 5 pages; `consent.mjs` on 21 PASS / 0 FAIL (C4b `INFO`: needs the real property), off 5 PASS; `requests` 0 everywhere; 4 banner shots + 5 Old \| New \| Figma. Grunt refused the `npm i` (its rules forbid installs), so main ran it |
 | [ ] | T4 `/privacy` and the footer link | Opus 5.5 · high | | |
 | [ ] | T5 Audit, docs, evidence, PR | Sonnet 5.5 · high | | |
 
@@ -371,7 +371,7 @@ and `<script>` rejected); `npm run build` passes (inside `serve`); public pages 
 
 **Commit:** `feat(analytics): GA4 Measurement ID in Admin → Settings`
 
-### ◻ T3 — Loader, consent and banner
+### ✓ T3 — Loader, consent and banner
 
 **Model:** Opus 5.5, high; grunt for two batches.
 
@@ -427,9 +427,9 @@ new `app/SiteAnalytics.jsx`, `app/globals.css`, `app/page.jsx`, `app/about/page.
 (C4b only); build passes; the shots match Appendix B.6.
 
 **Done when:**
-- [ ] `t3-consent.md` has no `FAIL`; C4b's outcome (`PASS` or `INFO`) is recorded in the Outcome.
-- [ ] Nothing loads before Accept, after Decline, on `/admin` (C2, C3, C6), and with the ID blank (off).
-- [ ] Banner shots and the five three-panel images are committed.
+- [x] `t3-consent.md` has no `FAIL`; C4b's outcome (`PASS` or `INFO`) is recorded in the Outcome.
+- [x] Nothing loads before Accept, after Decline, on `/admin` (C2, C3, C6), and with the ID blank (off).
+- [x] Banner shots and the five three-panel images are committed.
 
 **Evidence:** `t3-*-figma.jpg` (Old | New | Figma, banner boxed), banner shots, `t3-consent.md`,
 `t3-requests-compare.md`.
