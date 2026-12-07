@@ -413,7 +413,7 @@ and what it saves).
    `bash node_modules/.cache/a1/a1.sh requests`; `ls -l docs/evidence/a3/*/`.
 2. **(main)** `docs/ANALYTICS_PLAN.md` → *Milestones → A3*: tick items 1–5 (item 6 is ticked in T6).
    Commit `docs(analytics): A3 checklist [skip deploy]`.
-3. **(main) Publish.** `<n>` = the draft PR from approval. Write
+3. **(main) Publish.** `<n>` = the draft PR from approval: **#36**. Write
    `node_modules/.cache/a1/a3-pr-body.md`: `## What and why` (D21–D23, AD1–AD6 one line each);
    `## Test steps` (Admin → Settings → *How to get this ID* reads as the plan; in GA4, *Custom
    definitions* and *Key events* list Appendix A.1/A.2; `npm run build && npm start` with a seeded
