@@ -167,10 +167,11 @@ loop against the tunnel's HTTP origin.
 ## Design fidelity (required)
 
 The Figma file **"INITIAL \"MBG\" WEBSITE"** (`rMr6PAgg6ZPWsDdQwbPGgk`) is the design source of
-truth. The current canvas is **"UPDATED HIFRAME [w/ prototype]"** (`267:179`); see
-**`docs/REBRAND_PLAN.md`** for the page/node map, decisions and milestones. The legacy
-**"HI-FRAME"** canvas (`85:2`) and its page spec are kept in `docs/PAGES_SPEC.md` as the
-historical reference for the pre-rebrand build — do not build new work against it.
+truth. The live design is section **`546:225` "RESULT"** on the **"UPDATED HIFRAME [w/ prototype]"**
+canvas (`267:179`); see **`docs/REDESIGN_PLAN.md`** (*Source of truth*) for the page/node map,
+decisions and accepted deviations. `docs/REBRAND_PLAN.md` (the pre-RESULT rebrand) and
+`docs/PAGES_SPEC.md` (the legacy **"HI-FRAME"** canvas `85:2`) are history — do not build new
+work against them.
 
 **After implementing or changing any page or shared component that has a Figma design, run the
 `figma-fidelity` subagent before reporting the work done.** It is a read-only auditor
@@ -179,7 +180,7 @@ frame — structure, copy, colors, font sizes/weights, spacing, states — and r
 with file:line references.
 
 - Resolve every `MISMATCH` / `PARTIAL` finding, or record it as an accepted deviation in
-  `docs/REBRAND_PLAN.md` (or `docs/PAGES_SPEC.md` for legacy pages) with a reason.
+  `docs/REDESIGN_PLAN.md` → *Accepted deviations* with a reason.
 - Do not treat documented decisions (visible placeholders, non-navigating species cards,
   deferred pages, the external booking link) as failures.
 - The admin pages (`/admin/*`) have no Figma design and are **out of scope** for this audit.
@@ -237,15 +238,13 @@ with file:line references.
   - **Nothing to show on screen:** record the before/after command output in
     `<task>-<topic>-compare.md` instead.
 - **Do not merge.** The PR is the hand-off for the user's manual verification.
-- **Exception — the RESULT redesign (`docs/REDESIGN_PLAN.md`):** milestones branch from the
-  integration branch **`feat/redesign`** and their PRs target it, not `main`, so production
-  (push-to-deploy on `main`) never shows a half-finished redesign. Keep `feat/redesign` current
-  by merging `main` into it (no rebase). It reaches `main` in one final PR, merged with a
-  **merge commit** so the milestone history survives. **Each milestone is planned in one session and built in
-  one new session per task: read `docs/REDESIGN_PLAN.md` → *Workflow* first. The planning session
-  writes the milestone's detailed plan in `docs/redesign/` and gets the owner's approval before
-  any code; each task session uses the model and start prompt from the plan's *Progress* table and
-  reads only its task's Read: line.**
+- **Large multi-milestone work** (the RESULT redesign was the example; it shipped to `main` on
+  2026-12-07 via PR #31): milestones branch from an integration branch and their PRs target it,
+  not `main`, so production (push-to-deploy on `main`) never shows half-finished work. Keep the
+  integration branch current by merging `main` into it (no rebase); it reaches `main` in one
+  final PR merged with a **merge commit**. Plan each milestone in one session and build it in one
+  new session per task (`docs/REDESIGN_PLAN.md` → *Workflow*). Feature PRs now target `main`
+  again.
 - After the user verifies, they will tell you to **merge and commit** to `main`, and
   **optionally push to production**. Only then merge/commit/deploy.
 - Never force-push or rewrite history. Never commit secrets (`git` ignores `.env*`; ship
