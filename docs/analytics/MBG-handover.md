@@ -15,6 +15,9 @@ Written for MBG staff who manage the website. Last updated: December 2026.
 
 ## Move analytics to MBG's own Google account
 
+For every click with pictures, use [the setup guide](ga4-setup/README.md) (also as a
+[PDF](ga4-setup/MBG-Google-Analytics-setup.pdf)). The short version:
+
 1. Sign in to the website admin and open **Settings**. Under *Analytics*, open **How to get
    this ID** and follow *Google Analytics* steps 1–6 with MBG's Google account (steps 5 and 6
    are required: the privacy notice promises 14 months of data retention).
