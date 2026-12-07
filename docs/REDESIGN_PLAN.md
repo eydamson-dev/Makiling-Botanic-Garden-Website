@@ -1,6 +1,6 @@
 # RESULT redesign + 3D map — plan
 
-Status: **in progress** — see *Progress* below. Supersedes the node map in
+Status: **shipped** — live on `main` since 2026-12-07 (PR #31, merge commit `ebe65a2`); see *Progress* below. Supersedes the node map in
 `docs/REBRAND_PLAN.md` (kept as history) and the PixiJS map in `docs/MAP2_PLAN.md`.
 
 ## Source of truth
@@ -192,15 +192,15 @@ Status key: *Not started* · *In progress* · *In PR #n* · *Merged* (into `feat
 
 | # | Milestone | Branch | Detailed plan | Status | PR |
 |---|-----------|--------|---------------|--------|----|
-| P | Planning (this file, workflow) | `feat/redesign-foundation` | this file | Merged | [#19](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/19) |
-| R0 | Foundation | `feat/foundation-redesign` | [R0-foundation.md](redesign/R0-foundation.md) | Merged `62e6944` | [#23](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/23) |
-| R4 | About | `feat/about-redesign` | [R4-about.md](redesign/R4-about.md) | Merged `ae5cf22` | [#24](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/24) |
-| R5 | FAQ | `feat/faq-redesign` | [R5-faq.md](redesign/R5-faq.md) | Merged `95a099f` | [#25](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/25) |
-| R3 | Landing | `feat/landing-redesign` | [R3-landing.md](redesign/R3-landing.md) | Merged `3f661bf` | [#26](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/26) |
-| R2 | Species & Plants | `feat/species-redesign` | [R2-species.md](redesign/R2-species.md) | Merged `5fe4881` | [#27](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/27) |
-| R1 | 3D map | `feat/map-3d` | [R1-map-3d.md](redesign/R1-map-3d.md) | Merged `ff078b7` | [#28](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/28) |
-| C1 | Plant content seed + production preview | `feat/content-seed` | [C1-content-seed.md](redesign/C1-content-seed.md) | Done (production on `feat/redesign`) | |
-| — | Ship: `feat/redesign` → `main` | `feat/redesign` | | Not started | |
+| P | Planning (this file, workflow) | `feat/redesign-foundation` | this file | Live | [#19](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/19) |
+| R0 | Foundation | `feat/foundation-redesign` | [R0-foundation.md](redesign/R0-foundation.md) | Live (merged `62e6944`) | [#23](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/23) |
+| R4 | About | `feat/about-redesign` | [R4-about.md](redesign/R4-about.md) | Live (merged `ae5cf22`) | [#24](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/24) |
+| R5 | FAQ | `feat/faq-redesign` | [R5-faq.md](redesign/R5-faq.md) | Live (merged `95a099f`) | [#25](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/25) |
+| R3 | Landing | `feat/landing-redesign` | [R3-landing.md](redesign/R3-landing.md) | Live (merged `3f661bf`) | [#26](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/26) |
+| R2 | Species & Plants | `feat/species-redesign` | [R2-species.md](redesign/R2-species.md) | Live (merged `5fe4881`) | [#27](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/27) |
+| R1 | 3D map | `feat/map-3d` | [R1-map-3d.md](redesign/R1-map-3d.md) | Live (merged `ff078b7`) | [#28](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/28) |
+| C1 | Plant content seed + production preview | `feat/content-seed` | [C1-content-seed.md](redesign/C1-content-seed.md) | Live (merged `490bfe4`; photo follow-up #30) | [#29](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/29) |
+| — | Ship: `feat/redesign` → `main` | `feat/redesign` | | Live `ebe65a2` (2026-12-07) | [#31](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/31) |
 
 Every milestone PR also needs: `npm run build` passing, a figma-fidelity audit with findings
 resolved or recorded below, screenshots embedded in the PR, and this checklist updated.

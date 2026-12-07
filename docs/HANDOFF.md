@@ -28,18 +28,18 @@
 
 ## Snapshot
 
-- **Last updated:** 2026-12-05 (RESULT redesign planned; integration branch `feat/redesign`)
-- **Branch:** `main` is the deployed source of truth (PR #17 merged as `a022adf`). Pushing
+- **Last updated:** 2026-12-07 (RESULT redesign + C1 plant content shipped to `main`, PR #31)
+- **Branch:** `main` is the deployed source of truth (PR #31 merged as `ebe65a2`). Pushing
   `main` deploys via `.github/workflows/deploy.yml`; `npm run deploy` remains a manual fallback.
-- **Live:** the **UPDATED HIFRAME** rebrand (M0–M5) plus the 2026-10-26 fidelity pass is live
-  at <https://makilingbotanicgardens.com> (PRs #10–#12). The legacy HI-FRAME build is retired.
-- **Admin/backend:** F0–F6 shipped earlier; rebrand M1/M2 removed the rentals/nearby and
-  bookings/email surfaces (tables left dormant). Public surface: `/`, `/about`, `/map`,
-  `/species`, `/inquiries`; admin: `/admin`, `/admin/inquiries`, `/admin/map` (Stations | Plants),
+  Coolify `git_branch` is `main` again (it pointed at `feat/redesign` during the C1 preview).
+- **Live:** the **RESULT redesign** (Figma section `546:225`) at
+  <https://makilingbotanicgardens.com>: Landing, About, the Three.js 3D map, Species & Plants
+  and FAQ, with the C1 plant content (48 placed plants, 30 places, 88 photos).
+- **Public surface:** `/`, `/about`, `/map`, `/species`, `/faq` (`/map2`, `/dos-and-donts`,
+  `/inquiries` 308-redirect). **Admin:** `/admin`, `/admin/map` (Places | Plants),
   `/admin/settings`, `/admin/faqs`.
-- **Current focus:** the **RESULT redesign + 3D map**, built on the integration branch
-  `feat/redesign`. Milestone status and checklists live in **`docs/REDESIGN_PLAN.md` →
-  Progress**; do not duplicate them here.
+- **Plan and history:** milestone checklists, decisions and accepted deviations live in
+  **`docs/REDESIGN_PLAN.md`**; do not duplicate them here.
 - **PRs:** [#2](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/2) (F0+F1)
   merged `c33be64`; [#3](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/3)
   (deploy hotfix) merged `d74f531`; [#4](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/4)
@@ -64,22 +64,21 @@
 
 ## Picking up in a new session
 
-- **State:** the **UPDATED HIFRAME rebrand is live**; `main` is deployed and is the source of
-  truth. Nothing in the app plan is open. `docs/REBRAND_PLAN.md` records the milestones and
-  accepted deviations.
-- **Next task:** **Map2** (`docs/MAP2_PLAN.md`) — a native `/map2` route in this repo using
-  PixiJS for the station map and a lazy-loaded Three.js viewer for Blender GLB species models,
-  with stations/species/placement/model uploads managed in `/admin`. The current Unity `/map`
-  stays live and unchanged until Map2 is reviewed and accepted.
-  The earlier **3D viewer + hotspots** work in the Unity map repo (fixtures → interaction scripts
-  → WebGL build → copy into `public/build/`, re-add `<base href="/build/">`) is superseded for the
-  website by Map2; other website-side items are content/credential work (see *Deferred / future*
-  and *Known issues*).
+- **State:** the RESULT redesign is live and `main` is the source of truth. Feature work
+  branches from `main` again.
+- **Open:**
+  - MBG reviews the seeded plant content and photos in the admin (facts are theirs to confirm).
+  - Balete, Antipolo and Palasan have no photo (no correctly identified free photo found);
+    MBG can upload them in the admin.
+  - ITC Flora licence decision (licence or swap; a swap re-exports the title SVGs) — see
+    `docs/REDESIGN_PLAN.md` → *Ship*.
+  - Production content has been edited in the admin since the C1 seed (62 plants; many names
+    end in `*`). Never re-run `db:reset-content` on production without the owner.
 - **Run it locally:** a Docker Postgres container named `mbg-pg` (user/db `mbg`, host port
   **55432**) plus `.env.local`. `README.md` → *Run locally* has the steps; `compose.yaml` runs
   the whole stack (`docker compose up --build`, app on `:8080`). The `db:*` scripts do **not**
   read `.env.local` — source it first: `set -a; . ./.env.local; set +a`.
-- **Database:** migrations in `db/migrations.mjs`, currently through **`0005_bookings`**;
+- **Database:** migrations in `db/migrations.mjs`, currently through **`0010_places`**;
   `db/content-defaults.mjs` holds the seed/fallback content. Both run on container start.
 - **Deploy:** push to `main` (auto-deploy) or run `npm run deploy` manually.
 - **Required check:** run the `figma-fidelity` subagent after any Figma-backed page/component
@@ -115,6 +114,14 @@
 | R7 | **UI fidelity pass** on all five rebrand pages + push-to-main deploy | **done — merged + deployed (2026-10-26)** |
 
 ## Completed milestones
+
+### RESULT redesign + C1 plant content (2026-12-07, PR #31, merged)
+- Milestones R0–R5 (foundation, About, FAQ, Landing, Species & Plants, Three.js 3D map) and
+  C1 (plant content seed) were built on the integration branch `feat/redesign` (PRs #19,
+  #23–#30) and reached `main` in one merge commit, `ebe65a2`.
+- C1 wiped the production content tables and reseeded them: 48 placed plants with full profiles, 30
+  places, 88 photos (Wikimedia Commons + iNaturalist, credits in each plant's References).
+- Detail, decisions and accepted deviations: `docs/REDESIGN_PLAN.md` and `docs/redesign/`.
 
 ### Map2 v1 — PixiJS map + Three.js species viewer (2026-10-27, PR #16, merged)
 - **Navigation:** “Explore Map” (nav + footer), “Directions” and the Home map CTAs now target
