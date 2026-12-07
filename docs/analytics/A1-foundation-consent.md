@@ -1,7 +1,7 @@
 # A1 — Foundation & consent (detailed plan)
 
 Status: **approved by the owner (2026-12-07)**; amended the same day (AM.8: **Hotjar removed**,
-GA4 only); draft [PR #34](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/34); T1 not started.
+GA4 only); draft [PR #34](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/34); T1 done (2026-12-07); next T2.
 
 ## Header
 
@@ -92,7 +92,7 @@ GA4 only); draft [PR #34](https://github.com/eydamson-dev/Makiling-Botanic-Garde
 
 | Done | Task | Model (main session) | Code commit | Outcome |
 |---|---|---|---|---|
-| [ ] | T1 Test setup, baselines, Figma references | Sonnet 5.5 · medium | — (none) | |
+| [x] | T1 Test setup, baselines, Figma references | Sonnet 5.5 · medium | — (none) | Helpers written, `a1-pg` seeded with `G-TEST12345`; baseline: 6 routes, 0 tracking requests, `/privacy` 404; admin shot + 5 Figma JPEGs (1440 wide). Run on Opus 5.5 |
 | [ ] | T2 Settings: GA4 ID, validation, admin instructions | Opus 5.5 · high | | |
 | [ ] | T3 Loader, consent and banner | Opus 5.5 · high | | |
 | [ ] | T4 `/privacy` and the footer link | Opus 5.5 · high | | |
@@ -268,7 +268,7 @@ them for coarse location and discards them).
 
 ## Tasks
 
-### ◻ T1 — Test setup, baselines, Figma references
+### ✓ T1 — Test setup, baselines, Figma references
 
 **Model:** Sonnet 5.5, medium; grunt for two batches.
 
@@ -309,9 +309,9 @@ them for coarse location and discards them).
 **Test plan:** usage exits 2; `db-up` and `ids` outputs; baseline requests all zero; five JPEGs.
 
 **Done when:**
-- [ ] Helpers in `node_modules/.cache/a1/`; `a1-pg` seeded with the test ID.
-- [ ] `before-requests.md`: six routes, zero tracking requests, `/privacy` 404.
-- [ ] Baseline admin shot and five Figma JPEGs committed.
+- [x] Helpers in `node_modules/.cache/a1/`; `a1-pg` seeded with the test ID.
+- [x] `before-requests.md`: six routes, zero tracking requests, `/privacy` 404.
+- [x] Baseline admin shot and five Figma JPEGs committed.
 
 **Evidence:** `t1-setup-compare.md`, the baseline files.
 
