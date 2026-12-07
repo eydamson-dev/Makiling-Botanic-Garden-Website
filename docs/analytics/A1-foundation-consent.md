@@ -1,7 +1,7 @@
 # A1 — Foundation & consent (detailed plan)
 
 Status: **approved by the owner (2026-12-07)**; amended the same day (AM.8: **Hotjar removed**,
-GA4 only); draft [PR #34](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/34); T1–T3 done (2026-12-07); next T4.
+GA4 only); [PR #34](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/34); T1–T5 done (2026-12-07); in PR #34, waiting for the owner's privacy review.
 
 ## Header
 
@@ -96,7 +96,7 @@ GA4 only); draft [PR #34](https://github.com/eydamson-dev/Makiling-Botanic-Garde
 | [x] | T2 Settings: GA4 ID, validation, admin instructions | Opus 5.5 · high | `4133a4d` | Admin → Settings renamed, Analytics section + help; `admin-flow.mjs` 7/7 PASS (save waits for a *new* toast, as toasts stack); build OK; `requests` still 0 everywhere |
 | [x] | T3 Loader, consent and banner | Opus 5.5 · high | `03fa034` | Banner + `<GoogleAnalytics>` on 5 pages; `consent.mjs` on 21 PASS / 0 FAIL (C4b `INFO`: needs the real property), off 5 PASS; `requests` 0 everywhere; 4 banner shots + 5 Old \| New \| Figma. Grunt refused the `npm i` (its rules forbid installs), so main ran it |
 | [x] | T4 `/privacy` and the footer link | Opus 5.5 · high | `6008f1a` | `/privacy` + Cookie settings + footer " · Privacy"; `consent.mjs` on 24 PASS / 0 FAIL (C4b `INFO`; gtag set real `_ga` cookies, no stand-ins), off 8 PASS (footer 480 = T3); `requests` 0 everywhere, `/privacy` 200; no page-level horizontal scroll at 1440/390; Appendix G's Figma box missed the © line, moved to `[104, 5418, 352, 26]` |
-| [ ] | T5 Audit, docs, evidence, PR | Sonnet 5.5 · high | | |
+| [x] | T5 Audit, docs, evidence, PR | Sonnet 5.5 · high | `9afb666` (docs only) | Footer audit: 18 MATCH, 1 ACCEPTED, 2 UNKNOWN; the one `MISMATCH` (Explore list gap) is a misreading of an empty Figma frame, no code change; A1-1…A1-3 recorded; final build OK, `consent.mjs on` 24 PASS / 0 FAIL / 1 INFO, `requests` 0 everywhere; PR #34 marked ready |
 
 **Start prompts.** The next task is the first row that is not `[x]`.
 
@@ -493,7 +493,7 @@ row); `/privacy` at 1440 and 390; build passes.
 
 **Commit:** `feat(analytics): privacy notice with cookie settings and footer link`
 
-### ◻ T5 — Audit, docs, evidence, PR
+### ✓ T5 — Audit, docs, evidence, PR
 
 **Model:** Sonnet 5.5, high; grunt for one batch.
 
@@ -563,8 +563,8 @@ command, `db-down`, the vault.
 every image inline.
 
 **Done when:**
-- [ ] Every audit finding fixed or recorded; A1-1…A1-3 in `docs/REDESIGN_PLAN.md`.
-- [ ] `gh pr view`: `isDraft: false`, base `feat/analytics`; images render inline.
+- [x] Every audit finding fixed or recorded; A1-1…A1-3 in `docs/REDESIGN_PLAN.md`.
+- [x] `gh pr view`: `isDraft: false`, base `feat/analytics`; images render inline.
 
 **Evidence:** none new unless an audit fix changes the footer (step 1); the PR embeds T2–T4's.
 
