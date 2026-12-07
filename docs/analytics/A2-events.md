@@ -91,7 +91,7 @@ not `AE 0` or noise after one fix attempt; `git status --short` shows a file the
 | Done | Task | Model (main session) | Code commit | Outcome |
 |---|---|---|---|---|
 | [x] | T1 Privacy dialog, Cookie settings button, `/privacy` removed | Opus 5.5 · high | `c998d75` | `privacy.mjs` on 15 PASS (P6 none under the pill, so no AD9 rule or effect), off 3 PASS; `consent.mjs` on 21 PASS / 1 INFO (C4b), off 6 PASS (footer 480); 0 tracking requests; script fix: C2c compares only `.consent-banner__btn` (the Privacy button is a `<button>` now) |
-| [ ] | T2 `track()` and the site-wide events (nav, contact, FAQ, map) | Sonnet 5.5 · high | | |
+| [x] | T2 `track()` and the site-wide events (nav, contact, FAQ, map) | Sonnet 5.5 · high | `f3d1bc8` | `events.mjs` on 18 PASS, booking 3 PASS, off 1 PASS (no INFO); pixel diff AE 0 on all 8 shots; script fix: E4 hovers an uncovered point of marker 2 (marker 1 draws over its centre) and checks its card opens |
 | [ ] | T3 Plant, model and species events | Sonnet 5.5 · high | | |
 | [ ] | T4 Audit, check 5, docs, PR | Sonnet 5.5 · medium | — (docs) | |
 
@@ -361,7 +361,7 @@ be `INFO`); `/privacy` → 308 `/`; footer height on `/` at 1440 still 480 (C7c)
 **Test plan:** E0–E5 `PASS` (collect rows may be `INFO`); every shot AE 0 or noise; build passes.
 
 **Done when:**
-- [ ] `t2-events.md` has no `FAIL`; `t2-pixel-compare.md` shows no real difference.
+- [x] `t2-events.md` has no `FAIL`; `t2-pixel-compare.md` shows no real difference.
 
 **Evidence:** `t2-events.md`, `t2-pixel-compare.md`.
 
