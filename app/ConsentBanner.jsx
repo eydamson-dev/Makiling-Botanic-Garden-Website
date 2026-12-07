@@ -1,8 +1,6 @@
-import Link from "next/link";
-
 // Cookie consent bar (master plan D12; no Figma frame, site theme). Accept and Decline have
 // equal weight. Rendered by SiteAnalytics only.
-export default function ConsentBanner({ ref, current, onAccept, onDecline }) {
+export default function ConsentBanner({ ref, current, onAccept, onDecline, onPrivacy }) {
   return (
     <section
       ref={ref}
@@ -14,9 +12,9 @@ export default function ConsentBanner({ ref, current, onAccept, onDecline }) {
       <div className="shell consent-banner__inner">
         <p className="consent-banner__text">
           We use Google Analytics to see how visitors use this site.{" "}
-          <Link className="consent-banner__link" href="/privacy">
+          <button type="button" className="consent-banner__link" onClick={onPrivacy}>
             Privacy
-          </Link>
+          </button>
           {current ? (
             <span className="consent-banner__current">
               {" "}
