@@ -244,13 +244,11 @@ with file:line references.
   each milestone in one session with **`/plan-milestone <master plan> <milestone>`**
   (`.claude/skills/plan-milestone/SKILL.md`; e.g. `/plan-milestone docs/ANALYTICS_PLAN.md A1`),
   which writes a detailed plan for approval; then build it in one new session per task, using the
-  model and start prompt from that plan's *Progress* table. The master plan says where milestone
-  PRs go:
-  - **Into `main`** when unfinished work stays invisible in production (the analytics plan: no
-    IDs set, nothing loads).
-  - **Into an integration branch** when it would show (the RESULT redesign, shipped 2026-12-07
-    via PR #31): milestones branch from it and target it; keep it current by merging `main` into
-    it (no rebase); it reaches `main` in one final PR merged with a **merge commit**.
+  model and start prompt from that plan's *Progress* table. Milestones branch from a **parent
+  (integration) branch** named in the master plan (`feat/redesign`, shipped 2026-12-07 via PR
+  #31; `feat/analytics`), and their PRs target it, **squash-merged**, so production
+  (push-to-deploy on `main`) never shows half-finished work. Keep the parent current by merging
+  `main` into it (no rebase); it reaches `main` in one final PR merged with a **merge commit**.
   Single-feature PRs target `main`.
 - After the user verifies, they will tell you to **merge and commit** to `main`, and
   **optionally push to production**. Only then merge/commit/deploy.

@@ -1,7 +1,8 @@
 # Analytics plan — Google Analytics 4 + Hotjar
 
 Master plan, **approved by the owner 2026-12-07**. Three milestones (A1–A3), each planned in its own
-session into `docs/analytics/` and built one session per task. Start with **How to use this plan**.
+session into `docs/analytics/` and built one session per task, on the parent branch
+**`feat/analytics`**, which reaches `main` in one final PR. Start with **How to use this plan**.
 
 ## Goal
 
@@ -21,15 +22,26 @@ everything between sessions.
 | **Build one task** | the task's start prompt from that file's *Progress* table | the task committed, its row ticked, the vault Handoff updated |
 | **Fix or merge** | "merge A1" (after you verified the PR), or what to change | a merged PR or a follow-up commit |
 
+Branches:
+
+```
+main ──────────────────────────────────────────────────────●── final PR (merge commit)
+  └─ feat/analytics (parent) ──●──────●──────●── preview ──┘
+        ├─ feat/analytics-a1 ──┘ squash
+        ├─ feat/analytics-a2 ─────────┘ squash
+        └─ feat/analytics-a3 ────────────────┘ squash
+```
+
 Step by step:
 
-1. **Plan the milestone.** Open a new session on an up-to-date `main` and type
+1. **Plan the milestone.** Open a new session on an up-to-date `feat/analytics` and type
    `/plan-milestone docs/ANALYTICS_PLAN.md A1` (later `A2`, `A3`). The session reads this plan and
    the code (grunt does the searching), asks you its open questions, writes the detailed plan on
-   the milestone branch, checks it against the skill's quality gate and stops.
+   the milestone branch (cut from `origin/feat/analytics`), checks it against the skill's quality
+   gate and stops.
 2. **Review the detailed plan.** Read `docs/analytics/A1-<name>.md`. Ask for changes in the same
    session until it is right, then say **"approved"**. It commits the plan, pushes, opens a
-   **draft PR into `main`**, sets the milestone's row below to *In progress* and stops.
+   **draft PR into `feat/analytics`**, sets the milestone's row below to *In progress* and stops.
 3. **Build task by task.** For each row of the detailed plan's *Progress* table, in order:
    open a **new session**, switch to the row's model and effort (`/model`), paste the row's
    start prompt. The session reads only what the task's **Read:** line names, does the work
@@ -37,21 +49,31 @@ Step by step:
    Check its summary before you close it; if something is wrong, say so in that session.
 4. **Verify the PR.** The last task's session marks the PR ready, with test steps and evidence
    (screenshots inline). Follow the test steps yourself.
-5. **Merge.** Tell a session "merge A1" (or merge on GitHub). Merging to `main` deploys to
-   production. That is safe after every milestone: with no IDs in Admin → Settings nothing
-   loads and no banner shows (D5).
+5. **Merge the milestone.** Tell a session "merge A1" (or squash-merge on GitHub). It
+   **squash-merges into `feat/analytics`**, never `main`; nothing reaches production yet.
 6. **Next milestone.** Back to step 1 with `A2`. Its planning session sets A1's row to *Merged*.
+7. **Live preview (end of A3).** A3's tasks point Coolify at `feat/analytics` for a temporary
+   deploy, put your test IDs in Admin → Settings, run the live checks (GA4 Realtime/DebugView,
+   Hotjar install check), then point Coolify back at `main` and redeploy `main`.
+8. **Final PR.** A3's last task opens the PR **`feat/analytics` → `main`** with the test steps
+   and the evidence of all three milestones. You verify it and say "merge analytics to main":
+   it is merged with a **merge commit**, which deploys to production. Then MBG swaps in its own
+   IDs (S0).
 
 A session that runs out of context mid-task: open a new one with the same start prompt plus
 "continue; the last commit is <hash>". Never start the next task until the current row is ticked.
 
 ### Rules every session follows
 
-- **Branches and PRs:** each milestone branches from the latest `main` as `feat/analytics-a<n>`;
-  its PR targets **`main`** (no integration branch: D5 keeps unfinished work invisible in
-  production; the only visible change, `/privacy` and its footer link, is reviewed in A1). One PR
-  per milestone, merged with a merge commit, like earlier feature PRs. Never merge without the
-  owner's word in that session.
+- **Branches and PRs:** the parent branch is **`feat/analytics`**, cut from `main` at `7f3ccb3`.
+  Each milestone branches from the latest `origin/feat/analytics` as `feat/analytics-a<n>`; its
+  PR targets **`feat/analytics`** and is **squash-merged**. Keep the parent current by merging
+  `main` into it (never rebase) whenever `main` moves. The parent reaches `main` in **one final PR
+  merged with a merge commit** (A3). Never merge without the owner's word in that session; never
+  force-push.
+- **Coolify preview:** only A3 changes Coolify's branch (`coolify app update <uuid> --git-branch
+  feat/analytics`, then `coolify deploy uuid <uuid>`), and the same task sets it back to `main`
+  and redeploys before it ends. `npm run deploy` refuses on a non-`main` branch (vault Trap).
 - **Detailed plans** go in `docs/analytics/A<n>-<name>.md`, in the R2 format
   (`docs/redesign/R2-species.md`): every task has **Model**, **Read:**, Files, numbered Steps
   (grunt batches marked), Done when, Evidence and Commit; the *Progress* table has a Done
@@ -80,6 +102,7 @@ Status key: Not started · Planning · In progress · In PR #n · Merged · Live
 | A1 | Foundation & consent | S1, S2, S4 | `feat/analytics-a1` | — | Opus 5.5 · high | Not started | — |
 | A2 | Events | S3 | `feat/analytics-a2` | — | Sonnet 5.5 · medium | Not started | — |
 | A3 | Ship & hand-over | S5 | `feat/analytics-a3` | — | Sonnet 5.5 · medium | Not started | — |
+| Final | `feat/analytics` → `main` | A1–A3 | `feat/analytics` | — | (A3's last task) | Not started | — |
 
 ## Milestones
 
@@ -103,12 +126,18 @@ All events in the *Events* table (S3), including the `?plant=` page-view check.
 
 ### A3 — Ship & hand-over
 
-Verification with the owner's test IDs, performance, docs and the hand-over (S5).
+Verification with the owner's test IDs on a live preview, performance, docs, the final PR and
+the hand-over (S5).
 
-- [ ] Test IDs in production Admin → Settings; verification check 10 (GA4 Realtime/DebugView, Hotjar install check)
+- [ ] Coolify preview of `feat/analytics`; test IDs in Admin → Settings; verification check 10 (GA4 Realtime/DebugView, Hotjar install check); Coolify set back to `main` and `main` redeployed
 - [ ] Verification check 9 (LCP)
-- [ ] `AGENTS.md`, `README.md`, `docs/HANDOFF.md` describe analytics; this plan set to *Live*
+- [ ] `AGENTS.md`, `README.md`, `docs/HANDOFF.md` describe analytics
 - [ ] Hand-over note for MBG (create own accounts, swap IDs via the admin instructions)
+- [ ] Final PR `feat/analytics` → `main` with all milestones' evidence; after the owner's merge (merge commit): test IDs set on production, this plan set to *Live*
+
+Note: the test IDs entered on the preview are stored in the production database (Coolify
+deploys the branch against the same `DATABASE_URL`), so `main` starts tracking-capable only
+after the final merge, when the code that reads them arrives. Until then `main` ignores the keys.
 
 ## Decisions (owner, 2026-12-07)
 
@@ -118,7 +147,8 @@ Verification with the owner's test IDs, performance, docs and the hand-over (S5)
 | D2 | Consent | **Opt-in banner for both tools**: nothing from Google or Hotjar loads until the visitor clicks Accept | Consent Mode "advanced" cookieless pings (little modelled data at this traffic); GA4 for everyone on legitimate interest with Hotjar opt-in; notice only ("by visiting you agree"): consent under RA 10173 / NPC guidance is an explicit act, and EU visitors need prior consent; Hotjar recordings are the most intrusive part |
 | D3 | Privacy notice | **New `/privacy` page**, linked from the footer and the banner | A section on `/faq` |
 | D4 | Where the IDs live | **Admin → Settings** (`site_settings` keys), editable by MBG staff, with set-up instructions on the page | Coolify env vars |
-| D14 | Workflow | Master plan → `/plan-milestone` session per milestone → one session per task; PRs into `main` | An integration branch (not needed, D5) |
+| D14 | Workflow | Master plan → `/plan-milestone` session per milestone → one session per task | — |
+| D15 | Branching (owner, 2026-12-07, replaces "PRs into `main`") | Parent branch **`feat/analytics`**; milestone PRs **squash-merged** into it; A3 checks a **Coolify preview** of the parent; one final PR to `main` with a **merge commit** | Milestone PRs straight into `main`; checking live only after the final merge |
 
 Design decisions taken while planning (the owner can overrule any of these in review):
 
