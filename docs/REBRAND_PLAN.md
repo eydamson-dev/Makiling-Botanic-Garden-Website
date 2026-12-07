@@ -1,6 +1,6 @@
 # UPDATED HI-FRAME — Rebrand & Restructure Plan
 
-- **Status:** **implemented and live** — M0–M5 done (M3/M4 shipped 2026-10-25, fidelity pass
+- **Status:** **historical** (superseded by the RESULT redesign, `docs/REDESIGN_PLAN.md`, shipped 2026-12-07). Was: **implemented and live** — M0–M5 done (M3/M4 shipped 2026-10-25, fidelity pass
   2026-10-26). The 3D viewer remains a Unity-repo follow-up (M4 keeps the 2D station map).
 - **Companion documents:** `HANDOFF.md` (live tracker), `PAGES_SPEC.md` (legacy design
   reference), `ADMIN_PLAN.md` (admin/backend).

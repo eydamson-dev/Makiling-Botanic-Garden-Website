@@ -282,10 +282,10 @@ resolved or recorded below, screenshots embedded in the PR, and this checklist u
 
 ### Ship
 
-- [ ] Coolify `git_branch` set back to `main` (C1 D1)
-- [ ] `main` merged into `feat/redesign`, full build + smoke test of every page
-- [ ] Final PR `feat/redesign` → `main` merged with a merge commit; production checked
-- [ ] Old plans marked historical (`REBRAND_PLAN.md`, `MAP2_PLAN.md`); vault updated
+- [x] Coolify `git_branch` set back to `main` (C1 D1)
+- [x] `main` merged into `feat/redesign`, full build + smoke test of every page
+- [x] Final PR `feat/redesign` → `main` merged with a merge commit; production checked
+- [x] Old plans marked historical (`REBRAND_PLAN.md`, `MAP2_PLAN.md`); vault updated
 - [ ] ITC Flora license decision revisited (license or swap; a swap re-exports the About, FAQ and Landing title SVGs and the Landing captions, R4 D5, R5 D4, R3 D2)
 
 ### Accepted deviations

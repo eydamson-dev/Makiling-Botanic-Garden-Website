@@ -1,6 +1,6 @@
 # Map2 — PixiJS Map + Three.js Species Viewer (plan)
 
-- **Status:** **merged and live** (2026-10-27, PR #16 / `4ef2398`). The public nav/footer
+- **Status:** **historical** (`/map2` was retired; the map is now the Three.js `/map`, `docs/redesign/R1-map-3d.md`). Was: **merged and live** (2026-10-27, PR #16 / `4ef2398`). The public nav/footer
   **Explore Map** and **Directions** links and Home map CTAs target `/map2`; `/map` remains
   directly accessible with the unchanged Unity build.
 - **Implementation summary:** `/map2` uses PixiJS for the map, DOM pins, Figma-style station
