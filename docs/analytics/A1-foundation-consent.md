@@ -1,6 +1,6 @@
 # A1 — Foundation & consent (detailed plan)
 
-Status: **approved by the owner (2026-12-07)**; T1 not started.
+Status: **approved by the owner (2026-12-07)**; draft [PR #34](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/34); T1 not started.
 
 ## Header
 
