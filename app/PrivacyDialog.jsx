@@ -66,7 +66,7 @@ export default function PrivacyDialog({ open, contactEmail, onClose }) {
           </li>
           <li>
             <code>_ga</code>, <code>_ga_&lt;ID&gt;</code> (Google Analytics, only after Accept):
-            tell visitors and visits apart; 2 years.
+            tell visitors and visits apart; up to 2 years.
           </li>
         </ul>
         <h3>Your choice and your rights</h3>
