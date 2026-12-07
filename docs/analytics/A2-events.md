@@ -92,7 +92,7 @@ not `AE 0` or noise after one fix attempt; `git status --short` shows a file the
 |---|---|---|---|---|
 | [x] | T1 Privacy dialog, Cookie settings button, `/privacy` removed | Opus 5.5 · high | `c998d75` | `privacy.mjs` on 15 PASS (P6 none under the pill, so no AD9 rule or effect), off 3 PASS; `consent.mjs` on 21 PASS / 1 INFO (C4b), off 6 PASS (footer 480); 0 tracking requests; script fix: C2c compares only `.consent-banner__btn` (the Privacy button is a `<button>` now) |
 | [x] | T2 `track()` and the site-wide events (nav, contact, FAQ, map) | Sonnet 5.5 · high | `f3d1bc8` | `events.mjs` on 18 PASS, booking 3 PASS, off 1 PASS (no INFO); pixel diff AE 0 on all 8 shots; script fix: E4 hovers an uncovered point of marker 2 (marker 1 draws over its centre) and checks its card opens |
-| [ ] | T3 Plant, model and species events | Sonnet 5.5 · high | | |
+| [x] | T3 Plant, model and species events | Sonnet 5.5 · high | `e55612f` | `events.mjs` on 38 PASS (E0–E11, no INFO, no script fix); pixel diff AE 0 on all 8 shots; seen outside the spec rows: stepping back in one pop-up to an already-loaded model sends no second `model_view` (as AD3 words it) |
 | [ ] | T4 Audit, check 5, docs, PR | Sonnet 5.5 · medium | — (docs) | |
 
 **Start prompts.** The next task is the first row that is not `[x]`.
@@ -402,7 +402,7 @@ to extend).
 allows); pixel diff clean; build passes.
 
 **Done when:**
-- [ ] `t3-events.md` has no `FAIL`; `t3-pixel-compare.md` shows no real difference.
+- [x] `t3-events.md` has no `FAIL`; `t3-pixel-compare.md` shows no real difference.
 
 **Evidence:** `t3-events.md`, `t3-pixel-compare.md`.
 
