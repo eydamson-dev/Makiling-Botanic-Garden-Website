@@ -90,7 +90,7 @@ not `AE 0` or noise after one fix attempt; `git status --short` shows a file the
 
 | Done | Task | Model (main session) | Code commit | Outcome |
 |---|---|---|---|---|
-| [ ] | T1 Privacy dialog, Cookie settings button, `/privacy` removed | Opus 5.5 · high | | |
+| [x] | T1 Privacy dialog, Cookie settings button, `/privacy` removed | Opus 5.5 · high | `c998d75` | `privacy.mjs` on 15 PASS (P6 none under the pill, so no AD9 rule or effect), off 3 PASS; `consent.mjs` on 21 PASS / 1 INFO (C4b), off 6 PASS (footer 480); 0 tracking requests; script fix: C2c compares only `.consent-banner__btn` (the Privacy button is a `<button>` now) |
 | [ ] | T2 `track()` and the site-wide events (nav, contact, FAQ, map) | Sonnet 5.5 · high | | |
 | [ ] | T3 Plant, model and species events | Sonnet 5.5 · high | | |
 | [ ] | T4 Audit, check 5, docs, PR | Sonnet 5.5 · medium | — (docs) | |
@@ -317,8 +317,8 @@ environment*; this task; Appendix A; Appendix B.1–B.5; Appendix C (`privacy.mj
 be `INFO`); `/privacy` → 308 `/`; footer height on `/` at 1440 still 480 (C7c); build passes.
 
 **Done when:**
-- [ ] `t1-privacy.md` and `t1-consent.md` have no `FAIL`; P6's outcome (and AD9's rule, if used) in the Outcome.
-- [ ] Dialog, pill and compare images committed; the footer © line matches Figma in `t1-home-figma.jpg`.
+- [x] `t1-privacy.md` and `t1-consent.md` have no `FAIL`; P6's outcome (and AD9's rule, if used) in the Outcome.
+- [x] Dialog, pill and compare images committed; the footer © line matches Figma in `t1-home-figma.jpg`.
 
 **Evidence:** `t1-home-figma.jpg`, `t1-privacy-compare.jpg`, dialog and pill shots, `t1-privacy.md`,
 `t1-consent.md`, `t1-requests-compare.md`.
