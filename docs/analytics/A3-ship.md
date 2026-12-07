@@ -1,6 +1,6 @@
 # A3 — Ship & hand-over (detailed plan)
 
-Status: **approved by the owner (2026-12-08)**.
+Status: **in PR #36** (plan approved by the owner 2026-12-08).
 
 ## Header
 
@@ -95,7 +95,7 @@ shows a file the task does not list; the deploy in T6 fails.
 | [x] | T1 GA4 property set-up in the owner's Brave | Sonnet 5.5 · high | — | Property `makilingbotanicgardens-dev` (567720726): event retention 2 → 14 months; enhanced measurement, history page views on and signals off already; 12 dimensions (`method` accepted, no AD2) and 3 key events created by name (no AD3 fallback). B.1/Quick reference copy fixed: *Create custom dimension* (singular); the event dialog pre-selects a US$ 1 default value and *Create without code*, so B.1 now adds *Don't set a default key event value* and *Create with code* |
 | [x] | T2 Check 10 on the real property (local build), check 9 LCP | Sonnet 5.5 · high | — | live L1–L4 7 PASS (`?plant=` and `?area=` **are** page views, so no AD7 rewrite; `_ga`/`_ga_TN5F4R95YQ` 399 days), events 38 PASS, consent 22 PASS (C4b PASS). Realtime first showed nothing: GA4's bot filter drops Playwright's `HeadlessChrome` user agent although `/g/collect` answers 204. Owner chose a fix: `live.mjs`/`events.mjs` take an opt-in `UA` env var (normal Chrome UA) and were re-run; Realtime then listed `page_view` + all 11 events and the 3 key events. LCP PASS: `/` off 1284, banner 1096, accepted 1096 (limit 1512); `/map` off 5196, banner 5348, accepted 5632 (limit 5816) |
 | [x] | T3 Admin hand-over steps, MBG note, docs | Sonnet 5.5 · medium | `90cc79f` | Appendix B applied verbatim (no AD2/AD3 variant); build and admin flow 7/7 PASS. Script fix: `admin-flow.mjs` F5 now expects the three help headings (B.1 adds one). Order fix: the flow ends with a blank ID, so the ID was set again before `privacy.mjs shots` (6 PASS before and after) |
-| [ ] | T4 A3 PR ready | Sonnet 5.5 · medium | — | |
+| [x] | T4 A3 PR ready | Sonnet 5.5 · medium | — | consent 22 PASS, privacy 15 PASS, 0 tracking requests before Accept; PR #36 ready, base `feat/analytics`; evidence in release `pr-36-evidence` (the dialog compare is in the PR body too) |
 | [ ] | T5 Merge A3; final PR `feat/analytics` → `main` | Sonnet 5.5 · medium | — | |
 | [ ] | T6 Merge to `main`; production check; *Live* | Sonnet 5.5 · medium | — | |
 
@@ -443,7 +443,7 @@ and what it saves).
 tracking requests before Accept; PR images render inline.
 
 **Done when:**
-- [ ] `gh pr view`: `isDraft: false`, base `feat/analytics`; images render inline.
+- [x] `gh pr view`: `isDraft: false`, base `feat/analytics`; images render inline.
 
 **Evidence:** none new. **Commits:** the two above.
 
