@@ -67,9 +67,10 @@ Route handlers, Server Actions, `proxy.js`, and request-time rendering are all a
 - **Booking (M2):** there is no in-app booking form. Every "Book Now" CTA opens an
   **admin-editable external form URL** (`booking_url`, a `site_settings` key, in a new tab)
   and falls back to `/faq` when unset. See `docs/REBRAND_PLAN.md`.
-- **Default plant photos:** the 84 seeded photos live in `public/images/plants/<slug>-<n>.webp`
+- **Default plant photos:** the 88 seeded photos live in `public/images/plants/<slug>-<n>.webp`
   (committed, not LFS, not the uploads volume); credits are in each plant's References.
-  `scripts/assets/fetch-plant-photos.mjs` + `apply-plant-photos.mjs` build them (C1 T4).
+  `scripts/assets/fetch-plant-photos.mjs` + `apply-plant-photos.mjs` build them (C1 T4); Apitong and the
+  Philippine Tree Fern come from iNaturalist (`add-inat-photos.mjs`, CC0/CC BY only).
 - **Uploads:** admin-only `POST /api/media` (`lib/media.js`, `savePhoto(file, folder)`) saves
   images under `public/uploads/species/` with random names (a gallery of up to 12 photos per plant in `species_photos`, migration `0009`; the first is the cover). The public
   `/species` page reads `getSpeciesPage()` in `lib/species.js` (every published plant; areas

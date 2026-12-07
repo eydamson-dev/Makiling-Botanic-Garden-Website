@@ -433,7 +433,7 @@ Mount Makiling, Mini falls, Natural pool, Boardwalk, MBG Cafe and Souvenir Shop.
   legend; MBG corrects it in `/admin/map`.
 - Timeline archive photos (six placeholders on `/about`); originals of the team photo and org chart (Figma copies ship since R4); org chart typos to confirm ("GENETAL ADMINISTRATIVE", "BOTANIC GARDESNS"); Do/Don't text; FAQ answers; the next FAQ holiday poster (the current one covers December–January 1).
 - Real plant and house models (the current `.blend` files are samples).
-- Plant profile content (family, origin, uses, trivia, references, photos) per plant, in the admin. C1 seeded all of it for the 48 placed plants (texts from POWO, IUCN, philippineplants.org, stuartxchange.org; photos from Wikimedia Commons, credits in References); **MBG reviews it in the admin**. Five plants have no photo (Apitong, Balete, Antipolo, Philippine Tree Fern, Palasan).
+- Plant profile content (family, origin, uses, trivia, references, photos) per plant, in the admin. C1 seeded all of it for the 48 placed plants (texts from POWO, IUCN, philippineplants.org, stuartxchange.org; photos from Wikimedia Commons, credits in References); **MBG reviews it in the admin**. Three plants have no photo (Balete, Antipolo, Palasan: no correctly identified free photo found).
 - **Deferred (owner, 2026-12-06):** leftover upload files: deleting a plant keeps its 3D model and poster uploads, and photos uploaded on a never-saved form stay on disk (R2 *Open questions*). `/map2` is dropped in R1 (R1 D5).
 - Sample plant models (R1 D6): Jade Vine, Medinilla and new Red Jade Vine and Rafflesia models
   ship from the sample `.blend` files; five unnamed samples are hidden plants "Sample plant
