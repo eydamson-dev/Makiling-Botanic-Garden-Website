@@ -2,8 +2,9 @@ import ForestBackdrop from "../ForestBackdrop";
 import MapExplorer from "./MapExplorer";
 import SiteFooter from "../SiteFooter";
 import SiteNav from "../SiteNav";
+import SiteAnalytics from "../SiteAnalytics";
 import { getMapPage } from "../../lib/species";
-import { getSiteSettings } from "../../lib/content";
+import { getAnalyticsConfig, getSiteSettings } from "../../lib/content";
 
 export const dynamic = "force-dynamic";
 
@@ -21,6 +22,7 @@ export default async function MapPage() {
       {/* Whole page, so the footer band sits on the photo (R1 deviation 10). The "map"
           variant draws its own overlay, so no shade/height props. */}
       <ForestBackdrop variant="map" src="/images/forest-full.webp" />
+      <SiteAnalytics {...getAnalyticsConfig(settings)} />
       <SiteNav active="/map" bookingUrl={settings.booking_url} />
 
       <header className="explore-head">

@@ -3,7 +3,8 @@ import Image from "next/image";
 import ForestBackdrop from "./ForestBackdrop";
 import SiteFooter from "./SiteFooter";
 import SiteNav from "./SiteNav";
-import { getSiteSettings } from "../lib/content";
+import SiteAnalytics from "./SiteAnalytics";
+import { getAnalyticsConfig, getSiteSettings } from "../lib/content";
 
 export const dynamic = "force-dynamic";
 
@@ -40,6 +41,7 @@ export default async function Home() {
   return (
     <div className="page landing-page page--forest">
       <ForestBackdrop shade={0.52} height={1508} variant="landing" priority />
+      <SiteAnalytics {...getAnalyticsConfig(settings)} />
       <SiteNav active="/" bookingUrl={settings.booking_url} />
 
       <div className="landing">

@@ -2245,6 +2245,8 @@ export const DEFAULT_SETTINGS = {
   // External booking form (Google Forms, Typeform, …). Empty means "unset":
   // every Book Now CTA falls back to /faq. See docs/REBRAND_PLAN.md M2.
   booking_url: "",
+  // Analytics (docs/analytics/A1-foundation-consent.md). Empty means "off": no banner, no scripts.
+  ga_measurement_id: "",
 };
 
 // Self-check (C1 T1): fail on load rather than seed a broken map. Every plant's place exists,

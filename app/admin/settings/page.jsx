@@ -11,7 +11,7 @@ export default async function AdminSettingsPage() {
 
   return (
     <AdminShell user={user} active="settings">
-      <h1 className="admin-title">Contact &amp; hours</h1>
+      <h1 className="admin-title">Settings</h1>
       <SettingsForm settings={settings} />
     </AdminShell>
   );

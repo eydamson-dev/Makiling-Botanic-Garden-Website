@@ -1,0 +1,103 @@
+{
+  "task": "t3",
+  "title": "Consent banner (no Figma frame, D12)",
+  "oldRef": "d2278ca",
+  "newRef": "03fa034",
+  "pages": [
+    {
+      "name": "home",
+      "old": "/",
+      "new": "/",
+      "label": "/ (Landing)",
+      "figma": "figma-src/a1-figma-home.jpg",
+      "figmaNode": "Landing Page 550:770",
+      "regions": [
+        {
+          "title": "Cookie consent banner",
+          "new": {
+            "sel": ".consent-banner"
+          },
+          "oldText": "no banner; nothing loads.",
+          "newText": "fixed bar, nav surface, Accept and Decline at equal weight, Privacy link; nothing loads before a choice.",
+          "figmaText": "no frame (master plan D12): accepted deviation A1-2."
+        }
+      ]
+    },
+    {
+      "name": "about",
+      "old": "/about",
+      "new": "/about",
+      "label": "/about",
+      "figma": "figma-src/a1-figma-about.jpg",
+      "figmaNode": "About Us 550:772",
+      "regions": [
+        {
+          "title": "Cookie consent banner",
+          "new": {
+            "sel": ".consent-banner"
+          },
+          "oldText": "no banner; nothing loads.",
+          "newText": "fixed bar, nav surface, Accept and Decline at equal weight, Privacy link; nothing loads before a choice.",
+          "figmaText": "no frame (master plan D12): accepted deviation A1-2."
+        }
+      ]
+    },
+    {
+      "name": "map",
+      "old": "/map",
+      "new": "/map",
+      "label": "/map",
+      "figma": "figma-src/a1-figma-map.jpg",
+      "figmaNode": "Explore the Map 550:771",
+      "regions": [
+        {
+          "title": "Cookie consent banner",
+          "new": {
+            "sel": ".consent-banner"
+          },
+          "oldText": "no banner; nothing loads.",
+          "newText": "fixed bar, nav surface, Accept and Decline at equal weight, Privacy link; nothing loads before a choice.",
+          "figmaText": "no frame (master plan D12): accepted deviation A1-2."
+        }
+      ]
+    },
+    {
+      "name": "species",
+      "old": "/species",
+      "new": "/species",
+      "label": "/species",
+      "figma": "figma-src/a1-figma-species.jpg",
+      "figmaNode": "Species and Plants 550:773",
+      "regions": [
+        {
+          "title": "Cookie consent banner",
+          "new": {
+            "sel": ".consent-banner"
+          },
+          "oldText": "no banner; nothing loads.",
+          "newText": "fixed bar, nav surface, Accept and Decline at equal weight, Privacy link; nothing loads before a choice.",
+          "figmaText": "no frame (master plan D12): accepted deviation A1-2."
+        }
+      ]
+    },
+    {
+      "name": "faq",
+      "old": "/faq",
+      "new": "/faq",
+      "label": "/faq",
+      "figma": "figma-src/a1-figma-faq.jpg",
+      "figmaNode": "FAQ 550:774",
+      "regions": [
+        {
+          "title": "Cookie consent banner",
+          "new": {
+            "sel": ".consent-banner"
+          },
+          "oldText": "no banner; nothing loads.",
+          "newText": "fixed bar, nav surface, Accept and Decline at equal weight, Privacy link; nothing loads before a choice.",
+          "figmaText": "no frame (master plan D12): accepted deviation A1-2."
+        }
+      ]
+    }
+  ]
+}
