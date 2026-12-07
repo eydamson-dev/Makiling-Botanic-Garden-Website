@@ -78,7 +78,7 @@ Appendix E), from the repo root.
 **GA4 console (main, Brave over CDP):** property with web stream `G-TN5F4R95YQ`. Admin paths
 (Google help pages, read 2026-12-08): *Admin → Data collection and modification → Data streams*;
 *Admin → Data display → Custom definitions* (tab *Custom dimensions*, button *Create custom
-dimensions*); *Admin → Data display → Events* (*+ Create event*, toggle *Mark as key event*; or the
+dimension*); *Admin → Data display → Events* (*Create event*, toggle *Mark as key event*, *Don't set a default key event value*, *Create with code*; or the
 star next to an event under *Recent events*); *Reports → Realtime*.
 
 **Stop and report to the owner** when: Brave's CDP or the chrome-devtools tools are missing; GA4
@@ -92,7 +92,7 @@ shows a file the task does not list; the deploy in T6 fails.
 
 | Done | Task | Model (main session) | Code commit | Outcome |
 |---|---|---|---|---|
-| [ ] | T1 GA4 property set-up in the owner's Brave | Sonnet 5.5 · high | — | |
+| [x] | T1 GA4 property set-up in the owner's Brave | Sonnet 5.5 · high | — | Property `makilingbotanicgardens-dev` (567720726): event retention 2 → 14 months; enhanced measurement, history page views on and signals off already; 12 dimensions (`method` accepted, no AD2) and 3 key events created by name (no AD3 fallback). B.1/Quick reference copy fixed: *Create custom dimension* (singular); the event dialog pre-selects a US$ 1 default value and *Create without code*, so B.1 now adds *Don't set a default key event value* and *Create with code* |
 | [ ] | T2 Check 10 on the real property (local build), check 9 LCP | Sonnet 5.5 · high | — | |
 | [ ] | T3 Admin hand-over steps, MBG note, docs | Sonnet 5.5 · medium | | |
 | [ ] | T4 A3 PR ready | Sonnet 5.5 · medium | — | |
@@ -288,8 +288,8 @@ lists the Appendix A.1 rows (AD2 noted); the key events tab lists the three name
 is recorded); no screenshot shows an account name, email or another property.
 
 **Done when:**
-- [ ] `t1-ga4-settings.md` complete; settings at their targets.
-- [ ] 12 (or 11, AD2) custom dimensions and 3 key events (or AD3's deferral) exist.
+- [x] `t1-ga4-settings.md` complete; settings at their targets.
+- [x] 12 (or 11, AD2) custom dimensions and 3 key events (or AD3's deferral) exist.
 
 **Evidence:** `t1-ga4-settings.md`, `t1-ga4-dimensions.png`, `t1-ga4-key-events.png` (no page
 changes, so no compare image).
@@ -670,15 +670,16 @@ Not registered: `search_term` (predefined *Search term*, AD1).
         <ol>
           <li>
             In <strong>Admin</strong>, under <strong>Data display</strong>, click{" "}
-            <strong>Custom definitions</strong> → <strong>Create custom dimensions</strong>. For
+            <strong>Custom definitions</strong> → <strong>Create custom dimension</strong>. For
             each line below, enter the dimension name, choose scope <strong>Event</strong>, type
             the event parameter exactly as written, and click <strong>Save</strong>.
           </li>
           <li>
             In <strong>Admin</strong>, under <strong>Data display</strong>, click{" "}
             <strong>Events</strong> → <strong>Create event</strong>. Enter{" "}
-            <code>book_now_click</code>, switch on <strong>Mark as key event</strong> and click{" "}
-            <strong>Create</strong>. Repeat for <code>plant_view</code> and{" "}
+            <code>book_now_click</code>, switch on <strong>Mark as key event</strong>, choose{" "}
+            <strong>Don&rsquo;t set a default key event value</strong>, choose{" "}
+            <strong>Create with code</strong> and click <strong>Create</strong>. Repeat for <code>plant_view</code> and{" "}
             <code>contact_click</code>.
           </li>
         </ol>
