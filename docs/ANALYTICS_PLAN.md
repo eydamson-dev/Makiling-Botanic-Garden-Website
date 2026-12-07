@@ -29,7 +29,7 @@ Branches:
 
 ```
 main ──────────────────────────────────────────────────────●── final PR (merge commit)
-  └─ feat/analytics (parent) ──●──────●──────●── preview ──┘
+  └─ feat/analytics (parent) ──●──────●──────●── live check ┘
         ├─ feat/analytics-a1 ──┘ squash
         ├─ feat/analytics-a2 ─────────┘ squash
         └─ feat/analytics-a3 ────────────────┘ squash
@@ -55,9 +55,8 @@ Step by step:
 5. **Merge the milestone.** Tell a session "merge A1" (or squash-merge on GitHub). It
    **squash-merges into `feat/analytics`**, never `main`; nothing reaches production yet.
 6. **Next milestone.** Back to step 1 with `A2`. Its planning session sets A1's row to *Merged*.
-7. **Live preview (end of A3).** A3's tasks point Coolify at `feat/analytics` for a temporary
-   deploy, put your test ID in Admin → Settings, run the live checks (GA4 Realtime/DebugView),
-   then point Coolify back at `main` and redeploy `main`.
+7. **Live check (A3).** A3 checks the real test property from a local production build (D21)
+   and production right after the final merge; there is no Coolify preview.
 8. **Final PR.** A3's last task opens the PR **`feat/analytics` → `main`** with the test steps
    and the evidence of all three milestones. You verify it and say "merge analytics to main":
    it is merged with a **merge commit**, which deploys to production. Then MBG swaps in its own
@@ -74,9 +73,8 @@ A session that runs out of context mid-task: open a new one with the same start 
   `main` into it (never rebase) whenever `main` moves. The parent reaches `main` in **one final PR
   merged with a merge commit** (A3). Never merge without the owner's word in that session; never
   force-push.
-- **Coolify preview:** only A3 changes Coolify's branch (`coolify app update <uuid> --git-branch
-  feat/analytics`, then `coolify deploy uuid <uuid>`), and the same task sets it back to `main`
-  and redeploys before it ends. `npm run deploy` refuses on a non-`main` branch (vault Trap).
+- **Coolify:** A3 does not change Coolify's branch (D21). `npm run deploy` refuses on a
+  non-`main` branch (vault Trap).
 - **Detailed plans** go in `docs/analytics/A<n>-<name>.md`, in the R2 format
   (`docs/redesign/R2-species.md`): every task has **Model**, **Read:**, Files, numbered Steps
   (grunt batches marked), Done when, Evidence and Commit; the *Progress* table has a Done
@@ -103,8 +101,8 @@ Status key: Not started · Planning · In progress · In PR #n · Merged · Live
 | # | Milestone | Scope | Branch | Detailed plan | Default model | Status | PR |
 |---|---|---|---|---|---|---|---|
 | A1 | Foundation & consent | S1, S2, S4 | `feat/analytics-a1` | [A1-foundation-consent.md](analytics/A1-foundation-consent.md) | Opus 5.5 · high | Merged (squash `a05189b`) | [#34](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/34) |
-| A2 | Events & privacy dialog | S3, S6 | `feat/analytics-a2` | [A2-events.md](analytics/A2-events.md) | Sonnet 5.5 · medium | In PR #35 | [#35](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/35) |
-| A3 | Ship & hand-over | S5 | `feat/analytics-a3` | — | Sonnet 5.5 · medium | Not started | — |
+| A2 | Events & privacy dialog | S3, S6 | `feat/analytics-a2` | [A2-events.md](analytics/A2-events.md) | Sonnet 5.5 · medium | Merged (squash `c73b34c`) | [#35](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/35) |
+| A3 | Ship & hand-over | S5 | `feat/analytics-a3` | [A3-ship.md](analytics/A3-ship.md) | Sonnet 5.5 · medium | In progress | #PRNUM |
 | Final | `feat/analytics` → `main` | A1–A3 | `feat/analytics` | — | (A3's last task) | Not started | — |
 
 ## Milestones
@@ -132,19 +130,15 @@ All events in the *Events* table (S3) and the privacy dialog (S6).
 
 ### A3 — Ship & hand-over
 
-Verification with the owner's test IDs on a live preview, performance, docs, the final PR and
+Verification with the owner's test ID on the real property (local build, D21), performance, docs, the final PR and
 the hand-over (S5).
 
-- [ ] Coolify preview of `feat/analytics`; test ID in Admin → Settings; verification check 10 (GA4 Realtime/DebugView); Coolify set back to `main` and `main` redeployed
+- [ ] Verification check 10 on the owner's test property from a local production build (D21); production smoke check right after the final merge
 - [ ] Verification check 9 (LCP)
 - [ ] GA4 property: event-scoped custom dimensions for the event parameters; key events `book_now_click`, `plant_view`, `contact_click` (A2 AD11)
 - [ ] `AGENTS.md`, `README.md`, `docs/HANDOFF.md` describe analytics
-- [ ] Hand-over note for MBG (create its own GA4 property, swap the ID via the admin instructions; register the custom dimensions and key events, A2 AD11)
+- [ ] Hand-over: GA4 set-up steps (custom dimensions, key events) in Admin → Settings, and `docs/analytics/MBG-handover.md` (D23)
 - [ ] Final PR `feat/analytics` → `main` with all milestones' evidence; after the owner's merge (merge commit): test ID set on production, this plan set to *Live*
-
-Note: the test ID entered on the preview are stored in the production database (Coolify
-deploys the branch against the same `DATABASE_URL`), so `main` starts tracking-capable only
-after the final merge, when the code that reads it arrives. Until then `main` ignores the key.
 
 ## Decisions (owner, 2026-12-07)
 
@@ -155,12 +149,15 @@ after the final merge, when the code that reads it arrives. Until then `main` ig
 | D3 | Privacy notice (replaced by D17, 2026-12-07) | **New `/privacy` page**, linked from the footer and the banner | A section on `/faq` |
 | D4 | Where the ID lives | **Admin → Settings** (`site_settings` key), editable by MBG staff, with set-up instructions on the page | Coolify env vars |
 | D14 | Workflow | Master plan → `/plan-milestone` session per milestone → one session per task | — |
-| D15 | Branching (owner, 2026-12-07, replaces "PRs into `main`") | Parent branch **`feat/analytics`**; milestone PRs **squash-merged** into it; A3 checks a **Coolify preview** of the parent; one final PR to `main` with a **merge commit** | Milestone PRs straight into `main`; checking live only after the final merge |
+| D15 | Branching (owner, 2026-12-07, replaces "PRs into `main`") | Parent branch **`feat/analytics`**; milestone PRs **squash-merged** into it; A3 checks a **Coolify preview** of the parent; one final PR to `main` with a **merge commit** (preview step replaced by D21, 2026-12-08) | Milestone PRs straight into `main`; checking live only after the final merge |
 | D16 | Tools (owner, 2026-12-07, replaces "GA4 + Hotjar") | **GA4 only.** Removed before any code: the `hotjar_site_id` setting, the Hotjar loader, D13 (events sent to Hotjar), Hotjar in the banner, `/privacy`, cookie cleanup and checks | Keeping Hotjar heatmaps and recordings: the owner dropped them from the requirements |
 | D17 | Privacy notice (owner, 2026-12-07, replaces D3) | A **small dialog** (native `<dialog>`, `showModal()`), opened by the banner's "Privacy" button; `/privacy` is removed and 308-redirects to `/` | Keeping the `/privacy` page |
 | D18 | Reopening the choice (owner, 2026-12-07, replaces D11) | **No footer link.** After Accept or Decline, a small **Cookie settings** pill fixed at the bottom left reopens the banner, whose "Privacy" opens the dialog | The footer link and the button on `/privacy` |
 | D19 | Event wiring (owner, 2026-12-07) | Events add **no markup** to existing pages: `track()` in existing handlers and effects; one capture-phase listener in `SiteAnalytics` for contact clicks; evidence is a pixel diff (AE 0) at 1440 and 390 | Editing page files or the footer and `/faq` markup |
 | D20 | History page views (owner, 2026-12-07) | GA4 *page changes based on browser history events* stays **on**: `?plant=` and `?area=` changes are page views; A3 check 10 confirms | Switching it off, which also loses client-navigation page views |
+| D21 | Live check (owner, 2026-12-08, replaces D15's preview) | **No Coolify preview.** Check 10 runs on a local production build with the owner's test ID `G-TN5F4R95YQ` (real requests, Realtime, history page views); production gets a smoke run right after the final merge | The preview: production would serve the branch for 30–60 minutes; the owner did not want to wait |
+| D22 | GA4 console (owner, 2026-12-08) | Done in the **owner's Brave over CDP** (chrome-devtools MCP, `.mcp.json`) | The owner clicking through plan steps |
+| D23 | Hand-over (owner, 2026-12-08) | GA4 report set-up steps in **Admin → Settings** (*How to get this ID*) plus `docs/analytics/MBG-handover.md` | A repo note only; a shareable doc only |
 
 Design decisions taken while planning (the owner can overrule any of these in review):
 
@@ -274,8 +271,9 @@ every request to `googletagmanager.com` and `google-analytics.com`.
 7. Cookie settings pill → Decline → `_ga*` cookies gone, no further requests.
 8. Admin: `g-abc1234` upper-cases and saves (A1 AD11: `G-ABC` fails D6's `{4,15}`); `UA-123` and `<script>` are rejected inline.
 9. LCP on `/` and `/map` (3 runs each, before vs after Accept) does not regress beyond noise.
-10. After deploy, with the owner's test ID: GA4 Realtime/DebugView shows the visit; the cookies
-    set match the `/privacy` table; the client-side page view of check 4 arrives.
+10. With the owner's test ID `G-TN5F4R95YQ` on a local production build (D21): GA4 Realtime shows
+    the visit and every event; the cookies match the privacy dialog (A3 AD6); the client-side page
+    view of check 4 arrives. After the final merge, a smoke run on production.
 
 ## Evidence
 
@@ -286,7 +284,8 @@ plan names its files; at least:
   and `/map`; request logs for checks 1–4, 6–8 (`*-requests-compare.md`); `/privacy` at 1440
   and 390; footer three-panel Old | New | Figma for `/` (`FIGMA_CONFIG`, the change boxed).
 - A2: event logs (`*-events.md`); pixel diffs; dialog and pill shots; footer Old \| New \| Figma for `/`.
-- A3: LCP table (`*-lcp-compare.md`); GA4 Realtime screenshot.
+- A3: LCP table (`*-lcp-compare.md`); GA4 Realtime screenshots; property set-up record and
+  screenshots; admin help compare.
 
 ## Risks and notes
 
