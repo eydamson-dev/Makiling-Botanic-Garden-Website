@@ -1019,8 +1019,15 @@ img {
     justify-content: flex-end;
   }
 
+  /* Its 563px of columns start 2px short of the frame's right edge, in a 145px-tall box
+     (662:6316) at the bottom of the frame. */
   .footer__links {
     width: 651px;
+    padding-right: 2px;
+  }
+
+  .footer__col--explore {
+    height: 145px;
   }
 }
 
