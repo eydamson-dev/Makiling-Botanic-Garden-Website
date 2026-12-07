@@ -15,7 +15,7 @@ plus the 3D garden map at `/map` (Three.js). `README.md` has run/build notes;
 `docs/HANDOFF.md` tracks live progress; `docs/ADMIN_PLAN.md` is the admin/back-end plan;
 `docs/MAP2_PLAN.md` is the history of the retired `/map2` map; `docs/redesign/R1-map-3d.md`
 is the 3D map plan; `docs/PAGES_SPEC.md` maps pages to their Figma designs;
-`docs/ANALYTICS_PLAN.md` is the GA4 + Hotjar master plan (milestones A1–A3, plans in `docs/analytics/`).
+`docs/ANALYTICS_PLAN.md` is the GA4 analytics master plan (milestones A1–A3, plans in `docs/analytics/`).
 
 ## Commands
 

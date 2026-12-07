@@ -1,16 +1,16 @@
 # A1 — Foundation & consent (detailed plan)
 
-Status: **approved by the owner (2026-12-07)**; draft [PR #34](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/34); T1 not started.
+Status: **approved by the owner (2026-12-07)**; amended the same day (AM.8: **Hotjar removed**,
+GA4 only); draft [PR #34](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/34); T1 not started.
 
 ## Header
 
 - **Delivers** (master plan `docs/ANALYTICS_PLAN.md`, scope S1, S2, S4):
-  1. **Settings (S1):** `ga_measurement_id` and `hotjar_site_id` in Admin → Settings, validated
-     on save and again before rendering, with set-up and hand-over instructions on the page.
-  2. **Loader and consent (S2):** `@next/third-parties` `<GoogleAnalytics>` plus Hotjar's loader
-     through `next/script`, mounted by `<SiteAnalytics>` on the six public pages only. A cookie
-     banner asks first; nothing from Google or Hotjar loads before **Accept**, after **Decline**,
-     or on `/admin`.
+  1. **Settings (S1):** `ga_measurement_id` in Admin → Settings, validated on save and again
+     before rendering, with set-up and hand-over instructions on the page.
+  2. **Loader and consent (S2):** `@next/third-parties` `<GoogleAnalytics>`, mounted by
+     `<SiteAnalytics>` on the six public pages only. A cookie banner asks first; nothing from
+     Google loads before **Accept**, after **Decline**, or on `/admin`.
   3. **`/privacy` (S4):** the privacy notice with a **Cookie settings** button, and one **Privacy**
      link in the footer.
 - **Dependencies:** the master plan (merged on `main` as `7f3ccb3`, PR #33) and the parent branch
@@ -71,7 +71,7 @@ Status: **approved by the owner (2026-12-07)**; draft [PR #34](https://github.co
 | Command | Who | What it does |
 |---|---|---|
 | `db-up` | **main** | Start `a1-pg` (127.0.0.1:5433) unless it is already running, migrate, seed (admin `admin@example.test` / `a1-test-pass`). Safe to re-run |
-| `ids <ga\|-> <hotjar\|->` | **main** | Write both settings in `a1-pg` (`-` = blank) and print them. Test values: `G-TEST12345` `1234567` |
+| `ids <ga\|->` | **main** | Write `ga_measurement_id` in `a1-pg` (`-` = blank) and print it. Test value: `G-TEST12345` |
 | `compare <old> <new> <dir> <task> <name>=<route> …` | **main** | `scripts/evidence/compare.sh` on :3011/:3012 (git worktrees). Put `FIGMA_CONFIG=<json>` in front for Old \| New \| Figma |
 | `db-down` | **main** | Stop `a1-pg` (T5, last step) |
 | `serve` | grunt | Build, start `next start` on 127.0.0.1:3001; ends `serving <hash> on http://127.0.0.1:3001` |
@@ -93,7 +93,7 @@ Status: **approved by the owner (2026-12-07)**; draft [PR #34](https://github.co
 | Done | Task | Model (main session) | Code commit | Outcome |
 |---|---|---|---|---|
 | [ ] | T1 Test setup, baselines, Figma references | Sonnet 5.5 · medium | — (none) | |
-| [ ] | T2 Settings: IDs, validation, admin instructions | Opus 5.5 · high | | |
+| [ ] | T2 Settings: GA4 ID, validation, admin instructions | Opus 5.5 · high | | |
 | [ ] | T3 Loader, consent and banner | Opus 5.5 · high | | |
 | [ ] | T4 `/privacy` and the footer link | Opus 5.5 · high | | |
 | [ ] | T5 Audit, docs, evidence, PR | Sonnet 5.5 · high | | |
@@ -123,15 +123,16 @@ Do A1 T5 from docs/analytics/A1-foundation-consent.md. Follow "How to follow thi
 
 ## Decisions
 
-The master plan's D1–D15 apply unchanged unless a row below amends them.
+The master plan's D1–D16 apply unchanged unless a row below amends them. D16 (owner,
+2026-12-07) removed Hotjar after this plan was approved; AM.8 lists what changed here.
 
 **Asked on 2026-12-07 (owner answers):**
 
 | # | Question | Owner's answer (2026-12-07) |
 |---|---|---|
 | Q1 | Where does the footer "Privacy" link go? (D11 says "under the © line"; Figma's brand block is already ≈14px taller than its 247px row, and the Landing footer is a fixed 480px box) | **On the © line**, after a middle dot. Amends D11 (AM.2) |
-| Q2 | How do we get Hotjar's current install code (Hotjar's help site refuses scripts)? | "Check the vault's tools first." Obscura and headless Chromium hit Cloudflare. With the owner's permission, the session read help.hotjar.com through the owner's running Brave over CDP; uBlock Origin blocked `hotjar.com` until the owner turned it off. Result: AD4 |
-| Q3 | Banner copy: add a line about Hotjar recordings? | **No: the D12 sentence only** (AM.7) |
+| Q2 | How do we get Hotjar's current install code? | Obsolete: Hotjar removed (AM.8) |
+| Q3 | Banner copy: add a line about Hotjar recordings? | **No: the D12 sentence only** (AM.7); obsolete since AM.8 |
 | Q4 | Who does `/privacy` name as responsible? | **MBG (University of the Philippines Los Baños) and the contact email from Settings.** No DPO named; the owner confirms with MBG during the privacy review |
 
 **Planning decisions (reasons given; the owner may overrule them in review):**
@@ -139,19 +140,19 @@ The master plan's D1–D15 apply unchanged unless a row below amends them.
 | # | Decision | Reason |
 |---|---|---|
 | AD1 | Footer: `© 2026 MBG Botanic Gardens. All rights reserved. · Privacy` (Q1). | No height change on any page; still the one deviation D11 accepts |
-| AD2 | The banner names only the configured tools: "We use Google Analytics and Hotjar…", or just one of them when only one ID is set. | Copy stays true when MBG uses one tool |
+| AD2 | The banner sentence is fixed: "We use Google Analytics to see how visitors use this site." (AM.8; it used to list the configured tools.) | GA4 is the only tool, and the banner only shows when its ID is set (D5) |
 | AD3 | `/privacy` links `contact_email` when it is an email address; otherwise it links "the contact details on our FAQ page" (`/faq`). | The value is admin-edited free text (R5 D8 uses the same rule) |
-| AD4 | **Hotjar loader:** the classic snippet with `hjid:<Site ID>, hjsv:6`, loading `https://static.hotjar.com/c/hotjar-<id>.js?sv=6`, run by `next/script` `afterInteractive`. Source: Hotjar's open-source `hotjar-js` (`src/utils.ts`, read 2026-12-07). Hotjar's docs (read 2026-12-07) say the code is on *Sites → Install tracking code* and carries the site's `hjid`, but the snippet text exists only in the dashboard. **A3 check 10 compares it with the owner's dashboard code** (AM.5). | First-party shape without a new package; the remaining uncertainty is closed against the live dashboard |
+| AD4 | Removed (AM.8): it chose the Hotjar loader. | — |
 | AD5 | Admin: the page and its nav item are renamed **"Settings"** (h1 and `AdminShell` label). The form keeps one Save button and gets a second section, "Analytics", under "Contact & hours". | The page now holds more than contact details |
 | AD6 | `<SiteAnalytics>` goes **immediately before `<SiteNav>`** on each page, so the banner comes first in tab order. | D12 wants it keyboard reachable; it is the first thing a keyboard user meets |
 | AD7 | Banner `z-index: 90`: above the nav (20) and the map (`.explore`, 1), below the plant pop-up (100). While it shows, `<html>` gets `has-consent-banner` and `body` a bottom padding equal to its height. | The fixed bar never hides content for good: every part of `/map` (zoom pill, legend, footer) can be scrolled above it (D12) |
 | AD8 | Consent Mode defaults (D9) are pushed **before** the scripts mount: in the Accept handler, or in the mount effect before `setChoice("accepted")`. Never in an effect of the commit that mounts the scripts. | React runs child effects first, so `next/script` would run `gtag('config')` before a parent effect's `consent default`. gtag also accepts only `arguments` objects in `dataLayer`, hence the `gtag()` shim in `lib/consent.js` |
-| AD9 | Tests use placeholder IDs `G-TEST12345` / `1234567`. Google requests go through (Google serves `gtag.js` for any ID: checked 2026-12-07, HTTP 200). Hotjar requests are recorded, then answered with a stub (`/* a1 stub */`) or aborted, so nothing reaches Hotjar. | Check 4 needs a real `page_view`; Hotjar would only error on a fake site |
+| AD9 | Tests use the placeholder ID `G-TEST12345`. Google requests go through (Google serves `gtag.js` for any ID: checked 2026-12-07, HTTP 200). | Check 4 needs a real `page_view` |
 | AD10 | Check 4's second page view (client navigation `/` → `/map`) comes from GA4 enhanced measurement's *browser history* setting, which a placeholder ID does not have. `consent.mjs` prints `PASS` if it arrives, else `INFO`; A3 check 10 confirms it on the real test property (AM.3). | A placeholder ID cannot prove a property setting |
 | AD11 | Check 8 uses `g-abc1234` (saved as `G-ABC1234`) instead of `G-abc` (AM.4). | `G-ABC` has 3 characters after `G-` and fails D6's own `{4,15}` |
 | AD12 | Test database `a1-pg` on 127.0.0.1:5433 and server on :3001 (the offsets R0–R5 used); compare servers :3011/:3012 (`compare.sh`). | :3000 and :5432 belong to the owner's other work |
 | AD13 | `/privacy` has no Figma frame; it follows the theme (*Design source*). Plain-text `h1` in ITC Flora, not an exported curved title. | A curved title needs a Figma export that does not exist |
-| AD14 | Withdrawing consent (D10) deletes every `_ga*`/`_hj*` cookie on the host and on each parent domain (with and without a leading dot), and removes local and session storage keys matching `/^_?hj/`. | Hotjar sets its cookies on the top-level domain and also uses `_hjUserAttributes`, `hjViewportId` and `hjActiveViewportIds` (Hotjar docs, 2026-12-07) |
+| AD14 | Withdrawing consent (D10) deletes every `_ga*` cookie on the host and on each parent domain (with and without a leading dot). | gtag's automatic cookie domain sets `_ga` on the highest domain it can, not always the host |
 | AD15 | T3's evidence is the three-panel image for all five Figma pages, each with one boxed region (the banner, which has no Figma frame: D12). | `AGENTS.md` → *Git workflow*: every page with a Figma design that a task changes |
 | AD16 | The admin instructions leave out GA4 *key events*. | The events arrive in A2; marking them is part of A3's hand-over |
 
@@ -188,22 +189,21 @@ No redirects change.
 
 | Change | Where | Production effect |
 |---|---|---|
-| New `site_settings` keys `ga_measurement_id`, `hotjar_site_id` (default `""`) | `DEFAULT_SETTINGS` (`db/content-defaults.mjs:2239`) | `scripts/seed.mjs:36-41` inserts missing keys on container start (`on conflict do nothing`), so they appear blank and tracking stays off. **No migration** |
+| New `site_settings` key `ga_measurement_id` (default `""`) | `DEFAULT_SETTINGS` (`db/content-defaults.mjs:2239`) | `scripts/seed.mjs:36-41` inserts missing keys on container start (`on conflict do nothing`), so it appears blank and tracking stays off. **No migration** |
 
 ## New dependencies and assets
 
 - **npm:** `@next/third-parties` `^16.5.0` (latest on 2026-12-07; peers `next ^16`, `react ^19`;
   brings `third-party-capital` 1.0.20). Approved by the owner in D1 (2026-12-07).
 - **Assets:** none shipped. Figma JPEGs for evidence only (T1).
-- **Services:** the owner's test GA4 property and Hotjar site (S0) are **not** needed in A1; A3
-  uses them.
+- **Services:** the owner's test GA4 property (S0) is **not** needed in A1; A3 uses it.
 
 ## Files
 
 | File | Task | Change |
 |---|---|---|
-| `db/content-defaults.mjs` | T2 | two keys |
-| `lib/content.js` | T2 | patterns, `normalizeGaId`, `getAnalyticsConfig` |
+| `db/content-defaults.mjs` | T2 | one key |
+| `lib/content.js` | T2 | `GA_ID_PATTERN`, `normalizeGaId`, `getAnalyticsConfig` |
 | `app/admin/actions.js` | T2 | validation |
 | `app/admin/SettingsForm.jsx` | T2 | rewritten (Appendix B.3) |
 | `app/admin/settings/page.jsx`, `app/admin/AdminShell.jsx` | T2 | "Settings" |
@@ -257,18 +257,14 @@ No redirects change.
 **Outside facts (read 2026-12-07):** GA4 (support.google.com 9304153, 12270356, 7667196, 9445345,
 9216061, 11397207, 16871531; consent guide on developers.google.com): the menu paths in Appendix
 A.1; `_ga` and `_ga_<container-id>` last 2 years; GA4 does not log or store IP addresses (it uses
-them for coarse location and discards them). Hotjar (help.hotjar.com 36819972345105,
-36819973371409, 36819991007505, 36819989669905, 36819965075473, 36820018911505):
-`_hjSessionUser_{site_id}` 365 days, `_hjSession_{site_id}` 30 minutes, extended while active;
-recordings and heatmaps are deleted at most 365 days after capture; *Verify installation* is on
-the Sites page; `hj('event', name)`; Hotjar may reuse data to improve its services.
+them for coarse location and discards them).
 
 ## Test environment (set up once, in T1)
 
 `a1-pg` (Postgres 17, `--rm`) on 127.0.0.1:5433 with the normal seed and the admin
-`admin@example.test` / `a1-test-pass`. Test IDs: **`G-TEST12345`** and **`1234567`**. From T1
-on, both IDs are set (`ids G-TEST12345 1234567`) unless a step says otherwise. If the container
-was lost, `db-up`, then `ids G-TEST12345 1234567`. Before T2 the code ignores the two keys.
+`admin@example.test` / `a1-test-pass`. Test ID: **`G-TEST12345`**. From T1 on, it is set
+(`ids G-TEST12345`) unless a step says otherwise. If the container was lost, `db-up`, then
+`ids G-TEST12345`. Before T2 the code ignores the key.
 
 ## Tasks
 
@@ -293,8 +289,7 @@ was lost, `db-up`, then `ids G-TEST12345 1234567`. Before T2 the code ignores th
    lines only), and `bash node_modules/.cache/a1/a1.sh; echo "exit $?"` (usage, then `exit 2`).
 2. **(main)** `bash node_modules/.cache/a1/a1.sh db-up` (expect `site settings ensured` and
    `created admin account admin@example.test`), then
-   `bash node_modules/.cache/a1/a1.sh ids G-TEST12345 1234567` (prints `ga_measurement_id=G-TEST12345`,
-   `hotjar_site_id=1234567`).
+   `bash node_modules/.cache/a1/a1.sh ids G-TEST12345` (prints `ga_measurement_id=G-TEST12345`).
 3. **Grunt — "A1 T1 baseline":** `git log --oneline -2`, `git status --short` (only
    `?? .claude/settings.json`); `mkdir -p docs/evidence/a1/baseline docs/evidence/a1/t1`;
    `bash node_modules/.cache/a1/a1.sh serve`;
@@ -314,7 +309,7 @@ was lost, `db-up`, then `ids G-TEST12345 1234567`. Before T2 the code ignores th
 **Test plan:** usage exits 2; `db-up` and `ids` outputs; baseline requests all zero; five JPEGs.
 
 **Done when:**
-- [ ] Helpers in `node_modules/.cache/a1/`; `a1-pg` seeded with both test IDs.
+- [ ] Helpers in `node_modules/.cache/a1/`; `a1-pg` seeded with the test ID.
 - [ ] `before-requests.md`: six routes, zero tracking requests, `/privacy` 404.
 - [ ] Baseline admin shot and five Figma JPEGs committed.
 
@@ -322,7 +317,7 @@ was lost, `db-up`, then `ids G-TEST12345 1234567`. Before T2 the code ignores th
 
 **Commit:** done commit only.
 
-### ◻ T2 — Settings: IDs, validation, admin instructions
+### ◻ T2 — Settings: GA4 ID, validation, admin instructions
 
 **Model:** Opus 5.5, high; grunt for one batch.
 
@@ -343,7 +338,7 @@ Appendix E; `node_modules/.cache/a1/admin-shot.mjs` (the sign-in to reuse).
 2. `lib/content.js`: after `const SETTING_KEYS = Object.keys(DEFAULT_SETTINGS);` (`:4`) insert
    Appendix B.1 (second block).
 3. `app/admin/actions.js`: in the import from `"../../lib/content"` (`:11-18`) add
-   `GA_ID_PATTERN,`, `HOTJAR_ID_PATTERN,` and `normalizeGaId,` after `SETTING_KEYS,`; after the
+   `GA_ID_PATTERN,` and `normalizeGaId,` after `SETTING_KEYS,`; after the
    `booking_url` check (the `}` closing `:86-88`) insert Appendix B.2.
 4. Replace `app/admin/SettingsForm.jsx` with Appendix B.3 (the copy is Appendix A.1).
 5. `app/admin/settings/page.jsx:14`: `Contact &amp; hours` → `Settings`. `app/admin/AdminShell.jsx:8`:
@@ -357,12 +352,12 @@ Appendix E; `node_modules/.cache/a1/admin-shot.mjs` (the sign-in to reuse).
    `magick docs/evidence/a1/baseline/before-admin-settings-1440.png docs/evidence/a1/t2/t2-after-admin-settings-1440.png -background '#ffffff' -gravity north +append -resize 2880x\> -quality 82 docs/evidence/a1/t2/t2-admin-settings-compare.jpg`;
    `bash node_modules/.cache/a1/a1.sh run admin-flow.mjs docs/evidence/a1/t2/t2-admin-validation-1440.png docs/evidence/a1/t2/t2-admin-help-1440.png | tee docs/evidence/a1/t2/t2-admin-flow.md`;
    `bash node_modules/.cache/a1/a1.sh requests`.
-9. **(main)** `bash node_modules/.cache/a1/a1.sh ids G-TEST12345 1234567` (the flow ends with both
+9. **(main)** `bash node_modules/.cache/a1/a1.sh ids G-TEST12345` (the flow ends with it
    blank). Look at the three shots. Write `t2-requests-compare.md`: *Before* = `baseline/before-requests.md`,
    *After* = step 8's `requests` output (still zero: no public page changed). Commits (rule 8).
 
-**Test plan:** `admin-flow.mjs` F1–F7 all `PASS` (check 8: `g-abc1234` → `G-ABC1234`; `UA-123`,
-`<script>`, `12ab` rejected); `npm run build` passes (inside `serve`); public pages unchanged
+**Test plan:** `admin-flow.mjs` F1–F7 all `PASS` (check 8: `g-abc1234` → `G-ABC1234`; `UA-123`
+and `<script>` rejected); `npm run build` passes (inside `serve`); public pages unchanged
 (`requests` all zero).
 
 **Done when:**
@@ -374,14 +369,14 @@ Appendix E; `node_modules/.cache/a1/admin-shot.mjs` (the sign-in to reuse).
 `t2-admin-validation-1440.png`, `t2-admin-help-1440.png`, `t2-admin-flow.md`,
 `t2-requests-compare.md`.
 
-**Commit:** `feat(analytics): GA4 and Hotjar IDs in Admin → Settings`
+**Commit:** `feat(analytics): GA4 Measurement ID in Admin → Settings`
 
 ### ◻ T3 — Loader, consent and banner
 
 **Model:** Opus 5.5, high; grunt for two batches.
 
 **Read:** *Decisions*; *Design source*; *Facts the edits rely on*; this task; Appendix A.2;
-Appendix B.4–B.6; Appendix F (helpers, modes `on`, `off`, `ga-only`, `shots`; rows C1–C6, C8);
+Appendix B.4–B.6; Appendix F (helpers, modes `on`, `off`, `shots`; rows C1–C4, C6, C8);
 Appendix G; `node_modules/.cache/a1/requests.mjs` and `admin-shot.mjs` (code to reuse); Next docs
 `node_modules/next/dist/docs/01-app/02-guides/third-party-libraries.md` § *Google Analytics* and
 `node_modules/next/dist/docs/01-app/02-guides/scripts.md`.
@@ -408,17 +403,16 @@ new `app/SiteAnalytics.jsx`, `app/globals.css`, `app/page.jsx`, `app/about/page.
    `<SiteAnalytics {...getAnalyticsConfig(settings)} />` on its own line **directly above** the
    `<SiteNav …/>` line: `app/page.jsx:43`, `app/about/page.jsx:106`, `app/map/page.jsx:24`,
    `app/species/page.jsx:26`, `app/faq/page.jsx:57`.
-5. **(main)** Write `node_modules/.cache/a1/consent.mjs` from Appendix F (rows C1–C6, C8 and the
-   `shots` mode; the C7 rows come in T4).
+5. **(main)** Write `node_modules/.cache/a1/consent.mjs` from Appendix F (rows C1–C4, C6, C8 and
+   the `shots` mode; the C7 rows come in T4).
 6. **Grunt — "A1 T3 check":** `mkdir -p docs/evidence/a1/t3`;
    `bash node_modules/.cache/a1/a1.sh serve`;
    `bash node_modules/.cache/a1/a1.sh run consent.mjs on | tee docs/evidence/a1/t3/t3-consent.md`;
    `bash node_modules/.cache/a1/a1.sh run consent.mjs shots docs/evidence/a1/t3 t3 | tee -a docs/evidence/a1/t3/t3-consent.md`;
    `bash node_modules/.cache/a1/a1.sh requests`.
-7. **(main, inline, one command each):** `a1.sh ids - -`;
-   `a1.sh run consent.mjs off | tee -a docs/evidence/a1/t3/t3-consent.md`; `a1.sh ids G-TEST12345 -`;
-   `a1.sh run consent.mjs ga-only | tee -a docs/evidence/a1/t3/t3-consent.md`;
-   `a1.sh ids G-TEST12345 1234567`. (Every command is `bash node_modules/.cache/a1/a1.sh …`; the
+7. **(main, inline, one command each):** `a1.sh ids -`;
+   `a1.sh run consent.mjs off | tee -a docs/evidence/a1/t3/t3-consent.md`;
+   `a1.sh ids G-TEST12345`. (Every command is `bash node_modules/.cache/a1/a1.sh …`; the
    server reads the settings on each request.)
 8. **(main)** Look at the four banner shots (1440/390, `/` and `/map`): one line on desktop
    (text left, buttons right), stacked at 390, nothing of the page hidden at the scroll end.
@@ -429,18 +423,18 @@ new `app/SiteAnalytics.jsx`, `app/globals.css`, `app/page.jsx`, `app/about/page.
    `FIGMA_CONFIG=docs/evidence/a1/t3/t3-figma.json bash node_modules/.cache/a1/a1.sh compare <oldRef> <newRef> docs/evidence/a1/t3 t3 home=/ about=/about map=/map species=/species faq=/faq`.
    Check that each image boxes the banner. Done commit.
 
-**Test plan:** `consent.mjs on` (C1–C6, C8 rows), `off` and `ga-only` all `PASS` or `INFO`
+**Test plan:** `consent.mjs on` (C2–C4, C6, C8 rows) and `off` (C1) all `PASS` or `INFO`
 (C4b only); build passes; the shots match Appendix B.6.
 
 **Done when:**
 - [ ] `t3-consent.md` has no `FAIL`; C4b's outcome (`PASS` or `INFO`) is recorded in the Outcome.
-- [ ] Nothing loads before Accept, after Decline, on `/admin` (C2, C3, C6), and with both IDs blank (off).
+- [ ] Nothing loads before Accept, after Decline, on `/admin` (C2, C3, C6), and with the ID blank (off).
 - [ ] Banner shots and the five three-panel images are committed.
 
 **Evidence:** `t3-*-figma.jpg` (Old | New | Figma, banner boxed), banner shots, `t3-consent.md`,
 `t3-requests-compare.md`.
 
-**Commit:** `feat(analytics): consent banner and GA4/Hotjar loader on the public pages`
+**Commit:** `feat(analytics): consent banner and GA4 loader on the public pages`
 
 ### ◻ T4 — `/privacy` and the footer link
 
@@ -470,9 +464,9 @@ new `app/SiteAnalytics.jsx`, `app/globals.css`, `app/page.jsx`, `app/about/page.
    `bash node_modules/.cache/a1/a1.sh run consent.mjs on | tee docs/evidence/a1/t4/t4-consent.md`;
    `bash node_modules/.cache/a1/a1.sh run consent.mjs privacy-shots docs/evidence/a1/t4 t4`;
    `bash node_modules/.cache/a1/a1.sh requests`.
-6. **(main, inline):** `a1.sh ids - -`;
+6. **(main, inline):** `a1.sh ids -`;
    `a1.sh run consent.mjs off <px> | tee -a docs/evidence/a1/t4/t4-consent.md` (`<px>` = the
-   `footer height /:` line in `docs/evidence/a1/t3/t3-consent.md`; includes C7c); `a1.sh ids G-TEST12345 1234567`.
+   `footer height /:` line in `docs/evidence/a1/t3/t3-consent.md`; includes C7c); `a1.sh ids G-TEST12345`.
 7. **(main)** Look at both privacy shots (copy complete, table readable at 390 by scrolling
    sideways inside the table only, no page-level horizontal scroll). Write `t4-requests-compare.md`
    (*Before*: T3's C3/C4 rows for `/privacy`, which was 404; *After*: the C7 rows and `requests`).
@@ -533,18 +527,18 @@ command, `db-down`, the vault.
 6. **(main) Publish.** `<n>` = the draft PR opened at approval
    (`gh pr view feat/analytics-a1 --json number,isDraft,baseRefName`). Write
    `node_modules/.cache/a1/pr-body.md`: `## What and why` (the three deliverables; D2, D5–D11,
-   AD1, AD4, AD8 one line each); `## Test steps` (on `npm run build && npm start` with a migrated,
-   seeded database: set `G-TEST12345`/`1234567` in Admin → Settings and see the validation
-   messages; open `/` in a private window and see the banner and no requests to Google/Hotjar in
-   DevTools → Network; Decline, reload; Accept on another private window and see `gtag/js` and
-   `hotjar-` requests; `/privacy` → Cookie settings → Decline and see `_ga*` cookies gone; `/admin`
-   loads nothing; clear both IDs and see no banner); **`## For the owner before merge`**: read
+   D16, AD1, AD8 one line each); `## Test steps` (on `npm run build && npm start` with a migrated,
+   seeded database: set `G-TEST12345` in Admin → Settings and see the validation message for
+   `UA-123`; open `/` in a private window and see the banner and no requests to Google in
+   DevTools → Network; Decline, reload; Accept on another private window and see the `gtag/js`
+   and `collect` requests; `/privacy` → Cookie settings → Decline and see `_ga*` cookies gone;
+   `/admin` loads nothing; clear the ID and see no banner); **`## For the owner before merge`**: read
    `/privacy` (Appendix A.3) and the admin instructions, confirm the wording with MBG (Q4);
    `## Test evidence` (build tail, `t3-consent.md`/`t4-consent.md` summaries, `requests`, the audit
    table; images inline: `t2-admin-settings-compare.jpg`, `t2-admin-validation-1440.png`, the four
    banner shots, `t3-home-figma.jpg` and `t3-map-figma.jpg` (the other three in `<details>`),
-   `t4-home-figma.jpg`, both privacy shots); `## Production` (no migration; two blank settings
-   keys from the seed, so tracking stays off until IDs are set; nothing reaches `main` before A3's
+   `t4-home-figma.jpg`, both privacy shots); `## Production` (no migration; one blank settings
+   key from the seed, so tracking stays off until the ID is set; nothing reaches `main` before A3's
    final PR). No AI attribution line. Then:
    `git push -u origin feat/analytics-a1`;
    `gh release create pr-<n>-evidence docs/evidence/a1/*/*.png docs/evidence/a1/*/*.jpg --prerelease --target feat/analytics-a1 --title "PR #<n> evidence (A1)" --notes "Screenshots for PR #<n>."`
@@ -575,7 +569,7 @@ every image inline.
 ## Test plan (milestone)
 
 1. Every task's test plan, in order, on the production build (`a1.sh serve`) against `a1-pg`.
-2. Master plan checks: **1** (IDs blank: `consent.mjs off`, `requests`), **2** (C2), **3** (C3),
+2. Master plan checks: **1** (ID blank: `consent.mjs off`, `requests`), **2** (C2), **3** (C3),
    **4** (C4a–C4d; C4b may be `INFO`, AD10), **6** (C6), **7** (C7a–C7b), **8** (`admin-flow.mjs`).
    Checks 5, 9, 10 belong to A2/A3.
 3. Banner: 1440 and 390 on `/` and `/map` (shots); `/map` zoom pill, legend and footer reachable
@@ -592,18 +586,16 @@ every image inline.
 | A bad ID in the database injects markup (`gaId` is inlined unescaped) | Master plan D6; package source | Validated on save and in `getAnalyticsConfig()` before render | T2 F3–F5; T3 `off` |
 | Consent defaults arrive after `gtag('config')` | New (AD8) | Pushed before the scripts mount; C4a checks the `dataLayer` order | T3 C4a |
 | Scripts load before Accept or on admin pages | Master plan D2, D7 | Mounted per public page; C2, C3, C6 count requests | T3 |
-| Hotjar's dashboard code differs from the classic loader | Master plan *Risks*; AD4 | `hjid`/`hjsv` shape from Hotjar's own `hotjar-js`; A3 check 10 compares it with the dashboard (AM.5) | A3 |
-| Ad blockers drop Hotjar (uBlock Origin blocks `hotjar.com`) and often GA | New (found 2026-12-07) | Numbers undercount; noted in the master plan (AM.6); nothing breaks (the page never waits for them) | T3 (stubbed and aborted requests) |
+| Ad blockers drop GA for some visitors | Master plan *Risks* | Numbers undercount; nothing breaks (the page never waits for it) | — |
 | Client-side page views unproven with a placeholder ID | New (AD10) | `INFO`, confirmed in A3 check 10 | T3 C4b |
 | The fixed banner hides the `/map` controls | Master plan D12 | Body padding while visible; C8 hit tests at 1440 and 390 | T3 C8 |
 | Banner over the plant pop-up or under the map's hover card | New | `z-index: 90` between the nav/map and the pop-up (AD7) | T3 shots |
-| Withdrawal leaves cookies behind (parent-domain cookies, storage) | Master plan D10 | AD14 cleanup on every domain level; C7b checks cookies and storage | T4 C7b |
+| Withdrawal leaves cookies behind (parent-domain cookies) | Master plan D10 | AD14 cleanup on every domain level; C7b checks the cookies | T4 C7b |
 | The footer change shifts the Landing's fixed 480px footer | New (Q1) | Inline link (AD1); C7c compares the footer height at 1440 | T4 |
 | Privacy wording wrong or incomplete | Master plan *Risks* | First-party facts (dated); the owner reviews before merge (PR section) | T5 |
 | The footer departs from the RESULT design | Master plan *Risks* (D11) | One inline link (AD1); recorded as A1-1 in `docs/REDESIGN_PLAN.md`; audited | T4, T5 |
 | The 14-month retention and "no Google signals" in `/privacy` depend on GA4 settings MBG makes | New | The admin instructions mark both as required; A3's hand-over repeats them | T2 copy, A3 |
-| Hotjar's retention page contradicts itself (per-plan months vs "365 days for all plans") | New | The copy says "at most 365 days", true under both | T4 |
-| The test IDs stored on production during A3's preview | Master plan note | Unchanged: A1 stores nothing outside `a1-pg` | — |
+| The test ID stored on production during A3's preview | Master plan note | Unchanged: A1 stores nothing outside `a1-pg` | — |
 | A stray dev server or another database answers | Vault trap | `a1.sh` only; :3001 and :5433 | rule 6 |
 | `pkill -f` kills the calling shell | Vault trap | `a1.sh stop` by process group | rule 7 |
 | Lazy images blank or smooth scrolling breaks hit tests | Vault traps | `consent.mjs` scrolls with `behavior: "instant"` | T3 C8 |
@@ -612,8 +604,8 @@ every image inline.
 
 | A1 checklist item (`docs/ANALYTICS_PLAN.md`) | Delivered by | Evidence |
 |---|---|---|
-| `ga_measurement_id` and `hotjar_site_id` settings, validated, with set-up instructions | T2 | `t2-admin-flow.md` (7/7), `t2-admin-settings-compare.jpg`, `t2-admin-validation-1440.png`, `t2-admin-help-1440.png` |
-| `SiteAnalytics` + `ConsentBanner` on the six public pages; nothing before Accept, after Decline or on `/admin` | T3 (five pages), T4 (`/privacy`) | `t3-consent.md` C1–C6, C8; `t4-consent.md`; `requests`; banner shots; `t3-*-figma.jpg` |
+| `ga_measurement_id` setting, validated, with set-up instructions | T2 | `t2-admin-flow.md` (7/7), `t2-admin-settings-compare.jpg`, `t2-admin-validation-1440.png`, `t2-admin-help-1440.png` |
+| `SiteAnalytics` + `ConsentBanner` on the six public pages; nothing before Accept, after Decline or on `/admin` | T3 (five pages), T4 (`/privacy`) | `t3-consent.md` C1–C4, C6, C8; `t4-consent.md`; `requests`; banner shots; `t3-*-figma.jpg` |
 | `/privacy` with "Cookie settings"; footer "Privacy" link | T4 | `t4-privacy-*`, `t4-home-figma.jpg`, C7 rows |
 | Verification checks 1–4 and 6–8; owner has reviewed the privacy wording | T2–T4 (checks); owner (review, before merge) | `t3-requests-compare.md`, `t4-requests-compare.md`, `t2-admin-flow.md`; PR section "For the owner before merge" |
 | Footer `figma-fidelity` audit; footer deviation (D11) recorded | T5 | Audit table in the PR; `docs/REDESIGN_PLAN.md` A1-1 |
@@ -622,8 +614,8 @@ every image inline.
 
 - **For the owner, before merge:** the `/privacy` wording and the admin instructions (Appendix A),
   confirmed with MBG; whether MBG wants a named Data Protection Officer added (Q4).
-- **For A3:** compare the Hotjar dashboard code with `hotjarSnippet()`; confirm the cookies and the
-  client-side page view on the real test property (AM.3, AM.5).
+- **For A3:** confirm the cookies and the client-side page view on the real test property
+  (AM.3, AM.5).
 - None blocking the build.
 
 ## After approval (planning session, not the build)
@@ -651,6 +643,14 @@ file (Status → "approved by the owner (<date>)") and these `docs/ANALYTICS_PLA
   some visitors, so both undercount."
 - **AM.7** D12 (`:182`): after the copy add "(owner, 2026-12-07: this sentence only; with one ID
   set it names only that tool)".
+- **AM.8 (owner, 2026-12-07, after approval; supersedes the Hotjar parts of AM.5–AM.7): Hotjar
+  removed, GA4 only.** No A1 code existed yet. Master plan: title, Goal, D1, D2, D4–D6, D10, D12,
+  D13 (removed), new D16, S0, S1, S2, S4, checks 1–4, 7, 8, 10, *Evidence*, *Risks*. This file:
+  the `hotjar_site_id` setting, its validation, field and instructions; AD4 and the Hotjar
+  loader; the banner's tool list (AD2: one fixed sentence); `_hj*` cookie and storage cleanup
+  (AD14); the Hotjar parts of `/privacy`; the Hotjar stub routing (AD9), `ids` takes one ID,
+  F1/F2/F4–F6, C2b, C4a, C7a, C7b; mode `ga-only` (C5) dropped, since it equals `on`. The opt-in
+  banner (D2) stays.
 
 Then push, open a **draft** PR into `feat/analytics` (title `feat(analytics): A1 foundation and consent (settings, banner, /privacy)`,
 body linking this plan, no AI attribution), put its number into AM.1 with a follow-up commit, and
@@ -663,24 +663,21 @@ help.hotjar.com (Cloudflare; old `1150…` article URLs 404; uBlock blocks `hotj
 
 - h1 and nav label: `Settings`. Section 1 keeps `Contact & hours` and its hint.
 - Section 2 heading: `Analytics`. Hint: `Tracking starts only after a visitor accepts the cookie
-  banner. Leave both blank to switch it off.`
-- Fields: `Google Analytics Measurement ID` (placeholder `G-XXXXXXXXXX`); `Hotjar Site ID`
-  (placeholder `1234567`).
-- Errors: `Enter a Measurement ID like G-XXXXXXXXXX (letters and digits after G-).`;
-  `Enter the Hotjar Site ID: digits only, like 1234567.`
-- Instructions (`<details>`, summary `How to get these IDs`): the JSX in Appendix B.3 is the copy.
+  banner. Leave it blank to switch it off.`
+- Field: `Google Analytics Measurement ID` (placeholder `G-XXXXXXXXXX`).
+- Error: `Enter a Measurement ID like G-XXXXXXXXXX (letters and digits after G-).`
+- Instructions (`<details>`, summary `How to get this ID`): the JSX in Appendix B.3 is the copy.
 
 ### A.2 Banner (T3)
 
-`We use Google Analytics and Hotjar to see how visitors use this site.` (only the configured tools,
-joined with " and "), then the link `Privacy`; when reopened after a choice, ` You chose Accept.`
+`We use Google Analytics to see how visitors use this site.`, then the link `Privacy`; when reopened after a choice, ` You chose Accept.`
 or ` You chose Decline.`; buttons `Accept`, `Decline`. Region label `Cookie consent`.
 
 ### A.3 `/privacy` (T4)
 
 The JSX in Appendix B.8 is the copy. Title `Privacy — Makiling Botanic Gardens`; description
-`How the Makiling Botanic Gardens website uses Google Analytics and Hotjar, the cookies they set,
-and your choices.` Footer link text `Privacy`.
+`How the Makiling Botanic Gardens website uses Google Analytics, the cookies it sets, and your
+choices.` Footer link text `Privacy`.
 
 ## Appendix B — code (verbatim)
 
@@ -691,17 +688,15 @@ and your choices.` Footer link text `Privacy`.
 ```js
   // Analytics (docs/analytics/A1-foundation-consent.md). Empty means "off": no banner, no scripts.
   ga_measurement_id: "",
-  hotjar_site_id: "",
 ```
 
 `lib/content.js`, after line 4:
 
 ```js
 
-// Analytics IDs (docs/analytics/A1-foundation-consent.md, master plan D6). Checked on save and
-// again here, before an ID is written into a script, so a bad row cannot inject markup.
+// Analytics ID (docs/analytics/A1-foundation-consent.md, master plan D6). Checked on save and
+// again here, before the ID is written into a script, so a bad row cannot inject markup.
 export const GA_ID_PATTERN = /^G-[A-Z0-9]{4,15}$/;
-export const HOTJAR_ID_PATTERN = /^\d{5,10}$/;
 
 export function normalizeGaId(value) {
   return String(value ?? "").trim().toUpperCase();
@@ -709,11 +704,7 @@ export function normalizeGaId(value) {
 
 export function getAnalyticsConfig(settings) {
   const gaId = normalizeGaId(settings?.ga_measurement_id);
-  const hotjarId = String(settings?.hotjar_site_id ?? "").trim();
-  return {
-    gaId: GA_ID_PATTERN.test(gaId) ? gaId : null,
-    hotjarId: HOTJAR_ID_PATTERN.test(hotjarId) ? hotjarId : null,
-  };
+  return { gaId: GA_ID_PATTERN.test(gaId) ? gaId : null };
 }
 ```
 
@@ -721,14 +712,11 @@ export function getAnalyticsConfig(settings) {
 
 ```js
 
-  // Analytics IDs (A1): optional; GA4 Measurement IDs are stored upper-case.
+  // Analytics ID (A1): optional; GA4 Measurement IDs are stored upper-case.
   entries.ga_measurement_id = normalizeGaId(entries.ga_measurement_id);
   if (entries.ga_measurement_id && !GA_ID_PATTERN.test(entries.ga_measurement_id)) {
     errors.ga_measurement_id =
       "Enter a Measurement ID like G-XXXXXXXXXX (letters and digits after G-).";
-  }
-  if (entries.hotjar_site_id && !HOTJAR_ID_PATTERN.test(entries.hotjar_site_id)) {
-    errors.hotjar_site_id = "Enter the Hotjar Site ID: digits only, like 1234567.";
   }
 ```
 
@@ -754,11 +742,10 @@ const CONTACT_FIELDS = [
   },
 ];
 
-// docs/analytics/A1-foundation-consent.md (S1). Instructions checked against the live
-// consoles' help pages on 2026-12-07.
+// docs/analytics/A1-foundation-consent.md (S1). Instructions checked against Google
+// Analytics' help pages on 2026-12-07.
 const ANALYTICS_FIELDS = [
   { key: "ga_measurement_id", label: "Google Analytics Measurement ID", placeholder: "G-XXXXXXXXXX" },
-  { key: "hotjar_site_id", label: "Hotjar Site ID", placeholder: "1234567" },
 ];
 
 function Field({ field, settings, state }) {
@@ -800,7 +787,7 @@ export default function SettingsForm({ settings }) {
 
       <h2 className="admin-subtitle admin-subtitle--spaced">Analytics</h2>
       <p className="admin-hint">
-        Tracking starts only after a visitor accepts the cookie banner. Leave both blank to
+        Tracking starts only after a visitor accepts the cookie banner. Leave it blank to
         switch it off.
       </p>
 
@@ -809,7 +796,7 @@ export default function SettingsForm({ settings }) {
       ))}
 
       <details className="admin-help">
-        <summary>How to get these IDs</summary>
+        <summary>How to get this ID</summary>
 
         <h3>Google Analytics</h3>
         <ol>
@@ -844,34 +831,12 @@ export default function SettingsForm({ settings }) {
           </li>
         </ol>
 
-        <h3>Hotjar</h3>
-        <ol>
-          <li>
-            Sign up at hotjar.com (the free plan is enough) and add the site
-            https://makilingbotanicgardens.com.
-          </li>
-          <li>
-            On the <strong>Sites</strong> page, click <strong>Install tracking code</strong> (or{" "}
-            <strong>View tracking code</strong>). Do not paste the code anywhere: this website
-            already contains it.
-          </li>
-          <li>
-            Copy only the <strong>Site ID</strong>: the number after <code>hjid:</code> in the
-            code (for example <code>hjid:1234567</code> → 1234567). Paste it into &ldquo;Hotjar
-            Site ID&rdquo; above.
-          </li>
-          <li>
-            Save, open the public site in a browser without an ad blocker, click Accept on the
-            cookie banner, then click <strong>Verify installation</strong> in Hotjar.
-          </li>
-        </ol>
-
-        <h3>Moving to new accounts</h3>
+        <h3>Moving to a new account</h3>
         <p>
-          To move to other accounts (for example MBG&rsquo;s own), create the property and the
-          site as above under those accounts, replace both IDs here and click Save. The website
-          switches at once. Data already collected stays in the old accounts and is not moved;
-          visitors keep the choice they made on the banner.
+          To move to another account (for example MBG&rsquo;s own), create the property as above
+          under that account, replace the ID here and click Save. The website switches at once.
+          Data already collected stays in the old property and is not moved; visitors keep the
+          choice they made on the banner.
         </p>
       </details>
 
@@ -887,7 +852,7 @@ export default function SettingsForm({ settings }) {
 
 ```css
 
-/* Admin → Settings: "How to get these IDs" (docs/analytics/A1-foundation-consent.md) */
+/* Admin → Settings: "How to get this ID" (docs/analytics/A1-foundation-consent.md) */
 .admin-help {
   margin: 4px 0 18px;
   padding: 12px 16px;
@@ -920,10 +885,6 @@ export default function SettingsForm({ settings }) {
 
 .admin-help p {
   margin: 0;
-}
-
-.admin-help code {
-  font-size: 12px;
 }
 ```
 
@@ -981,13 +942,12 @@ export function applyConsentDefaults() {
   });
 }
 
-// Deletes Google Analytics and Hotjar cookies on this host and every parent domain, and Hotjar's
-// local/session storage items (AD14).
+// Deletes the Google Analytics cookies on this host and every parent domain (AD14).
 export function clearTrackingStorage() {
   const names = document.cookie
     .split(";")
     .map((part) => part.split("=")[0].trim())
-    .filter((name) => /^_(ga|hj)/.test(name));
+    .filter((name) => /^_ga/.test(name));
   const labels = window.location.hostname.split(".");
   const domains = [""];
   for (let i = 0; i < labels.length - 1; i += 1) {
@@ -999,19 +959,10 @@ export function clearTrackingStorage() {
       document.cookie = `${name}=; Max-Age=0; path=/${domain}`;
     }
   }
-  for (const store of [window.localStorage, window.sessionStorage]) {
-    try {
-      for (const key of Object.keys(store)) {
-        if (/^_?hj/.test(key)) store.removeItem(key);
-      }
-    } catch {
-      // Storage blocked: nothing to remove.
-    }
-  }
 }
 
-// Decline after an earlier Accept (D10): tell gtag, delete what the tools stored, reload so no
-// script stays in memory.
+// Decline after an earlier Accept (D10): tell gtag, delete its cookies, reload so no script
+// stays in memory.
 export function withdrawConsent() {
   writeConsent("declined");
   gtag("consent", "update", { analytics_storage: "denied" });
@@ -1032,7 +983,7 @@ import Link from "next/link";
 
 // Cookie consent bar (master plan D12; no Figma frame, site theme). Accept and Decline have
 // equal weight. Rendered by SiteAnalytics only.
-export default function ConsentBanner({ ref, tools, current, onAccept, onDecline }) {
+export default function ConsentBanner({ ref, current, onAccept, onDecline }) {
   return (
     <section
       ref={ref}
@@ -1043,7 +994,7 @@ export default function ConsentBanner({ ref, tools, current, onAccept, onDecline
     >
       <div className="shell consent-banner__inner">
         <p className="consent-banner__text">
-          We use {tools.join(" and ")} to see how visitors use this site.{" "}
+          We use Google Analytics to see how visitors use this site.{" "}
           <Link className="consent-banner__link" href="/privacy">
             Privacy
           </Link>
@@ -1072,7 +1023,6 @@ export default function ConsentBanner({ ref, tools, current, onAccept, onDecline
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Script from "next/script";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import ConsentBanner from "./ConsentBanner";
 import {
@@ -1083,16 +1033,10 @@ import {
   writeConsent,
 } from "../lib/consent";
 
-// Hotjar's classic loader (shape from Hotjar's hotjar-js, src/utils.ts; A1 AD4). hotjarId is
-// digits only (getAnalyticsConfig).
-function hotjarSnippet(hotjarId) {
-  return `(function(h,o,t,j,a,r){h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};h._hjSettings={hjid:${hotjarId},hjsv:6};a=o.getElementsByTagName('head')[0];r=o.createElement('script');r.async=1;r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;a.appendChild(r);})(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');`;
-}
-
 // Mounted next to SiteNav on each public page, never in the root layout (master plan D7).
-// gaId and hotjarId come from getAnalyticsConfig(): valid IDs or null.
-export default function SiteAnalytics({ gaId = null, hotjarId = null }) {
-  const enabled = Boolean(gaId || hotjarId);
+// gaId comes from getAnalyticsConfig(): a valid ID or null.
+export default function SiteAnalytics({ gaId = null }) {
+  const enabled = Boolean(gaId);
   // "unknown" until the browser has read the stored choice; the server cannot know it.
   const [choice, setChoice] = useState("unknown"); // unknown | none | accepted | declined
   const [reopened, setReopened] = useState(false);
@@ -1147,27 +1091,17 @@ export default function SiteAnalytics({ gaId = null, hotjarId = null }) {
     setChoice("declined");
   };
 
-  const tools = [gaId && "Google Analytics", hotjarId && "Hotjar"].filter(Boolean);
-
   return (
     <>
       {showBanner ? (
         <ConsentBanner
           ref={bannerRef}
-          tools={tools}
           current={reopened && choice !== "none" ? choice : null}
           onAccept={accept}
           onDecline={decline}
         />
       ) : null}
-      {choice === "accepted" && gaId ? <GoogleAnalytics gaId={gaId} /> : null}
-      {choice === "accepted" && hotjarId ? (
-        <Script
-          id="mbg-hotjar"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{ __html: hotjarSnippet(hotjarId) }}
-        />
-      ) : null}
+      {choice === "accepted" ? <GoogleAnalytics gaId={gaId} /> : null}
     </>
   );
 }
@@ -1530,16 +1464,16 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Privacy — Makiling Botanic Gardens",
   description:
-    "How the Makiling Botanic Gardens website uses Google Analytics and Hotjar, the cookies they set, and your choices.",
+    "How the Makiling Botanic Gardens website uses Google Analytics, the cookies it sets, and your choices.",
 };
 
 // No Figma frame: the /faq theme (docs/analytics/A1-foundation-consent.md AD13). Facts about
-// Google Analytics and Hotjar were checked on their help pages on 2026-12-07; the owner reviews
-// this wording with MBG before it ships.
+// Google Analytics were checked on its help pages on 2026-12-07; the owner reviews this wording
+// with MBG before it ships.
 export default async function PrivacyPage() {
   const settings = await getSiteSettings();
   const analytics = getAnalyticsConfig(settings);
-  const enabled = Boolean(analytics.gaId || analytics.hotjarId);
+  const enabled = Boolean(analytics.gaId);
   const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(settings.contact_email)
     ? settings.contact_email
     : null;
@@ -1559,7 +1493,7 @@ export default async function PrivacyPage() {
         <div className="shell privacy-head__inner">
           <h1 className="privacy-head__title">Privacy</h1>
           <p className="privacy-head__lede">
-            How this website uses Google Analytics and Hotjar, and the choices you have.
+            How this website uses Google Analytics, and the choices you have.
           </p>
           <p className="privacy-head__updated">Last updated: December 2026</p>
         </div>
@@ -1581,8 +1515,8 @@ export default async function PrivacyPage() {
               <h2 id="privacy-what">What we collect, and why</h2>
               <p>
                 We want to know which pages, places and plants interest visitors and whether the
-                site works on their devices, so that we can improve it. We use two tools for
-                this, and only if you choose Accept on the cookie banner.
+                site works on their devices, so that we can improve it. We use one tool for
+                this, Google Analytics, and only if you choose Accept on the cookie banner.
               </p>
               <h3>Google Analytics (Google)</h3>
               <p>
@@ -1593,28 +1527,14 @@ export default async function PrivacyPage() {
                 your IP address to work out that location and then discards it; Google Analytics
                 does not store IP addresses.
               </p>
-              <h3>Hotjar (Hotjar, part of Contentsquare)</h3>
               <p>
-                Recordings and heatmaps of how pages are used: clicks, taps, mouse movements and
-                scrolling, with your device type, screen size, browser and country. Hotjar may
-                reuse this data to develop and improve its own services.
-              </p>
-              <p>
-                We do not use these tools to identify you, this site does not ask for your name
-                or email address, and the data is not used for advertising: advertising features
-                are switched off (the site tells Google so through its consent settings). Google and Hotjar may
-                process the data outside the Philippines.
-                Their own notices:{" "}
+                We do not use Google Analytics to identify you, this site does not ask for your
+                name or email address, and the data is not used for advertising: advertising
+                features are switched off (the site tells Google so through its consent
+                settings). Google may process the data outside the Philippines. Google&rsquo;s
+                own notice:{" "}
                 <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">
                   Google Privacy Policy
-                </a>{" "}
-                and{" "}
-                <a
-                  href="https://www.hotjar.com/legal/policies/privacy/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Hotjar Privacy Policy
                 </a>
                 .
               </p>
@@ -1651,24 +1571,6 @@ export default async function PrivacyPage() {
                       <td>Keeps track of the current visit</td>
                       <td>2 years</td>
                     </tr>
-                    <tr>
-                      <td><code>_hjSessionUser_&lt;ID&gt;</code></td>
-                      <td>Hotjar</td>
-                      <td>A random user ID for this site only</td>
-                      <td>365 days</td>
-                    </tr>
-                    <tr>
-                      <td><code>_hjSession_&lt;ID&gt;</code></td>
-                      <td>Hotjar</td>
-                      <td>Keeps track of the current visit</td>
-                      <td>30 minutes, extended while you are active</td>
-                    </tr>
-                    <tr>
-                      <td>Other <code>_hj…</code> cookies and storage</td>
-                      <td>Hotjar</td>
-                      <td>Short technical checks and screen size</td>
-                      <td>The visit or less</td>
-                    </tr>
                   </tbody>
                 </table>
               </div>
@@ -1680,11 +1582,10 @@ export default async function PrivacyPage() {
               {enabled ? (
                 <>
                   <p>
-                    Nothing from Google or Hotjar loads until you choose Accept. If you choose
-                    Decline, nothing loads and we remember your choice. You can change your mind
-                    at any time; if you withdraw consent, we delete the Google Analytics and
-                    Hotjar cookies in your browser and reload the page. We ask again after 12
-                    months.
+                    Nothing from Google loads until you choose Accept. If you choose Decline,
+                    nothing loads and we remember your choice. You can change your mind at any
+                    time; if you withdraw consent, we delete the Google Analytics cookies in your
+                    browser and reload the page. We ask again after 12 months.
                   </p>
                   <div className="privacy-settings">
                     <CookieSettingsButton />
@@ -1702,8 +1603,6 @@ export default async function PrivacyPage() {
               <h2 id="privacy-keep">How long the data is kept</h2>
               <p>
                 Google Analytics keeps the data for 14 months, then deletes it automatically.
-                Hotjar deletes recordings and heatmaps automatically, at most 365 days after they
-                are captured.
               </p>
             </section>
 
@@ -1759,7 +1658,7 @@ Adapted from `docs/redesign/R2-species.md` Appendix E.
 #   run <script.mjs> [args]  node node_modules/.cache/a1/<script.mjs> <base url> [args]
 # Main session only (Docker, database writes, git worktrees):
 #   db-up                    start a1-pg on 127.0.0.1:5433 unless running; migrate, seed
-#   ids <ga|-> <hotjar|->    set ga_measurement_id / hotjar_site_id in a1-pg ('-' = blank)
+#   ids <ga|->               set ga_measurement_id in a1-pg ('-' = blank)
 #   compare <old> <new> <dir> <task> <name>=<route> ...
 #                            scripts/evidence/compare.sh; FIGMA_CONFIG=<json> in front for figma
 #   db-down                  stop a1-pg (started with --rm, so it is deleted)
@@ -1817,16 +1716,15 @@ case "$cmd" in
     node "$H/$script" "$BASE" "$@"
     ;;
   ids)
-    ga=${1:?ga id or -} hj=${2:?hotjar id or -}
+    ga=${1:?ga id or -}
     [ "$ga" = "-" ] && ga=""
-    [ "$hj" = "-" ] && hj=""
-    if ! [[ "$ga" =~ ^(G-[A-Z0-9]+)?$ && "$hj" =~ ^[0-9]*$ ]]; then
-      echo "STOP: ids must look like G-TEST12345 and 1234567 (or -)"; exit 1
+    if ! [[ "$ga" =~ ^(G-[A-Z0-9]+)?$ ]]; then
+      echo "STOP: the id must look like G-TEST12345 (or -)"; exit 1
     fi
     docker exec a1-pg psql -U mbg -d mbg -v ON_ERROR_STOP=1 -q -c \
-      "insert into site_settings (key, value) values ('ga_measurement_id', '$ga'), ('hotjar_site_id', '$hj') on conflict (key) do update set value = excluded.value"
+      "insert into site_settings (key, value) values ('ga_measurement_id', '$ga') on conflict (key) do update set value = excluded.value"
     docker exec a1-pg psql -U mbg -d mbg -Atc \
-      "select key || '=' || value from site_settings where key in ('ga_measurement_id', 'hotjar_site_id') order by key"
+      "select key || '=' || value from site_settings where key = 'ga_measurement_id'"
     ;;
   compare)
     stop_server
@@ -1861,7 +1759,7 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE);
 const base = process.argv[2];
-const TRACK = /googletagmanager\.com|google-analytics\.com|analytics\.google\.com|hotjar\.(com|io)|contentsquare\.net/;
+const TRACK = /googletagmanager\.com|google-analytics\.com|analytics\.google\.com/;
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
 let total = 0;
@@ -1920,27 +1818,24 @@ any failure. **Save** = click `form.admin-panel button[type="submit"]` and wait 
 
 | # | Steps | Expect |
 |---|---|---|
-| F1 | Open | `h1.admin-title` = `Settings`; the admin nav link `a[href="/admin/settings"]` reads `Settings`; inputs `ga_measurement_id` and `hotjar_site_id` exist (values = what `a1.sh ids` set: `G-TEST12345`, `1234567`); `details.admin-help` is closed and its summary reads `How to get these IDs` |
-| F2 | Fill `ga_measurement_id` = `g-abc1234`, `hotjar_site_id` = ` 1234567 `; save; reload | toast `Settings saved.`; values `G-ABC1234` and `1234567` |
+| F1 | Open | `h1.admin-title` = `Settings`; the admin nav link `a[href="/admin/settings"]` reads `Settings`; input `ga_measurement_id` exists (value = what `a1.sh ids` set: `G-TEST12345`); no input `hotjar_site_id`; `details.admin-help` is closed and its summary reads `How to get this ID` |
+| F2 | Fill `ga_measurement_id` = ` g-abc1234 `; save; reload | toast `Settings saved.`; value `G-ABC1234` |
 | F3 | Fill `ga_measurement_id` = `UA-123`; save | `.field__error` under it = `Enter a Measurement ID like G-XXXXXXXXXX (letters and digits after G-).`; after reload still `G-ABC1234` |
-| F4 | Fill `ga_measurement_id` = `<script>` and `hotjar_site_id` = `12ab`; save; screenshot full page to argv[3] | both errors; the Hotjar one = `Enter the Hotjar Site ID: digits only, like 1234567.`; after reload `G-ABC1234` / `1234567` |
-| F5 | Open `details.admin-help`; screenshot full page to argv[4] | the three `h3` read `Google Analytics`, `Hotjar`, `Moving to new accounts` |
-| F6 | Clear both; save; reload | toast `Settings saved.`; both empty |
+| F4 | Fill `ga_measurement_id` = `<script>`; save; screenshot full page to argv[3] | the same error; after reload `G-ABC1234` |
+| F5 | Open `details.admin-help`; screenshot full page to argv[4] | the two `h3` read `Google Analytics`, `Moving to a new account` |
+| F6 | Clear it; save; reload | toast `Settings saved.`; empty |
 | F7 | — | `contact_email` still `mcme.uplb@up.edu.ph` (the other settings survive every save) |
 
 ## Appendix F — `consent.mjs` (spec, T3; C7 rows added in T4)
 
 Written by the main session. Run: `a1.sh run consent.mjs <mode> [args]`; `process.argv[2]` is the
-base URL. Modes: `on` (IDs `G-TEST12345`/`1234567` set), `off` (both blank), `ga-only`
-(`G-TEST12345` only), `shots <dir> <task>`, `privacy-shots <dir> <task>`. Print `PASS`/`FAIL`/`INFO`
+base URL. Modes: `on` (ID `G-TEST12345` set), `off` (ID blank), `shots <dir> <task>`,
+`privacy-shots <dir> <task>`. Print `PASS`/`FAIL`/`INFO`
 per row with the row id, then a summary line; exit 1 on any `FAIL`.
 
 **Helpers:** each row uses a **new browser context** (empty storage) at 1440×900 unless stated.
 **Recorder:** `page.on("request")` keeps every URL matching the `TRACK` regex of `requests.mjs`.
-**Routing (AD9):** `context.route(/hotjar\.(com|io)|contentsquare\.net/, …)` fulfils
-`static.hotjar.com/c/hotjar-*.js` with status 200, `application/javascript`, body
-`/* a1 stub */`, and aborts every other Hotjar/Contentsquare request; Google requests are not
-routed. **Wait** = `waitUntil: "load"` plus 3 s. **Collect** = a request whose URL contains
+Google requests are not routed (AD9). **Wait** = `waitUntil: "load"` plus 3 s. **Collect** = a request whose URL contains
 `/g/collect` and `en=page_view`. **Pages** = `/`, `/about`, `/map`, `/species`, `/faq`, and
 `/privacy` from T4 on (before T4 a 404 row prints `INFO /privacy not built yet`). Scroll with
 `scrollTo({ top, behavior: "instant" })` (vault trap).
@@ -1950,26 +1845,23 @@ Mode `on`:
 | Row | Steps | Expect |
 |---|---|---|
 | C2a | Open each page | `.consent-banner` visible; zero tracking requests |
-| C2b | `/`: read the banner; press Tab once from a fresh load | `role="region"`, `aria-label="Cookie consent"`; text starts `We use Google Analytics and Hotjar to see how visitors use this site.`; link `Privacy` → `/privacy`; buttons `Accept`, `Decline`; the focused element is inside `.consent-banner` |
+| C2b | `/`: read the banner; press Tab once from a fresh load | `role="region"`, `aria-label="Cookie consent"`; text starts `We use Google Analytics to see how visitors use this site.`; link `Privacy` → `/privacy`; buttons `Accept`, `Decline`; the focused element is inside `.consent-banner` |
 | C2c | `/`: computed styles of both buttons | equal `background-color`, `color`, `font-size`, `font-weight`, `padding`, `border-radius` |
 | C3 | `/`: click Decline; wait; reload; wait | banner gone after the click; `localStorage.mbg_consent` has `choice: "declined"`, `v: 1`; zero tracking requests before and after the reload; no banner after the reload |
-| C4a | `/`: click Accept; wait up to 10 s for a collect | banner gone; requests to `www.googletagmanager.com/gtag/js?id=G-TEST12345` and `static.hotjar.com/c/hotjar-1234567.js?sv=6`; at least one collect; in `window.dataLayer` the first entry whose `[0]` is `"consent"` has `[1] === "default"` and `[2]` = `{ analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" }`, and its index is lower than that of the first entry whose `[0]` is `"config"`; `typeof window.hj === "function"` |
+| C4a | `/`: click Accept; wait up to 10 s for a collect | banner gone; a request to `www.googletagmanager.com/gtag/js?id=G-TEST12345`; at least one collect; in `window.dataLayer` the first entry whose `[0]` is `"consent"` has `[1] === "default"` and `[2]` = `{ analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" }`, and its index is lower than that of the first entry whose `[0]` is `"config"` |
 | C4b | Same context: click the nav link `Explore Map`; wait up to 10 s | a second collect whose URL contains `%2Fmap` → `PASS`; none → `INFO second page view needs the real property (AD10)` (never `FAIL`) |
 | C4c | Same context: open `/` again (full load) | no banner; the gtag request is made without a click |
 | C4d | New context; before load set `mbg_consent` to `{v:1, choice:"accepted", at:<366 days ago>}`, then open `/`; again with `{v:0, choice:"accepted", at:<now>}` | banner visible and zero tracking requests, both times |
 | C6 | New context: sign in as `admin-shot.mjs` does; set `mbg_consent` = accepted (now) on the origin; open `/admin`, then `/admin/settings`; wait | no `.consent-banner`; zero tracking requests |
 | C8 | Viewports 1440×900 and 390×844, `/map`, banner showing: (a) scroll `.explore-zoom` to the viewport's vertical centre, `elementFromPoint` at its centre; (b) the same for `.explore-legend`; (c) scroll to the end | (a) and (b) hit an element inside that control; (c) `footer.getBoundingClientRect().bottom <= banner.getBoundingClientRect().top + 1` |
-| C7a (T4) | `/privacy`: click Accept, wait for a `_ga` cookie (up to 10 s; if gtag sets none on `127.0.0.1`, add `_ga` = `GA1.1.1.1` and `_ga_TEST12345` = `GS1.1.1` yourself and print `INFO gtag set no cookie`); add cookies `_hjSession_1234567` and `_hjSessionUser_1234567` (value `1`, the page's host, path `/`) and storage items `localStorage._hjUserAttributes`, `sessionStorage.hjViewportId`; click `Cookie settings` | banner visible; `document.activeElement` is `.consent-banner`; it contains `You chose Accept.` |
-| C7b (T4) | Click Decline; wait for the reload (`waitForEvent("load")`); wait 3 s | no cookie name matches `/^_(ga\|hj)/`; no storage key matches `/^_?hj/`; `mbg_consent.choice` = `"declined"`; zero tracking requests after the reload |
+| C7a (T4) | `/privacy`: click Accept, wait for a `_ga` cookie (up to 10 s; if gtag sets none on `127.0.0.1`, add `_ga` = `GA1.1.1.1` and `_ga_TEST12345` = `GS1.1.1` yourself and print `INFO gtag set no cookie`); click `Cookie settings` | banner visible; `document.activeElement` is `.consent-banner`; it contains `You chose Accept.` |
+| C7b (T4) | Click Decline; wait for the reload (`waitForEvent("load")`); wait 3 s | no cookie name matches `/^_ga/`; `mbg_consent.choice` = `"declined"`; zero tracking requests after the reload |
 
 Mode `off [<footer px>]`: **C1** every page: no `.consent-banner` element, zero tracking requests;
 **C7c (T4)** `/privacy` has no `Cookie settings` button and shows `Analytics is switched off on this
 website at the moment`; when `<footer px>` is given (the `footer height /:` value T3's `shots`
 printed into `t3-consent.md`), the `.footer` on `/` at 1440 is that tall (print both; `PASS` when
 equal). Before T4, C7c prints `INFO /privacy not built yet`.
-
-Mode `ga-only`: **C5** `/`: banner text starts `We use Google Analytics to see how visitors use this
-site.`; Accept → gtag request, no Hotjar request.
 
 Mode `shots <dir> <task>`: banner showing, viewport (not full-page) shots
 `<dir>/<task>-banner-home-1440.png`, `-home-390.png`, `-map-1440.png`, `-map-390.png` (`/map` scrolled
