@@ -124,11 +124,11 @@ link (S4). Grouped because the banner links to `/privacy` and must not ship with
 
 All events in the *Events* table (S3) and the privacy dialog (S6).
 
-- [ ] `lib/analytics.js` `track()`; every event wired at its hook point
-- [ ] Verification check 5; the `?plant=` page-view outcome recorded in this plan
-- [ ] Privacy dialog from the banner, Cookie settings pill, `/privacy` → `/`, footer back to Figma (D17, D18)
-- [ ] No markup change from the events: pixel diff AE 0 (D19)
-- [ ] Footer `figma-fidelity` audit; A1-1/A1-3 withdrawn, A2-1 recorded
+- [x] `lib/analytics.js` `track()`; every event wired at its hook point
+- [x] Verification check 5; the `?plant=` page-view outcome recorded in this plan
+- [x] Privacy dialog from the banner, Cookie settings pill, `/privacy` → `/`, footer back to Figma (D17, D18)
+- [x] No markup change from the events: pixel diff AE 0 (D19)
+- [x] Footer `figma-fidelity` audit; A1-1/A1-3 withdrawn, A2-1 recorded
 
 ### A3 — Ship & hand-over
 
@@ -252,10 +252,9 @@ and outbound clicks without code.
 | `faq_open` | `FaqAccordion.jsx:19` (opening only) | `question` (text; questions have no id) | |
 | `contact_click` | footer and `/faq` contact links, via one listener in `SiteAnalytics` | `method`: `phone` \| `facebook` \| `email` | key event |
 
-Check in A2: the species pop-up writes `?plant=` to the URL, and GA4's history-change page
-views may count each pop-up as a page view. Keep that if it reads well in GA4 reports (it gives
-per-plant page paths); otherwise switch history-change page views off in the data stream and
-rely on `plant_view`. Record the outcome here.
+**Outcome (A2, owner 2026-12-07, D20):** history page views stay on; each pop-up or filter change
+is a page view with its `?plant=`/`?area=` path; `plant_view` is the key event. A3 check 10
+confirms it.
 
 ## Verification
 
