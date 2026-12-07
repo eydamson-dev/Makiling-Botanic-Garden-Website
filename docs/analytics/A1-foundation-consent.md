@@ -95,7 +95,7 @@ GA4 only); draft [PR #34](https://github.com/eydamson-dev/Makiling-Botanic-Garde
 | [x] | T1 Test setup, baselines, Figma references | Sonnet 5.5 · medium | — (none) | Helpers written, `a1-pg` seeded with `G-TEST12345`; baseline: 6 routes, 0 tracking requests, `/privacy` 404; admin shot + 5 Figma JPEGs (1440 wide). Run on Opus 5.5 |
 | [x] | T2 Settings: GA4 ID, validation, admin instructions | Opus 5.5 · high | `4133a4d` | Admin → Settings renamed, Analytics section + help; `admin-flow.mjs` 7/7 PASS (save waits for a *new* toast, as toasts stack); build OK; `requests` still 0 everywhere |
 | [x] | T3 Loader, consent and banner | Opus 5.5 · high | `03fa034` | Banner + `<GoogleAnalytics>` on 5 pages; `consent.mjs` on 21 PASS / 0 FAIL (C4b `INFO`: needs the real property), off 5 PASS; `requests` 0 everywhere; 4 banner shots + 5 Old \| New \| Figma. Grunt refused the `npm i` (its rules forbid installs), so main ran it |
-| [ ] | T4 `/privacy` and the footer link | Opus 5.5 · high | | |
+| [x] | T4 `/privacy` and the footer link | Opus 5.5 · high | `6008f1a` | `/privacy` + Cookie settings + footer " · Privacy"; `consent.mjs` on 24 PASS / 0 FAIL (C4b `INFO`; gtag set real `_ga` cookies, no stand-ins), off 8 PASS (footer 480 = T3); `requests` 0 everywhere, `/privacy` 200; no page-level horizontal scroll at 1440/390; Appendix G's Figma box missed the © line, moved to `[104, 5418, 352, 26]` |
 | [ ] | T5 Audit, docs, evidence, PR | Sonnet 5.5 · high | | |
 
 **Start prompts.** The next task is the first row that is not `[x]`.
@@ -436,7 +436,7 @@ new `app/SiteAnalytics.jsx`, `app/globals.css`, `app/page.jsx`, `app/about/page.
 
 **Commit:** `feat(analytics): consent banner and GA4 loader on the public pages`
 
-### ◻ T4 — `/privacy` and the footer link
+### ✓ T4 — `/privacy` and the footer link
 
 **Model:** Opus 5.5, high; grunt for one batch.
 
@@ -479,8 +479,8 @@ storage cleared, reload, off-mode text); the footer is as tall as before at 1440
 row); `/privacy` at 1440 and 390; build passes.
 
 **Done when:**
-- [ ] C7a–C7c `PASS`; `requests` shows `/privacy status=200`, zero tracking requests.
-- [ ] `t4-home-figma.jpg` boxes the © line; `t4-privacy-compare.jpg` and both privacy shots committed.
+- [x] C7a–C7c `PASS`; `requests` shows `/privacy status=200`, zero tracking requests.
+- [x] `t4-home-figma.jpg` boxes the © line; `t4-privacy-compare.jpg` and both privacy shots committed.
 
 **Evidence:** `t4-home-figma.jpg`, `t4-privacy-compare.jpg`, `t4-privacy-1440.png`,
 `t4-privacy-390.png`, `t4-consent.md`, `t4-requests-compare.md`.

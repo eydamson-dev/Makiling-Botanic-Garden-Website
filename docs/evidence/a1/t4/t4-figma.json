@@ -1,0 +1,27 @@
+{
+  "task": "t4",
+  "title": "Footer: Privacy link (D11)",
+  "oldRef": "dcd83e3",
+  "newRef": "6008f1a",
+  "pages": [
+    {
+      "name": "home",
+      "old": "/",
+      "new": "/",
+      "label": "/ (Landing)",
+      "figma": "../t3/figma-src/a1-figma-home.jpg",
+      "figmaNode": "Landing Page 550:770",
+      "regions": [
+        {
+          "title": "© line with Privacy",
+          "old": { "sel": ".footer__copy" },
+          "new": { "sel": ".footer__copy" },
+          "figma": { "rect": [104, 5418, 352, 26] },
+          "oldText": "© line only",
+          "newText": "© line + ' · Privacy' (sand, hover paper)",
+          "figmaText": "© text 662:6314 only: accepted deviation A1-1 (D11)"
+        }
+      ]
+    }
+  ]
+}
