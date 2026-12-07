@@ -102,8 +102,8 @@ Status key: Not started · Planning · In progress · In PR #n · Merged · Live
 
 | # | Milestone | Scope | Branch | Detailed plan | Default model | Status | PR |
 |---|---|---|---|---|---|---|---|
-| A1 | Foundation & consent | S1, S2, S4 | `feat/analytics-a1` | [A1-foundation-consent.md](analytics/A1-foundation-consent.md) | Opus 5.5 · high | In PR #34 | [#34](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/34) |
-| A2 | Events | S3 | `feat/analytics-a2` | — | Sonnet 5.5 · medium | Not started | — |
+| A1 | Foundation & consent | S1, S2, S4 | `feat/analytics-a1` | [A1-foundation-consent.md](analytics/A1-foundation-consent.md) | Opus 5.5 · high | Merged (squash `a05189b`) | [#34](https://github.com/eydamson-dev/Makiling-Botanic-Garden-Website/pull/34) |
+| A2 | Events & privacy dialog | S3, S6 | `feat/analytics-a2` | [A2-events.md](analytics/A2-events.md) | Sonnet 5.5 · medium | In progress | — |
 | A3 | Ship & hand-over | S5 | `feat/analytics-a3` | — | Sonnet 5.5 · medium | Not started | — |
 | Final | `feat/analytics` → `main` | A1–A3 | `feat/analytics` | — | (A3's last task) | Not started | — |
 
@@ -117,15 +117,18 @@ link (S4). Grouped because the banner links to `/privacy` and must not ship with
 - [x] `ga_measurement_id` setting, validated, with set-up instructions on the admin page
 - [x] `SiteAnalytics` + `ConsentBanner` on the six public pages; nothing loads before Accept, after Decline or on `/admin`
 - [x] `/privacy` page with "Cookie settings"; footer "Privacy" link
-- [ ] Verification checks 1–4 and 6–8; owner has reviewed the privacy wording
+- [x] Verification checks 1–4 and 6–8; ~~owner has reviewed the privacy wording~~ superseded: the notice became a dialog in A2 (D17); reviewed in A2's PR
 - [x] Footer `figma-fidelity` audit; footer deviation (D11) recorded
 
-### A2 — Events
+### A2 — Events & privacy dialog
 
-All events in the *Events* table (S3), including the `?plant=` page-view check.
+All events in the *Events* table (S3) and the privacy dialog (S6).
 
 - [ ] `lib/analytics.js` `track()`; every event wired at its hook point
 - [ ] Verification check 5; the `?plant=` page-view outcome recorded in this plan
+- [ ] Privacy dialog from the banner, Cookie settings pill, `/privacy` → `/`, footer back to Figma (D17, D18)
+- [ ] No markup change from the events: pixel diff AE 0 (D19)
+- [ ] Footer `figma-fidelity` audit; A1-1/A1-3 withdrawn, A2-1 recorded
 
 ### A3 — Ship & hand-over
 
@@ -134,8 +137,9 @@ the hand-over (S5).
 
 - [ ] Coolify preview of `feat/analytics`; test ID in Admin → Settings; verification check 10 (GA4 Realtime/DebugView); Coolify set back to `main` and `main` redeployed
 - [ ] Verification check 9 (LCP)
+- [ ] GA4 property: event-scoped custom dimensions for the event parameters; key events `book_now_click`, `plant_view`, `contact_click` (A2 AD11)
 - [ ] `AGENTS.md`, `README.md`, `docs/HANDOFF.md` describe analytics
-- [ ] Hand-over note for MBG (create its own GA4 property, swap the ID via the admin instructions)
+- [ ] Hand-over note for MBG (create its own GA4 property, swap the ID via the admin instructions; register the custom dimensions and key events, A2 AD11)
 - [ ] Final PR `feat/analytics` → `main` with all milestones' evidence; after the owner's merge (merge commit): test ID set on production, this plan set to *Live*
 
 Note: the test ID entered on the preview are stored in the production database (Coolify
@@ -148,11 +152,15 @@ after the final merge, when the code that reads it arrives. Until then `main` ig
 |---|---|---|---|
 | D1 | How GA4 loads | **Direct gtag** via `@next/third-parties/google` `<GoogleAnalytics>` | Google Tag Manager: tags could change without code review; another tool to run |
 | D2 | Consent | **Opt-in banner**: nothing from Google loads until the visitor clicks Accept (kept after D16) | Consent Mode "advanced" cookieless pings (little modelled data at this traffic); GA4 for everyone on legitimate interest; notice only ("by visiting you agree"): consent under RA 10173 / NPC guidance is an explicit act, and EU visitors need prior consent |
-| D3 | Privacy notice | **New `/privacy` page**, linked from the footer and the banner | A section on `/faq` |
+| D3 | Privacy notice (replaced by D17, 2026-12-07) | **New `/privacy` page**, linked from the footer and the banner | A section on `/faq` |
 | D4 | Where the ID lives | **Admin → Settings** (`site_settings` key), editable by MBG staff, with set-up instructions on the page | Coolify env vars |
 | D14 | Workflow | Master plan → `/plan-milestone` session per milestone → one session per task | — |
 | D15 | Branching (owner, 2026-12-07, replaces "PRs into `main`") | Parent branch **`feat/analytics`**; milestone PRs **squash-merged** into it; A3 checks a **Coolify preview** of the parent; one final PR to `main` with a **merge commit** | Milestone PRs straight into `main`; checking live only after the final merge |
 | D16 | Tools (owner, 2026-12-07, replaces "GA4 + Hotjar") | **GA4 only.** Removed before any code: the `hotjar_site_id` setting, the Hotjar loader, D13 (events sent to Hotjar), Hotjar in the banner, `/privacy`, cookie cleanup and checks | Keeping Hotjar heatmaps and recordings: the owner dropped them from the requirements |
+| D17 | Privacy notice (owner, 2026-12-07, replaces D3) | A **small dialog** (native `<dialog>`, `showModal()`), opened by the banner's "Privacy" button; `/privacy` is removed and 308-redirects to `/` | Keeping the `/privacy` page |
+| D18 | Reopening the choice (owner, 2026-12-07, replaces D11) | **No footer link.** After Accept or Decline, a small **Cookie settings** pill fixed at the bottom left reopens the banner, whose "Privacy" opens the dialog | The footer link and the button on `/privacy` |
+| D19 | Event wiring (owner, 2026-12-07) | Events add **no markup** to existing pages: `track()` in existing handlers and effects; one capture-phase listener in `SiteAnalytics` for contact clicks; evidence is a pixel diff (AE 0) at 1440 and 390 | Editing page files or the footer and `/faq` markup |
+| D20 | History page views (owner, 2026-12-07) | GA4 *page changes based on browser history events* stays **on**: `?plant=` and `?area=` changes are page views; A3 check 10 confirms | Switching it off, which also loses client-navigation page views |
 
 Design decisions taken while planning (the owner can overrule any of these in review):
 
@@ -175,7 +183,7 @@ Design decisions taken while planning (the owner can overrule any of these in re
 - **D10 Withdrawing consent** (Decline after an earlier Accept) sends a consent update,
   deletes the `_ga*` cookies for the domain and reloads the page, so no script stays
   in memory.
-- **D11 "Cookie settings" lives on `/privacy`** (a button that reopens the banner), not in the
+- **D11 (replaced by D18, 2026-12-07) "Cookie settings" lives on `/privacy`** (a button that reopens the banner), not in the
   footer. The footer gets one link, "Privacy", in the brand block, on the © line after a middle
   dot (owner, 2026-12-07: a line of its own makes the footer ≈26px taller on every page). That is the
   only change to a Figma-designed component; record it as an accepted deviation (the RESULT
@@ -218,9 +226,10 @@ Milestones group these; each detailed plan breaks its items into numbered tasks 
 | **S0** (owner) | **Testing:** test GA4 property on the owner's account (web stream for `makilingbotanicgardens.com`, enhanced measurement on, data retention 14 months, Google signals off). **Hand-over:** MBG creates its own and replaces the ID in Admin → Settings. Data under the test ID stays in the owner's account. | none | before A3 |
 | **S1** | Settings: `ga_measurement_id` in `DEFAULT_SETTINGS` (blank); validation and error message in `saveSettingsAction`; an "Analytics" group in `SettingsForm` with a hint ("Tracking starts only after a visitor accepts the cookie banner. Leave it blank to switch it off."); `getAnalyticsConfig(settings)` in `lib/content.js` that returns only a valid ID. **Set-up instructions** in a collapsible "How to get this ID": GA4 (property, web data stream, Measurement ID `G-…`, recommended settings), hand-over (create your own property, paste the new ID, Save; old data stays in the old property). Each step checked against the live console. | `db/content-defaults.mjs`, `app/admin/SettingsForm.jsx`, `app/admin/actions.js`, `lib/content.js` | A1 |
 | **S2** | Loader and consent: `npm i @next/third-parties`; `app/SiteAnalytics.jsx` (client: reads consent, sets Consent Mode defaults, renders `<GoogleAnalytics>` after Accept); `app/ConsentBanner.jsx`; `lib/consent.js` (read, write, withdraw, cookie cleanup); banner styles in `app/globals.css`; mounted on the public pages. | new files + the public `page.jsx` files | A1 |
-| **S3** | Events: `lib/analytics.js` and the hook points in the *Events* table. | `SiteNav`, `GardenMap`, `MapExplorer`, `SpeciesBrowser`, `ModelViewer`, `FaqAccordion`, `SiteFooter` (contact links become a small client component), `app/faq/page.jsx` | A2 |
-| **S4** | `/privacy`: `app/privacy/page.jsx` on the `/faq` skeleton (`ForestBackdrop`, `SiteNav`, `.shell`, `SiteFooter`, static `metadata`, `force-dynamic` because it reads the contact email from settings). Sections: who we are; what GA4 collects; cookies (names, purpose, lifetime); only with consent; retention; rights under RA 10173 and how to use them; contact. "Cookie settings" button (D11). Footer "Privacy" link. | `app/privacy/page.jsx`, `app/SiteFooter.jsx`, `app/pages.css` | A1 |
+| **S3** | Events: `lib/analytics.js` and the hook points in the *Events* table. | `lib/analytics.js`, `SiteAnalytics` (contact listener), `SiteNav`, `FaqAccordion`, `GardenMap`, `MapExplorer`, `SpeciesBrowser`, `ModelViewer`, `PlantPreview`, `PlantDetails` | A2 |
+| **S4** | Replaced by S6 (2026-12-07). Built in A1: `/privacy`: `app/privacy/page.jsx` on the `/faq` skeleton (`ForestBackdrop`, `SiteNav`, `.shell`, `SiteFooter`, static `metadata`, `force-dynamic` because it reads the contact email from settings). Sections: who we are; what GA4 collects; cookies (names, purpose, lifetime); only with consent; retention; rights under RA 10173 and how to use them; contact. "Cookie settings" button (D11). Footer "Privacy" link. | `app/privacy/page.jsx`, `app/SiteFooter.jsx`, `app/pages.css` | A1 |
 | **S5** | Production check with test IDs; LCP before/after; docs (`AGENTS.md` admin/settings line and a short analytics section, `README.md`, `docs/HANDOFF.md`); hand-over note. | docs | A3 |
+| **S6** | Privacy dialog: `app/PrivacyDialog.jsx` from the banner; Cookie settings pill; `/privacy` 308 → `/`; footer © line back to the design. | as the T1 files in [A2-events.md](analytics/A2-events.md) → *Files* | A2 |
 
 ## Events
 
@@ -233,15 +242,15 @@ and outbound clicks without code.
 |---|---|---|---|
 | `book_now_click` | `SiteNav.jsx:59-72` | `destination`: `external` \| `faq` | **key event** |
 | `map_place_select` | marker tap/keyboard, `GardenMap.jsx:85-92` (not hover) | `place_number`, `place_name` | |
-| `plant_view` | `openPlantById` (`MapExplorer.jsx:41`), `openPlant` (`SpeciesBrowser.jsx:137`), incl. `?plant=` deep links | `plant_id`, `plant_name`, `source`: `map` \| `species` | key event |
-| `model_view` | `ModelViewer.jsx` `onReady` | `plant_id` | |
-| `model_error` | `ModelViewer.jsx` error boundary | `plant_id` | |
+| `plant_view` | fired whenever the pop-up shows a plant (open, Previous/Next, `/species?plant=`) | `plant_id`, `plant_name`, `source`: `map` \| `species` | key event |
+| `model_view` | `ModelViewer.jsx` `onReady` | `plant_id`, `surface`: `map_preview` \| `plant_popup` | |
+| `model_error` | `ModelViewer.jsx` error boundary | `plant_id`, `surface`: `map_preview` \| `plant_popup` | |
 | `map_3d_unavailable` | `GardenMap.jsx:65` (no WebGL2), `:216` (scene error) | `reason`: `no_webgl2` \| `scene_error` | |
 | `search` (GA4 standard) | species search, 1 s after typing stops, non-empty | `search_term` | |
-| `species_filter` | `selectArea` (`SpeciesBrowser.jsx:130`) | `area` | |
+| `species_filter` | `selectArea` (`SpeciesBrowser.jsx:130`) | `area` (the area's label) | |
 | `species_sort` | sort select (`SpeciesBrowser.jsx:225`) | `sort` | |
 | `faq_open` | `FaqAccordion.jsx:19` (opening only) | `question` (text; questions have no id) | |
-| `contact_click` | footer Viber/Facebook/email, `/faq` contact links | `method`: `phone` \| `facebook` \| `email` | key event |
+| `contact_click` | footer and `/faq` contact links, via one listener in `SiteAnalytics` | `method`: `phone` \| `facebook` \| `email` | key event |
 
 Check in A2: the species pop-up writes `?plant=` to the URL, and GA4's history-change page
 views may count each pop-up as a page view. Keep that if it reads well in GA4 reports (it gives
@@ -254,7 +263,7 @@ There is no test suite; `npm run build` plus browser checks are the gate. Grunt 
 against a throwaway seeded database with a placeholder ID (`G-TEST12345`) and records
 every request to `googletagmanager.com` and `google-analytics.com`.
 
-1. ID blank → no banner, zero tracking requests on every public page.
+1. ID blank → no banner, no Cookie settings pill, zero tracking requests on every public page.
 2. ID set, first visit → banner visible, zero tracking requests.
 3. Decline → banner gone, zero requests, still gone after reload.
 4. Accept → gtag loads; `page_view` sent; navigating `/` → `/map` sends another (the
@@ -263,7 +272,7 @@ every request to `googletagmanager.com` and `google-analytics.com`.
    A1 outcome: C4b `INFO` (deferred to check 10); the first page view and C4a, C4c, C4d `PASS`.
 5. Each event in the table fires once per action with the expected params.
 6. `/admin` and `/admin/settings` (logged in, consent accepted) → zero tracking requests.
-7. `/privacy` → "Cookie settings" → Decline → `_ga*` cookies gone, no further requests.
+7. Cookie settings pill → Decline → `_ga*` cookies gone, no further requests.
 8. Admin: `g-abc1234` upper-cases and saves (A1 AD11: `G-ABC` fails D6's `{4,15}`); `UA-123` and `<script>` are rejected inline.
 9. LCP on `/` and `/map` (3 runs each, before vs after Accept) does not regress beyond noise.
 10. After deploy, with the owner's test ID: GA4 Realtime/DebugView shows the visit; the cookies
@@ -277,7 +286,7 @@ plan names its files; at least:
 - A1: two-panel old/new `/admin/settings`; validation error shot; banner at 1440 and 390 on `/`
   and `/map`; request logs for checks 1–4, 6–8 (`*-requests-compare.md`); `/privacy` at 1440
   and 390; footer three-panel Old | New | Figma for `/` (`FIGMA_CONFIG`, the change boxed).
-- A2: event log for check 5 (`*-events.md`).
+- A2: event logs (`*-events.md`); pixel diffs; dialog and pill shots; footer Old \| New \| Figma for `/`.
 - A3: LCP table (`*-lcp-compare.md`); GA4 Realtime screenshot.
 
 ## Risks and notes
