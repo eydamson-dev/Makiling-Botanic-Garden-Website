@@ -93,7 +93,7 @@ GA4 only); draft [PR #34](https://github.com/eydamson-dev/Makiling-Botanic-Garde
 | Done | Task | Model (main session) | Code commit | Outcome |
 |---|---|---|---|---|
 | [x] | T1 Test setup, baselines, Figma references | Sonnet 5.5 · medium | — (none) | Helpers written, `a1-pg` seeded with `G-TEST12345`; baseline: 6 routes, 0 tracking requests, `/privacy` 404; admin shot + 5 Figma JPEGs (1440 wide). Run on Opus 5.5 |
-| [ ] | T2 Settings: GA4 ID, validation, admin instructions | Opus 5.5 · high | | |
+| [x] | T2 Settings: GA4 ID, validation, admin instructions | Opus 5.5 · high | `4133a4d` | Admin → Settings renamed, Analytics section + help; `admin-flow.mjs` 7/7 PASS (save waits for a *new* toast, as toasts stack); build OK; `requests` still 0 everywhere |
 | [ ] | T3 Loader, consent and banner | Opus 5.5 · high | | |
 | [ ] | T4 `/privacy` and the footer link | Opus 5.5 · high | | |
 | [ ] | T5 Audit, docs, evidence, PR | Sonnet 5.5 · high | | |
@@ -317,7 +317,7 @@ them for coarse location and discards them).
 
 **Commit:** done commit only.
 
-### ◻ T2 — Settings: GA4 ID, validation, admin instructions
+### ✓ T2 — Settings: GA4 ID, validation, admin instructions
 
 **Model:** Opus 5.5, high; grunt for one batch.
 
@@ -361,9 +361,9 @@ and `<script>` rejected); `npm run build` passes (inside `serve`); public pages 
 (`requests` all zero).
 
 **Done when:**
-- [ ] `t2-admin-flow.md` ends `7/7 PASS`.
-- [ ] Admin compare, validation and help shots show the Analytics section as specified.
-- [ ] `requests` still zero everywhere.
+- [x] `t2-admin-flow.md` ends `7/7 PASS`.
+- [x] Admin compare, validation and help shots show the Analytics section as specified.
+- [x] `requests` still zero everywhere.
 
 **Evidence:** `t2-admin-settings-compare.jpg` (Old | New; admin has no Figma design),
 `t2-admin-validation-1440.png`, `t2-admin-help-1440.png`, `t2-admin-flow.md`,
