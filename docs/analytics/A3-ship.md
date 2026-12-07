@@ -139,6 +139,7 @@ approval*, AM.3).
 | Q2 | The Coolify preview puts `feat/analytics` on production for 30–60 minutes; OK? | **"Can we simulate the test? I created my own account, here is the id G-TN5F4R95YQ. I don't want to wait that long just to test."** → no preview; check 10 runs on a local production build with the real ID (D21) |
 | Q3 | Is the test property (S0) ready? | **"I already have the id G-TN5F4R95YQ."** T1 checks and sets its settings (Appendix A.3) |
 | Q4 | Where do MBG's hand-over steps live? | **Admin page + repo note** (D23) |
+| Q5 | The dialog says `_ga` lasts "2 years"; Chromium keeps it 400 days at most. Keep or change? | **"up to 2 years"** (AD6) |
 
 **New master-plan decisions (owner, 2026-12-08):**
 
@@ -157,7 +158,7 @@ approval*, AM.3).
 | AD3 | Key events are created **by name** before they arrive (*+ Create event* → name → *Mark as key event* → *Create*; counting *Once per event*). If the create dialog cannot make an event without a page_view rule (it offers only *Create without code* conditions), T1 cancels and T2 marks the three with the star under *Recent events* after its runs; Appendix B.1's copy then names the star path | Help page 13128484 (read 2026-12-08) documents both; the create dialog's exact options were not seen |
 | AD4 | DebugView is **not** used; check 10 reads *Realtime* | DebugView needs `debug_mode` in code or Tag Assistant; Realtime shows the last 30 minutes' event names without it |
 | AD5 | Check 9 runs locally in three states (ID blank = no analytics, D5; banner showing; accepted), 3 runs each on `/` and `/map`, Chromium with 4× CPU and Lighthouse's slow-4G network (Appendix D). Pass: median ≤ off median × 1.10 + 100 ms | "Before vs after Accept" needs a baseline without analytics; ID blank renders nothing, so no second build is needed |
-| AD6 | Cookie check: `_ga` and `_ga_TN5F4R95YQ` must exist with a lifetime over 390 days; the dialog's "2 years" stays | GA asks for 2 years; Chromium caps cookies at 400 days, so a 2-year expiry cannot be observed in Chromium |
+| AD6 | Cookie check: `_ga` and `_ga_TN5F4R95YQ` must exist with a lifetime over 390 days. The dialog's "2 years" becomes **"up to 2 years"** (owner, 2026-12-08, Q5; T3, Appendix B.5) | GA asks for 2 years; Chromium caps cookies at 400 days, so a 2-year expiry cannot be observed in Chromium |
 | AD7 | If `?plant=` produces no page view on the real property, check 10 records it as `INFO` and T2 rewrites the master plan's *Events* outcome with what was seen (D20 is about keeping the setting on, not about the result) | The outcome is a fact to record, not a defect |
 | AD8 | `chrome-devtools-mcp` is added to `.mcp.json` **pinned to 1.15.0** (npm, 2026-12-08) in the plan commit, so T1's new session loads it | MCP servers load at session start; a pin keeps T1/T2/T6 on the same tool |
 | AD9 | After the final merge, the owner enters `G-TN5F4R95YQ` in production's Admin → Settings, then T6 runs the smoke check | It also tests the production admin login with real credentials (an open vault item) |
@@ -168,14 +169,15 @@ approval*, AM.3).
 **In:** S5; the GA4 property work the master plan moved to A3 (A2 AD11); checks 9 and 10; the final
 PR and *Live*. **Out:** a Coolify preview (D21); DebugView (AD4); a GA4 internal-traffic filter
 (master plan *Risks*, later); MBG's own property (MBG does it from the hand-over); any change to a
-public page or the banner, dialog or pill; GA4 data API or reports beyond Realtime.
+public page, the banner or the pill; any dialog change beyond AD6's two words; GA4 data API or reports beyond Realtime.
 
 ## Design source
 
 | Part | Figma | Rule |
 |---|---|---|
 | Admin → Settings help (`app/admin/SettingsForm.jsx`) | **none** (admin pages are out of the Figma audit, `AGENTS.md`) | Existing `.admin-help` styles; one CSS selector added so a `<ul>` looks like the `<ol>` (Appendix B.2) |
-| Public pages, banner, dialog, pill | unchanged | No change; no `figma-fidelity` run is needed because no Figma-designed page or component changes |
+| Privacy dialog (`app/PrivacyDialog.jsx`) | **none** (master plan D17) | Text only: "2 years" → "up to 2 years" (AD6); styles unchanged |
+| Public pages, banner, pill | unchanged | No change; no `figma-fidelity` run is needed because no Figma-designed page or component changes |
 
 No intended deviations; `docs/REDESIGN_PLAN.md` is not edited.
 
@@ -202,6 +204,7 @@ the owner in T6 (AD9). No new `site_settings` key.
 | `node_modules/.cache/a1/a1.sh` (not committed) | T2 | `prod` command (Appendix E) |
 | `app/admin/SettingsForm.jsx` | T3 | Appendix B.1 |
 | `app/pages.css` | T3 | Appendix B.2 |
+| `app/PrivacyDialog.jsx` | T3 | Appendix B.5 (AD6) |
 | `docs/analytics/MBG-handover.md` (new) | T3 | Appendix B.3 |
 | `AGENTS.md`, `README.md`, `docs/HANDOFF.md` | T3 (T6: `docs/HANDOFF.md`) | Appendix B.4 |
 | `docs/ANALYTICS_PLAN.md`, this file | every task | Progress, checklist, outcomes |
@@ -353,12 +356,12 @@ on both pages in both states.
 
 **Model:** Sonnet 5.5, medium; grunt for two batches.
 
-**Read:** Appendices A.1, A.2, B; this task; `node_modules/.cache/a1/admin-flow.mjs` (its arguments
+**Read:** Appendices A.1, A.2, B; *Decisions* (AD6); this task; `node_modules/.cache/a1/admin-flow.mjs` (its arguments
 and what it saves).
 
 **Grunt:** "A3 T3 before", "A3 T3 after". **Main:** edits, `ids`, git.
 
-**Files:** `app/admin/SettingsForm.jsx`, `app/pages.css`, `docs/analytics/MBG-handover.md` (new),
+**Files:** `app/admin/SettingsForm.jsx`, `app/pages.css`, `app/PrivacyDialog.jsx`, `docs/analytics/MBG-handover.md` (new),
 `AGENTS.md`, `README.md`, `docs/HANDOFF.md`, `docs/evidence/a3/t3/` (new), this file.
 
 **Steps:**
@@ -367,18 +370,22 @@ and what it saves).
    expects that value). **Grunt — "A3 T3 before":**
    `mkdir -p docs/evidence/a3/t3`; `bash node_modules/.cache/a1/a1.sh serve`;
    `bash node_modules/.cache/a1/a1.sh run admin-flow.mjs docs/evidence/a3/t3/t3-before-validation-1440.png docs/evidence/a3/t3/t3-before-help-1440.png`.
+   `bash node_modules/.cache/a1/a1.sh run privacy.mjs shots docs/evidence/a3/t3 t3-before`.
    Then **(main)** `a1.sh ids G-TN5F4R95YQ` (admin-flow saves test values).
-2. **(main)** Edit `SettingsForm.jsx` (B.1) and `pages.css` (B.2). Read T1's and T2's Outcomes first: if
+2. **(main)** Edit `SettingsForm.jsx` (B.1), `pages.css` (B.2) and `PrivacyDialog.jsx` (B.5). Read T1's and T2's Outcomes first: if
    key events were deferred (AD3), use B.1's fallback `<li>`; if `method` was skipped (AD2), drop its
    line. Then `a1.sh ids G-TEST12345` again.
 3. **Grunt — "A3 T3 after":** `bash node_modules/.cache/a1/a1.sh serve` (build tail);
    `bash node_modules/.cache/a1/a1.sh run admin-flow.mjs docs/evidence/a3/t3/t3-after-validation-1440.png docs/evidence/a3/t3/t3-after-help-1440.png | tee docs/evidence/a3/t3/t3-admin-flow.md`;
    `magick docs/evidence/a3/t3/t3-before-help-1440.png docs/evidence/a3/t3/t3-after-help-1440.png -background '#ffffff' -gravity north +append -resize 2880x\> -quality 82 docs/evidence/a3/t3/t3-admin-help-compare.jpg`;
-   `rm docs/evidence/a3/t3/t3-before-validation-1440.png docs/evidence/a3/t3/t3-after-validation-1440.png`.
+   `bash node_modules/.cache/a1/a1.sh run privacy.mjs shots docs/evidence/a3/t3 t3-after`;
+   `magick docs/evidence/a3/t3/t3-before-dialog-1440.png docs/evidence/a3/t3/t3-after-dialog-1440.png -background '#ffffff' -gravity north +append -resize 2880x\> -quality 82 docs/evidence/a3/t3/t3-dialog-compare.jpg`;
+   `rm docs/evidence/a3/t3/t3-before-validation-1440.png docs/evidence/a3/t3/t3-after-validation-1440.png`;
+   `ls docs/evidence/a3/t3/` (keep `t3-*-dialog-*` and `t3-dialog-compare.jpg`; delete the other `privacy.mjs` shots, `t3-before-pill-*`/`t3-after-pill-*`).
    Then **(main)** `a1.sh ids G-TN5F4R95YQ`.
-4. **(main)** Look at the compare: the new step 6, the *Reports* section with both lists, the
+4. **(main)** Look at `t3-dialog-compare.jpg`: only the cookie line reads "up to 2 years". Look at the help compare: the new step 6, the *Reports* section with both lists, the
    updated *Moving* paragraph; nothing else changed. `t3-admin-flow.md` passes as in A1.
-5. **(main)** Commit code: `feat(analytics): GA4 report set-up steps in Admin → Settings`.
+5. **(main)** Commit code: `feat(analytics): GA4 report set-up steps in Admin → Settings; cookie lifetime "up to 2 years"`.
 6. **(main)** Write `docs/analytics/MBG-handover.md` (B.3) and the docs edits (B.4). Commit
    `docs(analytics): analytics in AGENTS, README, HANDOFF and the MBG hand-over [skip deploy]`.
 7. **(main)** Done commit (rule 7) with the code commit's hash.
@@ -389,7 +396,8 @@ and what it saves).
 - [ ] `t3-admin-help-compare.jpg` shows only the B.1 changes; admin flow passes.
 - [ ] Hand-over note and the three docs edited as B.3/B.4.
 
-**Evidence:** `t3-admin-help-compare.jpg` (Old | New; admin has no Figma design),
+**Evidence:** `t3-admin-help-compare.jpg` (Old | New; admin has no Figma design), `t3-dialog-compare.jpg`
+(Old | New; the dialog has no Figma frame), `t3-before-dialog-*.png`, `t3-after-dialog-*.png`,
 `t3-before-help-1440.png`, `t3-after-help-1440.png`, `t3-admin-flow.md`.
 
 **Commits:** the two above, then `docs(analytics): A3 T3 done [skip deploy]`.
@@ -545,7 +553,7 @@ smoke S1–S3 `PASS`; Realtime lists `page_view`.
 | Key event cannot be created by name | New (AD3) | Star fallback in T2 | T1 step 5, T2 step 4 |
 | No preview: production differs from the local build (nginx, Cloudflare, real host cookies) | New (D21) | T6 smoke right after deploy, with cookie and Decline checks on the real domain | T6 step 3 |
 | History page views (`?plant=`) behave differently than D20 assumed | Master plan D20 | L3 records it; AD7 rewrites the outcome | T2 |
-| Cookie lifetime vs the dialog's "2 years" | New (AD6) | Check accepts > 390 days; copy unchanged; owner reviews | T2 L4 |
+| Cookie lifetime vs the dialog's "2 years" | New (AD6) | Check accepts > 390 days; copy → "up to 2 years" (owner) | T2 L4, T3 |
 | Analytics slows the first paint | Master plan check 9 | LCP in three states; stop on fail | T2 |
 | `main` moved since `7f3ccb3` | Master plan rules | Merge `main` into the parent before the final PR | T5 step 2 |
 | The deploy fails | Master plan | Watch the workflow; Coolify keeps the old container | T6 step 1 |
@@ -569,8 +577,7 @@ smoke S1–S3 `PASS`; Realtime lists `page_view`.
 
 ## Open questions
 
-- **For the owner, in this review:** AD6 (the dialog says "2 years"; Chromium keeps the cookie 400
-  days at most). Keep the copy, or change it to "up to 2 years"?
+- **For the owner, in this review:** none (AD6 answered 2026-12-08: "up to 2 years").
 - **For the owner, at T6:** none beyond entering the ID (AD9).
 
 ## After approval (planning session, not the build)
@@ -797,6 +804,10 @@ Written for MBG staff who manage the website. Last updated: December 2026.
   (T6 replaces "final PR pending" with "<date>, PR #<m>, merged `<hash>`".)
 - `docs/HANDOFF.md`, *Known issues*, first bullet: `- **Analytics undercounts:** only visitors who
   accept the banner are measured, and ad blockers stop GA4.`
+
+### B.5 `app/PrivacyDialog.jsx:69` (AD6)
+
+`tell visitors and visits apart; 2 years.` → `tell visitors and visits apart; up to 2 years.`
 
 ## Appendix C — `live.mjs` (spec, T2)
 
