@@ -114,11 +114,11 @@ Status key: Not started · Planning · In progress · In PR #n · Merged · Live
 Settings and admin instructions (S1), loader and consent banner (S2), `/privacy` and the footer
 link (S4). Grouped because the banner links to `/privacy` and must not ship without it.
 
-- [ ] `ga_measurement_id` setting, validated, with set-up instructions on the admin page
-- [ ] `SiteAnalytics` + `ConsentBanner` on the six public pages; nothing loads before Accept, after Decline or on `/admin`
-- [ ] `/privacy` page with "Cookie settings"; footer "Privacy" link
+- [x] `ga_measurement_id` setting, validated, with set-up instructions on the admin page
+- [x] `SiteAnalytics` + `ConsentBanner` on the six public pages; nothing loads before Accept, after Decline or on `/admin`
+- [x] `/privacy` page with "Cookie settings"; footer "Privacy" link
 - [ ] Verification checks 1–4 and 6–8; owner has reviewed the privacy wording
-- [ ] Footer `figma-fidelity` audit; footer deviation (D11) recorded
+- [x] Footer `figma-fidelity` audit; footer deviation (D11) recorded
 
 ### A2 — Events
 
@@ -260,6 +260,7 @@ every request to `googletagmanager.com` and `google-analytics.com`.
 4. Accept → gtag loads; `page_view` sent; navigating `/` → `/map` sends another (the
    second page view needs the property's enhanced-measurement history setting, which a
    placeholder ID lacks: A1 records it as INFO if it is missing, and check 10 confirms it).
+   A1 outcome: C4b `INFO` (deferred to check 10); the first page view and C4a, C4c, C4d `PASS`.
 5. Each event in the table fires once per action with the expected params.
 6. `/admin` and `/admin/settings` (logged in, consent accepted) → zero tracking requests.
 7. `/privacy` → "Cookie settings" → Decline → `_ga*` cookies gone, no further requests.

@@ -176,6 +176,12 @@ GA4 internal-traffic filter (optional later, master plan *Risks*).
 A1-1 the footer's " · Privacy" (D11, AD1); A1-2 the consent banner has no frame (D12);
 A1-3 `/privacy` has no frame (AD13).
 
+**T5 footer audit (2026-12-07):** 18 MATCH, 1 ACCEPTED (A1-1), 2 UNKNOWN (band-variant top padding
+and the responsive layouts, no Figma frame to compare), 1 `MISMATCH` reported and **not a defect**:
+the Explore list gap (12px in `app/globals.css`, "10px" claimed). In Figma `662:6319` (gap 10) is
+an empty frame; the Explore links are its siblings in column `662:6317`, whose gap is 12px, so the
+code matches. No footer change, so no `t5` compare.
+
 ## Routes and redirects
 
 | Path | Old path | Status | Access |
