@@ -99,7 +99,7 @@ Status key: Not started · Planning · In progress · In PR #n · Merged · Live
 
 | # | Milestone | Scope | Branch | Detailed plan | Default model | Status | PR |
 |---|---|---|---|---|---|---|---|
-| A1 | Foundation & consent | S1, S2, S4 | `feat/analytics-a1` | — | Opus 5.5 · high | Not started | — |
+| A1 | Foundation & consent | S1, S2, S4 | `feat/analytics-a1` | [A1-foundation-consent.md](analytics/A1-foundation-consent.md) | Opus 5.5 · high | In progress | — |
 | A2 | Events | S3 | `feat/analytics-a2` | — | Sonnet 5.5 · medium | Not started | — |
 | A3 | Ship & hand-over | S5 | `feat/analytics-a3` | — | Sonnet 5.5 · medium | Not started | — |
 | Final | `feat/analytics` → `main` | A1–A3 | `feat/analytics` | — | (A3's last task) | Not started | — |
@@ -172,14 +172,16 @@ Design decisions taken while planning (the owner can overrule any of these in re
   deletes the `_ga*` and `_hj*` cookies for the domain and reloads the page, so no script stays
   in memory.
 - **D11 "Cookie settings" lives on `/privacy`** (a button that reopens the banner), not in the
-  footer. The footer gets one link, "Privacy", in the brand block under the © line. That is the
+  footer. The footer gets one link, "Privacy", in the brand block, on the © line after a middle
+  dot (owner, 2026-12-07: a line of its own makes the footer ≈26px taller on every page). That is the
   only change to a Figma-designed component; record it as an accepted deviation (the RESULT
   footer dropped Privacy/Terms in R0).
 - **D12 The banner has no Figma frame and must match the site's theme.** A non-modal bar fixed
   to the bottom of the page: the site's colour tokens (deep green surface, cream text), Inter
   body, ITC Flora only if a heading is used, the site's button styles (a `nav__cta`-like pill),
   the same radius and spacing scale. **Accept** and **Decline** at equal weight (no nudging) and
-  a "Privacy" link. Copy: *We use Google Analytics and Hotjar to see how visitors use this site.*
+  a "Privacy" link. Copy: *We use Google Analytics and Hotjar to see how visitors use this site.* (owner,
+  2026-12-07: this sentence only; with one ID set it names only that tool)
   `role="region"`, `aria-label="Cookie consent"`, keyboard reachable, no focus trap. Checked at
   1440 and 390; on `/map` it must not block the zoom pill or the legend.
 - **D13 Key events are also sent to Hotjar** (`hj('event', name)`) so recordings can be
@@ -252,14 +254,18 @@ every request to `googletagmanager.com`, `google-analytics.com` and `*.hotjar.co
 1. IDs blank → no banner, zero tracking requests on every public page.
 2. IDs set, first visit → banner visible, zero tracking requests.
 3. Decline → banner gone, zero requests, still gone after reload.
-4. Accept → gtag and Hotjar load; `page_view` sent; navigating `/` → `/map` sends another.
+4. Accept → gtag and Hotjar load; `page_view` sent; navigating `/` → `/map` sends another (the
+   second page view needs the property's enhanced-measurement history setting, which a
+   placeholder ID lacks: A1 records it as INFO if it is missing, and check 10 confirms it).
 5. Each event in the table fires once per action with the expected params.
 6. `/admin` and `/admin/settings` (logged in, consent accepted) → zero tracking requests.
 7. `/privacy` → "Cookie settings" → Decline → `_ga*`/`_hj*` cookies gone, no further requests.
-8. Admin: `G-abc` upper-cases and saves; `UA-123`, `<script>` and `12ab` are rejected inline.
+8. Admin: `g-abc1234` upper-cases and saves (A1 AD11: `G-ABC` fails D6's `{4,15}`); `UA-123`, `<script>` and `12ab` are rejected inline.
 9. LCP on `/` and `/map` (3 runs each, before vs after Accept) does not regress beyond noise.
 10. After deploy, with the owner's test IDs: GA4 Realtime/DebugView shows the visit; Hotjar's
-    install check passes.
+    install check passes; the tracking code on Hotjar's *Sites → View tracking code* has the shape
+    of A1's `hotjarSnippet()` (`hjid`, `hjsv:6`); the cookies set match the `/privacy` table; the
+    client-side page view of check 4 arrives.
 
 ## Evidence
 
@@ -276,8 +282,11 @@ plan names its files; at least:
 
 - **Hotjar cannot record WebGL.** The 3D garden is blank in recordings; DOM markers, cards and
   pop-ups show. The map events cover what recordings miss.
-- **Hotjar is now part of Contentsquare.** Take the install snippet from the Hotjar dashboard
-  in A1, not from memory; the free plan caps recorded sessions per day.
+- **Hotjar is now part of Contentsquare.** Its help centre answers scripts with a Cloudflare
+  challenge (read through the owner's browser, 2026-12-07); the install code is on *Sites →
+  Install tracking code* and carries the site's `hjid`; A1 uses the classic loader shape (A1 AD4),
+  checked against the dashboard in check 10. Ad blockers (uBlock Origin's default lists block
+  `hotjar.com`) stop Hotjar and often GA4 for some visitors, so both undercount.
 - **Privacy copy is reviewed by the owner** before A1 merges. The draft states facts about the
   two tools; it is not legal advice.
 - **Footer change departs from the RESULT design** (one "Privacy" link). Accepted deviation
