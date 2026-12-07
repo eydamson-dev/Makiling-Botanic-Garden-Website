@@ -64,7 +64,7 @@ export default function PlantPreview({ plant, onOpen }) {
       >
         {plant.model ? (
           <div className="explore-preview__viewer">
-            <ModelViewer key={plant.id} model={plant.model} hotspots={[]} hint={false} />
+            <ModelViewer key={plant.id} model={plant.model} hotspots={[]} hint={false} plantId={String(plant.id)} surface="map_preview" />
           </div>
         ) : photo ? (
           // eslint-disable-next-line @next/next/no-img-element

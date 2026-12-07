@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import PlaceCard from "./PlaceCard";
+import { track } from "../../lib/analytics";
 
 // Three.js only reaches the browser, and only when WebGL 2 is there (R1 D19).
 const GardenScene = dynamic(() => import("./GardenScene"), {
@@ -62,7 +63,10 @@ export default function GardenMap({
       supported = false;
     }
     if (supported) setWithScene(true);
-    else setMode("poster");
+    else {
+      setMode("poster");
+      track("map_3d_unavailable", { reason: "no_webgl2" });
+    }
   }, []);
 
   // At <= 760 the card shows below the map instead of beside the marker (R1 D20).
@@ -216,6 +220,7 @@ export default function GardenMap({
   const onError = useCallback(() => {
     setWithScene(false);
     setMode("poster");
+    track("map_3d_unavailable", { reason: "scene_error" });
   }, []);
   // A camera move closes the card: it would no longer point at its marker (D.5).
   const onCameraMove = useCallback(() => {
@@ -354,6 +359,7 @@ export default function GardenMap({
                   }}
                   onClick={(event) => {
                     onMarkerSelect(place.id);
+                    track("map_place_select", { place_number: place.number, place_name: place.title });
                     // A keyboard click (Enter or Space) has no pointer detail. Its card is
                     // already open from the focus, so focus moves into it right here.
                     if (event.detail !== 0) openCard(place.id, "tap");

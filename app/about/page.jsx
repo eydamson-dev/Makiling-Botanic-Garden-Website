@@ -3,7 +3,8 @@ import Image from "next/image";
 import ForestBackdrop from "../ForestBackdrop";
 import SiteFooter from "../SiteFooter";
 import SiteNav from "../SiteNav";
-import { getSiteSettings } from "../../lib/content";
+import SiteAnalytics from "../SiteAnalytics";
+import { getAnalyticsConfig, getSiteSettings } from "../../lib/content";
 
 export const dynamic = "force-dynamic";
 
@@ -103,6 +104,7 @@ export default async function AboutPage() {
   return (
     <div className="page about-page page--forest">
       <ForestBackdrop variant="about" src="/images/forest-full.webp" />
+      <SiteAnalytics {...getAnalyticsConfig(settings)} />
       <SiteNav active="/about" bookingUrl={settings.booking_url} />
 
       <section className="about-hero" aria-labelledby="about-title">

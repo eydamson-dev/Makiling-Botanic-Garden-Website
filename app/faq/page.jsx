@@ -2,7 +2,8 @@ import FaqAccordion from "../FaqAccordion";
 import ForestBackdrop from "../ForestBackdrop";
 import SiteFooter from "../SiteFooter";
 import SiteNav from "../SiteNav";
-import { getFaqs, getSiteSettings } from "../../lib/content";
+import SiteAnalytics from "../SiteAnalytics";
+import { getAnalyticsConfig, getFaqs, getSiteSettings } from "../../lib/content";
 
 export const dynamic = "force-dynamic";
 
@@ -54,6 +55,7 @@ export default async function FaqPage() {
   return (
     <div className="page faq-page page--forest">
       <ForestBackdrop shade={0.69} height={3221} src="/images/forest-full.webp" />
+      <SiteAnalytics {...getAnalyticsConfig(settings)} />
       <SiteNav active="/faq" bookingUrl={settings.booking_url} />
 
       <section className="faq-head" aria-labelledby="faq-title">

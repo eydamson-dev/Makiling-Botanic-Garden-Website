@@ -15,7 +15,7 @@ plus the 3D garden map at `/map` (Three.js). `README.md` has run/build notes;
 `docs/HANDOFF.md` tracks live progress; `docs/ADMIN_PLAN.md` is the admin/back-end plan;
 `docs/MAP2_PLAN.md` is the history of the retired `/map2` map; `docs/redesign/R1-map-3d.md`
 is the 3D map plan; `docs/PAGES_SPEC.md` maps pages to their Figma designs;
-`docs/ANALYTICS_PLAN.md` is the GA4 + Hotjar master plan (milestones A1–A3, plans in `docs/analytics/`).
+`docs/ANALYTICS_PLAN.md` is the GA4 analytics master plan (milestones A1–A3, plans in `docs/analytics/`).
 
 ## Commands
 
@@ -52,7 +52,7 @@ Route handlers, Server Actions, `proxy.js`, and request-time rendering are all a
 - **Admin UI:** `/admin` (dashboard with plant counts),
   `/admin/map` — the merged **Map & Plants** section with `Stations` and `Plants` tabs:
   `/admin/map/stations` (+ `/new`, `/[id]`) and `/admin/map/plants` (+ `/new`, `/[id]`) — and
-  `/admin/settings` (contact/hours + the **booking form URL** that drives every "Book Now" CTA)
+  `/admin/settings` (contact/hours, the **booking form URL** that drives every "Book Now" CTA, and the **GA4 Measurement ID**)
   + `/admin/faqs`. Every mutating admin form announces its outcome through a toast
   (`app/admin/AdminToast.jsx`: `SaveToast` for `useActionState` forms, `FlashToast` for a
   `?notice=` code passed by redirecting actions); per-field validation errors stay inline.
@@ -68,6 +68,15 @@ Route handlers, Server Actions, `proxy.js`, and request-time rendering are all a
 - **Booking (M2):** there is no in-app booking form. Every "Book Now" CTA opens an
   **admin-editable external form URL** (`booking_url`, a `site_settings` key, in a new tab)
   and falls back to `/faq` when unset. See `docs/REBRAND_PLAN.md`.
+- **Analytics (GA4):** `docs/ANALYTICS_PLAN.md`, plans in `docs/analytics/`. The Measurement ID is
+  the `ga_measurement_id` setting (blank = off), validated on save and again in
+  `getAnalyticsConfig()` (`lib/content.js`). `<SiteAnalytics>` (`app/SiteAnalytics.jsx`) is mounted
+  per public page, never in the root layout or `/admin`; it shows the opt-in banner
+  (`ConsentBanner`), the privacy dialog (`PrivacyDialog`) and the Cookie settings pill, and loads
+  gtag only after Accept (`lib/consent.js`, choice in `localStorage` `mbg_consent`). Events go
+  through `track()` in `lib/analytics.js` (no-op without consent); add new events there and in
+  the plan's *Events* table, and register their parameters in GA4 (Admin → Settings help).
+  `/privacy` 308-redirects to `/`.
 - **Default plant photos:** the 88 seeded photos live in `public/images/plants/<slug>-<n>.webp`
   (committed, not LFS, not the uploads volume); credits are in each plant's References.
   `scripts/assets/fetch-plant-photos.mjs` + `apply-plant-photos.mjs` build them (C1 T4); Apitong and the
@@ -244,13 +253,11 @@ with file:line references.
   each milestone in one session with **`/plan-milestone <master plan> <milestone>`**
   (`.claude/skills/plan-milestone/SKILL.md`; e.g. `/plan-milestone docs/ANALYTICS_PLAN.md A1`),
   which writes a detailed plan for approval; then build it in one new session per task, using the
-  model and start prompt from that plan's *Progress* table. The master plan says where milestone
-  PRs go:
-  - **Into `main`** when unfinished work stays invisible in production (the analytics plan: no
-    IDs set, nothing loads).
-  - **Into an integration branch** when it would show (the RESULT redesign, shipped 2026-12-07
-    via PR #31): milestones branch from it and target it; keep it current by merging `main` into
-    it (no rebase); it reaches `main` in one final PR merged with a **merge commit**.
+  model and start prompt from that plan's *Progress* table. Milestones branch from a **parent
+  (integration) branch** named in the master plan (`feat/redesign`, shipped 2026-12-07 via PR
+  #31; `feat/analytics`), and their PRs target it, **squash-merged**, so production
+  (push-to-deploy on `main`) never shows half-finished work. Keep the parent current by merging
+  `main` into it (no rebase); it reaches `main` in one final PR merged with a **merge commit**.
   Single-feature PRs target `main`.
 - After the user verifies, they will tell you to **merge and commit** to `main`, and
   **optionally push to production**. Only then merge/commit/deploy.

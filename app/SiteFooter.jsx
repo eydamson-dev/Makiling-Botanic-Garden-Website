@@ -48,9 +48,7 @@ export default function SiteFooter({ band = true }) {
             />
             <div className="footer__brand-text">
               <p className="footer__brand-title">MBG Botanic Gardens</p>
-              <p className="footer__copy">
-                © 2026 MBG Botanic Gardens. All rights reserved.
-              </p>
+              <p className="footer__copy">© 2026 MBG Botanic Gardens. All rights reserved.</p>
             </div>
           </div>
           <nav className="footer__links" aria-label="Footer">

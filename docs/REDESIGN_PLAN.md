@@ -403,6 +403,23 @@ details it.
    no Figma frame (D15, D19, D20).
 10. **Backdrop covers the whole page** (R2 D27 pattern) instead of Figma's 2090-tall rect.
 
+**A1** ([A1-foundation-consent.md](analytics/A1-foundation-consent.md), *Design source*):
+
+1. **Footer " · Privacy"** on the © line (analytics D11, A1 AD1): one inline link in the brand
+   block, after a middle dot, using the footer's link colours. Figma's footer has no such link; a
+   line of its own would make the footer about 26px taller on every page and break the Landing's
+   fixed 480px box. (withdrawn by A2, 2026-12-07: footer back to the design)
+2. **Consent banner** has no Figma frame (analytics D12): a fixed bottom bar built from the nav's
+   tokens (`--green-deep` surface, `--paper` text, `.nav__cta`-style buttons).
+3. **`/privacy`** has no Figma frame (A1 AD13): it reuses the `/faq` skeleton and theme, with a
+   plain-text ITC Flora title instead of an exported curved one. (withdrawn by A2: the notice is a
+   dialog)
+
+**A2** ([A2-events.md](analytics/A2-events.md), *Design source*):
+
+1. The privacy dialog and the Cookie settings pill have no Figma frame (master plan D17, D18); they
+   follow the consent banner's theme.
+
 R4 D15 replaces R0 D7 (backdrop photo) on About, Species, FAQ, `/map` and `/map2`: they use
 Figma's full-size fill `public/images/forest-full.webp` through `ForestBackdrop src`; Landing
 keeps `hero.jpg`, centred like Figma's FILL (`variant="landing"`, R3 D8).

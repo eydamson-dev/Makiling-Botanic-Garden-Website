@@ -14,6 +14,7 @@ import { Box3, Vector3 } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { track } from "../lib/analytics";
 
 class ModelErrorBoundary extends Component {
   constructor(props) {
@@ -172,7 +173,7 @@ function ModelScene({
 // window (R1 T6). Hotspots are DOM buttons projected from model space so they remain
 // keyboard-accessible. `hint={false}` drops the bottom hint line (R1 D.6: the 295px
 // preview window has no room for it).
-export default function ModelViewer({ model, hotspots = [], hint = true }) {
+export default function ModelViewer({ model, hotspots = [], hint = true, plantId = null, surface = null }) {
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const [activeHotspot, setActiveHotspot] = useState(null);
@@ -185,6 +186,12 @@ export default function ModelViewer({ model, hotspots = [], hint = true }) {
     setReady(false);
     setFailed(false);
   }, [model?.src]);
+
+  // model_view once per loaded model (A2 AD3); surface tells the map preview from the pop-up.
+  useEffect(() => {
+    if (ready) track("model_view", { plant_id: plantId, surface });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready]);
 
   if (!model) return null;
 
@@ -203,6 +210,7 @@ export default function ModelViewer({ model, hotspots = [], hint = true }) {
             onError={() => {
               setFailed(true);
               setReady(false);
+              track("model_error", { plant_id: plantId, surface });
             }}
           >
             <Canvas
