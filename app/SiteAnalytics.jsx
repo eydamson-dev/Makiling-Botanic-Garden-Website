@@ -12,6 +12,7 @@ import {
   withdrawConsent,
   writeConsent,
 } from "../lib/consent";
+import { contactMethod, track } from "../lib/analytics";
 
 // Mounted next to SiteNav on each public page, never in the root layout (master plan D7).
 // gaId comes from getAnalyticsConfig(): a valid ID or null.
@@ -31,6 +32,18 @@ export default function SiteAnalytics({ gaId = null, contactEmail = null }) {
     const onOpen = () => setReopened(true);
     window.addEventListener(CONSENT_OPEN_EVENT, onOpen);
     return () => window.removeEventListener(CONSENT_OPEN_EVENT, onOpen);
+  }, [enabled]);
+
+  // contact_click for the footer and the /faq contact card, without touching their markup (D19).
+  useEffect(() => {
+    if (!enabled) return undefined;
+    const onClick = (event) => {
+      const link = event.target.closest?.(".footer a[href], .faq-contact a[href]");
+      const method = link ? contactMethod(link.getAttribute("href")) : null;
+      if (method) track("contact_click", { method });
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
   }, [enabled]);
 
   const showBanner = enabled && (choice === "none" || reopened);
