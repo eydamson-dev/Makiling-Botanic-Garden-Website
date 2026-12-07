@@ -45,6 +45,8 @@ const nextConfig = {
       { source: "/admin/inquiries/:path*", destination: "/admin", permanent: true },
       // R1 (docs/redesign/R1-map-3d.md): one map at /map; /map2 is retired (D5).
       { source: "/map2", destination: "/map", permanent: true },
+      // A2 (docs/analytics/A2-events.md D17): the privacy notice is a dialog now.
+      { source: "/privacy", destination: "/", permanent: true },
     ];
   },
 

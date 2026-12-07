@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { track } from "../lib/analytics";
 
 const FALLBACK = [
   { q: "How much is the entrance fee?", a: "[Entrance fee details — to be provided by MBG]" },
@@ -20,7 +21,10 @@ export default function FaqAccordion({ items }) {
               type="button"
               className="faq__question"
               aria-expanded={isOpen}
-              onClick={() => setOpen(isOpen ? -1 : index)}
+              onClick={() => {
+                if (!isOpen) track("faq_open", { question: item.q });
+                setOpen(isOpen ? -1 : index);
+              }}
             >
               <span>{item.q}</span>
               <span className="faq__mark" aria-hidden="true">

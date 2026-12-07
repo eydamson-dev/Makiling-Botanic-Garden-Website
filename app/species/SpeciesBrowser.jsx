@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import PlantDetails from "./PlantDetails";
 import SpeciesCard from "./SpeciesCard";
+import { track } from "../../lib/analytics";
 
 // /species browser (Figma 638:1493, docs/redesign/R2-species.md D10–D15): search,
 // "Browse by area" sidebar, results line + sort, one sorted card grid between two lines (D4).
@@ -103,6 +104,17 @@ export default function SpeciesBrowser({ plants, areas }) {
 
   const trimmed = query.trim();
 
+  // search: 1 s after typing stops, never empty, not the term sent last (A2 AD5).
+  const lastSearch = useRef("");
+  useEffect(() => {
+    if (!trimmed || trimmed === lastSearch.current) return undefined;
+    const timer = setTimeout(() => {
+      lastSearch.current = trimmed;
+      track("search", { search_term: trimmed });
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, [trimmed]);
+
   const visible = useMemo(() => {
     const needle = trimmed.toLowerCase();
     const sorted = filterByArea(plants, areaKey)
@@ -130,6 +142,13 @@ export default function SpeciesBrowser({ plants, areas }) {
   function selectArea(key) {
     setAreaKey(key);
     writeParam("area", key === "all" ? null : key);
+    const label =
+      key === "all"
+        ? "All"
+        : key === "3d"
+          ? "3D plant models"
+          : areas.find((area) => String(area.id) === key)?.title || key;
+    track("species_filter", { area: label });
   }
 
   const areaOf = (plant) => (selectedArea ? selectedArea.title : plant.areas[0]?.title || "");
@@ -141,6 +160,18 @@ export default function SpeciesBrowser({ plants, areas }) {
 
   const openIndex = openId === null ? -1 : visible.findIndex((plant) => String(plant.id) === openId);
   const openPlantData = openIndex === -1 ? null : visible[openIndex];
+
+  // plant_view whenever the pop-up shows a plant: open, Previous/Next and the ?plant= deep
+  // link (A2 AD2).
+  useEffect(() => {
+    if (!openPlantData) return;
+    track("plant_view", {
+      plant_id: String(openPlantData.id),
+      plant_name: openPlantData.name,
+      source: "species",
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openPlantData?.id]);
 
   function stepPlant(delta) {
     const next = visible[openIndex + delta];
@@ -222,7 +253,13 @@ export default function SpeciesBrowser({ plants, areas }) {
             </p>
             <label className="species-sort">
               <span className="visually-hidden">Sort by</span>
-              <select value={sort} onChange={(event) => setSort(event.target.value)}>
+              <select
+                value={sort}
+                onChange={(event) => {
+                  setSort(event.target.value);
+                  track("species_sort", { sort: event.target.value });
+                }}
+              >
                 {SORTS.map((option) => (
                   <option key={option.value} value={option.value}>
                     {option.label}

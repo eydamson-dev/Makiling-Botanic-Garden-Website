@@ -1,0 +1,27 @@
+{
+  "task": "t1",
+  "title": "Footer back to the design (A2 D18)",
+  "oldRef": "a05189b",
+  "newRef": "c998d75",
+  "pages": [
+    {
+      "name": "home",
+      "old": "/",
+      "new": "/",
+      "label": "/ (Landing)",
+      "figma": "../../a1/t3/figma-src/a1-figma-home.jpg",
+      "figmaNode": "Landing Page 550:770",
+      "regions": [
+        {
+          "title": "© line",
+          "old": { "sel": ".footer__copy" },
+          "new": { "sel": ".footer__copy" },
+          "figma": { "rect": [104, 5418, 352, 26] },
+          "oldText": "© line + ' · Privacy' (A1 D11).",
+          "newText": "© line only, as the design (A2 D18).",
+          "figmaText": "© text 662:6314 only."
+        }
+      ]
+    }
+  ]
+}

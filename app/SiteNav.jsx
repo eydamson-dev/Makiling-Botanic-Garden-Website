@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { track } from "../lib/analytics";
 
 const LINKS = [
   { label: "Home", href: "/" },
@@ -39,6 +40,10 @@ export default function SiteNav({ active, bookingUrl }) {
   }, [open]);
 
   const close = () => setOpen(false);
+  const onBook = () => {
+    track("book_now_click", { destination: bookingUrl ? "external" : "faq" });
+    close();
+  };
 
   return (
     <header className={open ? "nav nav--open" : "nav"}>
@@ -62,12 +67,12 @@ export default function SiteNav({ active, bookingUrl }) {
               href={bookHref}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={close}
+              onClick={onBook}
             >
               Book Now
             </a>
           ) : (
-            <Link className="nav__cta" href={bookHref} onClick={close}>
+            <Link className="nav__cta" href={bookHref} onClick={onBook}>
               Book Now
             </Link>
           )}

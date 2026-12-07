@@ -1,0 +1,27 @@
+{
+  "task": "t4",
+  "title": "Footer link columns where the design puts them (A2 audit)",
+  "oldRef": "ab64b26",
+  "newRef": "618ad7c",
+  "pages": [
+    {
+      "name": "home",
+      "old": "/",
+      "new": "/",
+      "label": "/ (Landing)",
+      "figma": "../../a1/t3/figma-src/a1-figma-home.jpg",
+      "figmaNode": "Landing Page 550:770",
+      "regions": [
+        {
+          "title": "Link columns",
+          "old": { "sel": ".footer__links" },
+          "new": { "sel": ".footer__links" },
+          "figma": { "rect": [868, 5296, 478, 145] },
+          "oldText": "Columns bottom-aligned: about 14px low, 2px far right.",
+          "newText": "145px column box, 2px short of the right edge.",
+          "figmaText": "Link Columns 662:6316, 565×145."
+        }
+      ]
+    }
+  ]
+}

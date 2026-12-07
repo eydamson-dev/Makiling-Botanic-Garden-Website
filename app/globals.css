@@ -1000,22 +1000,6 @@ img {
   line-height: 20px;
 }
 
-/* " · Privacy" on the © line (docs/analytics/A1-foundation-consent.md AD1, master plan D11). */
-.footer__privacy {
-  color: var(--sand);
-  transition: color 0.15s ease;
-}
-
-.footer__privacy:hover,
-.footer__privacy:focus-visible {
-  color: var(--paper);
-}
-
-.footer__privacy:focus-visible {
-  outline: 2px solid var(--cream);
-  outline-offset: 2px;
-}
-
 .footer__links {
   display: flex;
   align-self: flex-end;
@@ -1035,8 +1019,15 @@ img {
     justify-content: flex-end;
   }
 
+  /* Its 563px of columns start 2px short of the frame's right edge, in a 145px-tall box
+     (662:6316) at the bottom of the frame. */
   .footer__links {
     width: 651px;
+    padding-right: 2px;
+  }
+
+  .footer__col--explore {
+    height: 145px;
   }
 }
 
@@ -2208,3 +2199,154 @@ html.has-consent-banner body {
     padding: 12px 16px;
   }
 }
+
+/* Privacy dialog and Cookie settings pill (docs/analytics/A2-events.md; master plan D17, D18:
+   no Figma frame, so the consent banner's surface, type and focus rings). */
+button.consent-banner__link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.privacy-dialog {
+  width: min(560px, calc(100vw - 32px));
+  max-height: min(80vh, 720px);
+  padding: 0;
+  border: 1px solid rgba(233, 233, 145, 0.35);
+  border-radius: var(--radius-card);
+  background: rgba(32, 46, 19, 0.98);
+  color: var(--paper);
+  font-size: 14px;
+  line-height: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.privacy-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.privacy-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.privacy-dialog__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px 12px;
+}
+
+.privacy-dialog__title {
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.privacy-dialog__close {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid rgba(233, 233, 145, 0.35);
+  border-radius: 5px;
+  background: none;
+  color: var(--paper);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.privacy-dialog__close:hover,
+.privacy-dialog__close:focus-visible {
+  border-color: var(--cream);
+  color: var(--white);
+}
+
+.privacy-dialog__body {
+  overflow-y: auto;
+  padding: 0 24px 24px;
+}
+
+.privacy-dialog__body p {
+  margin: 0 0 12px;
+}
+
+.privacy-dialog__body p:last-child {
+  margin-bottom: 0;
+}
+
+.privacy-dialog__body h3 {
+  margin: 16px 0 6px;
+  color: var(--cream);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.privacy-dialog__updated {
+  color: var(--sage);
+  font-size: 12px;
+}
+
+.privacy-dialog__cookies {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.privacy-dialog__cookies li + li {
+  margin-top: 4px;
+}
+
+.privacy-dialog a {
+  color: var(--cream);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.privacy-dialog a:hover {
+  color: var(--white);
+}
+
+.privacy-dialog a:focus-visible,
+.privacy-dialog__close:focus-visible,
+.cookie-settings:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 2px;
+}
+
+.cookie-settings {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  z-index: 80; /* below the consent banner (90) and the plant pop-up (100) */
+  padding: 8px 14px;
+  border: 1px solid rgba(233, 233, 145, 0.45);
+  border-radius: 999px;
+  background: rgba(32, 46, 19, 0.92);
+  color: var(--paper);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+.cookie-settings:hover,
+.cookie-settings:focus-visible {
+  border-color: var(--cream);
+  color: var(--white);
+}
+
+/* Only if privacy.mjs P6 found a control under the pill (A2 AD9):
+html.has-cookie-settings body {
+  padding-bottom: 64px;
+}
+*/

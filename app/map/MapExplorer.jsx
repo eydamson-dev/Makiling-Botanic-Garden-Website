@@ -6,6 +6,7 @@ import MapLegend from "./MapLegend";
 import PlantDetails from "../species/PlantDetails";
 import PlantList from "./PlantList";
 import PlantPreview from "./PlantPreview";
+import { track } from "../../lib/analytics";
 
 // Client owner of the Explore Map: the 3D map and its hover card, the "3D plants" list, the
 // preview window, the legend and the plant pop-up (R1 Appendix D.2).
@@ -76,6 +77,17 @@ export default function MapExplorer({ places, plants }) {
       ? -1
       : plants.findIndex((plant) => plant.id === openPlant.id);
   const openPlantData = openIndex === -1 ? null : plants[openIndex];
+
+  // plant_view whenever the pop-up shows a plant: open and Previous/Next (A2 AD2).
+  useEffect(() => {
+    if (!openPlantData) return;
+    track("plant_view", {
+      plant_id: String(openPlantData.id),
+      plant_name: openPlantData.name,
+      source: "map",
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [openPlantData?.id]);
 
   const stepPlant = (delta) => {
     const next = plants[openIndex + delta];
