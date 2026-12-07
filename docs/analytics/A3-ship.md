@@ -1,6 +1,6 @@
 # A3 — Ship & hand-over (detailed plan)
 
-Status: **in PR #36** (plan approved by the owner 2026-12-08).
+Status: **in the final PR #37** (plan approved by the owner 2026-12-08).
 
 ## Header
 
@@ -96,7 +96,7 @@ shows a file the task does not list; the deploy in T6 fails.
 | [x] | T2 Check 10 on the real property (local build), check 9 LCP | Sonnet 5.5 · high | — | live L1–L4 7 PASS (`?plant=` and `?area=` **are** page views, so no AD7 rewrite; `_ga`/`_ga_TN5F4R95YQ` 399 days), events 38 PASS, consent 22 PASS (C4b PASS). Realtime first showed nothing: GA4's bot filter drops Playwright's `HeadlessChrome` user agent although `/g/collect` answers 204. Owner chose a fix: `live.mjs`/`events.mjs` take an opt-in `UA` env var (normal Chrome UA) and were re-run; Realtime then listed `page_view` + all 11 events and the 3 key events. LCP PASS: `/` off 1284, banner 1096, accepted 1096 (limit 1512); `/map` off 5196, banner 5348, accepted 5632 (limit 5816) |
 | [x] | T3 Admin hand-over steps, MBG note, docs | Sonnet 5.5 · medium | `90cc79f` | Appendix B applied verbatim (no AD2/AD3 variant); build and admin flow 7/7 PASS. Script fix: `admin-flow.mjs` F5 now expects the three help headings (B.1 adds one). Order fix: the flow ends with a blank ID, so the ID was set again before `privacy.mjs shots` (6 PASS before and after) |
 | [x] | T4 A3 PR ready | Sonnet 5.5 · medium | — | consent 22 PASS, privacy 15 PASS, 0 tracking requests before Accept; PR #36 ready, base `feat/analytics`; evidence in release `pr-36-evidence` (the dialog compare is in the PR body too) |
-| [ ] | T5 Merge A3; final PR `feat/analytics` → `main` | Sonnet 5.5 · medium | — | |
+| [x] | T5 Merge A3; final PR `feat/analytics` → `main` | Sonnet 5.5 · medium | — | #36 squash-merged as `5e6ab5f`; `main` had not moved (`7f3ccb3`); build OK (exit code checked); final PR #37 |
 | [ ] | T6 Merge to `main`; production check; *Live* | Sonnet 5.5 · medium | — | |
 
 **Start prompts.** The next task is the first row that is not `[x]`.
@@ -486,7 +486,7 @@ tracking requests before Accept; PR images render inline.
 **Test plan:** the build on `feat/analytics` passes; `gh pr view <m> --json baseRefName,mergeable`
 shows `main` and `MERGEABLE`; the images render.
 
-**Done when:** [ ] A3 squash-merged; [ ] final PR open, base `main`, images inline.
+**Done when:** [x] A3 squash-merged; [x] final PR open, base `main`, images inline.
 
 **Evidence:** none new. **Commit:** `docs(analytics): final PR open [skip deploy]`.
 
