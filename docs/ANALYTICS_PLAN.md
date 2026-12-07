@@ -133,11 +133,11 @@ All events in the *Events* table (S3) and the privacy dialog (S6).
 Verification with the owner's test ID on the real property (local build, D21), performance, docs, the final PR and
 the hand-over (S5).
 
-- [ ] Verification check 10 on the owner's test property from a local production build (D21); production smoke check right after the final merge
-- [ ] Verification check 9 (LCP)
-- [ ] GA4 property: event-scoped custom dimensions for the event parameters; key events `book_now_click`, `plant_view`, `contact_click` (A2 AD11)
-- [ ] `AGENTS.md`, `README.md`, `docs/HANDOFF.md` describe analytics
-- [ ] Hand-over: GA4 set-up steps (custom dimensions, key events) in Admin → Settings, and `docs/analytics/MBG-handover.md` (D23)
+- [x] Verification check 10 on the owner's test property from a local production build (D21); production smoke check right after the final merge
+- [x] Verification check 9 (LCP)
+- [x] GA4 property: event-scoped custom dimensions for the event parameters; key events `book_now_click`, `plant_view`, `contact_click` (A2 AD11)
+- [x] `AGENTS.md`, `README.md`, `docs/HANDOFF.md` describe analytics
+- [x] Hand-over: GA4 set-up steps (custom dimensions, key events) in Admin → Settings, and `docs/analytics/MBG-handover.md` (D23)
 - [ ] Final PR `feat/analytics` → `main` with all milestones' evidence; after the owner's merge (merge commit): test ID set on production, this plan set to *Live*
 
 ## Decisions (owner, 2026-12-07)
