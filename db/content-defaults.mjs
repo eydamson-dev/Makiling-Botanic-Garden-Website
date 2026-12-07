@@ -1150,7 +1150,18 @@ export const DEFAULT_PLANTS = [
       "https://www.stuartxchange.org/Apitong.html",
       "https://en.wikipedia.org/wiki/Dipterocarpus_grandiflorus",
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/apitong-1.webp",
+        alt: "Apitong: a fallen pink flower held in the hand",
+        credit: "Photo: amkamal12 (iNaturalist), CC BY 4.0 — https://www.inaturalist.org/observations/74020673",
+      },
+      {
+        src: "/images/plants/apitong-2.webp",
+        alt: "Apitong: a winged fruit on the ground",
+        credit: "Photo: pjeganathan (iNaturalist), CC BY 4.0 — https://www.inaturalist.org/observations/347467916",
+      },
+    ],
   },
   {
     common_name: "White Lauan",
@@ -1781,7 +1792,18 @@ export const DEFAULT_PLANTS = [
         z: 0.5,
       },
     ],
-    photos: [],
+    photos: [
+      {
+        src: "/images/plants/philippine-tree-fern-1.webp",
+        alt: "Philippine Tree Fern: a tree fern beside a road, with a wide crown of fronds",
+        credit: "Photo: bencostamagna (iNaturalist), CC BY 4.0 — https://www.inaturalist.org/observations/324499312",
+      },
+      {
+        src: "/images/plants/philippine-tree-fern-2.webp",
+        alt: "Philippine Tree Fern: a tree fern in the forest understorey",
+        credit: "Photo: jeanpaulboerekamps (iNaturalist), CC0 — https://www.inaturalist.org/observations/72426097",
+      },
+    ],
   },
   // 28
   {
