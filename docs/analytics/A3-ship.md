@@ -93,7 +93,7 @@ shows a file the task does not list; the deploy in T6 fails.
 | Done | Task | Model (main session) | Code commit | Outcome |
 |---|---|---|---|---|
 | [x] | T1 GA4 property set-up in the owner's Brave | Sonnet 5.5 · high | — | Property `makilingbotanicgardens-dev` (567720726): event retention 2 → 14 months; enhanced measurement, history page views on and signals off already; 12 dimensions (`method` accepted, no AD2) and 3 key events created by name (no AD3 fallback). B.1/Quick reference copy fixed: *Create custom dimension* (singular); the event dialog pre-selects a US$ 1 default value and *Create without code*, so B.1 now adds *Don't set a default key event value* and *Create with code* |
-| [ ] | T2 Check 10 on the real property (local build), check 9 LCP | Sonnet 5.5 · high | — | |
+| [x] | T2 Check 10 on the real property (local build), check 9 LCP | Sonnet 5.5 · high | — | live L1–L4 7 PASS (`?plant=` and `?area=` **are** page views, so no AD7 rewrite; `_ga`/`_ga_TN5F4R95YQ` 399 days), events 38 PASS, consent 22 PASS (C4b PASS). Realtime first showed nothing: GA4's bot filter drops Playwright's `HeadlessChrome` user agent although `/g/collect` answers 204. Owner chose a fix: `live.mjs`/`events.mjs` take an opt-in `UA` env var (normal Chrome UA) and were re-run; Realtime then listed `page_view` + all 11 events and the 3 key events. LCP PASS: `/` off 1284, banner 1096, accepted 1096 (limit 1512); `/map` off 5196, banner 5348, accepted 5632 (limit 5816) |
 | [ ] | T3 Admin hand-over steps, MBG note, docs | Sonnet 5.5 · medium | | |
 | [ ] | T4 A3 PR ready | Sonnet 5.5 · medium | — | |
 | [ ] | T5 Merge A3; final PR `feat/analytics` → `main` | Sonnet 5.5 · medium | — | |
@@ -344,8 +344,8 @@ changes, so no compare image).
 on both pages in both states.
 
 **Done when:**
-- [ ] `t2-live.md`, `t2-events.md`, `t2-consent.md` as expected; Realtime shots saved.
-- [ ] `t2-lcp-compare.md` written, every row `PASS`.
+- [x] `t2-live.md`, `t2-events.md`, `t2-consent.md` as expected; Realtime shots saved.
+- [x] `t2-lcp-compare.md` written, every row `PASS`.
 
 **Evidence:** `t2-live.md`, `t2-events.md`, `t2-consent.md`, `t2-ga4-realtime*.png`,
 `t2-lcp-*.txt`, `t2-lcp-compare.md` (no page changes: command output, per `AGENTS.md`).

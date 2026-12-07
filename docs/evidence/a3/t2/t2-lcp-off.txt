@@ -1,0 +1,9 @@
+LCP off / run1 1296 img.landing-hero__title-img http://127.0.0.1:3001/images/home/titles/hero.svg
+LCP off / run2 1284 img.landing-hero__title-img http://127.0.0.1:3001/images/home/titles/hero.svg
+LCP off / run3 1284 img.landing-hero__title-img http://127.0.0.1:3001/images/home/titles/hero.svg
+MEDIAN off / 1284
+LCP off /map run1 5248 img.explore-stage__poster http://127.0.0.1:3001/images/map/garden-topdown.webp
+LCP off /map run2 5196 img.explore-stage__poster http://127.0.0.1:3001/images/map/garden-topdown.webp
+LCP off /map run3 5192 img.explore-stage__poster http://127.0.0.1:3001/images/map/garden-topdown.webp
+MEDIAN off /map 5196
+summary (off): 0 FAIL
